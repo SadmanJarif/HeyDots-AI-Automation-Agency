@@ -8,6 +8,31 @@ import {
 } from '../data/clavionData';
 import { toggleAccordionItem } from '../utils/clavionLogic';
 import { RainbowButton, SectionKicker } from './RainbowButton';
+import './ProcessStepCard.css';
+
+const STEP_COLOR_THEMES = [
+  'process-uiverse-card--cyan',
+  'process-uiverse-card--violet',
+  'process-uiverse-card--emerald',
+  'process-uiverse-card--magenta',
+] as const;
+
+const ProcessCheckIcon: React.FC = () => (
+  <span className="process-uiverse-check" aria-hidden="true">
+    <svg
+      className="process-uiverse-check-svg"
+      fill="currentColor"
+      viewBox="0 0 16 16"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        clipRule="evenodd"
+        d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z"
+        fillRule="evenodd"
+      />
+    </svg>
+  </span>
+);
 
 interface WhyChooseUsAndProcessProps {
   onOpenContact: (defaultPlan?: string) => void;
@@ -16,7 +41,7 @@ interface WhyChooseUsAndProcessProps {
 export const WhyChooseUsAndProcess: React.FC<WhyChooseUsAndProcessProps> = ({
   onOpenContact,
 }) => {
-  const [openSteps, setOpenSteps] = useState<string[]>([]);
+  const [openSteps, setOpenSteps] = useState<string[]>(['step-01']);
 
   const handleStepToggle = (stepId: string) => {
     setOpenSteps((prev) => toggleAccordionItem(prev, stepId, true));
@@ -121,6 +146,7 @@ export const WhyChooseUsAndProcess: React.FC<WhyChooseUsAndProcessProps> = ({
           <div className="lg:col-span-7 flex flex-col gap-5">
             {PROCESS_STEPS.map((step, idx) => {
               const isOpen = openSteps.includes(step.id);
+              const colorThemeClass = STEP_COLOR_THEMES[idx % STEP_COLOR_THEMES.length];
               return (
                 <motion.div
                   key={step.id}
@@ -138,96 +164,103 @@ export const WhyChooseUsAndProcess: React.FC<WhyChooseUsAndProcessProps> = ({
                       handleStepToggle(step.id);
                     }
                   }}
-                  className="premium-interactive-card rounded-[18px] border border-[#858b94]/20 hover:border-[#8b5cf6]/50 bg-clavion-card p-5 sm:p-7 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer text-left"
+                  className={`process-uiverse-card ${colorThemeClass}`}
                 >
-                  <p className="font-mono-tech text-[12px] text-[#aeb5c0] mb-3">{step.stepTag}</p>
-                  <h3 className="text-[20px] sm:text-[22px] font-medium text-clavion-gradient mb-2">
-                    {step.title}
-                  </h3>
-                  <p className="text-[14px] text-[#aeb5c0] leading-[1.6] mb-6">
-                    {step.description}
-                  </p>
+                  <div className="process-uiverse-border" aria-hidden="true" />
 
-                  {/* Divider & Toggle Row */}
-                  <div className="pt-4 border-t border-white/[0.07] flex flex-col">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono-tech text-[12px] text-[#aeb5c0]">
-                        {step.toggleLabel}
-                      </span>
-                      <img
-                        src="/assets/clavion/g1AvgvkNdIRzz5EX2udfzLkeyY.svg"
-                        alt={isOpen ? 'Collapse step details' : 'Expand step details'}
-                        className={`w-3.5 h-3.5 object-contain transition-transform duration-300 ${
-                          isOpen ? 'rotate-45' : 'rotate-0'
-                        }`}
-                        referrerPolicy="no-referrer"
-                      />
+                  <div className="process-uiverse-surface">
+                    <div>
+                      <p className="process-uiverse-tag">{step.stepTag}</p>
+                      <h3 className="process-uiverse-title">{step.title}</h3>
+                      <p className="process-uiverse-paragraph">{step.description}</p>
                     </div>
 
-                    {/* Expanded Step Content with smooth spring transition */}
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.28, ease: 'easeOut' }}
-                          className="overflow-hidden"
+                    <hr className="process-uiverse-line" />
+
+                    {/* Highlight Check Item & Accordion Toggle */}
+                    <div className="flex flex-col">
+                      <div className="process-uiverse-toggle-row">
+                        <div className="process-uiverse-list-item min-w-0">
+                          <ProcessCheckIcon />
+                          <span className="process-uiverse-list-text">{step.toggleLabel}</span>
+                        </div>
+                        <span
+                          className="process-uiverse-expand-icon"
+                          data-open={isOpen ? 'true' : 'false'}
+                          aria-label={isOpen ? 'Collapse step details' : 'Expand step details'}
                         >
-                          <div className="pt-4 mt-4 border-t border-white/[0.05] text-[13px] text-[#edf0f5]">
-                            {step.expandedType === 'pipeline' && step.expandedItems && (
-                              <div className="flex flex-wrap items-center gap-2">
-                                {step.expandedItems.map((node, i) => (
-                                  <React.Fragment key={node}>
-                                    <span className="px-3 py-1.5 rounded-lg bg-[#161922] border border-white/10 font-mono-tech text-[11px] text-[#edf0f5]">
-                                      {node}
-                                    </span>
-                                    {i < step.expandedItems!.length - 1 && (
-                                      <span className="text-[#858b94] text-xs">→</span>
-                                    )}
-                                  </React.Fragment>
-                                ))}
-                              </div>
-                            )}
+                          <svg
+                            className="w-3.5 h-3.5"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M8 3.25v9.5M3.25 8h9.5" />
+                          </svg>
+                        </span>
+                      </div>
 
-                            {step.expandedType === 'checklist' && step.expandedItems && (
-                              <div className="flex flex-col gap-2">
-                                {step.expandedItems.map((item) => (
-                                  <div key={item} className="flex items-center gap-2.5 text-[#aeb5c0]">
-                                    <img
-                                      src="/assets/clavion/IjhixvmVfNBhHagpo87DlvQ07sE.svg"
-                                      alt={`${item} check icon`}
-                                      className="w-2.5 h-2.5 object-contain"
-                                      referrerPolicy="no-referrer"
-                                    />
-                                    <span>{item}</span>
-                                  </div>
-                                ))}
-                              </div>
-                            )}
+                      {/* Expanded Step Content with smooth transition */}
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.28, ease: 'easeOut' }}
+                            className="overflow-hidden"
+                          >
+                            <div className="process-uiverse-expanded">
+                              {step.expandedType === 'pipeline' && step.expandedItems && (
+                                <div className="flex flex-wrap items-center gap-2">
+                                  {step.expandedItems.map((node, i) => (
+                                    <React.Fragment key={node}>
+                                      <span className="process-uiverse-chip">{node}</span>
+                                      {i < step.expandedItems!.length - 1 && (
+                                        <span className="process-uiverse-arrow" aria-hidden="true">
+                                          →
+                                        </span>
+                                      )}
+                                    </React.Fragment>
+                                  ))}
+                                </div>
+                              )}
 
-                            {step.expandedType === 'paragraph' && step.expandedParagraph && (
-                              <p className="text-[#aeb5c0] leading-[1.6]">
-                                {step.expandedParagraph}
-                              </p>
-                            )}
+                              {step.expandedType === 'checklist' && step.expandedItems && (
+                                <ul className="process-uiverse-list">
+                                  {step.expandedItems.map((item) => (
+                                    <li key={item} className="process-uiverse-list-item">
+                                      <ProcessCheckIcon />
+                                      <span className="process-uiverse-list-text">{item}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
 
-                            {step.expandedType === 'metrics' && step.expandedItems && (
-                              <div className="flex flex-wrap items-center gap-3">
-                                {step.expandedItems.map((metric) => (
-                                  <span
-                                    key={metric}
-                                    className="px-3 py-1.5 rounded-lg bg-[#161922] border border-white/10 font-mono-tech text-[11px] text-[#edf0f5]"
-                                  >
-                                    {metric}
-                                  </span>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                              {step.expandedType === 'paragraph' && step.expandedParagraph && (
+                                <p className="text-[13.5px] text-[#e2e7f0] leading-[1.65]">
+                                  {step.expandedParagraph}
+                                </p>
+                              )}
+
+                              {step.expandedType === 'metrics' && step.expandedItems && (
+                                <ul className="process-uiverse-list">
+                                  {step.expandedItems.map((metric) => (
+                                    <li key={metric} className="process-uiverse-list-item">
+                                      <ProcessCheckIcon />
+                                      <span className="process-uiverse-list-text">{metric}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
                   </div>
                 </motion.div>
               );

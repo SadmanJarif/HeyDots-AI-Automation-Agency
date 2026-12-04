@@ -1,0 +1,307 @@
+/* ==========================================================================
+   PROCESS STEP CARDS — UIVERSE (iconicchandu) INSPIRED MULTI-COLOR DESIGN
+   Obsidian base + colored bottom radial aura + inset glass highlight +
+   rotating luminous border beam, uniquely colored per step (01–04).
+   ========================================================================== */
+
+@keyframes process-border-rotate {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.process-uiverse-card {
+  --white: hsl(0, 0%, 100%);
+  --black: hsl(240, 15%, 9%);
+  --paragraph: hsl(0, 0%, 84%);
+  --line: hsla(240, 18%, 65%, 0.18);
+
+  /* Default Cyan (Step 01) */
+  --step-primary: hsl(189, 92%, 58%);
+  --step-beam: hsl(189, 100%, 52%);
+  --step-glow-deep: hsl(189, 99%, 26%);
+  --step-glow-mid: hsl(189, 97%, 36%);
+  --step-glow-dark: hsl(188, 94%, 13%);
+  --step-pill-bg: hsla(189, 85%, 45%, 0.14);
+  --step-pill-border: hsla(189, 92%, 58%, 0.34);
+  --step-hover-shadow: hsla(189, 95%, 50%, 0.22);
+  --step-beam-delay: 0s;
+
+  position: relative;
+  border-radius: 1.125rem;
+  padding: 1.5px;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  background-image: linear-gradient(
+    0deg,
+    hsla(0, 0%, 100%, 0.42) -40%,
+    hsla(0, 0%, 40%, 0.34) 100%
+  );
+  box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.72);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-uiverse-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 22px 48px -12px rgba(0, 0, 0, 0.78),
+    0 10px 32px -10px var(--step-hover-shadow);
+}
+
+.process-uiverse-card:focus-visible {
+  outline: 2px solid var(--step-primary);
+  outline-offset: 3px;
+}
+
+/* Step-specific color themes */
+.process-uiverse-card--cyan {
+  --step-primary: hsl(189, 92%, 58%);
+  --step-beam: hsl(189, 100%, 52%);
+  --step-glow-deep: hsl(189, 99%, 26%);
+  --step-glow-mid: hsl(189, 97%, 36%);
+  --step-glow-dark: hsl(188, 94%, 13%);
+  --step-pill-bg: hsla(189, 85%, 45%, 0.14);
+  --step-pill-border: hsla(189, 92%, 58%, 0.36);
+  --step-hover-shadow: hsla(189, 95%, 50%, 0.24);
+  --step-beam-delay: 0s;
+}
+
+.process-uiverse-card--violet {
+  --step-primary: hsl(265, 92%, 70%);
+  --step-beam: hsl(265, 100%, 64%);
+  --step-glow-deep: hsl(265, 90%, 28%);
+  --step-glow-mid: hsl(266, 86%, 39%);
+  --step-glow-dark: hsl(264, 84%, 14%);
+  --step-pill-bg: hsla(265, 85%, 55%, 0.16);
+  --step-pill-border: hsla(265, 92%, 70%, 0.38);
+  --step-hover-shadow: hsla(265, 95%, 62%, 0.26);
+  --step-beam-delay: -2s;
+}
+
+.process-uiverse-card--emerald {
+  --step-primary: hsl(156, 84%, 52%);
+  --step-beam: hsl(156, 95%, 48%);
+  --step-glow-deep: hsl(158, 92%, 22%);
+  --step-glow-mid: hsl(156, 86%, 32%);
+  --step-glow-dark: hsl(158, 88%, 11%);
+  --step-pill-bg: hsla(156, 80%, 42%, 0.15);
+  --step-pill-border: hsla(156, 84%, 52%, 0.36);
+  --step-hover-shadow: hsla(156, 90%, 46%, 0.24);
+  --step-beam-delay: -4s;
+}
+
+.process-uiverse-card--magenta {
+  --step-primary: hsl(324, 92%, 66%);
+  --step-beam: hsl(324, 100%, 58%);
+  --step-glow-deep: hsl(324, 90%, 27%);
+  --step-glow-mid: hsl(324, 86%, 38%);
+  --step-glow-dark: hsl(322, 84%, 13%);
+  --step-pill-bg: hsla(324, 85%, 52%, 0.16);
+  --step-pill-border: hsla(324, 92%, 66%, 0.38);
+  --step-hover-shadow: hsla(324, 95%, 56%, 0.25);
+  --step-beam-delay: -6s;
+}
+
+/* Animated rotating border layer clipped by outer 1.5px frame */
+.process-uiverse-border {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.process-uiverse-border::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  height: 11rem;
+  transform-origin: center center;
+  transform: translate(-50%, -50%) rotate(0deg);
+  background-image: linear-gradient(
+    0deg,
+    hsla(0, 0%, 100%, 0) 0%,
+    var(--step-beam) 40%,
+    var(--step-beam) 60%,
+    hsla(0, 0%, 40%, 0) 100%
+  );
+  animation: process-border-rotate 8s linear infinite;
+  animation-delay: var(--step-beam-delay);
+}
+
+/* Inner obsidian-mesh surface matching iconicchandu Uiverse card */
+.process-uiverse-surface {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.45rem 1.5rem;
+  border-radius: calc(1.125rem - 1.5px);
+  background-color: hsla(240, 15%, 9%, 1);
+  background-image:
+    radial-gradient(at 88% 40%, hsla(240, 15%, 9%, 1) 0px, transparent 85%),
+    radial-gradient(at 49% 30%, hsla(240, 15%, 9%, 1) 0px, transparent 85%),
+    radial-gradient(at 14% 26%, hsla(240, 15%, 9%, 1) 0px, transparent 85%),
+    radial-gradient(at 0% 64%, var(--step-glow-deep) 0px, transparent 85%),
+    radial-gradient(at 41% 94%, var(--step-glow-mid) 0px, transparent 85%),
+    radial-gradient(at 100% 99%, var(--step-glow-dark) 0px, transparent 85%);
+  box-shadow: 0px -16px 24px 0px rgba(255, 255, 255, 0.22) inset;
+  text-align: left;
+}
+
+@media (min-width: 640px) {
+  .process-uiverse-surface {
+    padding: 1.75rem 1.85rem;
+  }
+}
+
+.process-uiverse-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--step-primary);
+  margin: 0 0 0.45rem;
+}
+
+.process-uiverse-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+@media (min-width: 640px) {
+  .process-uiverse-title {
+    font-size: 1.375rem;
+  }
+}
+
+.process-uiverse-paragraph {
+  margin: 0.45rem 0 0;
+  max-width: 540px;
+  font-size: 0.875rem;
+  line-height: 1.62;
+  color: var(--paragraph);
+}
+
+.process-uiverse-line {
+  width: 100%;
+  height: 1px;
+  margin: 0.15rem 0;
+  background-color: var(--line);
+  border: none;
+}
+
+.process-uiverse-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.process-uiverse-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.process-uiverse-list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.process-uiverse-check {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: 0 0 auto;
+  background-color: var(--step-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 12px -2px var(--step-primary);
+}
+
+.process-uiverse-check-svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: var(--black);
+}
+
+.process-uiverse-list-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--white);
+}
+
+.process-uiverse-expand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: 0 0 auto;
+  border-radius: 9999px;
+  background: var(--step-pill-bg);
+  border: 1px solid var(--step-pill-border);
+  color: var(--step-primary);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.process-uiverse-expand-icon[data-open='true'] {
+  transform: rotate(45deg);
+}
+
+.process-uiverse-expanded {
+  padding-top: 0.95rem;
+  margin-top: 0.85rem;
+  border-top: 1px solid hsla(0, 0%, 100%, 0.1);
+}
+
+.process-uiverse-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.375rem 0.7rem;
+  border-radius: 0.55rem;
+  background: rgba(12, 14, 24, 0.72);
+  border: 1px solid var(--step-pill-border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--white);
+  backdrop-filter: blur(8px);
+}
+
+.process-uiverse-arrow {
+  color: var(--step-primary);
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-uiverse-border::before {
+    animation: none !important;
+  }
+
+  .process-uiverse-card:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,230 @@
+/* ==========================================================================
+   ABOUT PAGE HERO — COBALT PIXEL CITY & AGENTIC AI MOTION HERO
+   Inspired by iconic cobalt pixel skyline aesthetic, tailored to HeyDots.
+   ========================================================================== */
+
+.aph-hero {
+  position: relative;
+  width: 100%;
+  min-height: 680px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(85% 65% at 50% 42%, rgba(20, 62, 245, 0.42) 0%, rgba(5, 32, 198, 0) 70%),
+    radial-gradient(65% 55% at 50% 100%, rgba(16, 58, 240, 0.5) 0%, rgba(4, 24, 168, 0) 72%),
+    linear-gradient(180deg, #0522c7 0%, #0523cc 52%, #041eb4 82%, #03158a 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (min-width: 640px) {
+  .aph-hero {
+    min-height: 750px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .aph-hero {
+    min-height: clamp(720px, 92vh, 880px);
+  }
+}
+
+/* Canvas layers for top pixel rain + twinkling skyline */
+.aph-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.aph-canvas-top {
+  z-index: 2;
+}
+
+.aph-canvas-skyline {
+  z-index: 3;
+}
+
+/* Soft bottom transition veil into HeyDots #0a0d14 page body */
+.aph-bottom-fade {
+  position: absolute;
+  inset-x: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 72px;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 13, 20, 0) 0%,
+    rgba(10, 13, 20, 0.55) 62%,
+    #0a0d14 100%
+  );
+}
+
+/* Floating chunky pixel icons layer */
+.aph-float-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+@keyframes aph-pixel-rise {
+  0% {
+    transform: translate3d(0, 48px, 0) scale(0.86);
+    opacity: 0;
+  }
+  16% {
+    opacity: var(--aph-peak-opacity, 0.78);
+  }
+  52% {
+    transform: translate3d(var(--aph-drift-x, 8px), -64px, 0) scale(1);
+    opacity: var(--aph-peak-opacity, 0.78);
+  }
+  84% {
+    opacity: calc(var(--aph-peak-opacity, 0.78) * 0.55);
+  }
+  100% {
+    transform: translate3d(calc(var(--aph-drift-x, 8px) * -0.5), -175px, 0) scale(0.92);
+    opacity: 0;
+  }
+}
+
+.aph-floater {
+  position: absolute;
+  will-change: transform, opacity;
+  animation: aph-pixel-rise var(--aph-dur, 9s) ease-in-out infinite;
+  animation-delay: var(--aph-delay, 0s);
+  filter: drop-shadow(0 0 10px rgba(147, 197, 253, 0.25));
+}
+
+/* Centered top logo bar matching Home hero */
+.aph-topbar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 2rem 1.25rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .aph-topbar {
+    padding: 2.25rem 1.25rem 0;
+  }
+}
+
+/* Editorial serif display heading matching Instrument Serif reference */
+.aph-serif-title {
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -0.024em;
+  line-height: 0.98;
+  color: #ffffff;
+  text-shadow: 0 6px 36px rgba(2, 16, 110, 0.45);
+}
+
+/* Primary & Secondary CTA Buttons matching crisp white + obsidian reference pair */
+.aph-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.7rem 1.5rem;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #09132e;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  box-shadow:
+    0 12px 30px -8px rgba(2, 12, 74, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.9);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.aph-btn-primary:hover {
+  transform: translateY(-2px);
+  background: #f0f5ff;
+  box-shadow:
+    0 18px 36px -8px rgba(2, 12, 74, 0.65),
+    0 0 22px rgba(147, 197, 253, 0.45);
+}
+
+.aph-btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.aph-btn-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.7rem 1.5rem;
+  border-radius: 12px;
+  background: #10131c;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 12px 30px -8px rgba(2, 12, 74, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.aph-btn-secondary:hover {
+  transform: translateY(-2px);
+  background: #171c2b;
+  border-color: rgba(147, 197, 253, 0.45);
+  box-shadow:
+    0 18px 36px -8px rgba(2, 12, 74, 0.65),
+    0 0 20px rgba(96, 165, 250, 0.22);
+}
+
+.aph-btn-secondary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.aph-btn-primary:focus-visible,
+.aph-btn-secondary:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aph-floater {
+    animation: none !important;
+    opacity: 0.55;
+  }
+
+  .aph-btn-primary:hover,
+  .aph-btn-secondary:hover,
+  .aph-nav-link:hover {
+    transform: none;
+  }
+}

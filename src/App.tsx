@@ -8,7 +8,7 @@ import { motion, useScroll } from 'motion/react';
 import { BlogPost, CaseStudy } from './data/clavionData';
 import GradientASCII from './components/GradientASCII';
 import { HeroSection } from './components/HeroSection';
-import { ComparisonAndQuote } from './components/ComparisonAndQuote';
+import { AutomationMosaicSection } from './components/AutomationMosaicSection';
 import { CapabilitiesBento } from './components/CapabilitiesBento';
 import { GrowthShowcaseBento } from './components/GrowthShowcaseBento';
 import { WhatWeBuildSection } from './components/WhatWeBuildSection';
@@ -172,7 +172,7 @@ export default function App() {
             <>
               <HeroSection onOpenContact={handleOpenContact} />
 
-              <ComparisonAndQuote />
+              <AutomationMosaicSection />
 
               <FeaturesWorkflowSection onOpenContact={handleOpenContact} />
 
