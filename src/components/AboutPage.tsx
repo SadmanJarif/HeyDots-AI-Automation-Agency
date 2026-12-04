@@ -14,13 +14,6 @@ interface AboutPageProps {
 
 const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
 
-const IMPACT_STATS = [
-  { value: '120+', label: 'Production AI Systems' },
-  { value: '99%', label: 'Client Satisfaction' },
-  { value: '< 2s', label: 'Agent Response Latency' },
-  { value: '24/7', label: 'Autonomous Operations' },
-];
-
 const APPROACH_STEPS = [
   {
     title: 'Step 1: Discovery & Strategy',
@@ -85,29 +78,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         onBookCall={onBookCall}
       />
 
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-5 pt-10 sm:pt-14">
-
-        {/* Impact Stats Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-12 sm:mb-16">
-          {IMPACT_STATS.map((stat, idx) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, ease: SMOOTH_EASE, delay: idx * 0.05 }}
-              className="premium-interactive-card rounded-[18px] border border-[#858b94]/20 hover:border-[#8b5cf6]/50 bg-clavion-card p-5 sm:p-6 text-center flex flex-col items-center justify-center"
-            >
-              <span className="text-[30px] sm:text-[38px] font-semibold tracking-tight text-clavion-gradient leading-none mb-2 tabular-nums">
-                {stat.value}
-              </span>
-              <span className="text-[12.5px] sm:text-[13px] text-[#aeb5c0]">
-                {stat.label}
-              </span>
-            </motion.div>
-          ))}
-        </div>
-
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-5 pt-12 sm:pt-16">
         {/* Who We Are */}
         <section className="mb-12 sm:mb-16" aria-labelledby="who-we-are-heading">
           <motion.div

@@ -2,12 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { BlogPost, CaseStudy } from '../data/clavionData';
 import { validateContactForm } from '../utils/clavionLogic';
-import { AsciiWaveBackground } from './AsciiWaveBackground';
 import DriftbarFooter from './DriftbarFooter';
 import { INTRO_CALL_URL } from '../lib/introCall';
 import { FORMBOLD_ENDPOINT, submitToFormBold } from '../lib/formbold';
 import { RainbowButton } from './RainbowButton';
-import { BookCallButton, GlossyAiButton } from './PillButtons';
+import { GlossyAiButton } from './PillButtons';
+import FinalCtaBanner from '@/components/ui/final-cta-banner';
 
 interface FooterAndNavProps {
   onNavigate?: (to: string) => void;
@@ -247,44 +247,20 @@ export const FooterAndNav: React.FC<FooterAndNavProps> = ({
     <>
       {/* READY TO START YOUR AI PROJECT CTA SECTION */}
       {!hideCtaSection && (
-        <section
+        <div
           id="contact"
-          className="relative max-w-[1200px] mx-auto px-5 pt-20 pb-24 sm:pt-28 sm:pb-32 scroll-mt-20"
+          className="relative max-w-[1200px] mx-auto px-4 sm:px-5 pt-16 pb-20 sm:pt-24 sm:pb-28 scroll-mt-20"
         >
-          <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#0b0f18]/80 px-6 py-14 shadow-[0_28px_70px_-36px_rgba(0,0,0,0.85)] sm:px-12 sm:py-16">
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-60">
-              <AsciiWaveBackground className="h-[280px] w-full" cols={64} rows={14} />
-            </div>
-            <div
-              className="pointer-events-none absolute -left-12 -top-10 h-36 w-36 rounded-full bg-[#66bcd3]/20 blur-3xl"
-              aria-hidden
-            />
-            <div
-              className="pointer-events-none absolute -right-8 -bottom-10 h-40 w-40 rounded-full bg-[#8b5cf6]/25 blur-3xl"
-              aria-hidden
-            />
-
-            <div className="relative z-10 mx-auto flex max-w-[480px] flex-col items-center text-center">
-            <h2
-              className="text-clavion-gradient font-medium tracking-[-0.03em] leading-[1.15] mb-3"
-              style={{ fontSize: 'clamp(1.95rem, 3.8vw, 2.85rem)', textWrap: 'balance' }}
-            >
-              Ready to Start Your AI Project?
-            </h2>
-            <p className="text-[14px] sm:text-[15px] text-[#aeb5c0] leading-[1.6] max-w-[340px] mb-8">
-              Let’s explore how AI can boost your workflow and business performance.
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-3.5">
-              <GlossyAiButton
-                label="Talk to an Expert"
-                onClick={() => onOpenContact('Start AI Project')}
-              />
-              <BookCallButton />
-            </div>
-          </div>
-          </div>
-        </section>
+          <FinalCtaBanner
+            eyebrow="Start your AI project"
+            heading="Ready to build AI systems that scale?"
+            body="Let’s explore how custom AI agents and autonomous workflows can boost your team’s velocity and business performance."
+            primaryLabel="Book a Call"
+            primaryHref={INTRO_CALL_URL}
+            secondaryLabel="Talk to an Expert"
+            onSecondaryClick={() => onOpenContact('Start AI Project')}
+          />
+        </div>
       )}
 
       {/* HEYDOTS FOOTER */}
