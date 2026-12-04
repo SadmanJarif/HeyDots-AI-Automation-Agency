@@ -29,6 +29,28 @@
   .aph-hero {
     min-height: clamp(720px, 92vh, 880px);
   }
+
+  .aph-hero.aph-hero-home {
+    min-height: min(100svh, 860px);
+    height: auto;
+  }
+}
+
+/* Viewport-height-aware compact scaling for Landing Hero so everything fits cleanly above the fold on 720p/768p laptops & desktops */
+.aph-hero-home .aph-topbar {
+  padding-top: clamp(1rem, 2.4vh, 1.85rem);
+}
+
+.aph-hero-home-content {
+  padding-top: clamp(0.65rem, 1.8vh, 1.4rem);
+  padding-bottom: clamp(5rem, 10vh, 6.25rem);
+}
+
+.aph-hero-home .aph-btn-primary,
+.aph-hero-home .aph-btn-secondary {
+  min-height: 43px;
+  padding: 0.64rem 1.45rem;
+  font-size: 0.89rem;
 }
 
 /* Canvas layers for top pixel rain + twinkling skyline */
@@ -51,21 +73,20 @@
   z-index: 3;
 }
 
-/* Soft bottom transition veil into HeyDots #0a0d14 page body */
+/* Seamless fade into pure #000 upper half of the site radial background */
 .aph-bottom-fade {
   position: absolute;
-  inset-x: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 72px;
+  height: 98px;
   z-index: 5;
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(10, 13, 20, 0) 0%,
-    rgba(10, 13, 20, 0.55) 62%,
-    #0a0d14 100%
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.72) 58%,
+    #000000 100%
   );
 }
 

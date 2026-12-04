@@ -27,7 +27,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
       id="home"
       ref={heroRef}
       aria-label="HeyDots Home Hero"
-      className="aph-hero scroll-mt-20"
+      className="aph-hero aph-hero-home scroll-mt-20"
     >
       <PixelCityBackdrop containerRef={heroRef} seed={71309} />
 
@@ -38,38 +38,45 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: HERO_EASE }}
-          className="inline-flex items-center justify-center min-h-[44px] px-3 focus:outline-none group"
+          className="inline-flex items-center justify-center min-h-[38px] px-3 focus:outline-none group"
           aria-label="HeyDots Home"
         >
-          <span className="font-pacifico text-[32px] sm:text-[36px] text-white tracking-[0.01em] drop-shadow-[0_2px_16px_rgba(255,255,255,0.28)] group-hover:scale-[1.03] transition-transform">
+          <span
+            className="font-pacifico text-white tracking-[0.01em] drop-shadow-[0_2px_16px_rgba(255,255,255,0.28)] group-hover:scale-[1.03] transition-transform"
+            style={{ fontSize: 'clamp(1.85rem, 3.8vh, 2.3rem)' }}
+          >
             HeyDots
           </span>
         </motion.a>
       </header>
 
       {/* Center Editorial Content Stack */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-8 pb-12 sm:pt-10 sm:pb-16">
+      <div className="aph-hero-home-content relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6">
         {/* Subtle Kicker Pill */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: HERO_EASE, delay: 0.04 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.1] border border-white/[0.2] backdrop-blur-md mb-5"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.1] border border-white/[0.2] backdrop-blur-md"
+          style={{ marginBottom: 'clamp(0.75rem, 1.9vh, 1.25rem)' }}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#7dd3fc] shadow-[0_0_10px_#7dd3fc]" />
-          <span className="font-mono-tech text-[10.5px] sm:text-[11px] uppercase tracking-[0.16em] text-[#e6f0ff]">
+          <span className="font-mono-tech text-[10.5px] sm:text-[11px] uppercase tracking-[0.15em] text-[#e6f0ff]">
             AI EXPERTS FOR MODERN BUSINESSES
           </span>
         </motion.div>
 
         {/* Main H1 Display Heading in Instrument Serif */}
         <h1
-          className="aph-serif-title max-w-[840px] mb-5"
-          style={{ fontSize: 'clamp(2.05rem, 8.4vw, 5.35rem)' }}
+          className="aph-serif-title max-w-[820px]"
+          style={{
+            fontSize: 'clamp(2.08rem, min(6.2vw, 8.4vh), 4.75rem)',
+            marginBottom: 'clamp(0.7rem, 1.9vh, 1.2rem)',
+          }}
         >
           <motion.span
             className="block"
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: HERO_EASE, delay: 0.08 }}
           >
@@ -77,7 +84,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
           </motion.span>
           <motion.span
             className="block"
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: HERO_EASE, delay: 0.16 }}
           >
@@ -87,20 +94,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
 
         {/* Subtitle */}
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: HERO_EASE, delay: 0.24 }}
-          className="text-[14.5px] sm:text-[16px] leading-[1.6] text-[#dce8ff]/90 max-w-[500px] mb-7"
+          className="leading-[1.58] text-[#dce8ff]/90 max-w-[490px]"
+          style={{
+            fontSize: 'clamp(0.88rem, 1.9vh, 1.01rem)',
+            marginBottom: 'clamp(1rem, 2.5vh, 1.55rem)',
+          }}
         >
           We create intelligent AI ecosystems that streamline daily work and scale long-term performance.
         </motion.p>
 
         {/* Primary & Secondary CTAs */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: HERO_EASE, delay: 0.32 }}
-          className="flex flex-wrap items-center justify-center gap-3 mb-9"
+          className="flex flex-wrap items-center justify-center gap-3"
+          style={{ marginBottom: 'clamp(1.05rem, 2.6vh, 1.7rem)' }}
         >
           <button
             type="button"
@@ -130,28 +142,29 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
 
         {/* Overlapping Client Avatars + Verified Social Proof */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: HERO_EASE, delay: 0.4 }}
-          className="flex flex-col items-center gap-2 mb-10 sm:mb-12"
+          className="flex flex-col items-center gap-1.5"
+          style={{ marginBottom: 'clamp(1.1rem, 2.9vh, 2rem)' }}
         >
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
             <div className="flex items-center">
               {TRUSTED_FACES.map((face, index) => (
                 <motion.img
                   key={face.src}
                   src={face.src}
                   alt={face.alt}
-                  whileHover={{ y: -4, scale: 1.12, zIndex: 20 }}
+                  whileHover={{ y: -3, scale: 1.1, zIndex: 20 }}
                   transition={{ type: 'spring', stiffness: 360, damping: 22 }}
-                  className={`relative h-9 w-9 sm:h-10 sm:w-10 rounded-full border-2 border-white object-cover shadow-[0_6px_18px_rgba(2,12,74,0.55)] ${
+                  className={`relative h-9 w-9 sm:h-10 sm:w-10 rounded-full border-2 border-white object-cover shadow-[0_6px_16px_rgba(2,12,74,0.55)] ${
                     index === 0 ? '' : '-ml-2.5'
                   }`}
                   referrerPolicy="no-referrer"
                 />
               ))}
             </div>
-            <p className="inline-flex items-center gap-1.5 text-[14px] font-medium text-white">
+            <p className="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-medium text-white">
               Trusted by 30+ clients
               <svg
                 className="h-4 w-4 text-[#7dd3fc]"
@@ -167,22 +180,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
               </svg>
             </p>
           </div>
-          <p className="text-[12.5px] text-[#c7dcff]/85">
+          <p className="text-[12px] sm:text-[12.5px] text-[#c7dcff]/85">
             From idea to execution — your AI journey, simplified.
           </p>
         </motion.div>
 
         {/* All Partner Logos Marquee over Sleek Translucent Horizon Strip */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: HERO_EASE, delay: 0.48 }}
-          className="w-full max-w-[860px] flex flex-col items-center"
+          className="w-full max-w-[820px] flex flex-col items-center"
         >
-          <p className="font-mono-tech text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#c9dfff]/80 mb-3.5">
+          <p className="font-mono-tech text-[10px] sm:text-[10.5px] uppercase tracking-[0.14em] text-[#c9dfff]/80 mb-2.5">
             Trusted by forward-thinking brands
           </p>
-          <div className="relative w-full rounded-full bg-[#020d54]/55 border border-white/[0.16] backdrop-blur-md py-3.5 px-5 shadow-[0_14px_36px_rgba(2,10,58,0.48)]">
+          <div className="relative w-full rounded-full bg-[#020d54]/55 border border-white/[0.16] backdrop-blur-md py-3 px-5 shadow-[0_12px_32px_rgba(2,10,58,0.48)]">
             <div
               className="relative w-full overflow-hidden"
               style={{
@@ -196,7 +209,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
                 {repeatedLogos.map((logo, idx) => (
                   <div
                     key={`${logo.id}-${idx}`}
-                    className="flex h-7 shrink-0 items-center justify-center sm:h-8"
+                    className="flex h-[26px] shrink-0 items-center justify-center sm:h-7"
                   >
                     <img
                       src={logo.src}

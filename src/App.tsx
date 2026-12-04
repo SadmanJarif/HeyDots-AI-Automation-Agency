@@ -6,7 +6,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { motion, useScroll } from 'motion/react';
 import { BlogPost, CaseStudy } from './data/clavionData';
-import GradientASCII from './components/GradientASCII';
+import { Hero as SiteRadialBackground } from '@/components/ui/tailwind-css-background-snippet';
 import { HeroSection } from './components/HeroSection';
 import { AutomationMosaicSection } from './components/AutomationMosaicSection';
 import { CapabilitiesBento } from './components/CapabilitiesBento';
@@ -96,38 +96,20 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen relative bg-[#0a0d14] text-[#edf0f5] selection:bg-[#66bcd3]/30 selection:text-white">
+    <div className="min-h-screen relative bg-black text-[#edf0f5] selection:bg-[#66bcd3]/30 selection:text-white">
       {/* Accessible Skip-to-Content Link (DEF-8) */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#66bcd3] focus:text-[#0a0d14] focus:font-semibold focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#66bcd3] focus:text-black focus:font-semibold focus:shadow-lg"
       >
         Skip to main content
       </a>
 
       <motion.div className="scroll-progress-bar" style={{ scaleX: scrollYProgress }} />
 
-      {/* Global Full-Website <GradientASCII /> Background */}
+      {/* Global Full-Website Pure Obsidian-to-Violet (#000 -> #63e) Radial Background */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <GradientASCII
-          colors={['#1e3fd8', '#f6f8ff', '#a5d8ff', '#38bdf8']}
-          shape="horizon"
-          characters=" =+xX0S8#@"
-          cellSize={18}
-          density={0.8}
-          gradientOpacity={0.65}
-          glyphOpacity={0.85}
-          glow={0.25}
-          dpr={1}
-        />
-        {/* Subtle radial atmospheric veil to preserve high contrast for typography & cards across all sections */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(circle at 50% 35%, rgba(10, 13, 20, 0.42) 0%, rgba(10, 13, 20, 0.52) 60%, rgba(10, 13, 20, 0.72) 100%)',
-          }}
-        />
+        <SiteRadialBackground className="h-full" />
       </div>
 
       {/* Main Content Layer */}
