@@ -1,7 +1,7 @@
 import type { ServicePageExtension } from './servicePageDetails.ts';
 
 const PRICE_ANSWER =
-  'It is part of the HeyDots Growth System, from $5,000/month on a 90-day first term. We confirm the exact scope with you on a call before you commit.';
+  'Support is included in AEO/GEO Dominate at $9,500 a month. In Growth ($5,000) and Scale ($7,500) you can swap it in for some of your monthly pages. Every monthly plan has a 90-day first term, and we agree the scope on a call before you commit.';
 
 export const PRODUCT_GTM_EXTENSIONS: Record<string, ServicePageExtension> = {
   'product-marketing': {

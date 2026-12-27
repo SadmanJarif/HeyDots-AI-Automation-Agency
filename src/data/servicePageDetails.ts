@@ -911,9 +911,9 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
     ],
     faqs: [
       {
-        question: 'Is ad spend included in the $5,000/month engagement?',
+        question: 'Is ad spend included in the plan price?',
         answer:
-          'No. Ad spend is billed separately and directly by the ad platforms on accounts you own. Our retainer covers strategy, landing pages, creative, tracking, campaign management, and CRM/AI follow-up integration.',
+          'No. Ad spend is billed separately and directly by the ad platforms on accounts you own. AEO/GEO Dominate ($9,500 a month) covers strategy, landing pages, creative, tracking, campaign management and lead follow-up.',
       },
       {
         question: 'Do you promise a specific ROAS or cost-per-lead target?',

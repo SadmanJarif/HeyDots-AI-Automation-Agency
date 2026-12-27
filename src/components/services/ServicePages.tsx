@@ -9,6 +9,7 @@ import {
   type SubServiceItem,
 } from '../../data/servicesData';
 import { SERVICE_ARTIFACTS, SERVICE_COMPARISONS, SERVICE_ENGINES, SERVICE_SIGNALS, getServiceTone } from '../../data/serviceVisuals';
+import { MONTHLY_PLANS, SERVICE_IN_PLANS } from '../../data/plans';
 import { usePageMeta } from '../../lib/usePageMeta';
 import { AgentProcessTimelineSection } from '../AgentProcessTimelineSection';
 import { AgentSystemAndFeaturesSection, FeaturesWorkflowSection } from '../AgentSystemAndFeaturesSection';
@@ -89,10 +90,22 @@ const PRICE_FOR: Record<string, { title: string; body: string }> = {
     title: 'Part of AEO/GEO Dominate, $9,500 a month',
     body: 'We manage ChatGPT Ads and Reddit Ads. Ad spend is separate, and you pay it straight to the platform. 90-day first term, then month to month.',
   },
+  'product-marketing': {
+    title: 'Included in AEO/GEO Dominate, $9,500 a month',
+    body: 'On Growth and Scale you can swap it in for some of your monthly pages. 90-day first term, then month to month.',
+  },
+  gtm: {
+    title: 'Included in AEO/GEO Dominate, $9,500 a month',
+    body: 'On Growth and Scale you can swap it in for some of your monthly pages. 90-day first term, then month to month.',
+  },
+  'google-business-profile': {
+    title: 'Included in every monthly plan, from $5,000 a month',
+    body: 'Growth covers one location, Scale up to three and Dominate up to five, alongside your SEO and AEO/GEO work. 90-day first term, then month to month.',
+  },
 };
 const PRICE_DEFAULT = {
   title: 'Plans from $5,000 a month',
-  body: '90-day first term, then month to month. We agree the mix with you on the call, and most teams start with two services.',
+  body: '90-day first term, then month to month. This is what each plan includes for this service.',
 };
 
 const PriceStrip: React.FC<{ slug: string; onNavigate: Navigate }> = ({ slug, onNavigate }) => {
@@ -100,7 +113,8 @@ const PriceStrip: React.FC<{ slug: string; onNavigate: Navigate }> = ({ slug, on
   return (
     <section id="price" className={`${CONTAINER} scroll-mt-20 py-6`}>
       <Reveal>
-        <div className={`${PANEL} flex flex-col gap-8 p-7 sm:p-12 lg:flex-row lg:items-center lg:justify-between lg:p-14`} style={FILL.violet}>
+        <div className={`${PANEL} p-5 pt-8 sm:p-12 lg:p-14`} style={FILL.violet}>
+          <div className="flex flex-col gap-8 max-sm:px-2 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-[640px]">
             <h2 className="font-medium leading-[1.12] tracking-[-0.035em]" style={{ fontSize: 'clamp(1.75rem, 3.4vw, 2.6rem)', textWrap: 'balance' }}>
               {p.title}
@@ -117,6 +131,20 @@ const PriceStrip: React.FC<{ slug: string; onNavigate: Navigate }> = ({ slug, on
               See pricing
             </RouteLink>
           </div>
+          </div>
+          <ul className="mt-9 grid gap-3 md:grid-cols-3">
+            {MONTHLY_PLANS.map((plan, i) => (
+              <li key={plan.name} className="flex flex-col rounded-[22px] bg-[#f7f7fd] p-6 text-[#14172b]">
+                <span className="flex flex-wrap items-baseline justify-between gap-x-3 text-[16px]">
+                  <span className="font-semibold">{plan.short}</span>
+                  <span className="text-[#41475f]">
+                    {plan.price} {plan.period}
+                  </span>
+                </span>
+                <span className="mt-6 text-[19px] font-medium leading-[1.3] tracking-[-0.02em]">{SERVICE_IN_PLANS[slug][i]}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </Reveal>
     </section>
@@ -163,17 +191,19 @@ const PageJump: React.FC = () => (
 const NEEDS = [
   { need: 'AI recommends my competitors', to: 'aeo-geo' },
   { need: 'Google traffic does not turn into leads', to: 'seo' },
+  { need: 'Nearby customers do not find us on Maps', to: 'google-business-profile' },
   { need: 'We never find time to publish', to: 'content-authority' },
   { need: 'New leads wait too long for a reply', to: 'ai-agents-automation' },
   { need: 'We need leads this quarter', to: 'paid-ads' },
   { need: 'People do not get what we do', to: 'product-marketing' },
+  { need: 'We need a plan for getting customers', to: 'gtm' },
 ];
 
 /** Start from the problem instead of the service name. */
 const ServiceFinder: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => (
   <div className={`${PANEL} border border-white/15 bg-[#0c1020] p-5 sm:p-10`}>
     <h2 className="px-1 text-[23px] font-medium tracking-[-0.03em] text-white sm:text-[28px]">What sounds most like you?</h2>
-    <ul className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+    <ul className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
       {NEEDS.map((n) => {
         const s = getServiceBySlug(n.to)!;
         return (
@@ -219,9 +249,9 @@ export const ServicesHubPage: React.FC<PageProps> = ({ onNavigate }) => {
     []
   );
   usePageMeta({
-    title: 'Services: AEO/GEO, SEO, Content, AI Agents, Ads & GTM | HeyDots',
+    title: 'Services: AEO/GEO, SEO, Google Profile & AI Agents | HeyDots',
     description:
-      'Seven services in one system: AEO/GEO, SEO, content, AI agents, paid ads, product marketing and go-to-market. Plans from $5,000 a month.',
+      'Eight services in one system: AEO/GEO, SEO, Google Business Profile, content, AI agents, ads, product marketing and GTM. Plans from $5,000 a month.',
     canonicalPath: '/services',
     jsonLd,
   });
@@ -232,7 +262,7 @@ export const ServicesHubPage: React.FC<PageProps> = ({ onNavigate }) => {
         onNavigate={onNavigate}
         trail={[{ label: 'Home', to: '/' }, { label: 'Services' }]}
         lines={['Get found, get chosen,', 'and follow up fast.']}
-        body="Seven services, one system. Start with the one you need most and add others when they will help."
+        body="Eight services, one system. Start with the one you need most and add others when they will help."
         seed={31007}
         visual={<ServiceFinder onNavigate={onNavigate} />}
       >
@@ -336,7 +366,7 @@ export const ServicePage: React.FC<PageProps & { slug: string }> = ({ slug, onNa
     [service, path]
   );
   usePageMeta({
-    title: `${service.name} Services | HeyDots`,
+    title: service.metaTitle ?? `${service.name} Services | HeyDots`,
     description: service.heroSub.length > 158 ? `${service.tagline}. ${service.outcome}.` : service.heroSub,
     canonicalPath: path,
     jsonLd,

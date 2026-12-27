@@ -45,7 +45,7 @@ fs.writeFileSync(
 
 ## Main pages
 ${[
-  link('Services', '/services', 'all seven services'),
+  link('Services', '/services', 'all eight services'),
   link('Pricing', '/pricing', 'every plan with its price'),
   link('About', '/about', 'the founders and how a project runs'),
   link('Blog', '/blog', 'guides on AI search and AI agents'),
@@ -53,7 +53,7 @@ ${[
 ].join('\n')}
 
 ## Pricing
-${PLANS.map((p) => `- ${p.name}: ${p.prefix ? 'from ' : ''}${p.price} ${p.period}${p.prefix ? '' : `, ${p.term}`}. ${p.features.join('. ')}. Best for: ${p.bestFor}.`).join('\n')}
+${PLANS.map((p) => `- ${p.name}: ${p.prefix ? 'from ' : ''}${p.price} ${p.period}${p.prefix ? '' : `, ${p.term}`}. ${p.capacity.length ? `Includes ${p.capacity.map((c) => `${c.value} ${c.label}`).join(', ')}. ` : ''}${p.features.join('. ')}. Best for: ${p.bestFor}.`).join('\n')}
 - Software, SaaS, CRM, website and bundle work: quoted on a call.
 - ${AD_SPEND_NOTE}
 - HeyDots does not guarantee rankings, AI recommendations or return on investment. Clients own the code, content and accounts.

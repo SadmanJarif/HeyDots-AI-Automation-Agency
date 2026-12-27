@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Check, Phone, Quote } from 'lucide-react';
+import { ArrowRight, Check, MapPin, Navigation, Phone, Quote, Star } from 'lucide-react';
 import { SERVICES_DATA } from '../../data/servicesData';
 import { useTicker } from '../../lib/useTicker';
 import { CONTAINER, FILL, GLOW, Reveal, RouteLink, ServiceIcon, SplitHead, type Navigate } from '../services/shared';
@@ -88,6 +88,43 @@ const RankArt: React.FC = () => {
     </div>
   );
 };
+
+/** A business pinned on the map, with its profile card. */
+const MapArt: React.FC = () => (
+  <div className="relative h-[196px] overflow-hidden rounded-[18px] bg-[#111a3f]">
+    <svg viewBox="0 0 320 196" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" fill="none">
+      <path d="M-10 60 L330 20 M-10 130 L330 96 M70 -10 L110 210 M210 -10 L236 210" stroke="#2b3b85" strokeWidth="9" />
+      <path d="M-10 176 C90 130 190 200 330 150" stroke="#1b52c9" strokeWidth="20" />
+      <rect x="126" y="50" width="62" height="42" rx="6" fill="#1b2962" />
+      <rect x="250" y="34" width="50" height="44" rx="6" fill="#1b2962" />
+      <rect x="14" y="70" width="52" height="42" rx="6" fill="#1b2962" />
+    </svg>
+    {[[14, 20], [84, 26]].map(([x, y]) => (
+      <span key={x} className="absolute h-3.5 w-3.5 rounded-full border-2 border-[#111a3f] bg-[#7f8dc4]" style={{ left: `${x}%`, top: `${y}%` }} />
+    ))}
+    <span className="absolute left-1/2 top-[18px] grid h-12 w-12 -translate-x-1/2 place-items-center rounded-full rounded-br-[4px] shadow-[0_14px_28px_-8px_rgba(0,0,0,0.9)]" style={FILL.violet}>
+      <MapPin size={23} />
+    </span>
+    <div className="absolute inset-x-3 bottom-3 rounded-[15px] bg-[#f7f7fd] p-3.5 text-[#14172b]">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-[15.5px] font-semibold tracking-[-0.02em]">Your business</p>
+        <span className="flex gap-0.5 text-[#5b3df5]">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <Star key={i} size={14} fill="currentColor" />
+          ))}
+        </span>
+      </div>
+      <div className="mt-2.5 flex gap-2 text-[13.5px] font-medium">
+        <span className="flex items-center gap-1.5 rounded-[8px] px-2.5 py-1.5" style={FILL.violet}>
+          <Phone size={13} /> Call
+        </span>
+        <span className="flex items-center gap-1.5 rounded-[8px] px-2.5 py-1.5" style={FILL.cobalt}>
+          <Navigation size={13} /> Directions
+        </span>
+      </div>
+    </div>
+  </div>
+);
 
 const QuoteArt: React.FC = () => (
   <div className="relative h-[176px]">
@@ -227,18 +264,19 @@ const SignalArt: React.FC = () => {
 const LAYOUT: Record<string, { span: string; art: React.FC; background?: string }> = {
   'aeo-geo': { span: 'md:col-span-2 lg:col-span-4 lg:row-span-2', art: OrbitArt, background: GLOW.violet },
   seo: { span: 'lg:col-span-2', art: RankArt },
-  'content-authority': { span: 'lg:col-span-2', art: QuoteArt },
+  'google-business-profile': { span: 'lg:col-span-2', art: MapArt },
+  'content-authority': { span: 'md:col-span-2 lg:col-span-2', art: QuoteArt },
   'ai-agents-automation': { span: 'md:col-span-2 lg:col-span-4', art: AgentArt, background: GLOW.cobalt },
-  'paid-ads': { span: 'lg:col-span-2', art: AdArt },
-  'product-marketing': { span: 'lg:col-span-2', art: MessageArt },
-  gtm: { span: 'md:col-span-2 lg:col-span-4', art: SignalArt },
+  'paid-ads': { span: 'lg:col-span-3', art: AdArt },
+  'product-marketing': { span: 'lg:col-span-3', art: MessageArt },
+  gtm: { span: 'md:col-span-2 lg:col-span-6', art: SignalArt },
 };
 
 export const ServicesShowcase: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => (
   <section id="service" className={`${CONTAINER} scroll-mt-6 py-14 sm:py-20`}>
     <SplitHead
-      title="Seven services. One system that works together."
-      body="Getting recommended by AI is where we start. The other six make sure there is something worth recommending, and that no lead is lost afterwards."
+      title="Eight services. One system that works together."
+      body="Getting recommended by AI is where we start. The others make sure there is something worth recommending, and that no lead is lost afterwards."
     />
     <div className="mt-12 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-6">
       {SERVICES_DATA.map((s, i) => {

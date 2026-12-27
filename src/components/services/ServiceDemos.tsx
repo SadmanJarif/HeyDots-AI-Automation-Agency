@@ -386,10 +386,51 @@ const GtmDemo: React.FC<{ accent: string }> = ({ accent }) => {
   );
 };
 
+/* ------------------------------------------------ Google Business Profile */
+
+const PROFILE = [
+  [
+    ['Category', 'Doctor', false],
+    ['Hours', 'Saturday not listed', false],
+    ['Photos', 'One, from years ago', false],
+    ['Latest review', 'No reply', false],
+    ['Booking', 'No link', false],
+  ],
+  [
+    ['Category', 'Dental clinic', true],
+    ['Hours', 'Open Saturday, 09:00 to 14:00', true],
+    ['Photos', 'Entrance, rooms and people', true],
+    ['Latest review', 'Answered the same day', true],
+    ['Booking', 'Opens your calendar', true],
+  ],
+] as const;
+
+const ProfileDemo: React.FC<{ accent: string }> = ({ accent }) => {
+  const [i, setI] = useState(0);
+  return (
+    <Frame title="A clinic’s profile" accent={accent} caption="Same clinic, same address. The second profile gives people a reason to call.">
+      <Segmented label="Compare the profile" options={['Before', 'After']} value={i} onChange={setI} />
+      <dl aria-live="polite">
+        {PROFILE[i].map(([k, v, ok]) => (
+          <div key={k} className="flex min-h-[52px] items-center gap-3 border-b border-white/[0.07] py-2.5 last:border-0">
+            <dt className="w-[104px] shrink-0 text-[14px] text-[#aeb5c0]">{k}</dt>
+            <dd className="flex flex-1 items-center justify-between gap-3 text-[15px] text-[#f3f5fa]">
+              {v}
+              {ok ? <Check size={17} aria-hidden="true" className="shrink-0 text-[#6ee7b7]" /> : <X size={17} aria-hidden="true" className="shrink-0 text-[#fda4af]" />}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Frame>
+  );
+};
+
 export const PillarDemo: React.FC<{ slug: string; accent: string }> = ({ slug, accent }) => {
   switch (slug) {
     case 'seo':
       return <CrawlDemo accent={accent} />;
+    case 'google-business-profile':
+      return <ProfileDemo accent={accent} />;
     case 'content-authority':
       return <ContentDemo accent={accent} />;
     case 'ai-agents-automation':

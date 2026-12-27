@@ -4,6 +4,7 @@ import { AD_SPEND_NOTE, PLANS } from '../data/plans';
 import { SERVICES_DATA } from '../data/servicesData';
 import { SITE_URL, usePageMeta } from '../lib/usePageMeta';
 import { ComparisonSection } from './ComparisonAndTransformationSection';
+import { MonthStatement } from './MonthStatement';
 import { PageHero } from './PageHero';
 import { PlanCards } from './PlanCards';
 import {
@@ -34,11 +35,15 @@ const GOALS = [
 const MATRIX: { label: string; note?: string; values: (string | boolean)[] }[] = [
   { label: 'Price', values: ['$5,000 a month', '$7,500 a month', '$9,500 a month', 'From $3,000 one time'] },
   { label: 'Term', values: ['90-day first term, then month to month', '90-day first term, then month to month', '90-day first term, then month to month', 'One-time project'] },
+  { label: 'Finished pages', values: ['6 a month', '9 a month', '12 a month', false] },
+  { label: 'Buyer questions tracked', note: 'In five AI engines', values: ['25', '45', '75', false] },
   { label: 'AEO/GEO, SEO and content', values: ['Shipped weekly', 'More pages, markets or a second brand', 'Full category coverage', false] },
-  { label: 'AI visibility tracking', values: [true, true, true, false] },
+  { label: 'Google Business Profile management', values: ['1 location', 'Up to 3 locations', 'Up to 5 locations', false] },
   { label: 'Monthly report and next steps', values: [true, true, true, false] },
-  { label: 'Digital PR and authority content', values: [false, true, true, false] },
-  { label: 'AI agents and automation', values: [false, 'Builds included', 'Builds included', 'One custom build'] },
+  { label: 'Digital PR and authority content', values: [false, '20 publications contacted a month', '40 publications contacted a month', false] },
+  { label: 'AI agents and automation', values: [false, '1 build every 90 days', '2 builds every 90 days', 'One custom build'] },
+  { label: 'Community contributions', values: [false, '4 a month', '8 a month', false] },
+  { label: 'Written updates', values: ['Every week', 'Every week', 'Every week', 'Every week during the build'] },
   { label: 'Paid ads management', note: AD_SPEND_NOTE, values: [false, false, 'ChatGPT Ads and Reddit Ads', false] },
   { label: 'Strategy calls', values: ['Monthly', 'Every two weeks', 'Weekly', 'As the build needs'] },
   { label: 'Delivery', values: ['Weekly', 'Weekly', 'Priority', 'Date agreed up front'] },
@@ -64,6 +69,20 @@ const START = [
   { when: 'Day 90', title: 'You decide', body: 'We compare the answers with day one. After that it is month to month.' },
 ];
 
+const CONTROL = [
+  { title: 'You approve the plan', body: 'Every month starts with a short list of pages, fixes and dates. Nothing begins without your yes.' },
+  { title: 'We do the work', body: 'We write, build and publish it. Your part is quick answers and approvals.' },
+  { title: 'You see it every week', body: 'A written update with links to what went live, so you can check each item yourself.' },
+  { title: 'Effort goes where it is needed', body: 'We score access, content, facts and outside sources, then work on the weakest one next.' },
+];
+
+const ON_CALL = [
+  'Who AI names today when your buyers ask',
+  'The two or three gaps we would close first',
+  'Which plan fits, or an honest no if none does',
+  'What the first 90 days would look like',
+];
+
 const QUOTED = ['Software', 'SaaS products', 'CRM work', 'Websites', 'Bundles'];
 
 const GOOD_FIT = [
@@ -80,7 +99,10 @@ const NOT_FIT = [
 ];
 
 const FAQS = [
-  { question: 'Do I get every service for $5,000 a month?', answer: 'No. We agree the mix with you on the call. Most teams start with two services.' },
+  { question: 'Do I get every service for $5,000 a month?', answer: 'No. Growth covers AEO/GEO, SEO, content and one Google Business Profile, in the amounts listed on this page. Scale and Dominate add more services. We agree the priorities with you on the call.' },
+  { question: 'Why does it cost more than a tool or a freelancer?', answer: 'A tool tells you what is wrong, and a freelancer usually covers one skill. Here one price covers research, writing, design, technical work, tracking and reporting, all finished for you and led by the founders.' },
+  { question: 'What counts as a finished page?', answer: 'A page that is researched, written, designed, checked and live on your site, with one round of changes included. It can be a new page or a full rewrite of an old one. An outline or a draft does not count.' },
+  { question: 'Can we swap one kind of work for another?', answer: 'Yes. If you do not need a Google Business Profile, for example, we agree on other work of similar size at the start of the month.' },
   { question: 'Is ad spend included?', answer: 'No. AEO/GEO Dominate includes management of ChatGPT Ads and Reddit Ads. You pay the ad spend straight to the platform, from your own account.' },
   { question: 'Can I start small and move up?', answer: 'Yes. You can start with one AI Agent Build, from $3,000 one time, or with AEO/GEO Growth at $5,000 a month. You can move to a larger plan when you need more.' },
   { question: 'What happens after the first 90 days?', answer: 'We compare the results with your starting point and agree what to do next. From then on the plan runs month to month.' },
@@ -171,6 +193,8 @@ export const PricingPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
         }
       />
 
+      <MonthStatement />
+
       <section className={`${CONTAINER} py-16 sm:py-24`}>
         <SplitHead
           title="What is inside every monthly plan"
@@ -190,6 +214,27 @@ export const PricingPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className={`${CONTAINER} pb-16 sm:pb-24`}>
+        <div className={`${PANEL} grid border border-[#7ea4ff]/50 p-7 sm:p-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16 lg:p-16`} style={{ background: 'radial-gradient(90% 120% at 0% 0%,#3d5cff,#0523cc 50%,#03158a)' }}>
+          <h2 className="aph-serif-title text-[48px] sm:text-[72px]" style={{ lineHeight: 0.96, textWrap: 'balance' }}>
+            You always know where the money goes.
+          </h2>
+          <ol className="mt-10 lg:mt-0">
+            {CONTROL.map((c, i) => (
+              <li key={c.title} className="grid grid-cols-[44px_1fr] gap-4 border-t border-white/30 py-6 last:pb-0 lg:first:border-t-0 lg:first:pt-0">
+                <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-[13px] bg-white text-[17px] font-semibold text-[#0620bd]">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="text-[22px] font-medium leading-[1.2] tracking-[-0.03em] text-white">{c.title}</h3>
+                  <p className="mt-1.5 text-[16.5px] leading-[1.55] text-[#e1e8ff]">{c.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       <section className={`${CONTAINER} pb-16 sm:pb-24`}>
@@ -271,7 +316,7 @@ export const PricingPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
       </section>
 
       <section className={CONTAINER}>
-        <SectionHead title="The seven services in the mix" body="We agree with you which ones come first." />
+        <SectionHead title="The eight services in the mix" body="We agree with you which ones come first." />
         <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES_DATA.map((x) => (
             <li key={x.slug}>
@@ -285,7 +330,7 @@ export const PricingPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
               </RouteLink>
             </li>
           ))}
-          <li className="flex min-h-[150px] flex-col justify-between rounded-[24px] p-5 text-[18px] font-medium leading-[1.25] tracking-[-0.02em]" style={FILL.cobalt}>
+          <li className="flex min-h-[110px] flex-col justify-center gap-1 rounded-[24px] p-5 sm:col-span-2 lg:col-span-4 lg:px-7 text-[18px] font-medium leading-[1.25] tracking-[-0.02em]" style={FILL.cobalt}>
             <span>Most teams start with two</span>
             <span className="text-[15.5px] font-normal leading-[1.45]">You can change the mix as you learn.</span>
           </li>
@@ -320,6 +365,28 @@ export const PricingPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
               </div>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section className={`${CONTAINER} pb-4`}>
+        <div className={`${PANEL} grid gap-9 bg-[#f6f6fe] p-7 text-[#14172b] sm:p-12 lg:grid-cols-2 lg:items-center lg:gap-16 lg:p-16`}>
+          <div>
+            <h2 className="aph-serif-title text-[46px] sm:text-[68px]" style={{ lineHeight: 0.96, color: 'inherit', textShadow: 'none', textWrap: 'balance' }}>
+              What you get from the first call
+            </h2>
+            <p className="mt-5 text-[17px] leading-[1.6] text-[#41475f]">30 minutes with a founder. You leave with something useful, even if we do not work together.</p>
+            <div className="mt-7">
+              <BookCallCta />
+            </div>
+          </div>
+          <ul>
+            {ON_CALL.map((t) => (
+              <li key={t} className="flex gap-4 border-t border-[#14172b]/20 py-5 text-[18.5px] font-medium leading-[1.4] first:border-t-0">
+                <Check size={22} strokeWidth={2.6} aria-hidden="true" className="mt-0.5 shrink-0 text-[#5b3df5]" />
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

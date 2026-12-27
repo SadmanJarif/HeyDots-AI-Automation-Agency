@@ -1,8 +1,8 @@
 import React from 'react';
 import {
-  BadgeCheck, BookOpen, Bot, CalendarCheck, Clapperboard, Compass, FileSearch, Gauge, GraduationCap, LayoutTemplate, Link2,
-  type LucideIcon, MapPin, MessageCircle, MessagesSquare, Newspaper, PenLine, Quote, Radar, Radio, Rocket, Search, Send, Share2,
-  Sparkles, Target, Workflow, Wrench,
+  BadgeCheck, BookOpen, Bot, CalendarCheck, Clapperboard, Compass, FileSearch, Gauge, GraduationCap, Images, LayoutTemplate, Link2,
+  type LucideIcon, Map, MapPin, MessageCircle, MessagesSquare, Newspaper, PenLine, Quote, Radar, Radio, Rocket, Search, Send, Share2,
+  Sparkles, Star, Store, Target, Workflow, Wrench,
 } from 'lucide-react';
 
 /** Icon and one short line for each sub-service, used in menus and cards. */
@@ -15,6 +15,10 @@ const SUB: Record<string, [LucideIcon, string]> = {
   'on-page-seo-architecture': [LayoutTemplate, 'The right page for each search'],
   'authority-digital-pr': [Newspaper, 'Earn mentions that count'],
   'local-ecommerce-seo': [MapPin, 'Stores, locations and products'],
+  'profile-setup-optimization': [Store, 'Complete, correct and verified'],
+  'reviews-reputation': [Star, 'Ask everyone, answer everyone'],
+  'posts-photos-updates': [Images, 'Always looks open and current'],
+  'maps-visibility-reporting': [Map, 'See where you show up'],
   'content-strategy': [Compass, 'Topics buyers care about'],
   'thought-leadership-founder-content': [PenLine, 'Your ideas, in your voice'],
   'conversion-copywriting': [Target, 'Pages that get the call'],

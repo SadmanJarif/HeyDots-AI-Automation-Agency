@@ -1,6 +1,6 @@
 import React, { useId, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, Bot, Megaphone, Package, PenTool, Plus, Rocket, Search, Sparkles } from 'lucide-react';
+import { ArrowRight, Bot, MapPin, Megaphone, Package, PenTool, Plus, Rocket, Search, Sparkles } from 'lucide-react';
 import type { ServiceIconName } from '../../data/servicesData';
 import { INTRO_CALL_URL } from '../../lib/introCall';
 import '../AboutPixelHero.css';
@@ -37,6 +37,7 @@ export const CARD = 'rounded-[22px] border border-[#858b94]/20 bg-clavion-card';
 const ICONS = {
   sparkles: Sparkles,
   search: Search,
+  'map-pin': MapPin,
   'pen-tool': PenTool,
   bot: Bot,
   megaphone: Megaphone,

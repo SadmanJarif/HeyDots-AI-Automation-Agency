@@ -49,7 +49,17 @@ export const PlanCards: React.FC<{ pick?: string | null }> = ({ pick }) => (
               >
                 Book a call <ArrowTile color={light ? '#c4b5fd' : undefined} />
               </a>
-              <ul className={`mt-8 space-y-3.5 border-t pt-8 ${line}`}>
+              <dl className={`mt-8 divide-y border-t ${line} ${light ? 'divide-[#14172b]/20' : 'divide-white/20'}`}>
+                {p.capacity.map((c) => (
+                  <div key={c.label} className="grid grid-cols-[58px_1fr] items-center gap-3 py-3.5">
+                    <dt className="order-2 text-[16.5px] font-medium leading-[1.3]">{c.label}</dt>
+                    <dd className="aph-serif-title order-1 text-[42px]" style={{ lineHeight: 0.9, color: light ? '#3d22d6' : '#d9ceff', textShadow: 'none' }}>
+                      {c.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <ul className={`space-y-3.5 border-t pt-8 ${line}`}>
                 {p.features.map((f) => (
                   <li key={f} className="flex gap-3.5 text-[16.5px] font-medium leading-[1.45]">
                     <Check size={20} strokeWidth={2.6} aria-hidden="true" className={`mt-0.5 shrink-0 ${light ? 'text-[#5b3df5]' : 'text-[#c4b5fd]'}`} />

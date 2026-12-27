@@ -1,5 +1,6 @@
 import { SERVICE_PAGE_EXTENSIONS } from './servicePageDetails.ts';
 import { PRODUCT_GTM_EXTENSIONS } from './productGtmDetails.ts';
+import { LOCAL_PROFILE_EXTENSIONS } from './localProfileDetails.ts';
 import type {
   ServiceCardDetail,
   ServiceFaqEntry,
@@ -19,6 +20,7 @@ export type {
 export type ServiceIconName =
   | 'sparkles'
   | 'search'
+  | 'map-pin'
   | 'pen-tool'
   | 'bot'
   | 'megaphone'
@@ -42,6 +44,8 @@ export interface ServiceItem {
   number: string;
   slug: string;
   name: string;
+  /** Longer page title for search, when the name alone is too short. */
+  metaTitle?: string;
   tagline: string;
   bestFor: string;
   outcome: string;
@@ -69,6 +73,7 @@ interface BaseServiceItem {
   number: string;
   slug: string;
   name: string;
+  metaTitle?: string;
   tagline: string;
   bestFor: string;
   outcome: string;
@@ -171,8 +176,43 @@ const BASE_SERVICES_DATA: BaseServiceItem[] = [
     ],
   },
   {
-    id: 'content-authority',
+    id: 'google-business-profile',
     number: '03',
+    slug: 'google-business-profile',
+    name: 'Google Business Profile',
+    metaTitle: 'Google Business Profile (GMB) Management | HeyDots',
+    tagline: 'Optimization and management for Search and Maps',
+    bestFor: 'Local, multi-location and service-area businesses that meet customers in person',
+    outcome: 'A complete, active profile that brings more calls, direction requests and bookings',
+    description:
+      'We optimize and manage your Google Business Profile (formerly Google My Business, or GMB): setup, categories, posts, photos, reviews and monthly reporting, so nearby customers find you and choose you.',
+    icon: 'map-pin',
+    subServices: [
+      {
+        slug: 'profile-setup-optimization',
+        name: 'Profile Setup & Optimization',
+        blurb: 'Verification, categories, services, hours and links, completed correctly so Google understands what you do and where.',
+      },
+      {
+        slug: 'reviews-reputation',
+        name: 'Reviews & Reputation',
+        blurb: 'An easy way to ask every customer for an honest Google review, and a considered reply to each one that arrives.',
+      },
+      {
+        slug: 'posts-photos-updates',
+        name: 'Posts, Photos & Updates',
+        blurb: 'Regular posts, real photos and correct hours, so your Google profile always looks open, current and cared for.',
+      },
+      {
+        slug: 'maps-visibility-reporting',
+        name: 'Maps Visibility & Reporting',
+        blurb: 'See where you appear on Google Maps across your area, and how many calls, directions and bookings it brings.',
+      },
+    ],
+  },
+  {
+    id: 'content-authority',
+    number: '04',
     slug: 'content-authority',
     name: 'Content & Authority',
     tagline: 'Original editorial assets that build trust with buyers and models',
@@ -210,7 +250,7 @@ const BASE_SERVICES_DATA: BaseServiceItem[] = [
   },
   {
     id: 'ai-agents-automation',
-    number: '04',
+    number: '05',
     slug: 'ai-agents-automation',
     name: 'AI Agents & Automation',
     tagline: 'Production AI systems engineered for speed and human oversight',
@@ -248,7 +288,7 @@ const BASE_SERVICES_DATA: BaseServiceItem[] = [
   },
   {
     id: 'paid-ads',
-    number: '05',
+    number: '06',
     slug: 'paid-ads',
     name: 'Paid Ads',
     tagline: 'Targeted demand capture across emerging AI and high-intent B2B channels',
@@ -274,7 +314,7 @@ const BASE_SERVICES_DATA: BaseServiceItem[] = [
   },
   {
     id: 'product-marketing',
-    number: '06',
+    number: '07',
     slug: 'product-marketing',
     name: 'Product Marketing',
     tagline: 'The right words, from website to sales call',
@@ -307,7 +347,7 @@ const BASE_SERVICES_DATA: BaseServiceItem[] = [
   },
   {
     id: 'gtm',
-    number: '07',
+    number: '08',
     slug: 'gtm',
     name: 'GTM Strategy & Agents',
     tagline: 'A focused plan, and agents that help run it',
@@ -341,7 +381,7 @@ const BASE_SERVICES_DATA: BaseServiceItem[] = [
 ];
 
 export const SERVICES_DATA: ServiceItem[] = BASE_SERVICES_DATA.map((service) => {
-  const ext = SERVICE_PAGE_EXTENSIONS[service.slug] ?? PRODUCT_GTM_EXTENSIONS[service.slug];
+  const ext = SERVICE_PAGE_EXTENSIONS[service.slug] ?? PRODUCT_GTM_EXTENSIONS[service.slug] ?? LOCAL_PROFILE_EXTENSIONS[service.slug];
   return {
     ...service,
     heroHeadline: ext.heroHeadline,

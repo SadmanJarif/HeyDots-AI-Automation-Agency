@@ -10,7 +10,7 @@ import { usePageMeta } from '../lib/usePageMeta';
 import { PageHero } from './PageHero';
 import { ArrowTile, CONTAINER, FILL, FaqList, GLOW, PANEL, Reveal, SectionHead, TINT, breadcrumbSchema, type Navigate } from './services/shared';
 
-const TOPICS = ['AI visibility', 'SEO and content', 'AI agents', 'Paid ads', 'Something else'];
+const TOPICS = ['AI visibility', 'SEO and content', 'Google Business Profile', 'AI agents', 'Paid ads', 'Something else'];
 
 const AFTER = [
   { title: 'We read it', body: 'A founder reads every message, not a bot.' },
