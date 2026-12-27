@@ -2,8 +2,8 @@ import React from 'react';
 import { INTRO_CALL_URL } from '../lib/introCall';
 
 const EXPLORE_LINKS = [
-  { label: 'Services', href: '/#service' },
-  { label: 'Growth Analytics', href: '/#growth' },
+  { label: 'Services', href: '/services' },
+  { label: 'Pricing', href: '/pricing' },
   { label: 'Process', href: '/#process' },
   { label: 'Blog', href: '/blog' },
   { label: 'About Us', href: '/about' },

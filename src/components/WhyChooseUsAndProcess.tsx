@@ -7,6 +7,7 @@ import {
   WHY_CHOOSE_US_PILLARS,
 } from '../data/clavionData';
 import { toggleAccordionItem } from '../utils/clavionLogic';
+import { Blocks, Compass, Route, UsersRound } from 'lucide-react';
 import { RainbowButton, SectionKicker } from './RainbowButton';
 import './ProcessStepCard.css';
 
@@ -16,6 +17,18 @@ const STEP_COLOR_THEMES = [
   'process-uiverse-card--emerald',
   'process-uiverse-card--magenta',
 ] as const;
+
+const PILLAR_ICONS: Record<string, React.ElementType> = {
+  'custom-strategies': Compass,
+  'seamless-integration': Blocks,
+  'human-ai-approach': UsersRound,
+  'end-to-end-delivery': Route,
+};
+
+const PillarIcon: React.FC<{ id: string }> = ({ id }) => {
+  const Icon = PILLAR_ICONS[id];
+  return <Icon aria-hidden="true" size={22} strokeWidth={1.8} />;
+};
 
 const ProcessCheckIcon: React.FC = () => (
   <span className="process-uiverse-check" aria-hidden="true">
@@ -60,13 +73,13 @@ export const WhyChooseUsAndProcess: React.FC<WhyChooseUsAndProcessProps> = ({
         >
           <SectionKicker text="WHY CHOOSE US" className="mb-3" />
           <h2
-            className="text-clavion-gradient font-medium tracking-[-0.03em] leading-[1.16] max-w-[540px] mb-4"
-            style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.75rem)', textWrap: 'balance' }}
+            className="text-clavion-gradient font-normal tracking-[-0.035em] leading-[1.1] pb-1 max-w-[540px] mb-4"
+            style={{ fontSize: 'clamp(2rem, 4vw, 3.1rem)', textWrap: 'balance' }}
           >
-            Driving Business Growth with Intelligent Automation
+            Built for AI search. Run by people.
           </h2>
-          <p className="text-[14px] sm:text-[15px] text-[#aeb5c0] max-w-[510px] leading-[1.6]">
-            We’re a team of AI consultants, engineers, and designers helping companies turn data and automation into real business results.
+          <p className="text-[15.5px] text-[#bac2d0] max-w-[540px] leading-[1.6]">
+            Strategists, writers and engineers in one team. We get you recommended, then build the agents that handle the demand.
           </p>
         </motion.div>
 
@@ -80,18 +93,16 @@ export const WhyChooseUsAndProcess: React.FC<WhyChooseUsAndProcessProps> = ({
               viewport={{ once: true, amount: 0.25 }}
               whileHover={{ y: -5 }}
               transition={{ type: 'spring', bounce: 0.2, duration: 0.65, delay: idx * 0.06 }}
-              className="premium-interactive-card group flex flex-col items-center text-center p-5 rounded-[18px] border border-[#858b94]/15 hover:border-[#8b5cf6]/50 bg-clavion-card transition-all duration-300"
+              className="premium-interactive-card group flex flex-col items-center text-center p-7 rounded-[24px] border border-[#858b94]/15 hover:border-[#8b5cf6]/50 bg-clavion-card transition-all duration-300"
             >
-              <div className="mb-4 w-12 h-12 rounded-xl bg-[#161922] border border-white/10 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-0.5">
-                <img
-                  src={pillar.icon}
-                  alt={`${pillar.title} pillar icon`}
-                  className="w-7 h-7 object-contain"
-                  referrerPolicy="no-referrer"
-                />
+              <div
+                className="mb-5 grid h-14 w-14 place-items-center rounded-[17px] border border-white/15 text-white transition-transform duration-300 group-hover:-translate-y-0.5"
+                style={{ background: 'linear-gradient(180deg, #0a0c1c 0%, #1d1654 38%, #5b3df5 78%, #a78bfa 100%)' }}
+              >
+                <PillarIcon id={pillar.id} />
               </div>
-              <h3 className="text-[17px] font-medium text-[#edf0f5] mb-2">{pillar.title}</h3>
-              <p className="text-[13px] text-[#aeb5c0] leading-[1.6] max-w-[240px]">
+              <h3 className="text-[19px] font-medium tracking-[-0.02em] text-[#edf0f5] mb-2">{pillar.title}</h3>
+              <p className="text-[15px] text-[#bac2d0] leading-[1.6] max-w-[240px]">
                 {pillar.description}
               </p>
             </motion.div>
@@ -109,7 +120,7 @@ export const WhyChooseUsAndProcess: React.FC<WhyChooseUsAndProcessProps> = ({
             referrerPolicy="no-referrer"
           />
           <div className="animate-marquee-left items-center gap-10 relative z-10">
-            {[...MARQUEE_TAGLINES, ...MARQUEE_TAGLINES, ...MARQUEE_TAGLINES].map((tag, i) => (
+            {[...MARQUEE_TAGLINES, ...MARQUEE_TAGLINES, ...MARQUEE_TAGLINES, ...MARQUEE_TAGLINES].map((tag, i) => (
               <div key={`${tag}-${i}`} className="flex items-center gap-10 shrink-0">
                 <span className="font-mono-tech text-[13px] text-[#aeb5c0] tracking-wide">
                   {tag}
@@ -127,13 +138,13 @@ export const WhyChooseUsAndProcess: React.FC<WhyChooseUsAndProcessProps> = ({
           {/* Left Sticky Column (5 cols) */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             <h2
-              className="text-clavion-gradient font-medium tracking-[-0.03em] leading-[1.15] mb-4"
-              style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.75rem)', textWrap: 'balance' }}
+              className="text-clavion-gradient font-normal tracking-[-0.035em] leading-[1.1] pb-1 mb-4"
+              style={{ fontSize: 'clamp(2rem, 4vw, 3.1rem)', textWrap: 'balance' }}
             >
-              From Strategy to Scalable AI
+              From first check to steady growth
             </h2>
-            <p className="text-[14px] sm:text-[15px] text-[#aeb5c0] leading-[1.6] max-w-[360px] mb-7">
-              A framework that unites human insight with automation to drive growth at every stage.
+            <p className="text-[16px] text-[#bac2d0] leading-[1.65] max-w-[380px] mb-7">
+              The same four steps every time, whether we are fixing AI answers or building an agent.
             </p>
             <RainbowButton
               label="START A NEW PROJECT"
@@ -269,13 +280,13 @@ export const WhyChooseUsAndProcess: React.FC<WhyChooseUsAndProcessProps> = ({
         </div>
       </section>
 
-      {/* PLATFORMS WE USE: The Engine Behind AI */}
+      {/* PLATFORMS WE USE: The engine behind it */}
       <section id="featured-video" className="max-w-[1200px] mx-auto px-5 py-16 scroll-mt-20">
         <div className="flex flex-col items-center text-center mb-10">
           <SectionKicker text="PLATFORMS WE USE" className="mb-3" />
           <h2
-            className="text-clavion-gradient font-medium tracking-[-0.03em] leading-[1.16]"
-            style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.75rem)' }}
+            className="text-clavion-gradient font-normal tracking-[-0.035em] leading-[1.1] pb-1"
+            style={{ fontSize: 'clamp(2rem, 4vw, 3.1rem)' }}
           >
             The Engine Behind AI
           </h2>
@@ -293,7 +304,7 @@ export const WhyChooseUsAndProcess: React.FC<WhyChooseUsAndProcessProps> = ({
             }}
           >
             {PLATFORM_ROWS.map((row, rowIndex) => {
-              const tripled = [...row, ...row, ...row];
+              const tripled = [...row, ...row, ...row, ...row];
               const animClass =
                 rowIndex === 1 ? 'animate-marquee-right' : 'animate-marquee-left-fast';
               return (
@@ -333,8 +344,8 @@ export const WhyChooseUsAndProcess: React.FC<WhyChooseUsAndProcessProps> = ({
           </div>
         </div>
 
-        <p className="text-center text-[12px] text-[#858b94] mt-6">
-          We use this stack to engineer real AI workflows — not experiments.
+        <p className="text-center text-[14.5px] text-[#98a1b2] mt-6">
+          The tools we connect and build with. If yours is missing, ask us.
         </p>
       </section>
     </>

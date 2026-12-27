@@ -61,50 +61,50 @@
 
 /* Step-specific color themes */
 .process-uiverse-card--cyan {
-  --step-primary: hsl(189, 92%, 58%);
-  --step-beam: hsl(189, 100%, 52%);
-  --step-glow-deep: hsl(189, 99%, 26%);
-  --step-glow-mid: hsl(189, 97%, 36%);
-  --step-glow-dark: hsl(188, 94%, 13%);
-  --step-pill-bg: hsla(189, 85%, 45%, 0.14);
-  --step-pill-border: hsla(189, 92%, 58%, 0.36);
-  --step-hover-shadow: hsla(189, 95%, 50%, 0.24);
+  --step-primary: hsl(224, 95%, 76%);
+  --step-beam: hsl(224, 100%, 52%);
+  --step-glow-deep: hsl(224, 99%, 26%);
+  --step-glow-mid: hsl(224, 97%, 36%);
+  --step-glow-dark: hsl(224, 94%, 13%);
+  --step-pill-bg: hsla(224, 85%, 45%, 0.14);
+  --step-pill-border: hsla(224, 92%, 58%, 0.36);
+  --step-hover-shadow: hsla(224, 95%, 50%, 0.24);
   --step-beam-delay: 0s;
 }
 
 .process-uiverse-card--violet {
-  --step-primary: hsl(265, 92%, 70%);
-  --step-beam: hsl(265, 100%, 64%);
-  --step-glow-deep: hsl(265, 90%, 28%);
-  --step-glow-mid: hsl(266, 86%, 39%);
-  --step-glow-dark: hsl(264, 84%, 14%);
-  --step-pill-bg: hsla(265, 85%, 55%, 0.16);
-  --step-pill-border: hsla(265, 92%, 70%, 0.38);
-  --step-hover-shadow: hsla(265, 95%, 62%, 0.26);
+  --step-primary: hsl(246, 95%, 76%);
+  --step-beam: hsl(246, 100%, 64%);
+  --step-glow-deep: hsl(246, 90%, 28%);
+  --step-glow-mid: hsl(246, 86%, 39%);
+  --step-glow-dark: hsl(246, 84%, 14%);
+  --step-pill-bg: hsla(246, 85%, 55%, 0.16);
+  --step-pill-border: hsla(246, 92%, 70%, 0.38);
+  --step-hover-shadow: hsla(246, 95%, 62%, 0.26);
   --step-beam-delay: -2s;
 }
 
 .process-uiverse-card--emerald {
-  --step-primary: hsl(156, 84%, 52%);
-  --step-beam: hsl(156, 95%, 48%);
-  --step-glow-deep: hsl(158, 92%, 22%);
-  --step-glow-mid: hsl(156, 86%, 32%);
-  --step-glow-dark: hsl(158, 88%, 11%);
-  --step-pill-bg: hsla(156, 80%, 42%, 0.15);
-  --step-pill-border: hsla(156, 84%, 52%, 0.36);
-  --step-hover-shadow: hsla(156, 90%, 46%, 0.24);
+  --step-primary: hsl(262, 95%, 76%);
+  --step-beam: hsl(262, 95%, 48%);
+  --step-glow-deep: hsl(262, 92%, 22%);
+  --step-glow-mid: hsl(262, 86%, 32%);
+  --step-glow-dark: hsl(262, 88%, 11%);
+  --step-pill-bg: hsla(262, 80%, 42%, 0.15);
+  --step-pill-border: hsla(262, 84%, 52%, 0.36);
+  --step-hover-shadow: hsla(262, 90%, 46%, 0.24);
   --step-beam-delay: -4s;
 }
 
 .process-uiverse-card--magenta {
-  --step-primary: hsl(324, 92%, 66%);
-  --step-beam: hsl(324, 100%, 58%);
-  --step-glow-deep: hsl(324, 90%, 27%);
-  --step-glow-mid: hsl(324, 86%, 38%);
-  --step-glow-dark: hsl(322, 84%, 13%);
-  --step-pill-bg: hsla(324, 85%, 52%, 0.16);
-  --step-pill-border: hsla(324, 92%, 66%, 0.38);
-  --step-hover-shadow: hsla(324, 95%, 56%, 0.25);
+  --step-primary: hsl(282, 95%, 76%);
+  --step-beam: hsl(282, 100%, 58%);
+  --step-glow-deep: hsl(282, 90%, 27%);
+  --step-glow-mid: hsl(282, 86%, 38%);
+  --step-glow-dark: hsl(282, 84%, 13%);
+  --step-pill-bg: hsla(282, 85%, 52%, 0.16);
+  --step-pill-border: hsla(282, 92%, 66%, 0.38);
+  --step-hover-shadow: hsla(282, 95%, 56%, 0.25);
   --step-beam-delay: -6s;
 }
 

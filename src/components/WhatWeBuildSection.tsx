@@ -28,7 +28,7 @@ const WHAT_WE_BUILD_AGENTS: AgentBuildItem[] = [
     title: 'AI Customer Support Agents',
     description:
       'Answer customer questions instantly, resolve common issues, and escalate only when human input is needed.',
-    badge: '< 2S RESPONSE',
+    badge: 'ALWAYS ON',
     iconType: 'support',
   },
   {
@@ -300,7 +300,7 @@ export const WhatWeBuildSection: React.FC<WhatWeBuildSectionProps> = ({
 
                   {/* Right: Description + Subtle Interactive Arrow */}
                   <div className="md:col-span-7 flex items-center justify-between gap-4">
-                    <p className="text-[13.5px] sm:text-[14px] text-[#aeb5c0] group-hover:text-[#d5dce6] leading-[1.55] max-w-[540px] transition-colors">
+                    <p className="text-[15px] text-[#bac2d0] group-hover:text-[#e2e7f0] leading-[1.55] max-w-[540px] transition-colors">
                       {agent.description}
                     </p>
                     <span className="hidden sm:flex w-9 h-9 rounded-full border border-white/15 group-hover:border-[#8b5cf6] bg-white/[0.04] group-hover:bg-[#8b5cf6] items-center justify-center text-[#858b94] group-hover:text-white shrink-0 transition-all duration-300 group-hover:translate-x-1.5 shadow-sm">
@@ -340,7 +340,7 @@ export const WhatWeBuildSection: React.FC<WhatWeBuildSectionProps> = ({
             className="text-clavion-gradient font-normal tracking-[-0.035em] leading-[1.1]"
             style={{ fontSize: 'clamp(2rem, 4vw, 3.1rem)', textWrap: 'balance' }}
           >
-            The Reality for Most Teams
+            The reality for most teams
           </h2>
         </motion.div>
 
@@ -356,7 +356,7 @@ export const WhatWeBuildSection: React.FC<WhatWeBuildSectionProps> = ({
           >
             <div className="flex items-center justify-between gap-2 mb-5 px-1">
               <h3 className="text-[19px] sm:text-[21px] font-medium text-[#d5dce6] tracking-[-0.02em]">
-                The Problems
+                The problems
               </h3>
               <span className="px-2.5 py-1 rounded-full bg-[#ef4444]/15 border border-[#ef4444]/30 font-mono-tech text-[10px] uppercase tracking-wider text-[#f87171] shrink-0">
                 MANUAL BOTTLENECKS
@@ -371,10 +371,10 @@ export const WhatWeBuildSection: React.FC<WhatWeBuildSectionProps> = ({
                     key={problem}
                     onMouseEnter={() => setHoveredRowIdx(idx)}
                     onMouseLeave={() => setHoveredRowIdx(null)}
-                    className={`flex items-center gap-3.5 px-4 sm:px-5 py-4 text-[13.5px] sm:text-[14px] transition-colors duration-300 cursor-default ${
+                    className={`flex items-center gap-3.5 px-4 sm:px-5 py-4 text-[15px] transition-colors duration-300 cursor-default ${
                       isRowActive
                         ? 'bg-[#1b2033] text-[#edf0f5]'
-                        : 'text-[#9ca5b5]'
+                        : 'text-[#bac2d0]'
                     }`}
                   >
                     <span
@@ -417,7 +417,7 @@ export const WhatWeBuildSection: React.FC<WhatWeBuildSectionProps> = ({
 
             <div className="relative z-10 flex items-center justify-between gap-2 mb-5 px-1">
               <h3 className="outcome-card-heading text-[19px] sm:text-[21px] font-semibold text-white tracking-[-0.02em]">
-                The Outcome With AI Agents
+                The outcome with AI agents
               </h3>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/25 font-mono-tech text-[10px] uppercase tracking-wider text-white shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80] animate-ping" />
@@ -433,7 +433,7 @@ export const WhatWeBuildSection: React.FC<WhatWeBuildSectionProps> = ({
                     key={outcome}
                     onMouseEnter={() => setHoveredRowIdx(idx)}
                     onMouseLeave={() => setHoveredRowIdx(null)}
-                    className={`outcome-card-row flex items-center gap-3.5 px-4 sm:px-5 py-4 text-[13.5px] sm:text-[14px] font-medium transition-colors duration-300 cursor-default ${
+                    className={`outcome-card-row flex items-center gap-3.5 px-4 sm:px-5 py-4 text-[15px] font-medium transition-colors duration-300 cursor-default ${
                       isRowActive
                         ? 'bg-white/[0.16] text-white'
                         : 'text-white/90'

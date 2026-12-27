@@ -62,7 +62,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#7dd3fc] shadow-[0_0_10px_#7dd3fc]" />
           <span className="font-mono-tech text-[10.5px] sm:text-[11px] uppercase tracking-[0.15em] text-[#e6f0ff]">
-            AI EXPERTS FOR MODERN BUSINESSES
+            AI SEARCH, SEO, AGENTS & GTM
           </span>
         </motion.div>
 
@@ -80,7 +80,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: HERO_EASE, delay: 0.08 }}
           >
-            Shaping the future of
+            Get recommended by AI.
           </motion.span>
           <motion.span
             className="block"
@@ -88,7 +88,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: HERO_EASE, delay: 0.16 }}
           >
-            work with autonomous AI
+            Grow with one team.
           </motion.span>
         </h1>
 
@@ -103,7 +103,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
             marginBottom: 'clamp(1rem, 2.5vh, 1.55rem)',
           }}
         >
-          We create intelligent AI ecosystems that streamline daily work and scale long-term performance.
+          We get your brand into AI answers and search results, then build the agents that turn that attention into booked calls.
         </motion.p>
 
         {/* Primary & Secondary CTAs */}
@@ -181,7 +181,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
             </p>
           </div>
           <p className="text-[12px] sm:text-[12.5px] text-[#c7dcff]/85">
-            From idea to execution — your AI journey, simplified.
+            Founder-led. From first audit to live campaigns.
           </p>
         </motion.div>
 

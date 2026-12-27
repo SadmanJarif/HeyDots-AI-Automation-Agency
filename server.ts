@@ -6,6 +6,7 @@ import {
   generateWorkflowBlueprintSummary,
   validateContactForm,
 } from './src/utils/clavionLogic.ts';
+import { isValidServicePath } from './src/data/servicesData.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -28,6 +29,7 @@ const KNOWN_PAGE_PATHS = new Set([
   '/about',
   '/blog',
   '/contact',
+  '/pricing',
   '/cookie-policy',
   '/terms',
   '/privacy',
@@ -37,6 +39,9 @@ const KNOWN_PAGE_PATHS = new Set([
 
 // Blog post slug pattern: /blog/slug
 const isBlogPostPath = (path: string) => path.startsWith('/blog/');
+
+const isKnownPath = (path: string) =>
+  KNOWN_PAGE_PATHS.has(path) || isBlogPostPath(path) || isValidServicePath(path);
 
 async function startServer() {
   const app = express();
@@ -132,7 +137,7 @@ async function startServer() {
     app.use('*', async (req, res, next) => {
       try {
         const reqPath = req.originalUrl.split('?')[0].replace(/\/+$/, '') || '/';
-        const isKnownRoute = KNOWN_PAGE_PATHS.has(reqPath) || isBlogPostPath(reqPath);
+        const isKnownRoute = isKnownPath(reqPath);
 
         const templatePath = path.resolve(__dirname, 'index.html');
         let template = fs.readFileSync(templatePath, 'utf-8');
@@ -152,7 +157,7 @@ async function startServer() {
 
     app.use('*', (req, res) => {
       const reqPath = req.originalUrl.split('?')[0].replace(/\/+$/, '') || '/';
-      const isKnownRoute = KNOWN_PAGE_PATHS.has(reqPath) || isBlogPostPath(reqPath);
+      const isKnownRoute = isKnownPath(reqPath);
       const indexHtmlPath = path.resolve(distDir, 'index.html');
 
       if (fs.existsSync(indexHtmlPath)) {

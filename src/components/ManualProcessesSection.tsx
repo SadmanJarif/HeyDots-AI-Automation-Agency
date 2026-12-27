@@ -47,12 +47,12 @@ export const ManualProcessesSection: React.FC<ManualProcessesSectionProps> = ({
             className="font-medium tracking-[-0.035em] leading-[1.08] mb-5"
             style={{ fontSize: 'clamp(2.2rem, 4.1vw, 3.3rem)' }}
           >
-            <span className="text-[#f3f5fa]">Manual Processes </span>
-            <span className="text-[#7c8596]">Are Slowing Your Growth.</span>
+            <span className="text-[#f3f5fa]">Manual processes </span>
+            <span className="text-[#8f98ab]">are slowing your growth.</span>
           </h2>
 
-          <p className="text-[14.5px] sm:text-[15.5px] text-[#9ca5b5] leading-[1.6] max-w-[390px] mb-8">
-            Disconnected tools, repetitive admin work reduce team efficiency and limit scale.
+          <p className="text-[16px] text-[#bac2d0] leading-[1.65] max-w-[400px] mb-8">
+            AI can send you more buyers. Copying notes between tools and replying a day late is how you lose them.
           </p>
 
           <button
@@ -103,7 +103,7 @@ export const ManualProcessesSection: React.FC<ManualProcessesSectionProps> = ({
                 <h3 className="text-[19px] sm:text-[21px] font-medium text-[#f3f5fa] tracking-[-0.02em] mb-2.5">
                   Manual Handoffs
                 </h3>
-                <p className="text-[14px] text-[#9ca5b5] leading-[1.55] max-w-[230px]">
+                <p className="text-[15px] text-[#bac2d0] leading-[1.55] max-w-[230px]">
                   Manual handoffs lead to delays and costly errors.
                 </p>
               </div>
@@ -180,7 +180,7 @@ export const ManualProcessesSection: React.FC<ManualProcessesSectionProps> = ({
                 <h3 className="text-[19px] sm:text-[21px] font-medium text-[#f3f5fa] tracking-[-0.02em] mb-2.5">
                   Slow Lead Response
                 </h3>
-                <p className="text-[14px] text-[#9ca5b5] leading-[1.55] max-w-[230px]">
+                <p className="text-[15px] text-[#bac2d0] leading-[1.55] max-w-[230px]">
                   Manual qualification slows down sales cycles.
                 </p>
               </div>
@@ -257,7 +257,7 @@ export const ManualProcessesSection: React.FC<ManualProcessesSectionProps> = ({
                 <h3 className="text-[19px] sm:text-[21px] font-medium text-[#f3f5fa] tracking-[-0.02em] mb-2.5">
                   Limited Visibility
                 </h3>
-                <p className="text-[14px] text-[#9ca5b5] leading-[1.55] max-w-[230px]">
+                <p className="text-[15px] text-[#bac2d0] leading-[1.55] max-w-[230px]">
                   No real-time visibility into performance &amp; metrics.
                 </p>
               </div>
@@ -318,7 +318,7 @@ export const ManualProcessesSection: React.FC<ManualProcessesSectionProps> = ({
                 <h3 className="text-[19px] sm:text-[21px] font-medium text-[#f3f5fa] tracking-[-0.02em] mb-2.5">
                   Disconnected Tools
                 </h3>
-                <p className="text-[14px] text-[#9ca5b5] leading-[1.55] max-w-[230px]">
+                <p className="text-[15px] text-[#bac2d0] leading-[1.55] max-w-[230px]">
                   Your CRM and email tools don’t talk to each other.
                 </p>
               </div>

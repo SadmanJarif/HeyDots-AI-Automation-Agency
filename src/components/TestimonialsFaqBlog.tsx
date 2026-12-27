@@ -39,10 +39,10 @@ export const TestimonialsFaqBlog: React.FC<TestimonialsFaqBlogProps> = ({
         <div className="flex flex-col items-center text-center mb-12">
           <SectionKicker text="CLIENT TESTIMONIALS" className="mb-3" />
           <h2
-            className="text-clavion-gradient font-medium tracking-[-0.03em] leading-[1.16] mb-3"
-            style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.75rem)' }}
+            className="text-clavion-gradient font-normal tracking-[-0.035em] leading-[1.1] pb-1 mb-3"
+            style={{ fontSize: 'clamp(2rem, 4vw, 3.1rem)' }}
           >
-            What Our Clients Think
+            What our clients think
           </h2>
 
           <div className="flex items-center gap-2.5 text-[13px] text-[#aeb5c0]">
@@ -183,20 +183,20 @@ export const TestimonialsFaqBlog: React.FC<TestimonialsFaqBlogProps> = ({
         </div>
       </section>
 
-      {/* FAQ SECTION: Your Questions, Answered */}
+      {/* FAQ SECTION: Your questions, answered */}
       <section className="max-w-[1200px] mx-auto px-5 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Column (5 cols): Heading + Need More Clarity Card */}
           <div className="lg:col-span-5 flex flex-col gap-8">
             <div>
               <h2
-                className="text-clavion-gradient font-medium tracking-[-0.03em] leading-[1.15] mb-3"
-                style={{ fontSize: 'clamp(1.85rem, 3.5vw, 2.75rem)' }}
+                className="text-clavion-gradient font-normal tracking-[-0.035em] leading-[1.1] pb-1 mb-3"
+                style={{ fontSize: 'clamp(2rem, 4vw, 3.1rem)' }}
               >
                 Your Questions, Answered
               </h2>
-              <p className="text-[14px] sm:text-[15px] text-[#aeb5c0] leading-[1.6] max-w-[360px]">
-                Here are answers to the questions we get most often about our projects, services, and process.
+              <p className="text-[16px] text-[#bac2d0] leading-[1.65] max-w-[380px]">
+                What people ask us about AI answers, automation and working together.
               </p>
             </div>
 
@@ -216,7 +216,7 @@ export const TestimonialsFaqBlog: React.FC<TestimonialsFaqBlogProps> = ({
                   referrerPolicy="no-referrer"
                 />
                 <h3 className="text-[20px] font-medium text-clavion-gradient mb-1.5">
-                  Need More Clarity?
+                  Still not sure?
                 </h3>
                 <p className="text-[13px] text-[#aeb5c0] mb-5">
                   We’re here to help you make the right decision.
@@ -244,7 +244,7 @@ export const TestimonialsFaqBlog: React.FC<TestimonialsFaqBlogProps> = ({
                     aria-expanded={isOpen}
                     className="w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
                   >
-                    <span className="text-[14.5px] sm:text-[15px] font-medium text-[#edf0f5]">
+                    <span className="text-[16px] sm:text-[17px] font-medium text-[#edf0f5]">
                       {faq.question}
                     </span>
                     <img
@@ -265,7 +265,7 @@ export const TestimonialsFaqBlog: React.FC<TestimonialsFaqBlogProps> = ({
                         transition={{ duration: 0.25, ease: 'easeOut' }}
                         className="overflow-hidden"
                       >
-                        <div className="px-5 sm:px-6 pb-5 pt-2 text-[13.5px] sm:text-[14px] text-[#aeb5c0] leading-[1.6] border-t border-white/[0.05]">
+                        <div className="px-5 sm:px-6 pb-5 pt-2 text-[15.5px] text-[#bac2d0] leading-[1.65] border-t border-white/[0.05]">
                           {faq.answer}
                         </div>
                       </motion.div>

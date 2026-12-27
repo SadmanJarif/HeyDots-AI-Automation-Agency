@@ -213,7 +213,7 @@ export const CapabilitiesBento: React.FC<CapabilitiesBentoProps> = ({ onOpenCont
   };
 
   return (
-    <section id="service" className="max-w-[1200px] mx-auto px-5 py-16 scroll-mt-20">
+    <section id="ai-automation" className="max-w-[1200px] mx-auto px-5 py-16 scroll-mt-20">
       {/* Bento Grid Container */}
       <div className="flex flex-col gap-6">
 
@@ -236,7 +236,7 @@ export const CapabilitiesBento: React.FC<CapabilitiesBentoProps> = ({ onOpenCont
                 <span className="w-1.5 h-1.5 rounded-full bg-[#a78bfa] shadow-[0_0_8px_#8b5cf6]" />
               </div>
               <span className="text-[13px] font-normal text-[#d5d9e2] tracking-wide">
-                Services
+                AI automation
               </span>
               <div className="flex items-center">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#a78bfa] shadow-[0_0_8px_#8b5cf6]" />
@@ -250,8 +250,8 @@ export const CapabilitiesBento: React.FC<CapabilitiesBentoProps> = ({ onOpenCont
             >
               Solutions that drive intelligence
             </h2>
-            <p className="text-[14px] sm:text-[15px] text-[#aeb5c0] max-w-[460px]">
-              End-to-end AI services built to automate &amp; accelerate growth.
+            <p className="text-[15.5px] text-[#bac2d0] max-w-[480px]">
+              Once buyers find you, these are the systems that answer, qualify and follow up.
             </p>
           </motion.div>
 
@@ -300,11 +300,11 @@ export const CapabilitiesBento: React.FC<CapabilitiesBentoProps> = ({ onOpenCont
                             strokeLinejoin="round"
                           />
                         </svg>
-                        <h4 className="text-[20px] sm:text-[21px] font-medium text-[#f3f5fa] tracking-[-0.02em]">
+                        <h3 className="text-[20px] sm:text-[21px] font-medium text-[#f3f5fa] tracking-[-0.02em]">
                           Custom AI Chatbots
-                        </h4>
+                        </h3>
                       </div>
-                      <p className="text-[13.5px] text-[#9ca5b5] leading-[1.55]">
+                      <p className="text-[15px] text-[#bac2d0] leading-[1.55]">
                         Design intelligent assistants tailored to automate support and sales workflows.
                       </p>
                     </div>
@@ -526,11 +526,11 @@ export const CapabilitiesBento: React.FC<CapabilitiesBentoProps> = ({ onOpenCont
                           />
                           <path d="M12 8v6M9 11h6" strokeLinecap="round" />
                         </svg>
-                        <h4 className="text-[20px] sm:text-[21px] font-medium text-[#f3f5fa] tracking-[-0.02em]">
+                        <h3 className="text-[20px] sm:text-[21px] font-medium text-[#f3f5fa] tracking-[-0.02em]">
                           AI Consulting
-                        </h4>
+                        </h3>
                       </div>
-                      <p className="text-[13.5px] text-[#9ca5b5] leading-[1.55]">
+                      <p className="text-[15px] text-[#bac2d0] leading-[1.55]">
                         Define roadmaps, identify opportunities, and align AI with business objectives.
                       </p>
                     </div>
@@ -575,11 +575,11 @@ export const CapabilitiesBento: React.FC<CapabilitiesBentoProps> = ({ onOpenCont
                         >
                           <path d="M3 3v18h18M7 16v-4M11 16V9M15 16v-6M19 16V5" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
-                        <h4 className="text-[20px] sm:text-[22px] font-medium text-[#f3f5fa] tracking-[-0.02em]">
+                        <h3 className="text-[20px] sm:text-[22px] font-medium text-[#f3f5fa] tracking-[-0.02em]">
                           Intelligent Process Optimization
-                        </h4>
+                        </h3>
                       </div>
-                      <p className="text-[13.5px] sm:text-[14px] text-[#9ca5b5] leading-[1.6] max-w-[330px]">
+                      <p className="text-[15px] text-[#bac2d0] leading-[1.6] max-w-[330px]">
                         Analyze workflows and deploy AI to increase efficiency, performance &amp; profit.
                       </p>
                     </div>
@@ -681,11 +681,11 @@ export const CapabilitiesBento: React.FC<CapabilitiesBentoProps> = ({ onOpenCont
                       <rect x="3" y="4" width="18" height="12" rx="2" />
                       <path d="m8 20 4-4 4 4" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
-                    <h4 className="text-[20px] sm:text-[21px] font-medium text-[#f3f5fa] tracking-[-0.02em]">
+                    <h3 className="text-[20px] sm:text-[21px] font-medium text-[#f3f5fa] tracking-[-0.02em]">
                       AI Integration &amp; Automation
-                    </h4>
+                    </h3>
                   </div>
-                  <p className="text-[13.5px] text-[#9ca5b5] leading-[1.55]">
+                  <p className="text-[15px] text-[#bac2d0] leading-[1.55]">
                     Seamlessly integrate AI tools into existing platforms and operational systems.
                   </p>
                 </div>

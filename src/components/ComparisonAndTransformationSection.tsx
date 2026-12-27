@@ -7,21 +7,21 @@ interface ComparisonAndTransformationSectionProps {
 }
 
 const HEYDOTS_ADVANTAGES = [
-  'Guaranteed 240% ROI within 6-12 months',
-  'Risk-free implementation with 30-day money-back guarantee',
-  'Transparent pricing with no hidden fees or surprises',
-  'Industry-specific solutions tailored to your business needs',
-  '24/7 dedicated support with real-time monitoring',
-  'Proven track record with 500+ successful implementations',
+  'Checks what five AI engines say about you',
+  'Search, content, ads and AI agents in one team',
+  'Prices on the website, before the first call',
+  'We make the changes, you approve them',
+  'A person reviews every report and every page',
+  'You own the code, content and accounts',
 ];
 
 const COMPETITOR_DRAWBACKS = [
-  'Vague ROI promises without measurable guarantees',
-  'Hidden costs and surprise fees throughout the project',
-  "Generic one-size-fits-all solutions that don't fit your needs",
-  'Slow implementation timelines exceeding 6+ months',
-  'Limited support after initial deployment phase ends',
-  'Unproven methodologies with inconsistent success rates',
+  'Reports keyword positions and clicks',
+  'One vendor for search, another for ads, another for AI',
+  'A price after several sales calls',
+  'A list of tasks for your own team',
+  'Automatic exports nobody explains',
+  'Work locked inside their tools',
 ];
 
 const DONUT_LEGEND_ITEMS = [
@@ -54,11 +54,9 @@ const INVENTORY_SUB_CARDS = [
   },
 ];
 
-export const ComparisonAndTransformationSection: React.FC<
-  ComparisonAndTransformationSectionProps
-> = ({ onOpenContact }) => {
+/** HeyDots next to a typical agency. Used on the landing page and the pricing page. */
+export const ComparisonSection: React.FC = () => {
   const [hoveredRow, setHoveredRow] = useState<number | null>(null);
-  const [hoveredTransformCard, setHoveredTransformCard] = useState<number | null>(null);
   const [autoRowIdx, setAutoRowIdx] = useState(0);
 
   React.useEffect(() => {
@@ -71,7 +69,7 @@ export const ComparisonAndTransformationSection: React.FC<
   const activeRow = hoveredRow !== null ? hoveredRow : autoRowIdx;
 
   return (
-    <section className="max-w-[1200px] mx-auto px-4 sm:px-5 py-16 sm:py-20 space-y-20 sm:space-y-28 overflow-hidden">
+    <section className="max-w-[1200px] mx-auto px-4 sm:px-5 py-16 sm:py-20 overflow-hidden">
       {/* ====================================================================
           PART 1: WHY CHOOSE US — HeyDots vs Competitor Comparison
           ==================================================================== */}
@@ -92,13 +90,12 @@ export const ComparisonAndTransformationSection: React.FC<
             style={{ fontSize: 'clamp(2rem, 4vw, 3.1rem)', textWrap: 'balance' }}
           >
             <span className="font-pacifico font-normal text-white mr-1">HeyDots</span> is the
-            clear choice for business automation
+            clear choice for AI search and automation
           </h2>
 
-          <p className="text-[14px] sm:text-[15px] text-[#9ca5b5] leading-[1.6] max-w-[540px]">
-            <span className="font-pacifico text-[#e2e8f0]">HeyDots</span> dominates the AI
-            automation landscape, delivering unmatched ROI and proven results compared to
-            traditional consultancies.
+          <p className="text-[15.5px] text-[#bac2d0] leading-[1.6] max-w-[540px]">
+            Most agencies stop at rankings, or at a chatbot. We cover the whole path, from the AI
+            answer to the booked call.
           </p>
         </motion.div>
 
@@ -110,7 +107,7 @@ export const ComparisonAndTransformationSection: React.FC<
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="relative rounded-[18px] border border-[#2563eb]/50 bg-gradient-to-b from-[#0b1938]/95 via-[#071024]/95 to-[#060a17]/95 overflow-hidden shadow-[0_20px_60px_rgba(37,99,235,0.18)] hover:-translate-y-1 transition-transform duration-300 flex flex-col"
+            className="relative rounded-[24px] border border-[#8b7bff]/60 bg-[linear-gradient(180deg,#0a0c1c_0%,#1d1654_50%,#4530d6_100%)] overflow-hidden shadow-[0_20px_60px_rgba(37,99,235,0.18)] hover:-translate-y-1 transition-transform duration-300 flex flex-col"
           >
             {/* Subtle top-left blue radial spotlight */}
             <div
@@ -122,7 +119,7 @@ export const ComparisonAndTransformationSection: React.FC<
             />
 
             {/* Card Header */}
-            <div className="relative z-10 p-5 sm:p-7 border-b border-[#1e3a8a]/40">
+            <div className="relative z-10 p-5 sm:p-7 border-b border-white/[0.16]">
               <div className="flex items-center gap-2.5 mb-3">
                 <span className="w-7 h-7 rounded-[8px] bg-[#1d4ed8]/30 border border-[#3b82f6]/50 flex items-center justify-center text-[#60a5fa] shadow-[0_0_14px_rgba(59,130,246,0.4)]">
                   <svg
@@ -143,15 +140,13 @@ export const ComparisonAndTransformationSection: React.FC<
                   HeyDots
                 </h3>
               </div>
-              <p className="text-[13px] sm:text-[13.5px] text-[#9ca5b5] leading-[1.55]">
-                <span className="font-pacifico text-[#d5dce6]">HeyDots</span> delivers superior AI
-                automation solutions that drive measurable business outcomes with guaranteed ROI
-                and transparent results.
+              <p className="text-[15px] text-[#d0d5ea] leading-[1.55]">
+                Gets you recommended by AI, then books the calls that follow.
               </p>
             </div>
 
             {/* 6 Advantage Rows */}
-            <div className="relative z-10 divide-y divide-[#1e3a8a]/35 flex-1 flex flex-col justify-between">
+            <div className="relative z-10 divide-y divide-white/[0.14] flex-1 flex flex-col justify-between">
               {HEYDOTS_ADVANTAGES.map((item, idx) => {
                 const isActive = activeRow === idx;
                 return (
@@ -159,13 +154,13 @@ export const ComparisonAndTransformationSection: React.FC<
                     key={item}
                     onMouseEnter={() => setHoveredRow(idx)}
                     onMouseLeave={() => setHoveredRow(null)}
-                    className={`flex items-center gap-3.5 px-5 sm:px-7 py-4 text-[13px] sm:text-[13.5px] transition-colors duration-300 ${
+                    className={`flex items-center gap-3.5 px-5 sm:px-7 py-4 text-[15px] transition-colors duration-300 ${
                       isActive
-                        ? 'comparison-advantage-active bg-[#1e3a8a]/25 text-white'
-                        : 'text-[#d5dce6]'
+                        ? 'comparison-advantage-active bg-white/[0.14] text-white'
+                        : 'text-white'
                     }`}
                   >
-                    <span className="w-5 h-5 rounded-full bg-[#1d4ed8]/25 border border-[#3b82f6]/60 flex items-center justify-center text-[#60a5fa] shrink-0 shadow-[0_0_10px_rgba(59,130,246,0.35)]">
+                    <span className="w-5 h-5 rounded-full bg-[#c4b5fd] flex items-center justify-center text-[#1b1147] shrink-0 shadow-[0_0_10px_rgba(59,130,246,0.35)]">
                       <svg
                         className="w-3 h-3"
                         viewBox="0 0 24 24"
@@ -193,32 +188,31 @@ export const ComparisonAndTransformationSection: React.FC<
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.06 }}
-            className="relative rounded-[18px] border border-[#dc2626]/40 bg-gradient-to-b from-[#230b12]/90 via-[#12070c]/95 to-[#08060c]/95 overflow-hidden shadow-[0_20px_60px_rgba(220,38,38,0.12)] hover:-translate-y-1 transition-transform duration-300 flex flex-col"
+            className="relative rounded-[24px] border border-white/[0.1] bg-gradient-to-b from-[#121626] to-[#0a0d18] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-transform duration-300 flex flex-col"
           >
             {/* Subtle top-right crimson spotlight */}
             <div
               className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full opacity-40"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(239,68,68,0.3) 0%, rgba(239,68,68,0) 70%)',
+                  'radial-gradient(circle, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0) 70%)',
               }}
             />
 
             {/* Card Header */}
-            <div className="relative z-10 p-5 sm:p-7 border-b border-[#7f1d1d]/35">
+            <div className="relative z-10 p-5 sm:p-7 border-b border-white/[0.09]">
               <div className="flex items-center gap-2.5 mb-3">
                 <h3 className="text-[20px] font-semibold text-[#f3f5fa] tracking-[-0.02em]">
-                  Competitor
+                  Typical agency
                 </h3>
               </div>
-              <p className="text-[13px] sm:text-[13.5px] text-[#9ca5b5] leading-[1.55]">
-                Traditional automation consultancies often over-promise and under-deliver, leaving
-                businesses frustrated with unclear results.
+              <p className="text-[15px] text-[#d0d5ea] leading-[1.55]">
+                Works on one channel at a time and leaves the joining up to you.
               </p>
             </div>
 
             {/* 6 Drawback Rows */}
-            <div className="relative z-10 divide-y divide-[#7f1d1d]/30 flex-1 flex flex-col justify-between">
+            <div className="relative z-10 divide-y divide-white/[0.07] flex-1 flex flex-col justify-between">
               {COMPETITOR_DRAWBACKS.map((item, idx) => {
                 const isActive = activeRow === idx;
                 return (
@@ -226,13 +220,13 @@ export const ComparisonAndTransformationSection: React.FC<
                     key={item}
                     onMouseEnter={() => setHoveredRow(idx)}
                     onMouseLeave={() => setHoveredRow(null)}
-                    className={`flex items-center gap-3.5 px-5 sm:px-7 py-4 text-[13px] sm:text-[13.5px] transition-colors duration-300 ${
+                    className={`flex items-center gap-3.5 px-5 sm:px-7 py-4 text-[15px] transition-colors duration-300 ${
                       isActive
-                        ? 'comparison-drawback-active bg-[#7f1d1d]/20 text-[#f3f5fa]'
-                        : 'text-[#aeb5c0]'
+                        ? 'comparison-drawback-active bg-white/[0.05] text-[#f3f5fa]'
+                        : 'text-[#bac2d0]'
                     }`}
                   >
-                    <span className="w-5 h-5 rounded-full bg-[#991b1b]/25 border border-[#ef4444]/55 flex items-center justify-center text-[#f87171] shrink-0 shadow-[0_0_10px_rgba(239,68,68,0.3)]">
+                    <span className="w-5 h-5 rounded-full bg-white/[0.07] border border-white/15 flex items-center justify-center text-[#fda4af] shrink-0">
                       <svg
                         className="w-3 h-3"
                         viewBox="0 0 24 24"
@@ -256,8 +250,16 @@ export const ComparisonAndTransformationSection: React.FC<
         </div>
       </div>
 
-      {/* Subtle Horizontal Section Divider Line matching Image 4 */}
-      <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#1e3a8a]/50 to-transparent" />
+    </section>
+  );
+};
+
+/** Case study cards, used on the pricing page. */
+export const TransformationSection: React.FC<ComparisonAndTransformationSectionProps> = ({ onOpenContact }) => {
+  const [hoveredTransformCard, setHoveredTransformCard] = useState<number | null>(null);
+
+  return (
+    <section className="max-w-[1200px] mx-auto px-4 sm:px-5 py-16 sm:py-20 overflow-hidden">
 
       {/* ====================================================================
           PART 2: CASE STUDY — How we transformed these businesses

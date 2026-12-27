@@ -570,7 +570,7 @@ export const AgentSystemAndFeaturesSection: React.FC<AgentSystemAndFeaturesSecti
             Not a chatbot. Not a script. A system that actually works.
           </h2>
 
-          <div className="space-y-4 text-[14.5px] sm:text-[15.5px] text-[#9ca5b5] leading-[1.65] max-w-[500px] mb-8">
+          <div className="space-y-4 text-[16px] text-[#bac2d0] leading-[1.65] max-w-[500px] mb-8">
             <p>
               An AI agent is a software system designed to observe information, make decisions, and take action inside your business—automatically.
             </p>
@@ -664,7 +664,7 @@ export const AgentSystemAndFeaturesSection: React.FC<AgentSystemAndFeaturesSecti
                 <h3 className="text-[17.5px] font-medium text-[#f3f5fa] group-hover:text-white tracking-[-0.015em] mb-2.5 transition-colors">
                   {benefit.title}
                 </h3>
-                <p className="text-[13.5px] sm:text-[14px] text-[#9ca5b5] group-hover:text-[#c4ccd9] leading-[1.6] transition-colors">
+                <p className="text-[15px] text-[#bac2d0] group-hover:text-[#dfe4ee] leading-[1.6] transition-colors">
                   {benefit.description}
                 </p>
               </motion.div>

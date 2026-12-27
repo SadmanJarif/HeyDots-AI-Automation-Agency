@@ -10,7 +10,7 @@ interface CaseStudiesAndPricingProps {
 export const CaseStudiesAndPricing: React.FC<CaseStudiesAndPricingProps> = ({
   onOpenContact,
 }) => {
-  // Typewriter for "BUILDING SCALABLE AI FOR"
+  // Typewriter for "AI VISIBILITY AND AUTOMATION FOR"
   const [industryIdx, setIndustryIdx] = useState(0);
   const [charIdx, setCharIdx] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -39,7 +39,7 @@ export const CaseStudiesAndPricing: React.FC<CaseStudiesAndPricingProps> = ({
 
   return (
     <>
-      {/* BUILDING SCALABLE AI FOR TYPEWRITER CALLOUT */}
+      {/* AI VISIBILITY AND AUTOMATION FOR TYPEWRITER CALLOUT */}
       <section className="max-w-[1200px] mx-auto px-5 py-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -58,7 +58,7 @@ export const CaseStudiesAndPricing: React.FC<CaseStudiesAndPricingProps> = ({
 
           <div className="relative z-10 flex flex-col items-center max-w-[520px]">
             <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#aeb5c0] mb-3">
-              BUILDING SCALABLE AI FOR
+              AI VISIBILITY AND AUTOMATION FOR
             </p>
 
             {/* Typewriter Line */}
@@ -67,8 +67,8 @@ export const CaseStudiesAndPricing: React.FC<CaseStudiesAndPricingProps> = ({
               <span className="inline-block ml-0.5 text-[#8b5cf6] animate-pulse">|</span>
             </div>
 
-            <p className="text-[14px] sm:text-[15px] text-clavion-gradient leading-[1.6] max-w-[440px] mb-7">
-              We build AI solutions for every industry from finance automation to healthcare analytics and beyond.
+            <p className="text-[15.5px] text-[#bac2d0] leading-[1.6] max-w-[440px] mb-7">
+              Your buyers ask different questions in every field. We learn yours first, then build around them.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3.5">

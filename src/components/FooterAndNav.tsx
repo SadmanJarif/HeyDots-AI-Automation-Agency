@@ -1,7 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { BlogPost, CaseStudy } from '../data/clavionData';
 import { validateContactForm } from '../utils/clavionLogic';
+import { ChevronUp } from 'lucide-react';
+import { MobileMenu } from './MobileMenu';
+import { ServicesMegaMenu } from './ServicesMenu';
 import DriftbarFooter from './DriftbarFooter';
 import { INTRO_CALL_URL } from '../lib/introCall';
 import { FORMBOLD_ENDPOINT, submitToFormBold } from '../lib/formbold';
@@ -25,8 +28,8 @@ interface FooterAndNavProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Services', href: '/#service', key: 'service' },
-  { label: 'Process', href: '/#process', key: 'process' },
+  { label: 'Services', href: '/services', key: 'services' },
+  { label: 'Pricing', href: '/pricing', key: 'pricing' },
   { label: 'Blog', href: '/blog', key: 'blog' },
   { label: 'About', href: '/about', key: 'about' },
   { label: 'Contact', href: '/contact', key: 'contact' },
@@ -48,6 +51,9 @@ export const FooterAndNav: React.FC<FooterAndNavProps> = ({
 }) => {
   // Mobile bottom navigation menu open/closed state
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const servicesTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const closeServices = useCallback(() => setIsServicesOpen(false), []);
   const [activeHash, setActiveHash] = useState(() =>
     typeof window !== 'undefined' ? window.location.hash.replace('#', '') : '',
   );
@@ -64,11 +70,14 @@ export const FooterAndNav: React.FC<FooterAndNavProps> = ({
 
   const goTo = (href: string) => {
     setIsMobileMenuOpen(false);
+    setIsServicesOpen(false);
     setActiveHash(href.includes('#') ? href.split('#')[1] : '');
     onNavigate?.(href);
   };
 
   const linkIsActive = (key: string) => {
+    if (key === 'services') return currentPath.startsWith('/services');
+    if (key === 'pricing') return currentPath === '/pricing';
     if (key === 'about') return currentPath === '/about';
     if (key === 'contact') return currentPath === '/contact';
     if (key === 'blog') return currentPath === '/blog';
@@ -252,9 +261,9 @@ export const FooterAndNav: React.FC<FooterAndNavProps> = ({
           className="relative max-w-[1200px] mx-auto px-4 sm:px-5 pt-16 pb-20 sm:pt-24 sm:pb-28 scroll-mt-20"
         >
           <FinalCtaBanner
-            eyebrow="Start your AI project"
-            heading="Ready to build AI systems that scale?"
-            body="Let’s explore how custom AI agents and autonomous workflows can boost your team’s velocity and business performance."
+            eyebrow="Start with a call"
+            heading="Ready to be the name AI recommends?"
+            body="Tell us what you sell and who buys it. We will show you where you are missing out and what we would fix first."
             primaryLabel="Book a Call"
             primaryHref={INTRO_CALL_URL}
             secondaryLabel="Talk to an Expert"
@@ -284,6 +293,16 @@ export const FooterAndNav: React.FC<FooterAndNavProps> = ({
       {/* FLOATING NAVIGATION */}
       <header className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex flex-col items-center px-4 sm:bottom-5">
         <AnimatePresence>
+          {isServicesOpen && (
+            <ServicesMegaMenu
+              currentPath={currentPath}
+              onNavigate={goTo}
+              onClose={closeServices}
+              triggerRef={servicesTriggerRef}
+            />
+          )}
+        </AnimatePresence>
+        <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
               id="mobile-navigation-dialog"
@@ -294,63 +313,9 @@ export const FooterAndNav: React.FC<FooterAndNavProps> = ({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.98 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-auto mb-2.5 w-full max-w-[440px] overflow-hidden rounded-[24px] border border-white/10 bg-[#0c1018]/92 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl md:hidden"
+              className="pointer-events-auto mb-2.5 max-h-[calc(100dvh-96px)] w-full max-w-[440px] overflow-y-auto overscroll-contain rounded-[28px] border border-white/10 bg-[#0c1018] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl md:hidden"
             >
-              <div className="flex items-center justify-between px-4 pb-1 pt-3.5">
-                <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#8d95a6]">
-                  Menu
-                </p>
-                <span className="font-pacifico text-[15px] text-[#f4f6fb]">HeyDots</span>
-              </div>
-              <ul className="flex flex-col gap-0.5 px-1.5 pb-1.5">
-                {NAV_LINKS.map((item, index) => {
-                  const active = linkIsActive(item.key);
-                  return (
-                    <li key={item.key}>
-                      <a
-                        href={item.href}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          goTo(item.href);
-                        }}
-                        aria-current={active ? 'page' : undefined}
-                        className={`flex min-h-[52px] items-center gap-3 rounded-[16px] px-3 transition-colors ${
-                          active
-                            ? 'bg-white/[0.08] text-white'
-                            : 'text-[#c5ccd8] active:bg-white/[0.05]'
-                        }`}
-                      >
-                        <span
-                          className={`grid h-8 w-8 shrink-0 place-items-center rounded-full font-mono-tech text-[11px] ${
-                            active
-                              ? 'bg-[#8b5cf6] text-white'
-                              : 'bg-white/[0.05] text-[#9aa3b4]'
-                          }`}
-                        >
-                          {String(index + 1).padStart(2, '0')}
-                        </span>
-                        <span className="text-[16px] tracking-[-0.01em]">{item.label}</span>
-                        {active ? (
-                          <span className="ml-auto text-[11px] uppercase tracking-[0.14em] text-[#c4b5fd]">
-                            Here
-                          </span>
-                        ) : null}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-              <div className="border-t border-white/[0.06] p-2">
-                <a
-                  href={INTRO_CALL_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex min-h-11 items-center justify-center rounded-[16px] bg-[#8b5cf6] text-[14px] font-medium text-white transition-colors active:bg-[#7c3aed]"
-                >
-                  Book a call
-                </a>
-              </div>
+              <MobileMenu currentPath={currentPath} onNavigate={goTo} onClose={() => setIsMobileMenuOpen(false)} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -378,6 +343,32 @@ export const FooterAndNav: React.FC<FooterAndNavProps> = ({
           <div className="mx-1 hidden items-center md:flex">
             {NAV_LINKS.map((item) => {
               const active = linkIsActive(item.key);
+              if (item.key === 'services') {
+                return (
+                  <button
+                    key={item.key}
+                    ref={servicesTriggerRef}
+                    type="button"
+                    aria-expanded={isServicesOpen}
+                    aria-controls="services-menu"
+                    onClick={() => setIsServicesOpen((prev) => !prev)}
+                    className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-[#c4b5fd] ${
+                      isServicesOpen
+                        ? 'bg-white/[0.12] text-white ring-1 ring-white/60'
+                        : active
+                          ? 'bg-white/[0.08] text-white'
+                          : 'text-[#aeb6c4] hover:text-white'
+                    }`}
+                  >
+                    {item.label}
+                    <ChevronUp
+                      size={14}
+                      aria-hidden="true"
+                      className={`transition-transform duration-200 ${isServicesOpen ? '' : 'rotate-180'}`}
+                    />
+                  </button>
+                );
+              }
               return (
                 <a
                   key={item.key}
@@ -460,10 +451,10 @@ export const FooterAndNav: React.FC<FooterAndNavProps> = ({
               id="contact-modal-title"
               className="text-[22px] font-medium text-clavion-gradient mb-2"
             >
-              Start Your AI Automation Journey
+              Tell us what you need
             </h3>
             <p className="text-[13px] text-[#aeb5c0] mb-6">
-              Share your workflow goals below and our AI consultants will respond within 24 hours.
+              Share a few details and we will reply within one business day.
             </p>
 
             {formSubmitted ? (
@@ -561,7 +552,7 @@ export const FooterAndNav: React.FC<FooterAndNavProps> = ({
                     htmlFor="contact-message"
                     className="block text-[12px] text-[#aeb5c0] mb-1.5"
                   >
-                    What would you like to automate? *
+                    What would you like help with? *
                   </label>
                   <textarea
                     id="contact-message"
@@ -569,10 +560,10 @@ export const FooterAndNav: React.FC<FooterAndNavProps> = ({
                     rows={3}
                     required
                     autoComplete="off"
-                    aria-label="What would you like to automate?"
+                    aria-label="What would you like help with?"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="We want to automate tier-1 support tickets and CRM syncing..."
+                    placeholder="We want to show up in ChatGPT answers and follow up with leads faster..."
                     className="w-full px-3.5 py-2.5 rounded-[10px] bg-[#0a0d14] border border-white/10 text-[13px] text-[#edf0f5] focus:outline-none focus:border-white/30 resize-none"
                   />
                 </div>

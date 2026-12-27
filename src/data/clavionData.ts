@@ -149,78 +149,78 @@ export const WHY_CHOOSE_US_PILLARS = [
   {
     id: 'custom-strategies',
     title: 'Custom Strategies',
-    description: 'Tailored solutions that align with your goals, not one-size-fits-all templates.',
+    description: 'A plan built around your buyers and the questions they ask, not a template.',
     icon: '/assets/clavion/JlO2vgIzvlqHQ9G0EkMeTo06YTI.svg',
   },
   {
     id: 'seamless-integration',
     title: 'Seamless Integration',
-    description: 'We connect AI with your tools, data, and workflows for instant adoption.',
+    description: 'We work inside the website, CRM and tools your team already uses.',
     icon: '/assets/clavion/CCJExsz35wPGwDT6K7tYFfAlFI.svg',
   },
   {
     id: 'human-ai-approach',
     title: 'Human + AI Approach',
-    description: 'Balanced solutions that combine automation with real oversight.',
+    description: 'AI does the repeat work. A person checks what goes out.',
     icon: '/assets/clavion/MPfZ6K6PMhBRw7AV4RzjASB5RL8.svg',
   },
   {
     id: 'end-to-end-delivery',
     title: 'End-to-End Delivery',
-    description: 'From idea to deployment, we handle strategy, development, and optimization.',
+    description: 'One team from the first check to publishing, automation and follow-up.',
     icon: '/assets/clavion/LONoUUBAD6meeh9tzvcmmwbdek.svg',
   },
 ];
 
 export const MARQUEE_TAGLINES = [
-  '[ Built for performance ]',
-  '[ Designed for people ]',
-  '[ Data-driven decisions ]',
+  '[ Named in AI answers ]',
+  '[ Written for people ]',
+  '[ Checked in five engines ]',
   '[ Human + AI synergy ]',
-  '[ Automation always ]',
+  '[ Every lead answered ]',
 ];
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     id: 'step-01',
     stepTag: '[ Step - 01 ]',
-    title: 'Discovery & Consultation',
-    description: 'We begin by understanding your business goals, challenges, and where AI can drive measurable impact.',
-    toggleLabel: 'Identify automation opportunities',
+    title: 'Check',
+    description: 'We ask five AI engines what your buyers ask, crawl your site and look at how leads are handled today.',
+    toggleLabel: 'See where you stand',
     expandedType: 'pipeline',
-    expandedItems: ['Discovery', 'Planning', 'Development', 'Optimization', 'Deployment', 'Review'],
+    expandedItems: ['Buyer questions', 'AI answers', 'Competitors', 'Site crawl', 'Lead handling', 'Findings'],
   },
   {
     id: 'step-02',
     stepTag: '[ Step - 02 ]',
-    title: 'Strategy & Blueprint',
-    description: 'We create a detailed roadmap outlining AI solutions, required data, and integration points.',
-    toggleLabel: 'Build your strategy blueprint',
+    title: 'Plan',
+    description: 'You get a written 90-day plan: which answers to win, which pages to fix and which tasks to automate.',
+    toggleLabel: 'Agree the plan',
     expandedType: 'checklist',
     expandedItems: [
-      'Outline project scope and success metrics',
-      'Map AI workflow architecture',
-      'Approve the final implementation plan',
+      'Choose the questions worth winning',
+      'Map the pages, sources and workflows',
+      'Approve scope, price and dates',
     ],
   },
   {
     id: 'step-03',
     stepTag: '[ Step - 03 ]',
-    title: 'Development & Implementation',
-    description: 'Our engineers and AI specialists build and deploy your custom solution — built to scale and integrate',
-    toggleLabel: 'Design, build, and test your AI solution',
+    title: 'Build',
+    description: 'Our writers and engineers publish the pages, add the schema and connect the agents to your tools.',
+    toggleLabel: 'Write, build and test',
     expandedType: 'paragraph',
     expandedParagraph:
-      'Our engineers bring the plan to life — developing custom AI agents, automation pipelines, and chat systems. Each component is integrated with your internal tools, tested in real conditions, and optimized for stability before going live.',
+      'We work in your website and your accounts, so you own everything we make. You see each page before it is published, and each agent is tested on real examples before it talks to a customer.',
   },
   {
     id: 'step-04',
     stepTag: '[ Step - 04 ]',
-    title: 'Optimization & Support',
-    description: 'After deployment, we monitor performance, refine workflows, and provide ongoing support.',
-    toggleLabel: 'Continuous improvement and support',
+    title: 'Improve',
+    description: 'We ask the same questions again, compare the answers, and decide with you what to do next.',
+    toggleLabel: 'Track what changed',
     expandedType: 'metrics',
-    expandedItems: ['↑ Task success rate', '↑ Response accuracy', '↑ Processing speed'],
+    expandedItems: ['How often AI names you', 'Which of your pages are cited', 'Leads answered and calls booked'],
   },
 ];
 
@@ -376,38 +376,44 @@ export const TESTIMONIALS: TestimonialItem[] = [
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-1',
-    question: 'How do we get started with HeyDots?',
+    question: "How do I get my brand recommended by ChatGPT?",
     answer:
-      'Book a free strategy consultation where we map your current workflows, identify high-ROI automation opportunities, and design a customized implementation roadmap tailored to your stack.',
+      "AI engines name brands they can read, understand and confirm on other sites. We check what they say about you today, fix the pages and facts they rely on, earn mentions on sites they trust, then ask the same questions again. Nobody can guarantee a place in an answer, and we will not claim to.",
   },
   {
     id: 'faq-2',
-    question: 'Do you offer ongoing support and maintenance?',
+    question: "What is the difference between SEO, AEO and GEO?",
     answer:
-      'Yes, we provide dedicated ongoing support for updates, maintenance, model updates, and proactive system monitoring to ensure your automations perform reliably as your team scales.',
+      "SEO helps your pages rank in search results. AEO (answer engine optimization) helps a page be used as the direct answer. GEO (generative engine optimization) helps tools like ChatGPT and Gemini describe and recommend your brand. They share the same base: clear pages, correct facts and trusted sources.",
   },
   {
     id: 'faq-3',
-    question: 'What tools and platforms do you work with?',
+    question: "Which AI engines do you check?",
     answer:
-      'We work with leading automation and AI tools including Python, LangChain, Zapier, Make, n8n, TensorFlow, PyTorch, and many others — depending on your workflow and goals.',
+      "ChatGPT, Gemini, Claude, Perplexity and Google AI Overviews. Each one gets the same buyer questions, so you can compare the answers side by side.",
   },
   {
     id: 'faq-4',
-    question: 'How long does an AI project usually take?',
+    question: "Do you make the changes, or only recommend them?",
     answer:
-      'More advanced builds like custom AI agents or multi-system integrations usually take 2–4 weeks, depending on scope.',
+      "We make them. Our writers and engineers work in your website and tools, and you approve each change before it goes live. If your team prefers to do it, we hand over the exact copy and code.",
   },
   {
     id: 'faq-5',
-    question: 'Do you provide ongoing support after the project?',
+    question: "What can your AI agents do?",
     answer:
-      'We provide continuous optimization, fixes, updates, and monitoring through our monthly support plan or on-demand support as needed.',
+      "They answer questions, qualify leads, book calls, update your CRM and prepare reports. They connect to tools like HubSpot, Slack, Gmail, Notion, Zapier, Make and n8n, and they ask a person when something is outside the rules you set.",
   },
   {
     id: 'faq-6',
-    question: 'Can you integrate AI with my existing tools and systems?',
+    question: "How long does an AI agent take to build?",
     answer:
-      'We specialize in connecting AI with your current CRM, databases, apps, and workflow tools so everything works smoothly without changing your entire setup.',
+      "More advanced builds, such as custom agents or integrations across several systems, usually take 2–4 weeks, depending on scope.",
+  },
+  {
+    id: 'faq-7',
+    question: "What does it cost?",
+    answer:
+      "One-time automations are $499, and a custom AI agent build is $1,500. Ongoing growth work, including AEO/GEO, starts at $5,000 a month with a 90-day first term.",
   },
 ];

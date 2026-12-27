@@ -64,7 +64,7 @@ const BentoShell: React.FC<BentoShellProps> = ({
 };
 
 /* ============================================================================
-   CARD 1: PERFORMANCES — Boost organic revenue (Animated Glowing Equalizer)
+   CARD 1: PERFORMANCES — Revenue from search and AI (Animated Glowing Equalizer)
    ============================================================================ */
 
 const TOTAL_PERF_BARS = 28;
@@ -217,13 +217,13 @@ const PerformancesCard: React.FC = () => {
       <div ref={containerRef} className="relative z-10 flex flex-col justify-between h-full gap-4">
         <div>
           <p className="text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#787f8e] mb-1.5">
-            PERFORMANCES
+            RESULTS
           </p>
           <h3 className="text-[17px] sm:text-[19px] font-medium text-[#f3f5fa] tracking-[-0.02em] mb-1">
-            Boost organic revenue
+            Revenue from search and AI
           </h3>
-          <p className="text-[12.5px] sm:text-[13px] text-[#8f96a6] leading-[1.45] max-w-[540px]">
-            It connects the SEO data directly to business/money growth rather than just showing technical metrics.
+          <p className="text-[14.5px] text-[#b3bbca] leading-[1.45] max-w-[540px]">
+            Search and AI traffic shown as money, not only as clicks and positions.
           </p>
         </div>
 
@@ -298,9 +298,9 @@ const GROWTH_PILL_ROWS: { direction: 'left' | 'right'; items: PillToken[] }[] = 
     direction: 'left',
     items: [
       { spacerWidth: 'w-14 sm:w-16' },
-      { text: '92% of users' },
+      { text: 'Named in answers' },
       { spacerWidth: 'w-10 sm:w-12' },
-      { text: '500K+ keywords' },
+      { text: 'Cited pages' },
       { spacerWidth: 'w-16 sm:w-20' },
     ],
   },
@@ -308,7 +308,7 @@ const GROWTH_PILL_ROWS: { direction: 'left' | 'right'; items: PillToken[] }[] = 
     direction: 'right',
     items: [
       { spacerWidth: 'w-16 sm:w-20' },
-      { text: '38% average growth' },
+      { text: 'Buyer questions' },
       { spacerWidth: 'w-14 sm:w-16' },
       { spacerWidth: 'w-20 sm:w-24' },
     ],
@@ -318,7 +318,7 @@ const GROWTH_PILL_ROWS: { direction: 'left' | 'right'; items: PillToken[] }[] = 
     items: [
       { spacerWidth: 'w-16 sm:w-20' },
       { spacerWidth: 'w-12 sm:w-14' },
-      { text: '2.4M+ backlinks' },
+      { text: 'Branded searches' },
       { spacerWidth: 'w-16 sm:w-20' },
     ],
   },
@@ -336,7 +336,7 @@ const BusinessGrowthCard: React.FC = () => {
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            'radial-gradient(115% 75% at 50% 0%, rgba(49, 131, 173, 0.45) 0%, rgba(23, 66, 94, 0.25) 45%, rgba(10, 11, 16, 0) 78%)',
+            'radial-gradient(115% 75% at 50% 0%, rgba(12, 56, 255, 0.5) 0%, rgba(29, 22, 84, 0.45) 45%, rgba(10, 11, 16, 0) 78%)',
         }}
       />
 
@@ -344,21 +344,21 @@ const BusinessGrowthCard: React.FC = () => {
         {/* Hero $27B Metric */}
         <div className="flex flex-col items-center text-center px-5 mb-4">
           <div
-            className="font-bold tracking-[-0.04em] leading-none select-none transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="font-semibold tracking-[-0.045em] leading-[1.25] select-none transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             style={{
-              fontSize: 'clamp(3rem, 4.6vw, 3.85rem)',
+              fontSize: 'clamp(2.5rem, 3.9vw, 3.2rem)',
               backgroundImage:
-                'linear-gradient(180deg, #9ad6ef 0%, #5e93ae 55%, #274050 100%)',
+                'linear-gradient(180deg, #e4deff 0%, #a9bdff 55%, #5a78f0 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
               filter: 'drop-shadow(0 8px 24px rgba(56, 189, 248, 0.14))',
             }}
           >
-            $27B
+            5 engines
           </div>
-          <p className="text-[15px] sm:text-[16.5px] font-medium text-[#b8cedc] tracking-[-0.01em] mt-1.5">
-            Business growth
+          <p className="text-[15px] sm:text-[16.5px] font-medium text-[#d9e1ff] tracking-[-0.01em] mt-1.5">
+            in one report
           </p>
         </div>
 
@@ -562,7 +562,7 @@ const IntegrationsCard: React.FC = () => {
           <h3 className="text-[17px] sm:text-[19px] font-medium text-[#f3f5fa] tracking-[-0.02em] mb-1">
             Connect everything
           </h3>
-          <p className="text-[12.5px] sm:text-[13px] text-[#8f96a6] leading-[1.45]">
+          <p className="text-[14.5px] text-[#b3bbca] leading-[1.45]">
             Connect your favorite marketing and analytics tools to keep your SEO data, campaigns, and performance in sync.
           </p>
         </div>
@@ -1251,8 +1251,8 @@ const RegionalGrowthCard: React.FC = () => {
           <h3 className="text-[17px] sm:text-[19px] font-medium text-[#f3f5fa] tracking-[-0.02em] mb-1">
             Grow across every market
           </h3>
-          <p className="text-[12.5px] sm:text-[13px] text-[#8f96a6] leading-[1.45]">
-            Track search performance across countries and discover where your brand has the most potential.
+          <p className="text-[14.5px] text-[#b3bbca] leading-[1.45]">
+            Compare how often you are named in each country, and pick where to go next.
           </p>
         </div>
       </div>
@@ -1580,7 +1580,7 @@ const BacklinkGrowthCard: React.FC = () => {
           <h3 className="text-[17px] sm:text-[19px] font-medium text-[#f3f5fa] tracking-[-0.02em] mb-1">
             Find links that move the needle
           </h3>
-          <p className="text-[12.5px] sm:text-[13px] text-[#8f96a6] leading-[1.45]">
+          <p className="text-[14.5px] text-[#b3bbca] leading-[1.45]">
             Discover high-quality backlink opportunities from relevant, authoritative websites.
           </p>
         </div>
@@ -1607,15 +1607,15 @@ export const GrowthShowcaseBento: React.FC = () => {
         transition={{ duration: 0.55, ease: SMOOTH_EASE }}
         className="flex flex-col items-center text-center mb-10 sm:mb-12"
       >
-        <SectionKicker text="REAL-TIME GROWTH ANALYTICS" className="mb-3" />
+        <SectionKicker text="VISIBILITY TO REVENUE" className="mb-3" />
         <h2
-          className="text-clavion-gradient font-medium tracking-[-0.03em] leading-[1.14] max-w-[560px] mb-3"
-          style={{ fontSize: 'clamp(1.85rem, 3.6vw, 2.8rem)', textWrap: 'balance' }}
+          className="text-clavion-gradient font-normal tracking-[-0.035em] leading-[1.1] pb-1 max-w-[560px] mb-3"
+          style={{ fontSize: 'clamp(2rem, 4vw, 3.1rem)', textWrap: 'balance' }}
         >
-          Connect Performance Directly to Business Revenue
+          See what being recommended is worth
         </h2>
-        <p className="text-[14px] sm:text-[15px] text-[#aeb5c0] max-w-[490px] leading-[1.6]">
-          Unify market reach, authority links, and live campaign integrations inside a single high-signal command view.
+        <p className="text-[15.5px] text-[#bac2d0] max-w-[520px] leading-[1.6]">
+          We tie AI answers, search and links back to leads and sales, so you know which work to do more of.
         </p>
       </motion.div>
 
@@ -1630,6 +1630,7 @@ export const GrowthShowcaseBento: React.FC = () => {
         <BusinessGrowthCard />
         <BacklinkGrowthCard />
       </div>
+      <p className="mt-6 text-center text-[14px] text-[#98a1b2]">Charts show example data, not client results.</p>
     </section>
   );
 };

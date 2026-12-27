@@ -13,28 +13,28 @@ const TIMELINE_STEPS: TimelineStepData[] = [
   {
     number: '01',
     stepLabel: 'STEP 01',
-    title: 'Discovery And\nWorkflow Mapping',
+    title: 'Discovery and\nworkflow mapping',
     description:
       'We analyze your processes, identify bottlenecks, and define what should be automated.',
   },
   {
     number: '02',
     stepLabel: 'STEP 02',
-    title: 'Agent Design\nAnd Architecture',
+    title: 'Agent design\nand architecture',
     description:
       'We design the logic, decision-making rules, and integrations needed for your agent to work reliably.',
   },
   {
     number: '03',
     stepLabel: 'STEP 03',
-    title: 'Development\nAnd Integration',
+    title: 'Development\nand integration',
     description:
       'The agent is built, tested, and connected to your existing tools and systems.',
   },
   {
     number: '04',
     stepLabel: 'STEP 04',
-    title: 'Launch, Monitoring\nAnd Optimization',
+    title: 'Launch, monitoring\nand improvement',
     description:
       'We deploy, monitor performance, and continuously improve results over time.',
   },
@@ -140,6 +140,12 @@ export const AgentProcessTimelineSection: React.FC = () => {
 
   return (
     <section ref={sectionRef} className="max-w-[1200px] mx-auto px-4 sm:px-5 py-16 sm:py-20 overflow-hidden">
+      <h2
+        className="text-clavion-gradient mx-auto mb-14 max-w-[680px] pb-1 text-center font-normal leading-[1.1] tracking-[-0.035em]"
+        style={{ fontSize: 'clamp(2rem, 4vw, 3.1rem)', textWrap: 'balance' }}
+      >
+        From first call to a working agent
+      </h2>
       <div className="relative flex flex-col gap-10 sm:gap-12 lg:gap-16">
         {/* Continuous Vertical Sliding Progress Track on Desktop */}
         <div

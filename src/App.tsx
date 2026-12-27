@@ -3,22 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { motion, useScroll } from 'motion/react';
 import { BlogPost, CaseStudy } from './data/clavionData';
 import { Hero as SiteRadialBackground } from '@/components/ui/tailwind-css-background-snippet';
 import { HeroSection } from './components/HeroSection';
-import { AutomationMosaicSection } from './components/AutomationMosaicSection';
-import { CapabilitiesBento } from './components/CapabilitiesBento';
-import { GrowthShowcaseBento } from './components/GrowthShowcaseBento';
-import { WhatWeBuildSection } from './components/WhatWeBuildSection';
-import { AgentSystemAndFeaturesSection, FeaturesWorkflowSection } from './components/AgentSystemAndFeaturesSection';
-import { AgentProcessTimelineSection } from './components/AgentProcessTimelineSection';
-import { ManualProcessesSection } from './components/ManualProcessesSection';
-import { WhyChooseUsAndProcess } from './components/WhyChooseUsAndProcess';
-import { ComparisonAndTransformationSection } from './components/ComparisonAndTransformationSection';
-import { CaseStudiesAndPricing } from './components/CaseStudiesAndPricing';
-import { TestimonialsFaqBlog } from './components/TestimonialsFaqBlog';
 import { FooterAndNav } from './components/FooterAndNav';
 import { RainbowButton } from './components/RainbowButton';
 import { AboutPage } from './components/AboutPage';
@@ -27,12 +16,45 @@ import { BlogPage } from './components/BlogPage';
 import { BlogPostPage } from './components/BlogPostPage';
 import { isLegalPath, LegalPage } from './components/LegalPage';
 import { openIntroCallWindow } from './lib/introCall';
+import { isValidServicePath } from './data/servicesData';
+import { ShiftSection } from './components/HomeGrowthSections';
+import { BuyerJourneySection } from './components/home/BuyerJourneySection';
+import { BuyerAnswersSection } from './components/home/BuyerAnswersSection';
+import { HowItWorksSection } from './components/home/HowItWorksSection';
+import { RecommendedStackSection } from './components/home/RecommendedStackSection';
+import './components/home/home.css';
+
+const HomeLower = lazy(() => import('./components/home/HomeLower'));
+const PricingPage = lazy(() =>
+  import('./components/PricingPage').then((m) => ({ default: m.PricingPage }))
+);
+const ServicesHubPage = lazy(() =>
+  import('./components/services/ServicePages').then((m) => ({ default: m.ServicesHubPage }))
+);
+const ServicePage = lazy(() =>
+  import('./components/services/ServicePages').then((m) => ({ default: m.ServicePage }))
+);
+const SubServicePage = lazy(() =>
+  import('./components/services/ServicePages').then((m) => ({ default: m.SubServicePage }))
+);
+
+/** Sections below the fold load on demand, so wait for the target before scrolling to it. */
+function scrollToSection(id: string, behavior: ScrollBehavior = 'smooth') {
+  const startedAt = Date.now();
+  const look = () => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior });
+    else if (Date.now() - startedAt < 6000) window.setTimeout(look, 80);
+  };
+  look();
+}
 
 export default function App() {
   const { scrollYProgress } = useScroll();
   const [pathname, setPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/'
   );
+  const [checkDomain, setCheckDomain] = useState<string>();
   const [contactModalPlan, setContactModalPlan] = useState<string | null>(null);
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(null);
   const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPost | null>(null);
@@ -44,6 +66,12 @@ export default function App() {
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Open shared links such as /#visibility-check at the right section.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) scrollToSection(id, 'instant');
   }, []);
 
   const navigate = useCallback((to: string) => {
@@ -62,18 +90,14 @@ export default function App() {
       window.history.pushState({}, '', to);
       setPathname(targetPath);
     } else if (hashPart) {
-      window.history.replaceState({}, '', `/#${hashPart}`);
+      window.history.replaceState({}, '', `${targetPath}#${hashPart}`);
     }
 
     if (hashPart) {
-      window.setTimeout(() => {
-        const targetEl = document.getElementById(hashPart);
-        if (targetEl) {
-          targetEl.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, targetPath !== currentPath ? 80 : 0);
+      window.setTimeout(() => scrollToSection(hashPart), targetPath !== currentPath ? 80 : 0);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // New pages open at the top; only same-page clicks animate.
+      window.scrollTo({ top: 0, behavior: targetPath !== currentPath ? 'instant' : 'smooth' });
     }
   }, []);
 
@@ -85,7 +109,10 @@ export default function App() {
   const isBlogPostRoute = normalizedPath.startsWith('/blog/');
   const blogPostSlug = isBlogPostRoute ? normalizedPath.replace('/blog/', '') : null;
   const isLegalRoute = isLegalPath(normalizedPath);
-  const isNotFoundRoute = !isHomeRoute && !isAboutRoute && !isContactRoute && !isBlogRoute && !isBlogPostRoute && !isLegalRoute;
+  const isPricingRoute = normalizedPath === '/pricing';
+  const isServiceRoute = isValidServicePath(normalizedPath);
+  const [, , serviceSlug, subServiceSlug] = normalizedPath.split('/');
+  const isNotFoundRoute = !isPricingRoute && !isServiceRoute && !isHomeRoute && !isAboutRoute && !isContactRoute && !isBlogRoute && !isBlogPostRoute && !isLegalRoute;
 
   const handleOpenContact = (defaultPlan = 'AI Consultation') => {
     setContactModalPlan(defaultPlan);
@@ -135,6 +162,31 @@ export default function App() {
               onOpenContact={handleOpenContact}
               onBookCall={handleBookIntroCall}
             />
+          ) : isPricingRoute ? (
+            <Suspense fallback={<div className="min-h-screen" />}>
+              <PricingPage onNavigate={navigate} onOpenContact={handleOpenContact} />
+            </Suspense>
+          ) : isServiceRoute ? (
+            <Suspense fallback={<div className="min-h-screen" />}>
+              {subServiceSlug ? (
+                <SubServicePage
+                  key={normalizedPath}
+                  slug={serviceSlug}
+                  subSlug={subServiceSlug}
+                  onNavigate={navigate}
+                  onOpenContact={handleOpenContact}
+                />
+              ) : serviceSlug ? (
+                <ServicePage
+                  key={normalizedPath}
+                  slug={serviceSlug}
+                  onNavigate={navigate}
+                  onOpenContact={handleOpenContact}
+                />
+              ) : (
+                <ServicesHubPage onNavigate={navigate} onOpenContact={handleOpenContact} />
+              )}
+            </Suspense>
           ) : isContactRoute ? (
             <ContactPage onNavigate={navigate} />
           ) : isBlogRoute ? (
@@ -154,35 +206,19 @@ export default function App() {
             <>
               <HeroSection onOpenContact={handleOpenContact} />
 
-              <AutomationMosaicSection />
+              <ShiftSection />
 
-              <FeaturesWorkflowSection onOpenContact={handleOpenContact} />
+              <BuyerJourneySection />
 
-              <CapabilitiesBento onOpenContact={handleOpenContact} />
+              <BuyerAnswersSection />
 
-              <WhatWeBuildSection onOpenContact={handleOpenContact} />
+              <HowItWorksSection />
 
-              <GrowthShowcaseBento />
+              <RecommendedStackSection onCheck={setCheckDomain} />
 
-              <AgentSystemAndFeaturesSection onOpenContact={handleOpenContact} />
-
-              <AgentProcessTimelineSection />
-
-              <ManualProcessesSection onOpenContact={handleOpenContact} />
-
-              <WhyChooseUsAndProcess onOpenContact={handleOpenContact} />
-
-              <ComparisonAndTransformationSection
-                onOpenContact={handleOpenContact}
-              />
-
-              <CaseStudiesAndPricing
-                onOpenContact={handleOpenContact}
-              />
-
-              <TestimonialsFaqBlog
-                onOpenContact={handleOpenContact}
-              />
+              <Suspense fallback={<div className="min-h-screen" />}>
+                <HomeLower checkDomain={checkDomain} onNavigate={navigate} onOpenContact={handleOpenContact} />
+              </Suspense>
             </>
           )}
         </main>
