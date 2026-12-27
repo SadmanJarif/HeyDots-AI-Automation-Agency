@@ -1,10 +1,11 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { SERVICES_DATA } from '../data/servicesData';
-import { getServiceAccent } from '../data/serviceVisuals';
 import { INTRO_CALL_URL } from '../lib/introCall';
-import { RouteLink, ServiceIcon, type Navigate } from './services/shared';
+import { ArrowTile, RouteLink, type Navigate } from './services/shared';
+import { SubServiceIcon, subNote } from './services/subServices';
+import './AboutPixelHero.css';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-[#c4b5fd]';
@@ -20,6 +21,9 @@ export const ServicesMegaMenu: React.FC<
 > = ({ currentPath, onNavigate, onClose, triggerRef }) => {
   const reduced = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(
+    () => SERVICES_DATA.find((x) => currentPath.startsWith(`/services/${x.slug}`))?.slug ?? SERVICES_DATA[0].slug
+  );
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -41,104 +45,99 @@ export const ServicesMegaMenu: React.FC<
     };
   }, [onClose, triggerRef]);
 
+  const service = SERVICES_DATA.find((x) => x.slug === active)!;
+  const path = `/services/${service.slug}`;
+
   return (
     <motion.div
       ref={panelRef}
       id="services-menu"
+      data-lenis-prevent
       role="group"
       aria-label="Services menu"
       initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.985 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={reduced ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.985 }}
       transition={{ duration: 0.24, ease: EASE }}
-      className="pointer-events-auto mb-3 hidden max-h-[calc(100dvh-104px)] w-full max-w-[1200px] overflow-y-auto overscroll-contain rounded-[28px] border border-white/10 bg-[#080b14] p-4 shadow-[0_40px_90px_-24px_rgba(0,0,0,0.95)] md:block lg:p-5"
+      className="pointer-events-auto mb-3 hidden max-h-[calc(100dvh-104px)] w-full max-w-[1120px] overflow-y-auto overscroll-contain rounded-[32px] border border-white/15 bg-[#090c17] p-2.5 shadow-[0_50px_110px_-24px_rgba(0,0,0,0.95)] md:grid md:grid-cols-[270px_1fr] lg:grid-cols-[310px_1fr]"
     >
-      <div className="flex items-center justify-between gap-4 pb-3 pl-2">
-        <p className="text-[17px] font-medium tracking-[-0.02em] text-white">What we do</p>
-        <RouteLink
-          to="/services"
-          onNavigate={onNavigate}
-          className={`inline-flex min-h-[38px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 text-[14px] font-medium text-white transition-colors hover:bg-white/[0.14] ${FOCUS}`}
-        >
-          All services <ArrowRight size={15} aria-hidden="true" />
-        </RouteLink>
+      <div className="flex flex-col p-2">
+        <ul className="space-y-0.5">
+          {SERVICES_DATA.map((x) => {
+            const on = x.slug === active;
+            return (
+              <li key={x.slug}>
+                <RouteLink
+                  to={`/services/${x.slug}`}
+                  onNavigate={onNavigate}
+                  onPointerEnter={() => setActive(x.slug)}
+                  onFocus={() => setActive(x.slug)}
+                  aria-current={currentPath === `/services/${x.slug}` ? 'page' : undefined}
+                  className={`flex min-h-[54px] items-center justify-between gap-3 rounded-[17px] px-4 text-[16.5px] font-medium tracking-[-0.02em] transition-colors ${FOCUS} ${
+                    on ? 'bg-white text-[#14172b]' : 'text-[#c5ccd8] hover:text-white'
+                  }`}
+                >
+                  {x.name}
+                  <ArrowRight size={17} aria-hidden="true" className={on ? '' : 'opacity-0'} />
+                </RouteLink>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="mt-auto flex gap-5 px-4 pb-2 pt-5 text-[15px] font-medium text-white">
+          <RouteLink to="/services" onNavigate={onNavigate} className={`inline-flex min-h-[44px] items-center hover:underline ${FOCUS}`}>
+            All services
+          </RouteLink>
+          <RouteLink to="/pricing" onNavigate={onNavigate} className={`inline-flex min-h-[44px] items-center hover:underline ${FOCUS}`}>
+            Pricing
+          </RouteLink>
+        </div>
       </div>
-      <ul className="grid grid-cols-2 gap-2.5 min-[900px]:grid-cols-3 lg:grid-cols-4">
-        {SERVICES_DATA.map((s) => {
-          const accent = getServiceAccent(s.slug);
-          const path = `/services/${s.slug}`;
-          return (
-            <li
-              key={s.slug}
-              className="rounded-[20px] border p-3"
-              style={{
-                borderColor: `${accent}40`,
-                background: `linear-gradient(180deg, color-mix(in srgb, ${accent} 20%, #0a0d17), #0a0d17 85%)`,
-              }}
-            >
-              <RouteLink
-                to={path}
-                onNavigate={onNavigate}
-                aria-current={currentPath === path ? 'page' : undefined}
-                className={`group flex items-center gap-3 rounded-[13px] text-[15px] font-semibold leading-[1.2] tracking-[-0.015em] text-white ${FOCUS}`}
-              >
-                <ServiceIcon name={s.icon} accent={accent} size={18} />
-                <span className="group-hover:underline group-hover:underline-offset-4">{s.name}</span>
-              </RouteLink>
-              <ul className="mt-2 border-t border-white/10 pt-1.5">
-                {s.subServices.map((sub) => {
-                  const subPath = `${path}/${sub.slug}`;
-                  const here = currentPath === subPath;
-                  return (
-                    <li key={sub.slug}>
-                      <RouteLink
-                        to={subPath}
-                        onNavigate={onNavigate}
-                        aria-current={here ? 'page' : undefined}
-                        className={`flex min-h-[30px] items-start gap-2.5 rounded-[9px] px-2 py-1.5 text-[13.5px] leading-[1.35] transition-colors hover:bg-white/[0.08] hover:text-white ${FOCUS} ${
-                          here ? 'bg-white/[0.08] text-white' : 'text-[#c5ccd8]'
-                        }`}
-                      >
-                        <span aria-hidden="true" className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accent }} />
-                        {sub.name}
-                      </RouteLink>
-                    </li>
-                  );
-                })}
-              </ul>
-            </li>
-          );
-        })}
-        <li
-          className="flex flex-col rounded-[20px] p-4 min-[900px]:max-lg:col-span-2"
-          style={{ background: 'linear-gradient(155deg, #5b3fd6, #2b1d66 80%)' }}
-        >
-          <p className="aph-serif-title text-[27px]" style={{ lineHeight: 1.08 }}>
-            Not sure where to start?
+
+      <div
+        className="flex min-h-[470px] flex-col rounded-[24px] border border-[#8b7bff]/40 p-6 lg:p-8"
+        style={{ background: 'radial-gradient(90% 90% at 100% 100%, #0c38ff, transparent 70%), linear-gradient(180deg,#141236,#1d1654 60%,#3a24b8)' }}
+      >
+        <motion.div key={active} initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: EASE }} className="flex flex-1 flex-col">
+          <p className="aph-serif-title text-[38px] lg:text-[46px]" style={{ lineHeight: 1 }}>
+            {service.name}
           </p>
-          <p className="mt-2 text-[13.5px] leading-[1.5] text-[#e4deff]">
-            See if AI recommends you, or talk it through with us for 30 minutes.
-          </p>
-          <div className="mt-auto space-y-2 pt-4">
+          <p className="mt-2.5 max-w-[520px] text-[16px] leading-[1.5] text-[#dcd9f7]">{service.tagline}.</p>
+          <ul className="mt-7 grid gap-2.5 lg:grid-cols-2">
+            {service.subServices.map((sub) => {
+              const to = `${path}/${sub.slug}`;
+              return (
+                <li key={sub.slug}>
+                  <RouteLink
+                    to={to}
+                    onNavigate={onNavigate}
+                    aria-current={currentPath === to ? 'page' : undefined}
+                    className={`flex h-full min-h-[84px] items-center gap-4 rounded-[20px] border border-white/15 bg-[#070918]/60 p-3.5 transition-colors hover:border-white/50 hover:bg-[#070918]/90 ${FOCUS}`}
+                  >
+                    <SubServiceIcon slug={sub.slug} size={22} />
+                    <span>
+                      <span className="block text-[16px] font-medium leading-[1.25] tracking-[-0.015em] text-white">{sub.name}</span>
+                      <span className="mt-1 block text-[14.5px] leading-[1.35] text-[#c9c6ea]">{subNote(sub.slug)}</span>
+                    </span>
+                  </RouteLink>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-auto flex items-center justify-between gap-4 pt-7">
+            <p className="text-[15.5px] text-white">Not sure which one you need?</p>
             <a
               href={INTRO_CALL_URL}
               target="_blank"
               rel="noopener noreferrer"
               onClick={onClose}
-              className={`flex min-h-[40px] items-center justify-center rounded-[12px] bg-white text-[14px] font-semibold text-[#1b1147] transition-colors hover:bg-[#ede9fe] ${FOCUS}`}
+              className="aph-btn-primary gap-2"
             >
-              Book a call
+              Book a call <ArrowTile />
             </a>
-            <RouteLink
-              to="/#visibility-check"
-              onNavigate={onNavigate}
-              className={`flex min-h-[40px] items-center justify-center rounded-[12px] border border-white/35 text-[14px] font-medium text-white transition-colors hover:bg-white/10 ${FOCUS}`}
-            >
-              Free AI visibility check
-            </RouteLink>
           </div>
-        </li>
-      </ul>
+        </motion.div>
+      </div>
     </motion.div>
   );
 };

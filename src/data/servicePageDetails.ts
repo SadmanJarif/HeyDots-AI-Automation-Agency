@@ -53,7 +53,7 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
   'aeo-geo': {
     heroHeadline: ['Get cited by AI engines', 'when buyers compare options.'],
     heroSub:
-      'Buyers now ask ChatGPT, Gemini, Claude, Perplexity, and Google AI Overviews who to hire — and most brands watch competitors take the shortlist. Building on our engineering track record across 30+ AI automation clients since 2024, we structure your pages, entities, and citations for how modern answer engines retrieve sources.',
+      'Buyers now ask ChatGPT, Gemini, Claude, Perplexity, and Google AI Overviews who to hire — and most brands watch competitors take the shortlist. We structure your pages, entities, and citations for how modern answer engines retrieve sources.',
     widget: {
       eyebrow: 'What we manually check',
       title: '5 AI engines included in every AEO/GEO review',
@@ -123,7 +123,7 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
         window: 'Weeks 1–2',
         title: 'Manual 5-Engine Baseline',
         detail:
-          'We start with your free AI visibility check and a full buyer-prompt audit across ChatGPT, Gemini, Claude, Perplexity, and Google AI Overviews.',
+          'We start with a full buyer-prompt audit across ChatGPT, Gemini, Claude, Perplexity, and Google AI Overviews.',
       },
       {
         number: '02',
@@ -159,14 +159,14 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
           'Yes — HeyDots was founded in 2024 as an AI automation agency serving 30+ real AI automation clients, and we expanded into AEO/GEO alongside SEO, Content, and Paid Ads so clients get one complete growth system. We never fabricate AEO numbers.',
       },
       {
-        question: 'How does the free AI visibility check work?',
+        question: 'How do you check what AI says about us?',
         answer:
-          'Submit your domain below. Our founders’ team manually tests commercial buyer prompts across ChatGPT, Gemini, Claude, Perplexity, and Google AI Overviews, then walks you through real observations and priority fixes on a call.',
+          'We manually test commercial buyer prompts across ChatGPT, Gemini, Claude, Perplexity, and Google AI Overviews, then walk you through what we saw and what to fix first.',
       },
       {
         question: 'How is AEO/GEO priced and scoped?',
         answer:
-          'AEO/GEO is delivered inside The HeyDots Growth System from $5,000/month on a 90-day first term, paired with SEO, Content & Authority, AI Agents, and Paid Ads. Exact scope is confirmed on your call.',
+          'AEO/GEO Growth is $5,000 a month, Scale is $7,500 and Dominate is $9,500, each with a 90-day first term. We agree the mix with you on the call.',
       },
     ],
     relatedSlugs: ['seo', 'content-authority', 'ai-agents-automation'],
@@ -186,7 +186,7 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
         faqs: [
           { question: 'Do you use an instant automated score widget?', answer: 'No. Instant scores are mostly noise. We manually inspect real buyer-prompt responses and cited URLs across all 5 engines.' },
           { question: 'How often do you re-check prompts during a 90-day term?', answer: 'We run recurring manual checkpoints across the engagement and pair every report with the exact pages and schema shipped.' },
-          { question: 'Can we test this with the Free AI Visibility Check first?', answer: 'Yes — submit your domain below and our founders’ team will manually review your current visibility and walk through findings on a call.' },
+          { question: 'Can we see where we stand first?', answer: 'Yes. Book a call and we will go through what AI engines say about you today.' },
         ],
       },
       'generative-engine-optimization': {
@@ -352,12 +352,12 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
       {
         question: 'Do you implement technical fixes yourselves or hand over a spreadsheet?',
         answer:
-          'Our engineers ship technical SEO, metadata, schema, and page upgrades directly in your codebase or CMS whenever repo access is provided.',
+          'We ship technical SEO, metadata, schema, and page upgrades directly in your codebase or CMS whenever repo access is provided.',
       },
       {
-        question: 'How is SEO scoped inside the HeyDots Growth System?',
+        question: 'How is SEO priced?',
         answer:
-          'SEO runs alongside AEO/GEO, Content & Authority, AI Agents, and Paid Ads from $5,000/month on a 90-day first term — exact deliverables confirmed on your call.',
+          'SEO is part of every monthly plan, from $5,000 a month with a 90-day first term. We agree the exact work with you on the call.',
       },
     ],
     relatedSlugs: ['aeo-geo', 'content-authority', 'ai-agents-automation'],
@@ -533,7 +533,7 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
       {
         question: 'How much founder time does Content & Authority require?',
         answer:
-          'Typically one focused 30-minute interview every couple of weeks plus lightweight async approval. Our team handles research, structuring, drafting, editing, and publishing.',
+          'Typically one focused 30-minute interview every couple of weeks plus lightweight async approval. We handle research, structuring, drafting, editing, and publishing.',
       },
       {
         question: 'What makes content “citation-ready” for AI engines?',
@@ -548,7 +548,7 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
       {
         question: 'How does Content & Authority connect to your other services?',
         answer:
-          'Inside the HeyDots Growth System (from $5,000/month), every piece reinforces AEO/GEO and SEO pages, feeds high-trust Paid Ads creative, and equips your AI follow-up agents with accurate source material.',
+          'Every piece reinforces AEO/GEO and SEO pages, feeds high-trust Paid Ads creative, and equips your AI follow-up agents with accurate source material.',
       },
     ],
     relatedSlugs: ['aeo-geo', 'seo', 'paid-ads'],
@@ -602,8 +602,8 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
           { title: 'Form, CTA & microcopy polish', detail: 'Clear labels, honest trust lines, and friction-free next steps that increase qualified bookings.' },
         ],
         faqs: [
-          { question: 'Do you also implement the rewritten copy into our site?', answer: 'Yes — our engineering team ships the updated layouts and copy directly in code.' },
-          { question: 'Will you add artificial urgency or inflated claims?', answer: 'Never. Credibility with $5,000+/month buyers comes from clarity and honesty, not hype.' },
+          { question: 'Do you also implement the rewritten copy into our site?', answer: 'Yes — we ship the updated layouts and copy directly in code.' },
+          { question: 'Will you add artificial urgency or inflated claims?', answer: 'Never. Credibility comes from clarity and honesty, not hype.' },
           { question: 'How do you keep technical copy accurate?', answer: 'We interview your product and engineering leads directly so every claim stays precise.' },
         ],
       },
@@ -739,7 +739,7 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
       {
         question: 'How is AI Agents & Automation priced?',
         answer:
-          'Delivered inside The HeyDots Growth System from $5,000/month on a 90-day first term alongside AEO/GEO, SEO, Content & Authority, and Paid Ads. Exact workflow scope is confirmed on your call.',
+          'A custom AI agent build starts at $3,000 one time, scoped and priced before we begin. AEO/GEO Scale ($7,500 a month) and Dominate ($9,500 a month) include agent builds, with a 90-day first term.',
       },
     ],
     relatedSlugs: ['paid-ads', 'aeo-geo', 'content-authority'],

@@ -55,18 +55,6 @@ export interface CaseStudy {
   outcome: string;
 }
 
-export interface PricingPlan {
-  id: string;
-  name: string;
-  badge?: string;
-  subtitle: string;
-  price: string;
-  period: string;
-  featuresLeft: string[];
-  featuresRight: string[];
-  ctaText: string;
-}
-
 export interface TestimonialItem {
   id: string;
   name: string;
@@ -74,7 +62,6 @@ export interface TestimonialItem {
   avatar: string;
   quote: string;
   summaryText: string;
-  metricHighlight: string;
 }
 
 export interface FaqItem {
@@ -167,7 +154,7 @@ export const WHY_CHOOSE_US_PILLARS = [
   {
     id: 'end-to-end-delivery',
     title: 'End-to-End Delivery',
-    description: 'One team from the first check to publishing, automation and follow-up.',
+    description: 'One system from the first check to publishing, automation and follow-up.',
     icon: '/assets/clavion/LONoUUBAD6meeh9tzvcmmwbdek.svg',
   },
 ];
@@ -207,7 +194,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     id: 'step-03',
     stepTag: '[ Step - 03 ]',
     title: 'Build',
-    description: 'Our writers and engineers publish the pages, add the schema and connect the agents to your tools.',
+    description: 'We publish the pages, add the schema and connect the agents to your tools.',
     toggleLabel: 'Write, build and test',
     expandedType: 'paragraph',
     expandedParagraph:
@@ -254,94 +241,7 @@ export const PLATFORM_ROWS: PlatformItem[][] = [
   ],
 ];
 
-export const CASE_STUDIES: CaseStudy[] = [
-  {
-    id: 'case-1',
-    slug: 'reducing-support-workload-with-ai-chatbots',
-    title: 'Reducing support workload with AI chatbots',
-    description: 'A fast-growth SaaS company replaced repetitive support tasks with a contextual AI support bot.',
-    metrics: [
-      '50% reduction in ticket volume',
-      'Consistent, human-like responses',
-      'Faster resolutions, automated retrieval',
-    ],
-    image: '/assets/clavion/hjIl8Wq7VQi0PQzwo2qq4mei1rY.jpg',
-    clientLogo: '/assets/clavion/oBm0beC4ogzxkx27NZoYqQkKiw.svg',
-    clientName: 'Umbrella',
-    challenge:
-      'Support agents were spending over 65% of their day answering repetitive tier-1 billing, onboarding, and configuration inquiries across Intercom and email.',
-    solution:
-      'We engineered a RAG-powered support agent connected directly to their knowledge base, CRM, and billing API with automatic confidence-based human handoff.',
-    outcome:
-      'Within 30 days of deployment, tier-1 ticket volume dropped by 50%, average first-response time fell from 42 minutes to under 8 seconds, and CSAT rose to 98.4%.',
-  },
-  {
-    id: 'case-2',
-    slug: 'automating-financial-reporting-workflows',
-    title: 'Automating financial reporting workflows',
-    description: 'A finance team used AI + automation to streamline reporting, cleanup, and data validation.',
-    metrics: [
-      '80% faster monthly reporting',
-      'Reduced manual spreadsheet work',
-      'Real-time error detection',
-    ],
-    image: '/assets/clavion/wjj6qVQSIey3k7jBF21z7Z7mZI.jpg',
-    clientLogo: '/assets/clavion/1d5BceZwiJVrmp5kLOGTaUx1Rq4.svg',
-    clientName: 'Luminous',
-    challenge:
-      'Monthly close required reconciling data across 14 disparate spreadsheets, ERP exports, and payment gateways, resulting in multi-day delays and manual formula errors.',
-    solution:
-      'We built an automated Python + n8n reconciliation pipeline with an AI anomaly-detection guardrail layer that flags discrepancies in real time.',
-    outcome:
-      'Monthly reporting cycles accelerated by 80%, saving 120+ analyst hours per quarter while achieving 99.9% audit accuracy.',
-  },
-  {
-    id: 'case-3',
-    slug: 'ai-powered-product-catalog-management',
-    title: 'AI-powered product catalog management',
-    description: 'An e-commerce brand implemented AI to classify products, write descriptions, and sync inventory.',
-    metrics: [
-      '5× faster product updates',
-      'Unified data across platforms',
-      'Better SEO-ready descriptions',
-    ],
-    image: '/assets/clavion/sn0jpuoURuZFWHJbjus4I84EOc.jpg',
-    clientLogo: '/assets/clavion/ug0whOGc1LKcvVlLspYhYSm22Tk.svg',
-    clientName: 'Sitemark',
-    challenge:
-      'Onboarding thousands of new SKUs each season created a massive bottleneck for merchandising teams writing SEO copy, tagging attributes, and syncing across Shopify and ERP.',
-    solution:
-      'We deployed a multi-modal catalog agent that extracts product attributes from supplier specs and imagery, generates brand-aligned SEO copy, and syncs inventory bi-directionally.',
-    outcome:
-      'SKU onboarding speed increased 5×, organic search impressions grew by 64%, and cross-platform inventory drift was eliminated.',
-  },
-];
-
 export const SCALABLE_AI_INDUSTRIES = ['[ Healthcare ]', '[ Finance ]', '[ Logistics ]'];
-
-export const PRICING_PLANS: PricingPlan[] = [
-  {
-    id: 'essential-automation',
-    name: 'Essential Automation',
-    subtitle: 'Everything you need to automate simple work.',
-    price: '$499',
-    period: '/One time',
-    featuresLeft: ['1–2 basic automations', 'Basic chatbot or light', 'Email support'],
-    featuresRight: ['Integration with 1 tool', 'Workflow testing', '1 revision'],
-    ctaText: 'SCHEDULE A CONSULTATION',
-  },
-  {
-    id: 'advanced-ai-build',
-    name: 'Advanced AI Build',
-    badge: 'Most popular',
-    subtitle: 'Built for teams needing powerful, scalable AI automation.',
-    price: '$1,500',
-    period: '/One time',
-    featuresLeft: ['Custom AI agent', 'Multi-tool integrations', 'Automated workflows'],
-    featuresRight: ['Full testing + optimization', 'Documentation', 'Two revisions'],
-    ctaText: 'BOOK A CONSULTATION',
-  },
-];
 
 export const TESTIMONIALS: TestimonialItem[] = [
   {
@@ -351,7 +251,6 @@ export const TESTIMONIALS: TestimonialItem[] = [
     avatar: '/assets/clavion/C1EN7t1PkviRju6c2OgDIdKVBo.jpg',
     quote: 'Their automation work saved our team hours. The AI agent they built handles tasks better than tools we used before.',
     summaryText: 'Automation strategy consulting focused on mapping bottlenecks and prioritizing high-impact tasks.',
-    metricHighlight: 'Delivered a clear 3 month automation roadmap.',
   },
   {
     id: 't2',
@@ -360,7 +259,6 @@ export const TESTIMONIALS: TestimonialItem[] = [
     avatar: '/assets/clavion/r4hCpcC2BSjUh7yG1NodeQGem9k.jpg',
     quote: 'The chatbot they built cut our support workload in half. It responds fast, stays accurate, and fits our brand perfectly.',
     summaryText: 'Custom AI support chatbot with brand-matched UI and automated knowledge routing.',
-    metricHighlight: '50 percent reduction in support workload.',
   },
   {
     id: 't3',
@@ -369,7 +267,6 @@ export const TESTIMONIALS: TestimonialItem[] = [
     avatar: '/assets/clavion/mTPhSAaQlUSkjdTXB0TZUqi3E.jpg',
     quote: 'The consulting sessions were incredibly useful. They helped us understand what to automate first and gave us absolute clarity.',
     summaryText: 'Internal workflow automation using a custom AI agent integrated with the team’s existing tools.',
-    metricHighlight: 'AI agent tested at 95 percent accuracy.',
   },
 ];
 
@@ -396,7 +293,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-4',
     question: "Do you make the changes, or only recommend them?",
     answer:
-      "We make them. Our writers and engineers work in your website and tools, and you approve each change before it goes live. If your team prefers to do it, we hand over the exact copy and code.",
+      "We make them. We work in your website and tools, and you approve each change before it goes live. If your team prefers to do it, we hand over the exact copy and code.",
   },
   {
     id: 'faq-5',
@@ -414,6 +311,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-7',
     question: "What does it cost?",
     answer:
-      "One-time automations are $499, and a custom AI agent build is $1,500. Ongoing growth work, including AEO/GEO, starts at $5,000 a month with a 90-day first term.",
+      "AEO/GEO Growth is $5,000 a month, Scale is $7,500 and Dominate is $9,500. Each has a 90-day first term, then runs month to month. A custom AI agent build starts at $3,000 one time. Software, CRM and website work is quoted on a call.",
   },
 ];

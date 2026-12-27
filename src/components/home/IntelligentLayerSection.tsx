@@ -117,7 +117,7 @@ const LOG = [
 
 const RunLog: React.FC = () => {
   const ref = useRef<HTMLUListElement>(null);
-  const [active] = useTicker(ref, LOG.length, 1500);
+  const [active] = useTicker(ref, LOG.length, 1600);
   return (
     <ul ref={ref} aria-hidden="true" className="mt-7 flex-1 space-y-1.5">
       {LOG.map((l, i) => (

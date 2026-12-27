@@ -255,7 +255,7 @@ const BASE_SERVICES_DATA: BaseServiceItem[] = [
     bestFor: 'Teams needing qualified pipeline now while organic SEO and AEO/GEO compound over 90 days',
     outcome: 'Message-matched paid campaigns tied directly to clean landing pages, attribution, and instant lead follow-up',
     description:
-      'Paid media works when creative, landing pages, conversion tracking, and CRM follow-up are built by one team. We run high-intent campaigns across ChatGPT Ads and Reddit Ads without wasted spend.',
+      'Paid media works when creative, landing pages, conversion tracking, and CRM follow-up are built together. We run high-intent campaigns across ChatGPT Ads and Reddit Ads without wasted spend.',
     icon: 'megaphone',
     subServices: [
       {
@@ -409,7 +409,7 @@ export const PROCESS_ROADMAP: ProcessPhaseStep[] = [
     window: 'Weeks 1–2',
     title: 'Audit & Baseline',
     summary:
-      'We start with your free AI visibility check and a full technical, content, funnel, and automation audit so every decision rests on real baseline data.',
+      'We start with a full technical, content, funnel, and automation audit so every decision rests on real baseline data.',
     deliverables: [
       'AI visibility baseline across ChatGPT, Gemini, Claude, Perplexity & Google AI Overviews',
       'Technical SEO crawl, site architecture & schema gap inventory',

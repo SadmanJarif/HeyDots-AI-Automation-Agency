@@ -222,7 +222,7 @@ export const PRODUCT_GTM_EXTENSIONS: Record<string, ServicePageExtension> = {
         faqs: [
           { question: 'Which tools does it work with?', answer: 'Most scheduling, email and CRM tools with an API. We check yours before we start.' },
           { question: 'Will every post sound the same?', answer: 'Each channel has its own rules and examples, and your team edits before anything is published.' },
-          { question: 'How is this different from Content Distribution?', answer: 'Content Distribution is our team doing the work for you. This is a system we build so your team can do it.' },
+          { question: 'How is this different from Content Distribution?', answer: 'With Content Distribution, we do the work for you. This is a system we build so your team can do it.' },
         ],
       },
     },

@@ -10,13 +10,10 @@ import { Hero as SiteRadialBackground } from '@/components/ui/tailwind-css-backg
 import { HeroSection } from './components/HeroSection';
 import { FooterAndNav } from './components/FooterAndNav';
 import { RainbowButton } from './components/RainbowButton';
-import { AboutPage } from './components/AboutPage';
-import { ContactPage } from './components/ContactPage';
-import { BlogPage } from './components/BlogPage';
-import { BlogPostPage } from './components/BlogPostPage';
 import { isLegalPath, LegalPage } from './components/LegalPage';
-import { openIntroCallWindow } from './lib/introCall';
 import { isValidServicePath } from './data/servicesData';
+import { scrollToTarget } from './lib/smoothScroll';
+import { HomeMeta, NotFoundMeta } from './components/RouteMeta';
 import { ShiftSection } from './components/HomeGrowthSections';
 import { BuyerJourneySection } from './components/home/BuyerJourneySection';
 import { BuyerAnswersSection } from './components/home/BuyerAnswersSection';
@@ -25,6 +22,10 @@ import { RecommendedStackSection } from './components/home/RecommendedStackSecti
 import './components/home/home.css';
 
 const HomeLower = lazy(() => import('./components/home/HomeLower'));
+const BlogPage = lazy(() => import('./components/BlogPage').then((m) => ({ default: m.BlogPage })));
+const BlogPostPage = lazy(() => import('./components/BlogPostPage').then((m) => ({ default: m.BlogPostPage })));
+const AboutPage = lazy(() => import('./components/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ContactPage = lazy(() => import('./components/ContactPage').then((m) => ({ default: m.ContactPage })));
 const PricingPage = lazy(() =>
   import('./components/PricingPage').then((m) => ({ default: m.PricingPage }))
 );
@@ -39,22 +40,21 @@ const SubServicePage = lazy(() =>
 );
 
 /** Sections below the fold load on demand, so wait for the target before scrolling to it. */
-function scrollToSection(id: string, behavior: ScrollBehavior = 'smooth') {
+function scrollToSection(id: string, instant = false) {
   const startedAt = Date.now();
   const look = () => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior });
+    if (el) scrollToTarget(el, instant);
     else if (Date.now() - startedAt < 6000) window.setTimeout(look, 80);
   };
   look();
 }
 
-export default function App() {
+export default function App({ ssrPath }: { ssrPath?: string }) {
   const { scrollYProgress } = useScroll();
   const [pathname, setPathname] = useState<string>(() =>
-    typeof window !== 'undefined' ? window.location.pathname : '/'
+    typeof window !== 'undefined' ? window.location.pathname : ssrPath ?? '/'
   );
-  const [checkDomain, setCheckDomain] = useState<string>();
   const [contactModalPlan, setContactModalPlan] = useState<string | null>(null);
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(null);
   const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPost | null>(null);
@@ -68,10 +68,10 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Open shared links such as /#visibility-check at the right section.
+  // Open shared links such as /#faq at the right section.
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (id) scrollToSection(id, 'instant');
+    if (id) scrollToSection(id, true);
   }, []);
 
   const navigate = useCallback((to: string) => {
@@ -97,7 +97,7 @@ export default function App() {
       window.setTimeout(() => scrollToSection(hashPart), targetPath !== currentPath ? 80 : 0);
     } else {
       // New pages open at the top; only same-page clicks animate.
-      window.scrollTo({ top: 0, behavior: targetPath !== currentPath ? 'instant' : 'smooth' });
+      scrollToTarget(0, targetPath !== currentPath);
     }
   }, []);
 
@@ -116,10 +116,6 @@ export default function App() {
 
   const handleOpenContact = (defaultPlan = 'AI Consultation') => {
     setContactModalPlan(defaultPlan);
-  };
-
-  const handleBookIntroCall = () => {
-    openIntroCallWindow();
   };
 
   return (
@@ -147,8 +143,9 @@ export default function App() {
               <p className="font-mono-tech text-[12px] uppercase tracking-[0.16em] text-[#e06368] mb-3">
                 [ ERROR 404 — PAGE NOT FOUND ]
               </p>
+              <NotFoundMeta />
               <h1 className="text-[36px] sm:text-[48px] font-medium text-clavion-gradient tracking-[-0.03em] leading-[1.12] mb-4">
-                This Route Has Been Automated Away
+                We could not find that page
               </h1>
               <p className="text-[15px] text-[#aeb5c0] max-w-[440px] leading-[1.6] mb-8">
                 The page <code className="text-[#edf0f5] font-mono-tech">{normalizedPath}</code> does not exist. Return to the main{' '}
@@ -157,14 +154,12 @@ export default function App() {
               <RainbowButton label="BACK TO HOME" variant="rainbow" onClick={() => navigate('/')} />
             </section>
           ) : isAboutRoute ? (
-            <AboutPage
-              onNavigate={navigate}
-              onOpenContact={handleOpenContact}
-              onBookCall={handleBookIntroCall}
-            />
+            <Suspense fallback={<div className="min-h-screen" />}>
+              <AboutPage onNavigate={navigate} />
+            </Suspense>
           ) : isPricingRoute ? (
             <Suspense fallback={<div className="min-h-screen" />}>
-              <PricingPage onNavigate={navigate} onOpenContact={handleOpenContact} />
+              <PricingPage onNavigate={navigate} />
             </Suspense>
           ) : isServiceRoute ? (
             <Suspense fallback={<div className="min-h-screen" />}>
@@ -188,23 +183,23 @@ export default function App() {
               )}
             </Suspense>
           ) : isContactRoute ? (
-            <ContactPage onNavigate={navigate} />
+            <Suspense fallback={<div className="min-h-screen" />}>
+              <ContactPage onNavigate={navigate} />
+            </Suspense>
           ) : isBlogRoute ? (
-            <BlogPage
-              onNavigate={navigate}
-              onOpenContact={handleOpenContact}
-            />
+            <Suspense fallback={<div className="min-h-screen" />}>
+              <BlogPage onNavigate={navigate} />
+            </Suspense>
           ) : isBlogPostRoute && blogPostSlug ? (
-            <BlogPostPage
-              slug={blogPostSlug}
-              onNavigate={navigate}
-              onOpenContact={handleOpenContact}
-            />
+            <Suspense fallback={<div className="min-h-screen" />}>
+              <BlogPostPage key={blogPostSlug} slug={blogPostSlug} onNavigate={navigate} />
+            </Suspense>
           ) : isLegalRoute ? (
             <LegalPage path={normalizedPath} onNavigate={navigate} />
           ) : (
             <>
-              <HeroSection onOpenContact={handleOpenContact} />
+              <HomeMeta />
+              <HeroSection />
 
               <ShiftSection />
 
@@ -214,10 +209,10 @@ export default function App() {
 
               <HowItWorksSection />
 
-              <RecommendedStackSection onCheck={setCheckDomain} />
+              <RecommendedStackSection />
 
               <Suspense fallback={<div className="min-h-screen" />}>
-                <HomeLower checkDomain={checkDomain} onNavigate={navigate} onOpenContact={handleOpenContact} />
+                <HomeLower onNavigate={navigate} onOpenContact={handleOpenContact} />
               </Suspense>
             </>
           )}
@@ -226,7 +221,7 @@ export default function App() {
         <FooterAndNav
           onNavigate={navigate}
           currentPath={normalizedPath}
-          hideCtaSection={isContactRoute || isBlogRoute || isBlogPostRoute}
+          hideCtaSection={isContactRoute || isLegalRoute}
           onOpenContact={handleOpenContact}
           contactModalPlan={contactModalPlan}
           onCloseContact={() => setContactModalPlan(null)}

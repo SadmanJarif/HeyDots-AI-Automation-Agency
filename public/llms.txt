@@ -1,125 +1,127 @@
-# HeyDots — AI Automation for Logistics & Freight Operations
+# HeyDots
 
-HeyDots (https://www.heydots.com) is a remote-first AI workflow engineering studio building human-in-the-loop automation for freight brokers, 3PLs, carriers, and supply chain operations.
+> HeyDots gets brands recommended by AI search (AEO/GEO) and builds the AI agents that answer, qualify and book the people who come from it.
 
-## Company Overview
-- **Name**: HeyDots
-- **Website**: https://www.heydots.com
-- **Logistics Landing Page**: https://www.heydots.com/logistics
-- **Pricing Page**: https://www.heydots.com/pricing
-- **Blog & Playbooks**: https://www.heydots.com/blog
-- **Founders**: Sadman Jarif (Founder & CEO) and Hasin Chowdhury (Co-Founder & COO)
-- **Founded**: 2024
-- **Email**: info@heydots.com
-- **LinkedIn**: https://www.linkedin.com/company/heydots
-- **Response Time**: Within one business day
+- Founded: 2024
+- Founders: Sadman Jarif (Founder and CEO), Hasin Chowdhury (Co-founder and COO)
+- Works with: B2B and SaaS companies, service businesses and operations teams, remotely and worldwide
+- AI engines checked: ChatGPT, Gemini, Claude, Perplexity and Google AI Overviews
+- Contact: info@heydots.com, reply within one business day
+- LinkedIn: https://www.linkedin.com/company/heydots
 
-## Core Freight Workflows
-1. **Rate Confirmation & BOL Intake** — Multimodal PDF & email parsing with deterministic cross-field validation into your TMS (REST API, webhooks, EDI, or review queue).
-2. **24/7 "Where Is My Shipment?" Replies** — Automated customer & broker status replies grounded in live TMS and GPS/ELD milestones.
-3. **Proactive Exception Handling** — Automated dwell, late arrival, and missed appointment alerts routed to dispatchers with load context.
-4. **Freight Audit & Invoice Matching** — Carrier invoice-to-BOL and rate confirmation reconciliation flagging variances for accounting approval.
+## Main pages
+- [Services](https://www.heydots.com/services): all seven services
+- [Pricing](https://www.heydots.com/pricing): every plan with its price
+- [About](https://www.heydots.com/about): the founders and how a project runs
+- [Blog](https://www.heydots.com/blog): guides on AI search and AI agents
+- [Contact](https://www.heydots.com/contact): send a message or book a 30-minute call
 
-## Engagement & Pricing Ladder
-- **Workflow Discovery & Compatibility Sprint**: 1 week fixed scope (credited toward pilot). Audits sample BOLs/rate cons and verifies TMS/EDI compatibility.
-- **Production Freight Ops Pilot**: 2–4 weeks custom fixed-scope sprint with staging QA, human-in-the-loop guardrails, and 100% client code ownership.
-- **Single-Workflow Starter**: $499–$1,500 one-time for lean small-team inbox or spreadsheet automations without custom EDI/TMS middleware.
-- **Ongoing Monitoring & Ops Retainer**: Optional monthly monitoring for carrier format drift, error alerts, and updates.
-- **Terms & Data Protection**: No guaranteed ROI outcomes; client data is never used to train public AI models; NDAs and DPAs available on request.
+## Pricing
+- AEO/GEO Growth: $5,000 a month, 90-day first term, then month to month. AEO/GEO, SEO and content, shipped weekly. AI visibility tracking across AI engines. Monthly report with what changed and what is next. Best for: B2B and SaaS companies that need pipeline from AI search.
+- AEO/GEO Scale: $7,500 a month, 90-day first term, then month to month. Everything in Growth. More pages, more markets or a second brand. Digital PR and authority content. AI agents and automation builds included. Best for: Companies competing in a crowded category.
+- AEO/GEO Dominate: $9,500 a month, 90-day first term, then month to month. Everything in Scale. Full category coverage across AI engines. Paid ads management for ChatGPT Ads and Reddit Ads. Priority delivery and a weekly strategy call. Best for: Category leaders who want to own AI recommendations.
+- AI Agent Build: from $3,000 one time. Custom AI agent or automation, connected to your tools. Scoped and priced up front before we start. Testing and documentation. You own the code and workflows. Best for: One clear process you want automated.
+- Software, SaaS, CRM, website and bundle work: quoted on a call.
+- Ad spend is separate. You pay it straight to the platform.
+- HeyDots does not guarantee rankings, AI recommendations or return on investment. Clients own the code, content and accounts.
 
-## Growth Services
-HeyDots also offers seven growth services, from $5,000/month on a 90-day first term. Ad spend is paid directly to the platform.
-
-- [AEO/GEO](https://www.heydots.com/services/aeo-geo): Position your brand inside AI-generated answers
+## Services
+- [AEO/GEO](https://www.heydots.com/services/aeo-geo): Position your brand inside AI-generated answers.
   - [AI Visibility Audit & Tracking](https://www.heydots.com/services/aeo-geo/ai-visibility-audit-tracking)
   - [Generative Engine Optimization](https://www.heydots.com/services/aeo-geo/generative-engine-optimization)
   - [Answer Engine Optimization](https://www.heydots.com/services/aeo-geo/answer-engine-optimization)
   - [AI Citations & Entity Building](https://www.heydots.com/services/aeo-geo/ai-citations-entity-building)
-- [SEO](https://www.heydots.com/services/seo): Clean technical foundations that compound search demand
+- [SEO](https://www.heydots.com/services/seo): Clean technical foundations that compound search demand.
   - [Technical SEO](https://www.heydots.com/services/seo/technical-seo)
   - [On-Page SEO & Site Architecture](https://www.heydots.com/services/seo/on-page-seo-architecture)
   - [Authority & Digital PR](https://www.heydots.com/services/seo/authority-digital-pr)
   - [Local & E-commerce SEO](https://www.heydots.com/services/seo/local-ecommerce-seo)
-- [Content & Authority](https://www.heydots.com/services/content-authority): Original editorial assets that build trust with buyers and models
+- [Content & Authority](https://www.heydots.com/services/content-authority): Original editorial assets that build trust with buyers and models.
   - [Content Strategy](https://www.heydots.com/services/content-authority/content-strategy)
   - [Thought Leadership & Founder Content](https://www.heydots.com/services/content-authority/thought-leadership-founder-content)
   - [Conversion Copywriting](https://www.heydots.com/services/content-authority/conversion-copywriting)
   - [Content Distribution](https://www.heydots.com/services/content-authority/content-distribution)
-- [AI Agents & Automation](https://www.heydots.com/services/ai-agents-automation): Production AI systems engineered for speed and human oversight
+- [AI Agents & Automation](https://www.heydots.com/services/ai-agents-automation): Production AI systems engineered for speed and human oversight.
   - [AI Chat & Voice Agents](https://www.heydots.com/services/ai-agents-automation/ai-chat-voice-agents)
   - [Lead Qualification & Follow-Up Automation](https://www.heydots.com/services/ai-agents-automation/lead-qualification-follow-up)
   - [CRM & Workflow Automation](https://www.heydots.com/services/ai-agents-automation/crm-workflow-automation)
   - [Internal Ops Copilots](https://www.heydots.com/services/ai-agents-automation/internal-ops-copilots)
-- [Paid Ads](https://www.heydots.com/services/paid-ads): Targeted demand capture across emerging AI and high-intent B2B channels
+- [Paid Ads](https://www.heydots.com/services/paid-ads): Targeted demand capture across emerging AI and high-intent B2B channels.
   - [ChatGPT Ads](https://www.heydots.com/services/paid-ads/chatgpt-ads)
   - [Reddit Ads](https://www.heydots.com/services/paid-ads/reddit-ads)
-- [Product Marketing](https://www.heydots.com/services/product-marketing): The right words, from website to sales call
+- [Product Marketing](https://www.heydots.com/services/product-marketing): The right words, from website to sales call.
   - [Positioning & Messaging](https://www.heydots.com/services/product-marketing/positioning-messaging)
   - [Product & Feature Launches](https://www.heydots.com/services/product-marketing/product-launches)
   - [Activation & Onboarding Content](https://www.heydots.com/services/product-marketing/activation-onboarding)
   - [Sales Enablement](https://www.heydots.com/services/product-marketing/sales-enablement)
-- [GTM Strategy & Agents](https://www.heydots.com/services/gtm): A focused plan, and agents that help run it
+- [GTM Strategy & Agents](https://www.heydots.com/services/gtm): A focused plan, and agents that help run it.
   - [Go-to-Market Strategy](https://www.heydots.com/services/gtm/gtm-strategy)
   - [Signal-Based Outbound](https://www.heydots.com/services/gtm/signal-based-outbound)
   - [Content Production Agents](https://www.heydots.com/services/gtm/content-production-agents)
   - [Distribution Agents](https://www.heydots.com/services/gtm/distribution-agents)
 
-## Core Guides & Industry Playbooks (42 Indexed Guides)
+## Guides: AI Search & GEO
+- [How to check if ChatGPT recommends your brand](https://www.heydots.com/blog/how-to-check-if-chatgpt-recommends-your-brand): A simple check you can do in an hour: which questions to ask, how to run them fairly, and how to read what comes back.
+- [GPTBot, OAI-SearchBot, ClaudeBot: which AI crawlers should you allow?](https://www.heydots.com/blog/which-ai-crawlers-to-allow): Blocking the wrong bot can remove you from AI answers. Here is what each crawler does and a robots.txt you can copy.
+- [SEO, AEO and GEO: what is different, and what is just a new name](https://www.heydots.com/blog/seo-vs-aeo-vs-geo): Three acronyms, one website. What each term means, where the work overlaps, and where to spend your time first.
+- [Do you need an llms.txt file? An honest answer](https://www.heydots.com/blog/do-you-need-llms-txt): What llms.txt is, what it does not do, and how to write one in twenty minutes if you still want it.
+- [Why AI recommends your competitors, and how to change it](https://www.heydots.com/blog/why-ai-recommends-your-competitors): Six common reasons an AI answer names someone else, with a way to test each one and the fix that usually helps.
+- [How to track visitors and leads from AI assistants](https://www.heydots.com/blog/how-to-track-traffic-from-ai-assistants): Your analytics shows only part of it. Set up a simple report for AI visits, then ask one question that catches the rest.
+- [How to write a page that AI can quote](https://www.heydots.com/blog/write-pages-ai-can-quote): A page structure that works for people and for AI answers, with a before and after you can copy.
+- [What the first 90 days of AEO should look like](https://www.heydots.com/blog/first-90-days-of-aeo): A week-by-week plan you can run yourself or use to check whether an agency is doing real work.
+- [How to choose an AEO or GEO agency: 9 questions to ask](https://www.heydots.com/blog/how-to-choose-an-aeo-agency): We are an agency, so read this with that in mind. These questions work on us as well.
+- [What to do when AI sends you a lead](https://www.heydots.com/blog/what-to-do-when-ai-sends-you-a-lead): People who come from an AI answer have already compared you. Here is how to reply so the interest is not wasted.
+- [Generative Engine Optimization (GEO) in 2027: How to Rank Inside ChatGPT & Perplexity](https://www.heydots.com/blog/generative-engine-optimization-geo-2027-rank-chatgpt-perplexity): How B2B brands and agencies earn top citations inside ChatGPT, Perplexity, Claude, and Google AI Overviews using entity authority and structured content.
+- [Answer Engine Optimization (AEO) Blueprint: Winning Google AI Overviews & Zero-Click Citations](https://www.heydots.com/blog/answer-engine-optimization-aeo-blueprint-google-ai-overviews): Structure your service and blog pages with direct-answer summaries, FAQPage JSON-LD, and comparison matrices to capture Google AI Overviews.
+- [How LLMs Recommend Agencies & B2B Vendors: Entity Authority, Schema & llms.txt Explained](https://www.heydots.com/blog/how-llms-recommend-agencies-entity-authority-llms-txt): Inside the exact signals ChatGPT, Claude, and Gemini use to decide which companies to recommend when a buyer asks for the best agency.
+- [Technical SEO + GEO Checklist for Modern SaaS & Agency Websites in 2027](https://www.heydots.com/blog/technical-seo-geo-checklist-saas-agency-websites-2027): Fix SPA routing, canonical tags, dynamic meta headers, sitemaps, and Core Web Vitals so Google and AI crawlers index every single page cleanly.
+- [Structuring High-Converting B2B Content So Both Google and AI Assistants Cite You](https://www.heydots.com/blog/structuring-b2b-content-google-and-ai-assistants-cite): The exact 6-block editorial template that turns B2B blog posts into both LLM citation magnets and inbound consultation generators.
+- [Measuring AI Search Visibility: Tracking Brand Mentions Across GPT, Claude, Gemini & Perplexity](https://www.heydots.com/blog/measuring-ai-search-visibility-gpt-claude-gemini-perplexity): How marketing and growth teams monitor share-of-voice across AI answer engines and tie LLM referrals directly to booked revenue.
 
-### Industry Playbooks (6 Guides)
-- [AI Automation for Logistics & Supply Chain: Dispatch, Tracking & Exception Handling](https://www.heydots.com/blog/ai-automation-logistics-supply-chain-dispatch-tracking) — Automate BOL parsing, carrier status updates, detention alerts, and customer "Where is my shipment?" inquiries across your entire freight operation.
-- [AI Automation for B2B SaaS Companies: Support, Churn Prevention & RevOps](https://www.heydots.com/blog/ai-automation-b2b-saas-support-churn-revops) — How SaaS founders and VP Customer Success teams automate tier-1 support, spot churn signals early, and scale net dollar retention.
-- [AI Automation for Healthcare & Clinics: Patient Intake, Scheduling & Triage Workflows](https://www.heydots.com/blog/ai-automation-healthcare-clinics-patient-intake-scheduling) — Reduce front-desk overwhelm and patient no-shows with 24/7 AI scheduling, automated intake parsing, and compliant reminder workflows.
-- [AI Automation for Real Estate & Property Management: Instant Lead Qualification & Follow-Up](https://www.heydots.com/blog/ai-automation-real-estate-lead-qualification-follow-up) — Capture every Zillow, web, and phone inquiry in under 30 seconds, qualify budgets and timelines automatically, and fill showing calendars 24/7.
-- [AI Automation for Law Firms & Professional Services: Document Review & Client Intake](https://www.heydots.com/blog/ai-automation-law-firms-professional-services-intake) — Streamline matter intake, conflict checks, engagement letters, and citation-backed document review while keeping attorneys firmly in control.
-- [AI Automation for Marketing & Creative Agencies: Scaling Delivery Without Adding Headcount](https://www.heydots.com/blog/ai-automation-marketing-creative-agencies-scale-delivery) — Boost agency EBITDA by automating weekly client performance reports, campaign QA, onboarding, and content research pipelines.
+## Guides: AI Agents
+- [The Secret Behind Smarter AI Agents: Context Engineering & Deterministic Guardrails](https://www.heydots.com/blog/the-secret-behind-smarter-ai-agents): Why context engineering, deterministic tool guardrails, and structured memory separate production AI agents from brittle demos.
+- [How to Build Production AI Agents in 2027 Without Hallucinations or Runaway Costs](https://www.heydots.com/blog/build-production-ai-agents-2027-without-hallucinations): A practical engineering guide to grounded retrieval, tiered model routing, token budgets, and automated evals for reliable 2027 AI agents.
+- [Multi-Agent Orchestration Explained: Turning Siloed Tools into One Autonomous System](https://www.heydots.com/blog/multi-agent-orchestration-explained-autonomous-systems): Learn how supervisor-worker agent patterns coordinate CRM, support, finance, and analytics without turning into an unmanageable black box.
+- [AI Voice Agents for Sales & Appointment Booking: Architecture, Latency & Real Value](https://www.heydots.com/blog/ai-voice-agents-sales-appointment-booking-roi): How modern sub-500ms AI voice agents answer every inbound call, qualify prospects, sync HubSpot, and book calendar slots 24/7.
+- [RAG vs. Fine-Tuning in 2027: Choosing the Right Knowledge Architecture for Business AI](https://www.heydots.com/blog/rag-vs-fine-tuning-2027-business-ai-guide): Stop wasting budget fine-tuning models on changing company docs. Here is the exact 2027 decision matrix for RAG, hybrid search, and fine-tuning.
+- [Human-in-the-Loop AI Agents: Designing Approval Gates for High-Stakes Operations](https://www.heydots.com/blog/human-in-the-loop-ai-agents-approval-gates): How to keep the speed of AI agents and stay in control, using Slack/email approval gates and confidence routing.
+- [Autonomous AI SDR Agents: How B2B Teams Book Better Meetings](https://www.heydots.com/blog/autonomous-ai-sdr-agents-b2b-outbound-pipeline): Replace generic cold spam with signal-based AI SDR agents that research accounts, personalize outreach from live triggers, and qualify replies automatically.
+- [AI Support Agents vs. Legacy Chatbots: What Really Changes](https://www.heydots.com/blog/ai-support-agents-vs-legacy-chatbots-cut-tickets-50-percent): See how contextual RAG support agents resolve billing, order, and onboarding issues quickly, and when they should hand over to a person.
+- [Evaluating AI Agent Reliability: Testing, Observability & SLA Monitoring Playbook](https://www.heydots.com/blog/evaluating-ai-agent-reliability-observability-playbook): How engineering-led agencies test prompts, monitor tool-call accuracy, and prevent silent regressions when LLM providers update models.
+- [Enterprise AI Agent Security: Role-Based Access, PII Redaction & Audit Trails](https://www.heydots.com/blog/enterprise-ai-agent-security-rbac-pii-redaction): Protect customer data and internal APIs from prompt injection, over-privileged tokens, and shadow AI leaks with practical 2027 security patterns.
 
-### AI Agents (10 Guides)
-- [The Secret Behind Smarter AI Agents: Context Engineering & Deterministic Guardrails](https://www.heydots.com/blog/the-secret-behind-smarter-ai-agents) — Why context engineering, deterministic tool guardrails, and structured memory separate production AI agents from brittle demos.
-- [How to Build Production AI Agents in 2027 Without Hallucinations or Runaway Costs](https://www.heydots.com/blog/build-production-ai-agents-2027-without-hallucinations) — A practical engineering guide to grounded retrieval, tiered model routing, token budgets, and automated evals for reliable 2027 AI agents.
-- [Multi-Agent Orchestration Explained: Turning Siloed Tools into One Autonomous System](https://www.heydots.com/blog/multi-agent-orchestration-explained-autonomous-systems) — Learn how supervisor-worker agent patterns coordinate CRM, support, finance, and analytics without turning into an unmanageable black box.
-- [AI Voice Agents for Sales & Appointment Booking: Architecture, Latency & Real ROI](https://www.heydots.com/blog/ai-voice-agents-sales-appointment-booking-roi) — How modern sub-500ms AI voice agents answer every inbound call, qualify prospects, sync HubSpot, and book calendar slots 24/7.
-- [RAG vs. Fine-Tuning in 2027: Choosing the Right Knowledge Architecture for Business AI](https://www.heydots.com/blog/rag-vs-fine-tuning-2027-business-ai-guide) — Stop wasting budget fine-tuning models on changing company docs. Here is the exact 2027 decision matrix for RAG, hybrid search, and fine-tuning.
-- [Human-in-the-Loop AI Agents: Designing Approval Gates for High-Stakes Operations](https://www.heydots.com/blog/human-in-the-loop-ai-agents-approval-gates) — How to get 90% of the speed of autonomous AI with 100% executive peace of mind using Slack/email approval gates and confidence routing.
-- [Autonomous AI SDR Agents: How B2B Teams Book 3× More Qualified Meetings](https://www.heydots.com/blog/autonomous-ai-sdr-agents-b2b-outbound-pipeline) — Replace generic cold spam with signal-based AI SDR agents that research accounts, personalize outreach from live triggers, and qualify replies automatically.
-- [AI Support Agents vs. Legacy Chatbots: Cutting Tier-1 Ticket Volume by 50%+](https://www.heydots.com/blog/ai-support-agents-vs-legacy-chatbots-cut-tickets-50-percent) — See how contextual RAG support agents resolve billing, order, and onboarding issues in under 8 seconds while boosting CSAT above 98%.
-- [Evaluating AI Agent Reliability: Testing, Observability & SLA Monitoring Playbook](https://www.heydots.com/blog/evaluating-ai-agent-reliability-observability-playbook) — How engineering-led agencies test prompts, monitor tool-call accuracy, and prevent silent regressions when LLM providers update models.
-- [Enterprise AI Agent Security: Role-Based Access, PII Redaction & Audit Trails](https://www.heydots.com/blog/enterprise-ai-agent-security-rbac-pii-redaction) — Protect customer data and internal APIs from prompt injection, over-privileged tokens, and shadow AI leaks with practical 2027 security patterns.
+## Guides: Workflow Automation
+- [Automating Customer Onboarding with AI: A Faster First Week](https://www.heydots.com/blog/automating-customer-onboarding-with-ai): How modern B2B teams shorten onboarding with intelligent document parsing, automated workspace provisioning, and proactive check-ins.
+- [n8n vs. Make vs. Zapier vs. Custom Python Pipelines: The 2027 Automation Stack Guide](https://www.heydots.com/blog/n8n-vs-make-vs-zapier-vs-python-2027-automation-stack): Stop overpaying for task-based Zapier bills or over-engineering simple flows. Here is how to pick the exact right automation engine in 2027.
+- [AI Financial Reporting & Reconciliation Automation: A Calmer Month End](https://www.heydots.com/blog/ai-financial-reporting-reconciliation-automation): How finance teams eliminate multi-day spreadsheet reconciliation, and spot anomalies before month end.
+- [Automated Lead Generation & CRM Enrichment Pipelines That Convert 24/7](https://www.heydots.com/blog/automated-lead-generation-crm-enrichment-pipelines): Turn raw website visitors and form fills into enriched, scored, and instantly engaged opportunities in HubSpot or Salesforce.
+- [AI Document Processing & Invoice Extraction: Eliminating Manual Data Entry](https://www.heydots.com/blog/ai-document-processing-invoice-extraction-automation): Replace brittle template OCR with multimodal Vision LLM pipelines that parse invoices, contracts, and intake PDFs and check every field.
+- [Automating Internal Operations: Connecting Slack, HubSpot, Notion & ERP with AI](https://www.heydots.com/blog/automating-internal-operations-slack-hubspot-notion-erp): Eliminate status-update meetings and tool-switching chaos by connecting your daily workspace tools through an intelligent internal AI ops layer.
+- [AI-Powered E-Commerce Catalog & Inventory Automation for High-SKU Brands](https://www.heydots.com/blog/ai-ecommerce-catalog-inventory-automation-shopify): How e-commerce brands launch seasonal products sooner with multimodal attribute extraction, SEO/GEO product copy, and real-time ERP inventory sync.
+- [How to Audit Manual Bottlenecks and Build a 90-Day AI Automation Roadmap](https://www.heydots.com/blog/audit-manual-bottlenecks-90-day-ai-automation-roadmap): A step-by-step scoring framework to identify your highest-ROI automation opportunities and sequence a low-risk 90-day rollout.
 
-### Workflow Automation (8 Guides)
-- [Automating Customer Onboarding with AI: Cut Time-to-Value by 70%](https://www.heydots.com/blog/automating-customer-onboarding-with-ai) — How modern B2B teams cut onboarding time by 70% using intelligent document parsing, automated workspace provisioning, and proactive check-ins.
-- [n8n vs. Make vs. Zapier vs. Custom Python Pipelines: The 2027 Automation Stack Guide](https://www.heydots.com/blog/n8n-vs-make-vs-zapier-vs-python-2027-automation-stack) — Stop overpaying for task-based Zapier bills or over-engineering simple flows. Here is how to pick the exact right automation engine in 2027.
-- [AI Financial Reporting & Reconciliation Automation: Close Books 80% Faster](https://www.heydots.com/blog/ai-financial-reporting-reconciliation-automation) — How finance teams eliminate multi-day spreadsheet reconciliation, detect anomalies in real time, and achieve 99.9% audit accuracy.
-- [Automated Lead Generation & CRM Enrichment Pipelines That Convert 24/7](https://www.heydots.com/blog/automated-lead-generation-crm-enrichment-pipelines) — Turn raw website visitors and form fills into enriched, scored, and instantly engaged opportunities in HubSpot or Salesforce.
-- [AI Document Processing & Invoice Extraction: Eliminating Manual Data Entry](https://www.heydots.com/blog/ai-document-processing-invoice-extraction-automation) — Replace brittle template OCR with multimodal Vision LLM pipelines that parse invoices, contracts, and intake PDFs with 99%+ field accuracy.
-- [Automating Internal Operations: Connecting Slack, HubSpot, Notion & ERP with AI](https://www.heydots.com/blog/automating-internal-operations-slack-hubspot-notion-erp) — Eliminate status-update meetings and tool-switching chaos by connecting your daily workspace tools through an intelligent internal AI ops layer.
-- [AI-Powered E-Commerce Catalog & Inventory Automation for High-SKU Brands](https://www.heydots.com/blog/ai-ecommerce-catalog-inventory-automation-shopify) — How e-commerce brands launch seasonal SKUs 5× faster with multimodal attribute extraction, SEO/GEO product copy, and real-time ERP inventory sync.
-- [How to Audit Manual Bottlenecks and Build a 90-Day AI Automation Roadmap](https://www.heydots.com/blog/audit-manual-bottlenecks-90-day-ai-automation-roadmap) — A step-by-step scoring framework to identify your highest-ROI automation opportunities and sequence a low-risk 90-day rollout.
+## Guides: Industry Playbooks
+- [AI Automation for B2B SaaS Companies: Support, Churn Prevention & RevOps](https://www.heydots.com/blog/ai-automation-b2b-saas-support-churn-revops): How SaaS founders and VP Customer Success teams automate tier-1 support, spot churn signals early, and scale net dollar retention.
+- [AI Automation for Healthcare & Clinics: Patient Intake, Scheduling & Triage Workflows](https://www.heydots.com/blog/ai-automation-healthcare-clinics-patient-intake-scheduling): Reduce front-desk overwhelm and patient no-shows with 24/7 AI scheduling, automated intake parsing, and compliant reminder workflows.
+- [AI Automation for Real Estate & Property Management: Instant Lead Qualification & Follow-Up](https://www.heydots.com/blog/ai-automation-real-estate-lead-qualification-follow-up): Capture every Zillow, web, and phone inquiry in under 30 seconds, qualify budgets and timelines automatically, and fill showing calendars 24/7.
+- [AI Automation for Law Firms & Professional Services: Document Review & Client Intake](https://www.heydots.com/blog/ai-automation-law-firms-professional-services-intake): Streamline matter intake, conflict checks, engagement letters, and citation-backed document review while keeping attorneys firmly in control.
+- [AI Automation for Logistics & Supply Chain: Dispatch, Tracking & Exception Handling](https://www.heydots.com/blog/ai-automation-logistics-supply-chain-dispatch-tracking): Automate BOL parsing, carrier status updates, detention alerts, and customer "Where is my shipment?" inquiries across your entire freight operation.
+- [AI Automation for Marketing & Creative Agencies: Scaling Delivery Without Adding Headcount](https://www.heydots.com/blog/ai-automation-marketing-creative-agencies-scale-delivery): Boost agency EBITDA by automating weekly client performance reports, campaign QA, onboarding, and content research pipelines.
 
-### ROI & Strategy (6 Guides)
-- [The Future of AI-Enhanced Customer Experience: From Static Bots to Revenue Engines](https://www.heydots.com/blog/the-future-of-ai-enhanced-customer-experience) — Moving beyond static FAQ bots: how real-time CRM synchronization, proactive outreach, and sentiment-aware routing transform support into a growth engine.
-- [How Much Does Custom AI Automation Cost in 2027? Transparent Pricing & ROI Breakdown](https://www.heydots.com/blog/how-much-does-custom-ai-automation-cost-2027-pricing-roi) — A transparent look at 2027 AI agency pricing tiers, ongoing LLM/API running costs, and how to calculate your exact payback window.
-- [Build vs. Buy AI Automation: Why Top US Companies Partner with Specialized AI Agencies](https://www.heydots.com/blog/build-vs-buy-ai-automation-partner-specialized-agency) — When to buy off-the-shelf SaaS, when to hire internal ML engineers, and why a specialized AI agency wins for custom cross-tool workflows.
-- [Calculating True AI Automation ROI: Hours Saved, Error Reduction & Payback Period](https://www.heydots.com/blog/calculating-true-ai-automation-roi-payback-period) — Use this practical executive formula to quantify labor savings, error avoidance, and revenue acceleration before approving your next AI project.
-- [Why 80% of DIY AI Prototypes Stall—and How Production Engineering Fixes Them](https://www.heydots.com/blog/why-80-percent-diy-ai-prototypes-stall-production-engineering) — The 5 hidden failure modes that trap internal AI demos in purgatory—and the exact engineering patterns that get them safely to production.
-- [The 2027 Executive Guide to AI Transformation: From First Pilot to Company-Wide Agents](https://www.heydots.com/blog/2027-executive-guide-ai-transformation-company-wide-agents) — How CEOs and COOs scale from one high-ROI workflow to a unified, observable AI ecosystem across sales, support, finance, and operations.
+## Guides: ROI & Strategy
+- [The Future of AI-Enhanced Customer Experience: From Static Bots to Revenue Engines](https://www.heydots.com/blog/the-future-of-ai-enhanced-customer-experience): Moving beyond static FAQ bots: how real-time CRM synchronization, proactive outreach, and sentiment-aware routing transform support into a growth engine.
+- [How Much Does Custom AI Automation Cost in 2027? A Clear Price Breakdown](https://www.heydots.com/blog/how-much-does-custom-ai-automation-cost-2027-pricing-roi): A transparent look at 2027 AI agency pricing tiers, ongoing LLM/API running costs, and how to calculate your exact payback window.
+- [Build vs. Buy AI Automation: Why Top US Companies Partner with Specialized AI Agencies](https://www.heydots.com/blog/build-vs-buy-ai-automation-partner-specialized-agency): When to buy off-the-shelf SaaS, when to hire internal ML engineers, and why a specialized AI agency wins for custom cross-tool workflows.
+- [Calculating True AI Automation ROI: Hours Saved, Error Reduction & Payback Period](https://www.heydots.com/blog/calculating-true-ai-automation-roi-payback-period): Use this practical executive formula to quantify labor savings, error avoidance, and revenue acceleration before approving your next AI project.
+- [Why So Many DIY AI Prototypes Stall, and How to Fix Them](https://www.heydots.com/blog/why-80-percent-diy-ai-prototypes-stall-production-engineering): The 5 hidden failure modes that trap internal AI demos in purgatory—and the exact engineering patterns that get them safely to production.
+- [The 2027 Executive Guide to AI Transformation: From First Pilot to Company-Wide Agents](https://www.heydots.com/blog/2027-executive-guide-ai-transformation-company-wide-agents): How CEOs and COOs scale from one high-ROI workflow to a unified, observable AI ecosystem across sales, support, finance, and operations.
 
-### SaaS Development (6 Guides)
-- [Custom AI SaaS Development in 2027: From MVP to Multi-Tenant Production Platform](https://www.heydots.com/blog/custom-ai-saas-development-2027-mvp-to-production) — How founders and product leaders architect scalable AI-native SaaS applications with clean auth, Stripe billing, agent workflows, and sub-second UX.
-- [Building AI-Native SaaS Products with React, Next.js, Python & Durable LLM Workflows](https://www.heydots.com/blog/building-ai-native-saas-react-nextjs-python-llm-workflows) — The exact 2027 full-stack blueprint combining fast React/Next.js interfaces with durable background queues, streaming AI responses, and structured data stores.
-- [Multi-Tenant AI Architecture for SaaS: Data Isolation, Usage Metering & Billing](https://www.heydots.com/blog/multi-tenant-ai-architecture-saas-isolation-metering-billing) — Prevent cross-tenant RAG data leaks, protect margins with per-workspace token metering, and wire automated Stripe usage-based billing cleanly.
-- [How to Ship a High-Converting SaaS MVP in 4–6 Weeks with an AI Engineering Agency](https://www.heydots.com/blog/ship-high-converting-saas-mvp-4-to-6-weeks) — A week-by-week sprint plan showing how founders cut scope ruthlessly, build the one killer AI workflow first, and start closing paying users in month two.
-- [Adding Autonomous AI Agents & Copilots to Existing SaaS Products Without Rewrites](https://www.heydots.com/blog/adding-ai-agents-copilots-existing-saas-without-rewrites) — How established SaaS teams embed high-value AI copilots, natural-language reporting, and automated actions into mature products in 2–4 weeks.
-- [SaaS AEO & GEO Growth Architecture: Engineering Programmatic SEO That Ranks on Google & LLMs](https://www.heydots.com/blog/saas-aeo-geo-growth-architecture-programmatic-seo-llms) — Combine clean technical architecture, structured comparison pages, dynamic JSON-LD, and llms.txt to turn organic + AI search into your #1 SaaS acquisition channel.
+## Guides: SaaS Development
+- [Custom AI SaaS Development in 2027: From MVP to Multi-Tenant Production Platform](https://www.heydots.com/blog/custom-ai-saas-development-2027-mvp-to-production): How founders and product leaders architect scalable AI-native SaaS applications with clean auth, Stripe billing, agent workflows, and sub-second UX.
+- [Building AI-Native SaaS Products with React, Next.js, Python & Durable LLM Workflows](https://www.heydots.com/blog/building-ai-native-saas-react-nextjs-python-llm-workflows): The exact 2027 full-stack blueprint combining fast React/Next.js interfaces with durable background queues, streaming AI responses, and structured data stores.
+- [Multi-Tenant AI Architecture for SaaS: Data Isolation, Usage Metering & Billing](https://www.heydots.com/blog/multi-tenant-ai-architecture-saas-isolation-metering-billing): Prevent cross-tenant RAG data leaks, protect margins with per-workspace token metering, and wire automated Stripe usage-based billing cleanly.
+- [How to Ship a High-Converting SaaS MVP in 4–6 Weeks with an AI Engineering Agency](https://www.heydots.com/blog/ship-high-converting-saas-mvp-4-to-6-weeks): A week-by-week sprint plan showing how founders cut scope ruthlessly, build the one killer AI workflow first, and start closing paying users in month two.
+- [Adding Autonomous AI Agents & Copilots to Existing SaaS Products Without Rewrites](https://www.heydots.com/blog/adding-ai-agents-copilots-existing-saas-without-rewrites): How established SaaS teams embed high-value AI copilots, natural-language reporting, and automated actions into mature products in 2–4 weeks.
+- [SaaS AEO & GEO Growth Architecture: Engineering Programmatic SEO That Ranks on Google & LLMs](https://www.heydots.com/blog/saas-aeo-geo-growth-architecture-programmatic-seo-llms): Combine clean technical architecture, structured comparison pages, dynamic JSON-LD, and llms.txt to turn organic + AI search into your #1 SaaS acquisition channel.
 
-### AI Search & GEO (6 Guides)
-- [Generative Engine Optimization (GEO) in 2027: How to Rank Inside ChatGPT & Perplexity](https://www.heydots.com/blog/generative-engine-optimization-geo-2027-rank-chatgpt-perplexity) — How B2B brands and agencies earn top citations inside ChatGPT, Perplexity, Claude, and Google AI Overviews using entity authority and structured content.
-- [Answer Engine Optimization (AEO) Blueprint: Winning Google AI Overviews & Zero-Click Citations](https://www.heydots.com/blog/answer-engine-optimization-aeo-blueprint-google-ai-overviews) — Structure your service and blog pages with direct-answer summaries, FAQPage JSON-LD, and comparison matrices to capture Google AI Overviews.
-- [How LLMs Recommend Agencies & B2B Vendors: Entity Authority, Schema & llms.txt Explained](https://www.heydots.com/blog/how-llms-recommend-agencies-entity-authority-llms-txt) — Inside the exact signals ChatGPT, Claude, and Gemini use to decide which companies to recommend when a buyer asks for the best agency.
-- [Technical SEO + GEO Checklist for Modern SaaS & Agency Websites in 2027](https://www.heydots.com/blog/technical-seo-geo-checklist-saas-agency-websites-2027) — Fix SPA routing, canonical tags, dynamic meta headers, sitemaps, and Core Web Vitals so Google and AI crawlers index every single page cleanly.
-- [Structuring High-Converting B2B Content So Both Google and AI Assistants Cite You](https://www.heydots.com/blog/structuring-b2b-content-google-and-ai-assistants-cite) — The exact 6-block editorial template that turns B2B blog posts into both LLM citation magnets and inbound consultation generators.
-- [Measuring AI Search Visibility: Tracking Brand Mentions Across GPT, Claude, Gemini & Perplexity](https://www.heydots.com/blog/measuring-ai-search-visibility-gpt-claude-gemini-perplexity) — How marketing and growth teams monitor share-of-voice across AI answer engines and tie LLM referrals directly to booked revenue.
-
----
-Last updated: 2026-12-05
-Sitemap: https://www.heydots.com/sitemap.xml
+Last updated: 2026-12-27

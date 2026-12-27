@@ -3,6 +3,7 @@ export interface BlogSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  code?: string;
   callout?: {
     label: string;
     text: string;
@@ -40,13 +41,13 @@ export type BlogCategory =
 
 export const BLOG_CATEGORIES: ('All' | BlogCategory)[] = [
   'All',
-  'US AI Agencies 2027',
+  'AI Search & GEO',
   'AI Agents',
   'Workflow Automation',
-  'SaaS Development',
-  'AI Search & GEO',
   'Industry Playbooks',
   'ROI & Strategy',
+  'SaaS Development',
+  'US AI Agencies 2027',
 ];
 
 export interface BlogPost {
@@ -72,8 +73,15 @@ export interface BlogPost {
   readTime: string;
   keyTakeaways: string[];
   sections: BlogSection[];
-  visualBlock: BlogVisualBlock;
-  comparisonTable: BlogComparisonTable;
+  /** Short title used on the featured image. */
+  coverTitle?: string;
+  figure?: { title: string; steps: { title: string; body: string }[] };
+  /** Slugs of guides to read next. */
+  next?: string[];
+  sources?: { label: string; url: string }[];
+  service?: { label: string; to: string };
+  visualBlock?: BlogVisualBlock;
+  comparisonTable?: BlogComparisonTable;
   faqs: BlogFaq[];
   /** Legacy flat paragraphs kept for compatibility */
   body: string[];

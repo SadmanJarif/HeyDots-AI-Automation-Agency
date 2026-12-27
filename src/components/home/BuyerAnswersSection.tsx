@@ -117,7 +117,7 @@ const TONE = { good: '#6ee7b7', ok: '#a9bdff', bad: '#fda4af' } as const;
 
 const EngineCheck: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
-  const [active] = useTicker(ref, ENGINES.length, 1500);
+  const [active] = useTicker(ref, ENGINES.length, 1600);
   return (
     <div ref={ref} className="home-window absolute inset-x-5 bottom-0 top-7 rounded-b-none border-b-0 sm:inset-x-10 sm:top-9">
       <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3.5 text-[14px] sm:px-5">
@@ -212,7 +212,7 @@ const Share: React.FC = () => (
     <p className="text-[15px] text-[#c9c2f5]">How often each brand is named</p>
     <p className="mt-2 flex flex-wrap items-baseline gap-x-4">
       <span className="text-[70px] font-medium leading-none tracking-[-0.055em] text-white sm:text-[84px]">31%</span>
-      <span className="text-[15px] text-[#d9d0ff]">up from 22% at the first check</span>
+      <span className="text-[15px] text-[#d9d0ff]">of the questions buyers ask</span>
     </p>
     <div className="mt-7 flex h-3.5 gap-1">
       {SHARE.map((s, i) => (

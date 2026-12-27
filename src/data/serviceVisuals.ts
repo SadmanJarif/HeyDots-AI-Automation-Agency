@@ -16,6 +16,19 @@ export const SERVICE_ACCENTS: Record<string, string> = {
 
 export const getServiceAccent = (slug: string): string => SERVICE_ACCENTS[slug] ?? '#a78bfa';
 
+/** Page colours: one cool family that matches the hero. The menu keeps the brighter accents above. */
+const SERVICE_TONES: Record<string, string> = {
+  'aeo-geo': '#a78bfa',
+  seo: '#7ea4ff',
+  'content-authority': '#c08bfc',
+  'ai-agents-automation': '#5cb8ff',
+  'paid-ads': '#8f94ff',
+  'product-marketing': '#d08bf5',
+  gtm: '#6f8cff',
+};
+
+export const getServiceTone = (slug: string): string => SERVICE_TONES[slug] ?? '#a78bfa';
+
 export interface ServiceEngine {
   inputsLabel: string;
   inputs: string[];
@@ -461,7 +474,7 @@ export const SERVICE_ARTIFACTS: Record<string, ServiceArtifact> = {
       { from: 'Visitor', side: 'right', text: 'Does this work with Outlook?' },
       { from: 'Agent', side: 'left', text: 'Yes. Calendar sync covers Outlook and Google. Want to see it with your own schedule?' },
       { from: 'Visitor', side: 'right', text: 'Sure. Can you do a custom contract?' },
-      { from: 'Agent', side: 'left', text: 'That one is for our team, so I’ve passed it on with this chat. Is Thursday at 10:00 good for a call?' },
+      { from: 'Agent', side: 'left', text: 'That one needs a person, so I’ve passed it on with this chat. Is Thursday at 10:00 good for a call?' },
     ],
   },
   'lead-qualification-follow-up': {

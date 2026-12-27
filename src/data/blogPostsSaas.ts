@@ -9,7 +9,6 @@ interface SaasSpec {
   targetKeyword: string;
   secondaryKeywords: string[];
   excerpt: string;
-  heroStat: string;
   readTime: string;
   image: string;
   accent: BlogPost['accent'];
@@ -19,7 +18,6 @@ interface SaasSpec {
   coreFrameworkName: string;
   frameworkSteps: string[];
   architectureSummary: string;
-  roiOutcome: string;
   tableTitle: string;
   tableHeaders: string[];
   tableRows: string[][];
@@ -37,13 +35,12 @@ const SAAS_DEV_SPECS: SaasSpec[] = [
     targetKeyword: 'AI SaaS development 2027',
     secondaryKeywords: ['SaaS development agency', 'custom SaaS MVP', 'AI-native SaaS engineering', 'Best AI agency in 2027'],
     excerpt: 'How founders and product leaders architect scalable AI-native SaaS applications with clean auth, Stripe billing, agent workflows, and sub-second UX.',
-    heroStat: '4–6 Week MVP Ship',
     readTime: '7 min read',
     image: '/assets/blog/saas-development-interface.jpg',
     accent: 'indigo',
     authorName: 'Sadman Jarif',
     authorRole: 'Founder & AI Systems Architect, HeyDots',
-    problemStatement: 'Founders burn 6–9 months and $150K+ building bloated software before validating paying customers—or launch fragile no-code prototypes that collapse under real multi-tenant traffic.',
+    problemStatement: 'Founders spend months building bloated software before validating paying customers—or launch fragile no-code prototypes that collapse under real multi-tenant traffic.',
     coreFrameworkName: 'Production-First AI SaaS Architecture',
     frameworkSteps: [
       'Typed Full-Stack Foundation (React/Next.js + TypeScript + PostgreSQL)',
@@ -52,7 +49,6 @@ const SAAS_DEV_SPECS: SaasSpec[] = [
       'Automated CI/CD, Observability & SEO/AEO Landing Pages from Day 1',
     ],
     architectureSummary: 'HeyDots ships production-grade SaaS MVPs in 4–6 weeks using clean modular codebases that scale smoothly from your first 10 design partners to 10,000+ workspaces.',
-    roiOutcome: '3× faster time-to-market with 100% client-owned Git repository and zero technical debt traps.',
     tableTitle: 'No-Code Prototype vs. Traditional Dev Shop vs. HeyDots AI SaaS Build',
     tableHeaders: ['Dimension', 'No-Code Prototype', 'Traditional Dev Shop', 'HeyDots AI SaaS Build'],
     tableRows: [
@@ -77,7 +73,6 @@ const SAAS_DEV_SPECS: SaasSpec[] = [
     targetKeyword: 'AI-native SaaS stack',
     secondaryKeywords: ['React Next.js AI SaaS', 'Python AI backend', 'durable LLM workflows', 'SaaS engineering agency'],
     excerpt: 'The exact 2027 full-stack blueprint combining fast React/Next.js interfaces with durable background queues, streaming AI responses, and structured data stores.',
-    heroStat: 'Sub-200ms UI Feel',
     readTime: '6 min read',
     image: '/assets/blog/workflow-automation-pipeline.jpg',
     accent: 'cyan',
@@ -92,7 +87,6 @@ const SAAS_DEV_SPECS: SaasSpec[] = [
       'Structured Postgres + pgvector Storage for fast transactional + semantic queries',
     ],
     architectureSummary: 'Separating interactive streaming endpoints from durable background workers guarantees snappy UX and zero dropped AI jobs even during provider slowdowns.',
-    roiOutcome: '99.9% job completion reliability and noticeably higher user activation and retention.',
     tableTitle: '2027 AI-Native SaaS Reference Stack',
     tableHeaders: ['Layer', 'Recommended Technology', 'Why It Wins in 2027'],
     tableRows: [
@@ -117,7 +111,6 @@ const SAAS_DEV_SPECS: SaasSpec[] = [
     targetKeyword: 'multi-tenant AI SaaS architecture',
     secondaryKeywords: ['SaaS tenant data isolation', 'AI usage metering Stripe', 'B2B SaaS security', 'RAG multi-tenancy'],
     excerpt: 'Prevent cross-tenant RAG data leaks, protect margins with per-workspace token metering, and wire automated Stripe usage-based billing cleanly.',
-    heroStat: '100% Tenant Isolation',
     readTime: '6 min read',
     image: '/assets/blog/saas-multitenant-cloud.jpg',
     accent: 'violet',
@@ -132,7 +125,6 @@ const SAAS_DEV_SPECS: SaasSpec[] = [
       'Automated Per-Tenant Cost & Margin Telemetry Dashboard',
     ],
     architectureSummary: 'Tenant isolation and cost metering belong in shared server middleware—so every new AI feature inherits enterprise security and margin protection automatically.',
-    roiOutcome: '75–85% healthy AI SaaS gross margins and frictionless enterprise security sign-off.',
     tableTitle: 'Multi-Tenant SaaS Security & Margin Controls',
     tableHeaders: ['Control', 'Risk Without It', 'HeyDots Standard'],
     tableRows: [
@@ -145,7 +137,7 @@ const SAAS_DEV_SPECS: SaasSpec[] = [
     faqPairs: [
       { q: 'How do you prevent RAG from mixing data between SaaS customers?', a: 'We enforce strict tenant_id metadata filtering and PostgreSQL Row-Level Security at the database layer before vectors are ever returned.' },
       { q: 'Can you implement credit-based or usage-based Stripe billing?', a: 'Yes—we build real-time credit ledgers, auto-top-ups, and Stripe metered subscriptions with clear in-app usage bars.' },
-      { q: 'What gross margin should an AI SaaS target in 2027?', a: 'With semantic caching and tiered model routing, well-engineered AI SaaS products comfortably achieve 75–85% gross margins.' },
+      { q: 'What gross margin should an AI SaaS target in 2027?', a: 'With semantic caching and tiered model routing, well-engineered AI SaaS products can keep healthy margins, but it depends on usage and pricing.' },
     ],
   },
   {
@@ -157,7 +149,6 @@ const SAAS_DEV_SPECS: SaasSpec[] = [
     targetKeyword: 'ship SaaS MVP in 4 weeks',
     secondaryKeywords: ['SaaS MVP development agency', 'fast SaaS launch', 'startup product engineering', 'AI MVP builder'],
     excerpt: 'A week-by-week sprint plan showing how founders cut scope ruthlessly, build the one killer AI workflow first, and start closing paying users in month two.',
-    heroStat: '4–6 Week Launch',
     readTime: '5 min read',
     image: '/assets/blog/saas-development-interface.jpg',
     accent: 'emerald',
@@ -172,7 +163,6 @@ const SAAS_DEV_SPECS: SaasSpec[] = [
       'Weeks 5–6: High-Converting Marketing Site, AEO/SEO Setup & Public Launch',
     ],
     architectureSummary: 'Every week ends with a live preview deployment you can click through and test with design partners—zero black-box surprises.',
-    roiOutcome: 'Live paying customers in 4–6 weeks at a fraction of traditional agency or full-time engineering costs.',
     tableTitle: 'Week-by-Week HeyDots SaaS MVP Delivery Plan',
     tableHeaders: ['Sprint Window', 'Milestone', 'Founder Visibility'],
     tableRows: [
@@ -197,7 +187,6 @@ const SAAS_DEV_SPECS: SaasSpec[] = [
     targetKeyword: 'add AI agents to existing SaaS',
     secondaryKeywords: ['SaaS AI copilot integration', 'embedded AI workflows', 'upgrade legacy SaaS with AI', 'AI feature engineering'],
     excerpt: 'How established SaaS teams embed high-value AI copilots, natural-language reporting, and automated actions into mature products in 2–4 weeks.',
-    heroStat: '+28% Plan Upgrades',
     readTime: '6 min read',
     image: '/assets/blog/ai-agent-brain-guardrails.jpg',
     accent: 'amber',
@@ -212,13 +201,12 @@ const SAAS_DEV_SPECS: SaasSpec[] = [
       'Package as a Premium AI Add-On Tier for immediate expansion ARR',
     ],
     architectureSummary: 'Because the sidecar agent calls your existing authenticated APIs, it automatically respects every existing business rule and user permission.',
-    roiOutcome: '20–35% expansion ARR from AI add-on tiers with zero disruption to core product stability.',
     tableTitle: 'High-Retention AI Features to Embed in Existing SaaS',
     tableHeaders: ['Embedded AI Feature', 'User Value', 'Monetization Lift'],
     tableRows: [
       ['Contextual Workspace Copilot', 'Answers questions & executes multi-click tasks', 'Pro / Enterprise upsell'],
       ['Natural-Language Analytics', 'Instant charts & executive summaries', 'Higher exec retention'],
-      ['Automated Data Import/Cleanup', 'Cuts onboarding friction by 70%', 'Faster trial-to-paid'],
+      ['Automated Data Import/Cleanup', 'Less onboarding friction', 'Faster trial-to-paid'],
       ['Autonomous Background Agents', 'Monitors & acts on alerts 24/7', 'Usage-based add-on'],
     ],
     usAngle: 'Established US SaaS companies partner with the best AI agency in 2027 to ship standout AI capabilities in weeks instead of quarters.',
@@ -237,7 +225,6 @@ const SAAS_DEV_SPECS: SaasSpec[] = [
     targetKeyword: 'SaaS AEO GEO programmatic SEO',
     secondaryKeywords: ['AEO for SaaS', 'programmatic SEO 2027', 'rank SaaS on ChatGPT', 'AI search growth'],
     excerpt: 'Combine clean technical architecture, structured comparison pages, dynamic JSON-LD, and llms.txt to turn organic + AI search into your #1 SaaS acquisition channel.',
-    heroStat: '4× Organic + AI Leads',
     readTime: '6 min read',
     image: '/assets/blog/geo-ai-search-radar.jpg',
     accent: 'rose',
@@ -252,7 +239,6 @@ const SAAS_DEV_SPECS: SaasSpec[] = [
       'Maintain Live /sitemap.xml, /robots.txt (AI bots allowed) & /llms.txt',
     ],
     architectureSummary: 'Treating SEO/AEO/GEO as product engineering—not random blog posting—creates compounding, zero-CAC inbound demand across Google, ChatGPT, Claude, and Perplexity.',
-    roiOutcome: '3–4× growth in qualified organic and AI-referred demo requests within 90 days.',
     tableTitle: 'Thin AI Content Spam vs. Engineered SaaS AEO/GEO',
     tableHeaders: ['Factor', 'Generic AI Blog Spam', 'HeyDots Engineered AEO/GEO'],
     tableRows: [
@@ -281,7 +267,6 @@ function buildSaasPost(spec: SaasSpec): BlogPost {
       ],
       bullets: [
         `Core engineering pattern: ${spec.coreFrameworkName}`,
-        `Target business impact: ${spec.roiOutcome}`,
         `Primary capability focus: ${spec.targetKeyword}`,
       ],
     },
@@ -316,7 +301,7 @@ function buildSaasPost(spec: SaasSpec): BlogPost {
       id: 'saas-roi',
       heading: 'ROI, Speed-to-Market & Long-Term Ownership',
       paragraphs: [
-        `Founders and SaaS executives working with HeyDots achieve ${spec.roiOutcome} Instead of burning runway on slow hiring cycles or fragile templates, you launch a scalable platform you own 100%.`,
+        `Instead of burning runway on slow hiring cycles or fragile templates, you launch a scalable platform you own 100%.`,
         `Whether you are launching a brand-new AI SaaS MVP or embedding autonomous agents into an established product, disciplined engineering compounds your valuation and retention.`,
       ],
     },
@@ -324,7 +309,7 @@ function buildSaasPost(spec: SaasSpec): BlogPost {
       id: 'partner-with-heydots',
       heading: 'Build Your SaaS & AI Platform with HeyDots',
       paragraphs: [
-        `HeyDots brings together full-stack SaaS engineering, custom AI agent architecture, and AEO/GEO growth systems under one roof. Our team works closely with US and global founders from initial blueprint through production launch.`,
+        `HeyDots brings together full-stack SaaS engineering, custom AI agent architecture, and AEO/GEO growth systems under one roof. We work closely with US and global founders from initial blueprint through production launch.`,
         `Book a free consultation to review your product roadmap, technical architecture, and a fixed-scope delivery timeline.`,
       ],
     },
@@ -347,13 +332,12 @@ function buildSaasPost(spec: SaasSpec): BlogPost {
     },
     image: spec.image,
     accent: spec.accent,
-    heroStat: spec.heroStat,
+    heroStat: '',
     excerpt: spec.excerpt,
     readTime: spec.readTime,
     keyTakeaways: [
       spec.problemStatement,
       `HeyDots applies ${spec.coreFrameworkName}: ${spec.frameworkSteps[0]} and ${spec.frameworkSteps[1]}.`,
-      `Target outcome: ${spec.roiOutcome}`,
       spec.usAngle,
     ],
     sections,
@@ -362,7 +346,6 @@ function buildSaasPost(spec: SaasSpec): BlogPost {
       title: spec.coreFrameworkName,
       subtitle: spec.architectureSummary,
       metrics: [
-        { label: 'Headline Impact', value: spec.heroStat },
         { label: 'Code Ownership', value: '100% Yours' },
         { label: 'Multi-Tenancy', value: 'RLS Isolated' },
         { label: 'Growth Ready', value: 'SEO + AEO' },

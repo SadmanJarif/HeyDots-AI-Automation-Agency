@@ -259,7 +259,7 @@ export const CapabilitiesBento: React.FC<CapabilitiesBentoProps> = ({ onOpenCont
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
             {/* LEFT 8 COLUMNS: Top 2 Cards + Bottom Full-Width Process Optimization Card */}
             <div className="lg:col-span-8 flex flex-col gap-5">
-              {/* Top Sub-Row: Custom AI Chatbots + AI Consulting */}
+              {/* Top Sub-Row: Custom AI Chatbots + Agent Planning */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 flex-1">
                 {/* CARD 1: Custom AI Chatbots */}
                 <motion.div
@@ -408,7 +408,7 @@ export const CapabilitiesBento: React.FC<CapabilitiesBentoProps> = ({ onOpenCont
                   </div>
                 </motion.div>
 
-                {/* CARD 2: AI Consulting */}
+                {/* CARD 2: Agent Planning */}
                 <motion.div
                   initial={{ opacity: 0, y: 22 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -527,11 +527,11 @@ export const CapabilitiesBento: React.FC<CapabilitiesBentoProps> = ({ onOpenCont
                           <path d="M12 8v6M9 11h6" strokeLinecap="round" />
                         </svg>
                         <h3 className="text-[20px] sm:text-[21px] font-medium text-[#f3f5fa] tracking-[-0.02em]">
-                          AI Consulting
+                          Agent Planning
                         </h3>
                       </div>
                       <p className="text-[15px] text-[#bac2d0] leading-[1.55]">
-                        Define roadmaps, identify opportunities, and align AI with business objectives.
+                        Pick the right process first, set the limits, and agree what a good result looks like.
                       </p>
                     </div>
                   </div>
@@ -635,11 +635,11 @@ export const CapabilitiesBento: React.FC<CapabilitiesBentoProps> = ({ onOpenCont
                           })}
                         </div>
 
-                    {/* Chart Footer: Last 7 days + +12.5% trend */}
+                    {/* Chart Footer: Last 7 days */}
                     <div className="flex items-center justify-between pt-3 px-1 text-[11.5px]">
                       <span className="text-[#cfd5e2] font-medium">Last 7 days</span>
                       <span className="inline-flex items-center gap-1 font-medium text-[#edf0f5]">
-                        <span>{isChartHovered ? '+18.4%' : '+12.5%'}</span>
+                        <span>Example</span>
                         <svg
                           className="w-3.5 h-3.5 text-[#22c55e]"
                           viewBox="0 0 24 24"

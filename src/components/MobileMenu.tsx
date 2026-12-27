@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Info, Mail, Newspaper, Tag } from 'lucide-react';
 import { SERVICES_DATA } from '../data/servicesData';
-import { getServiceAccent } from '../data/serviceVisuals';
 import { INTRO_CALL_URL } from '../lib/introCall';
+import { SubServiceIcon } from './services/subServices';
 import { GLOW, RouteLink, ServiceIcon, type Navigate } from './services/shared';
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#c4b5fd]';
@@ -75,12 +75,12 @@ export const MobileMenu: React.FC<{ currentPath: string; onNavigate: Navigate; o
                   onClick={() => setOpen(on ? null : s.slug)}
                   className={`flex min-h-[62px] w-full cursor-pointer items-center gap-3.5 rounded-[18px] px-2.5 text-left ${FOCUS}`}
                 >
-                  <ServiceIcon name={s.icon} accent={getServiceAccent(s.slug)} size={19} />
+                  <ServiceIcon name={s.icon} accent="#c4b5fd" size={19} />
                   <span className="flex-1 text-[16.5px] font-medium leading-[1.25] tracking-[-0.015em] text-white">{s.name}</span>
                   <ChevronDown size={18} aria-hidden="true" className={`mr-1.5 shrink-0 text-[#aeb5c0] transition-transform ${on ? 'rotate-180' : ''}`} />
                 </button>
                 <div id={`m-${s.slug}`} hidden={!on} className="px-2.5 pb-3">
-                  <ul className="border-l border-white/15 pl-3 ml-[21px]">
+                  <ul className="space-y-0.5">
                     {s.subServices.map((x) => {
                       const to = `${path}/${x.slug}`;
                       return (
@@ -89,8 +89,9 @@ export const MobileMenu: React.FC<{ currentPath: string; onNavigate: Navigate; o
                             to={to}
                             onNavigate={onNavigate}
                             aria-current={currentPath === to ? 'page' : undefined}
-                            className={`flex min-h-[46px] items-center rounded-[10px] px-2.5 py-2 text-[15.5px] leading-[1.3] ${FOCUS} ${currentPath === to ? 'font-medium text-white' : 'text-[#c5ccd8]'}`}
+                            className={`flex min-h-[54px] items-center gap-3.5 rounded-[14px] px-1.5 py-2 text-[16px] leading-[1.3] ${FOCUS} ${currentPath === to ? 'font-medium text-white' : 'text-[#c5ccd8]'}`}
                           >
+                            <SubServiceIcon slug={x.slug} size={17} />
                             {x.name}
                           </RouteLink>
                         </li>
@@ -155,21 +156,14 @@ export const MobileMenu: React.FC<{ currentPath: string; onNavigate: Navigate; o
           );
         })}
       </ul>
-      <RouteLink
-        to="/#visibility-check"
-        onNavigate={onNavigate}
-        className={`flex min-h-[54px] items-center justify-center rounded-[18px] bg-white text-[16px] font-semibold text-[#120b3d] ${FOCUS}`}
-      >
-        Free AI visibility check
-      </RouteLink>
       <a
         href={INTRO_CALL_URL}
         target="_blank"
         rel="noopener noreferrer"
         onClick={onClose}
-        className={`flex min-h-[50px] items-center justify-center gap-1.5 rounded-[18px] text-[15.5px] font-medium text-white ${FOCUS}`}
+        className={`flex min-h-[56px] items-center justify-center gap-1.5 rounded-[18px] bg-white text-[16.5px] font-semibold text-[#120b3d] ${FOCUS}`}
       >
-        Book a 30-minute call <ArrowUpRight size={17} aria-hidden="true" />
+        Book a call <ArrowUpRight size={17} aria-hidden="true" />
       </a>
     </motion.div>
   );

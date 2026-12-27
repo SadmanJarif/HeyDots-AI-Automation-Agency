@@ -1,71 +1,55 @@
 import { useEffect } from 'react';
 
-interface PageMetaOptions {
+export const SITE_URL = 'https://www.heydots.com';
+export const DEFAULT_SOCIAL_IMAGE = '/assets/social/heydots.jpg';
+
+export interface PageMeta {
   title: string;
   description: string;
   canonicalPath: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
 }
 
-const DEFAULT_TITLE = 'HeyDots | AEO/GEO, SEO, AI Agents & Paid Ads Agency';
-const DEFAULT_DESCRIPTION =
-  'HeyDots gets your brand recommended by AI and turns that demand into pipeline: AEO/GEO, SEO, content, AI agents and paid ads, run by one founder-led team.';
-
-function setMetaTag(selector: string, content: string) {
-  const el = document.querySelector<HTMLMetaElement>(selector);
-  if (el) el.setAttribute('content', content);
+declare global {
+  // Filled while a page is being pre-rendered at build time.
+  var __HEYDOTS_META__: PageMeta | undefined;
 }
 
-export function usePageMeta({
-  title,
-  description,
-  canonicalPath,
-  jsonLd,
-}: PageMetaOptions) {
+function setAttr(selector: string, attr: string, value: string) {
+  document.querySelector(selector)?.setAttribute(attr, value);
+}
+
+/** Sets title, description, canonical, social tags and structured data for the current page. */
+export function usePageMeta(meta: PageMeta) {
+  const { title, description, canonicalPath, jsonLd, image = DEFAULT_SOCIAL_IMAGE, type = 'website', noindex = false } = meta;
+  if (typeof window === 'undefined') globalThis.__HEYDOTS_META__ = meta;
+
   useEffect(() => {
-    const cleanPath =
-      canonicalPath === '/' ? '/' : canonicalPath.replace(/\/+$/, '');
-    const canonicalUrl = `https://heydots.com${cleanPath}`;
-
+    const url = `${SITE_URL}${canonicalPath}`;
+    const imageUrl = `${SITE_URL}${image}`;
     document.title = title;
-    setMetaTag('meta[name="description"]', description);
-    setMetaTag('meta[property="og:title"]', title);
-    setMetaTag('meta[property="og:description"]', description);
-    setMetaTag('meta[property="og:url"]', canonicalUrl);
-    setMetaTag('meta[name="twitter:title"]', title);
-    setMetaTag('meta[name="twitter:description"]', description);
+    setAttr('meta[name="description"]', 'content', description);
+    setAttr('meta[name="robots"]', 'content', noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1');
+    setAttr('meta[property="og:type"]', 'content', type);
+    setAttr('meta[property="og:title"]', 'content', title);
+    setAttr('meta[property="og:description"]', 'content', description);
+    setAttr('meta[property="og:url"]', 'content', url);
+    setAttr('meta[property="og:image"]', 'content', imageUrl);
+    setAttr('meta[name="twitter:title"]', 'content', title);
+    setAttr('meta[name="twitter:description"]', 'content', description);
+    setAttr('meta[name="twitter:image"]', 'content', imageUrl);
+    setAttr('link[rel="canonical"]', 'href', url);
 
-    const canonicalEl = document.querySelector<HTMLLinkElement>(
-      'link[rel="canonical"]'
-    );
-    if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
-
-    const existing = document.querySelectorAll(
-      'script[data-heydots-route-schema="true"]'
-    );
-    existing.forEach((node) => node.remove());
-
-    const createdScripts: HTMLScriptElement[] = [];
-    if (jsonLd) {
-      const blocks = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
-      blocks.forEach((block) => {
-        const script = document.createElement('script');
-        script.type = 'application/ld+json';
-        script.setAttribute('data-heydots-route-schema', 'true');
-        script.textContent = JSON.stringify(block);
-        document.head.appendChild(script);
-        createdScripts.push(script);
-      });
+    document.querySelectorAll('script[data-route-schema]').forEach((n) => n.remove());
+    for (const block of jsonLd ? [jsonLd].flat() : []) {
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.setAttribute('data-route-schema', '');
+      script.textContent = JSON.stringify(block);
+      document.head.appendChild(script);
     }
-
-    return () => {
-      createdScripts.forEach((node) => node.remove());
-      document.title = DEFAULT_TITLE;
-      setMetaTag('meta[name="description"]', DEFAULT_DESCRIPTION);
-      setMetaTag('meta[property="og:title"]', DEFAULT_TITLE);
-      setMetaTag('meta[property="og:description"]', DEFAULT_DESCRIPTION);
-      setMetaTag('meta[property="og:url"]', 'https://heydots.com/');
-      if (canonicalEl) canonicalEl.setAttribute('href', 'https://heydots.com/');
-    };
-  }, [title, description, canonicalPath, jsonLd]);
+  }, [title, description, canonicalPath, jsonLd, image, type, noindex]);
 }

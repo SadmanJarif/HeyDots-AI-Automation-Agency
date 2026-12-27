@@ -14,10 +14,5 @@
       ]
     }
   ],
-  "rewrites": [
-    {
-      "source": "/((?!api/|assets/).*)",
-      "destination": "/index.html"
-    }
-  ]
+  "trailingSlash": false
 }

@@ -1,0 +1,89 @@
+.aph-hero.page-hero {
+  min-height: 0;
+  justify-content: flex-start;
+}
+
+.page-hero .aph-float-layer {
+  opacity: 0.55;
+}
+
+.page-hero-copy {
+  padding-top: clamp(2.75rem, 7vh, 4.5rem);
+  padding-bottom: 11.5rem;
+}
+
+/* The visual rises out of the skyline. */
+.page-hero--visual .page-hero-copy {
+  padding-bottom: 17rem;
+}
+
+.page-hero-visual {
+  margin-top: -12rem;
+}
+
+.page-hero-title {
+  font-size: clamp(2.7rem, 6.4vw, 5.1rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.page-hero-mark {
+  display: inline-block;
+  margin-top: 0.1em;
+  padding: 0 0.22em 0.07em;
+  border-radius: 0.17em;
+  background: #ffffff;
+  color: #0620bd;
+  text-shadow: none;
+  box-shadow: 0 24px 60px -18px rgba(1, 8, 60, 0.75);
+}
+
+/* Closing call to action: the same city, with the footer as the ground below it. */
+.aph-hero.closing-cta {
+  min-height: 0;
+  border-radius: 36px 36px 0 0;
+}
+
+.closing-cta .aph-bottom-fade {
+  height: 150px;
+}
+
+@media (min-width: 768px) {
+  .aph-hero.closing-cta {
+    border-radius: 56px 56px 0 0;
+  }
+}
+
+/* ---- footer ---- */
+.site-footer {
+  background:
+    radial-gradient(75% 46% at 50% 101%, #5b7dff 0%, #0c38ff 24%, rgba(5, 35, 204, 0.75) 48%, transparent 78%),
+    linear-gradient(180deg, #000 0%, #030a35 55%, #041a96 100%);
+}
+
+.pixel-rise {
+  pointer-events: none;
+}
+
+.pixel-blink {
+  animation: pixel-blink 5s steps(3) infinite;
+}
+
+@keyframes pixel-blink {
+  50% {
+    opacity: 0.08;
+  }
+}
+
+.footer-wordmark {
+  font-size: clamp(4.6rem, 21.5vw, 20rem);
+  line-height: 1.62;
+  color: #fff;
+  text-shadow: 0 0.06em 0.28em rgba(3, 10, 70, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-blink {
+    animation: none;
+  }
+}

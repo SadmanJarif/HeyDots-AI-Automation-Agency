@@ -1,7 +1,9 @@
 import React, { useRef } from 'react';
 import { motion } from 'motion/react';
 import { BRAND_LOGOS } from '../data/clavionData';
-import { openIntroCallWindow } from '../lib/introCall';
+import { INTRO_CALL_URL } from '../lib/introCall';
+import { ArrowTile } from './services/shared';
+import { HeroAnswers } from './HeroAnswers';
 import { PixelCityBackdrop } from './PixelCityBackdrop';
 import './AboutPixelHero.css';
 
@@ -14,11 +16,7 @@ const TRUSTED_FACES = [
   { src: '/assets/clavion/VF9V184MwL6lVi1H5HxAgomY5M.jpg', alt: 'HeyDots client' },
 ];
 
-interface HeroSectionProps {
-  onOpenContact: (defaultPlan?: string) => void;
-}
-
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
+export const HeroSection: React.FC = () => {
   const heroRef = useRef<HTMLElement | null>(null);
   const repeatedLogos = [...BRAND_LOGOS, ...BRAND_LOGOS, ...BRAND_LOGOS];
 
@@ -50,6 +48,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
         </motion.a>
       </header>
 
+      <HeroAnswers />
+
       {/* Center Editorial Content Stack */}
       <div className="aph-hero-home-content relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6">
         {/* Subtle Kicker Pill */}
@@ -68,9 +68,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
 
         {/* Main H1 Display Heading in Instrument Serif */}
         <h1
-          className="aph-serif-title max-w-[820px]"
+          className="aph-serif-title max-w-[900px]"
           style={{
-            fontSize: 'clamp(2.08rem, min(6.2vw, 8.4vh), 4.75rem)',
+            fontSize: 'clamp(2.5rem, min(6.9vw, 9.6vh), 5.6rem)',
             marginBottom: 'clamp(0.7rem, 1.9vh, 1.2rem)',
           }}
         >
@@ -88,7 +88,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: HERO_EASE, delay: 0.16 }}
           >
-            Grow with one team.
+            Grow with one system.
           </motion.span>
         </h1>
 
@@ -97,13 +97,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: HERO_EASE, delay: 0.24 }}
-          className="leading-[1.58] text-[#dce8ff]/90 max-w-[490px]"
+          className="leading-[1.58] text-[#e6eeff] max-w-[540px]"
           style={{
-            fontSize: 'clamp(0.88rem, 1.9vh, 1.01rem)',
+            fontSize: 'clamp(1rem, 2.1vh, 1.13rem)',
             marginBottom: 'clamp(1rem, 2.5vh, 1.55rem)',
           }}
         >
-          We get your brand into AI answers and search results, then build the agents that turn that attention into booked calls.
+          We get your brand into AI answers and search results. Then our AI agents turn that attention into booked calls.
         </motion.p>
 
         {/* Primary & Secondary CTAs */}
@@ -114,30 +114,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
           className="flex flex-wrap items-center justify-center gap-3"
           style={{ marginBottom: 'clamp(1.05rem, 2.6vh, 1.7rem)' }}
         >
-          <button
-            type="button"
-            onClick={() => onOpenContact('Custom Project')}
-            className="aph-btn-primary gap-2"
-          >
-            <span>Start a Project</span>
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="M5 12h14M13 6l6 6-6 6"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => openIntroCallWindow()}
-            className="aph-btn-secondary gap-2"
-          >
-            <span>Book a Call</span>
-          </button>
+          <a href={INTRO_CALL_URL} target="_blank" rel="noopener noreferrer" className="aph-btn-primary gap-2">
+            Book a call <ArrowTile />
+          </a>
+          <a href="/pricing" className="aph-btn-secondary">
+            See pricing
+          </a>
         </motion.div>
 
         {/* Overlapping Client Avatars + Verified Social Proof */}
@@ -180,7 +162,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
               </svg>
             </p>
           </div>
-          <p className="text-[12px] sm:text-[12.5px] text-[#c7dcff]/85">
+          <p className="text-[14px] text-[#d6e3ff]">
             Founder-led. From first audit to live campaigns.
           </p>
         </motion.div>

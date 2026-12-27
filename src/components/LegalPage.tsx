@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
+import { usePageMeta } from '../lib/usePageMeta';
 import { SectionKicker } from './RainbowButton';
 
 export const LEGAL_PATHS = [
@@ -78,7 +79,7 @@ function LegalBlocks({ blocks }: { blocks: LegalBlock[] }) {
 function getLegalDocument(path: LegalPath): { kicker: string; title: string; lede: React.ReactNode; blocks: LegalBlock[] } {
   const sites = (
     <>
-      <ExternalLink href="https://heydots.com">heydots.com</ExternalLink> and{' '}
+      <ExternalLink href="https://www.heydots.com">heydots.com</ExternalLink> and{' '}
       <ExternalLink href="https://beta.heydots.com">beta.heydots.com</ExternalLink>
     </>
   );
@@ -351,13 +352,11 @@ function getLegalDocument(path: LegalPath): { kicker: string; title: string; led
 export const LegalPage: React.FC<LegalPageProps> = ({ path, onNavigate }) => {
   const doc = getLegalDocument(path);
 
-  useEffect(() => {
-    const previous = document.title;
-    document.title = `${doc.title} · HeyDots`;
-    return () => {
-      document.title = previous;
-    };
-  }, [doc.title]);
+  usePageMeta({
+    title: `${doc.title} | HeyDots`,
+    description: `${doc.title} for heydots.com: how HeyDots handles this, in plain words, and how to contact us with questions.`,
+    canonicalPath: path,
+  });
 
   return (
     <div className="relative z-10 pt-9 pb-14">

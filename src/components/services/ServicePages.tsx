@@ -8,7 +8,7 @@ import {
   type ServiceItem,
   type SubServiceItem,
 } from '../../data/servicesData';
-import { SERVICE_ARTIFACTS, SERVICE_COMPARISONS, SERVICE_ENGINES, SERVICE_SIGNALS, getServiceAccent } from '../../data/serviceVisuals';
+import { SERVICE_ARTIFACTS, SERVICE_COMPARISONS, SERVICE_ENGINES, SERVICE_SIGNALS, getServiceTone } from '../../data/serviceVisuals';
 import { usePageMeta } from '../../lib/usePageMeta';
 import { AgentProcessTimelineSection } from '../AgentProcessTimelineSection';
 import { AgentSystemAndFeaturesSection, FeaturesWorkflowSection } from '../AgentSystemAndFeaturesSection';
@@ -17,20 +17,19 @@ import { ManualProcessesSection } from '../ManualProcessesSection';
 import { GrowthShowcaseBento } from '../GrowthShowcaseBento';
 import { WhatWeBuildSection } from '../WhatWeBuildSection';
 import { SystemSection, TeamSection } from '../HomeGrowthSections';
-import { VisibilityCheckForm } from '../VisibilityCheckForm';
+import { PageHero } from '../PageHero';
 import { EngineDiagram } from './EngineDiagram';
 import { PromptBuilder } from './PromptBuilder';
 import { IncludedTabs, Signals, WithWithout } from './ServiceSections';
+import { SubServiceIcon } from './subServices';
 import { ArtifactView, PillarDemo } from './ServiceDemos';
 import {
-  ArrowTile,
   BookCallCta,
   CONTAINER,
   FILL,
   FaqList,
-  HighlightHeadline,
+  GLOW,
   PANEL,
-  PageTop,
   Reveal,
   RouteLink,
   SectionHead,
@@ -80,52 +79,121 @@ const Playbook: React.FC<{ service: ServiceItem; title: string }> = ({ service, 
   </section>
 );
 
-const PriceStrip: React.FC<{ name: string; paidAds?: boolean } & PageProps> = ({
-  name,
-  paidAds,
-  onNavigate,
-  onOpenContact,
-}) => (
-  <section className={`${CONTAINER} py-6`}>
-    <Reveal>
-      <div className={`${PANEL} flex flex-col gap-8 p-7 sm:p-12 lg:flex-row lg:items-center lg:justify-between lg:p-14`} style={FILL.violet}>
-        <div className="max-w-[600px]">
-          <h2 className="font-medium leading-[1.12] tracking-[-0.035em]" style={{ fontSize: 'clamp(1.75rem, 3.4vw, 2.6rem)', textWrap: 'balance' }}>
-            From $5,000 a month, 90-day first term
-          </h2>
-          <p className="mt-4 text-[16.5px] leading-[1.6] text-[#35286b]">
-            {name} is part of the HeyDots Growth System. We agree the scope on a call before you commit.
-            {paidAds && ' Ad spend is separate and paid straight to the platform.'}
-          </p>
+/** Which plan covers which service. */
+const PRICE_FOR: Record<string, { title: string; body: string }> = {
+  'ai-agents-automation': {
+    title: 'From $3,000 one time, or included from $7,500 a month',
+    body: 'Start with one AI Agent Build, scoped and priced before we begin. AEO/GEO Scale and Dominate include agent builds, with a 90-day first term.',
+  },
+  'paid-ads': {
+    title: 'Part of AEO/GEO Dominate, $9,500 a month',
+    body: 'We manage ChatGPT Ads and Reddit Ads. Ad spend is separate, and you pay it straight to the platform. 90-day first term, then month to month.',
+  },
+};
+const PRICE_DEFAULT = {
+  title: 'Plans from $5,000 a month',
+  body: '90-day first term, then month to month. We agree the mix with you on the call, and most teams start with two services.',
+};
+
+const PriceStrip: React.FC<{ slug: string; onNavigate: Navigate }> = ({ slug, onNavigate }) => {
+  const p = PRICE_FOR[slug] ?? PRICE_DEFAULT;
+  return (
+    <section id="price" className={`${CONTAINER} scroll-mt-20 py-6`}>
+      <Reveal>
+        <div className={`${PANEL} flex flex-col gap-8 p-7 sm:p-12 lg:flex-row lg:items-center lg:justify-between lg:p-14`} style={FILL.violet}>
+          <div className="max-w-[640px]">
+            <h2 className="font-medium leading-[1.12] tracking-[-0.035em]" style={{ fontSize: 'clamp(1.75rem, 3.4vw, 2.6rem)', textWrap: 'balance' }}>
+              {p.title}
+            </h2>
+            <p className="mt-4 text-[17px] leading-[1.6] text-[#35286b]">{p.body}</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <BookCallCta />
+            <RouteLink
+              to="/pricing"
+              onNavigate={onNavigate}
+              className="inline-flex min-h-[48px] items-center rounded-[13px] border border-[#1b1147] px-6 text-[16px] font-semibold transition-colors hover:bg-white/30"
+            >
+              See pricing
+            </RouteLink>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={() => onOpenContact(name)}
-            className="inline-flex min-h-[52px] cursor-pointer items-center gap-2 rounded-[13px] bg-[#1b1147] px-6 text-[16px] font-semibold text-white transition-colors hover:bg-[#2b1d66] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1b1147]"
-          >
-            Get a plan <ArrowTile color="#a9bdff" />
-          </button>
-          <RouteLink
-            to="/pricing"
-            onNavigate={onNavigate}
-            className="inline-flex min-h-[52px] items-center rounded-[13px] border border-[#1b1147] px-6 text-[16px] font-semibold transition-colors hover:bg-white/30"
-          >
-            See pricing
-          </RouteLink>
-        </div>
+      </Reveal>
+    </section>
+  );
+};
+
+const Faq: React.FC<{ title: string; items: ServiceItem['faqs'] }> = ({ title, items }) => (
+  <section className={`${SECTION} grid items-start gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-16`}>
+    <div className="lg:sticky lg:top-24">
+      <SectionHead title={title} body="Not answered here? Ask us on a call." />
+      <div className="mt-7">
+        <BookCallCta />
       </div>
+    </div>
+    <Reveal>
+      <FaqList items={items} />
     </Reveal>
   </section>
 );
 
-const Faq: React.FC<{ title: string; items: ServiceItem['faqs'] }> = ({ title, items }) => (
-  <section className={SECTION}>
-    <SectionHead label="FAQ" title={title} align="center" />
-    <Reveal className="mx-auto mt-10 max-w-[1000px]">
-      <FaqList items={items} />
-    </Reveal>
-  </section>
+const JUMPS = [
+  ['capabilities', 'What we do'],
+  ['plan', 'First 90 days'],
+  ['included', 'What you get'],
+  ['price', 'Price'],
+  ['questions', 'Questions'],
+];
+
+/** Small sticky index, because these pages are long. */
+const PageJump: React.FC = () => (
+  <nav aria-label="On this page" className="sticky top-3 z-30 mx-auto mt-10 w-fit max-w-[calc(100%-2rem)]">
+    <ul className="flex gap-1 overflow-x-auto rounded-full border border-white/15 bg-[#0c1020] p-1.5 [scrollbar-width:none]">
+      {JUMPS.map(([id, label]) => (
+        <li key={id} className="shrink-0">
+          <a href={`#${id}`} className="flex min-h-[42px] items-center rounded-full px-4 text-[15px] text-[#d0d6e6] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#c4b5fd]">
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+);
+
+const NEEDS = [
+  { need: 'AI recommends my competitors', to: 'aeo-geo' },
+  { need: 'Google traffic does not turn into leads', to: 'seo' },
+  { need: 'We never find time to publish', to: 'content-authority' },
+  { need: 'New leads wait too long for a reply', to: 'ai-agents-automation' },
+  { need: 'We need leads this quarter', to: 'paid-ads' },
+  { need: 'People do not get what we do', to: 'product-marketing' },
+];
+
+/** Start from the problem instead of the service name. */
+const ServiceFinder: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => (
+  <div className={`${PANEL} border border-white/15 bg-[#0c1020] p-5 sm:p-10`}>
+    <h2 className="px-1 text-[23px] font-medium tracking-[-0.03em] text-white sm:text-[28px]">What sounds most like you?</h2>
+    <ul className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+      {NEEDS.map((n) => {
+        const s = getServiceBySlug(n.to)!;
+        return (
+          <li key={n.to}>
+            <RouteLink
+              to={`/services/${n.to}`}
+              onNavigate={onNavigate}
+              className="group flex h-full min-h-[128px] flex-col justify-between rounded-[22px] border border-white/10 bg-white/[0.05] p-5 transition-colors hover:border-[#a78bfa] hover:bg-[#8b5cf6]/20 focus-visible:outline-2 focus-visible:outline-[#c4b5fd]"
+            >
+              <span className="text-[18.5px] font-medium leading-[1.3] tracking-[-0.02em] text-white">{n.need}</span>
+              <span className="mt-5 flex items-center justify-between text-[15.5px] text-[#c4b5fd]">
+                {s.name}
+                <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+              </span>
+            </RouteLink>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
 );
 
 /* ------------------------------------------------------------- Services hub */
@@ -144,7 +212,7 @@ export const ServicesHubPage: React.FC<PageProps> = ({ onNavigate }) => {
           '@type': 'ListItem',
           position: i + 1,
           name: s.name,
-          url: `https://heydots.com/services/${s.slug}`,
+          url: `https://www.heydots.com/services/${s.slug}`,
         })),
       },
     ],
@@ -153,36 +221,30 @@ export const ServicesHubPage: React.FC<PageProps> = ({ onNavigate }) => {
   usePageMeta({
     title: 'Services: AEO/GEO, SEO, Content, AI Agents, Ads & GTM | HeyDots',
     description:
-      'Seven services from one founder-led team: AEO/GEO, SEO, content, AI agents, paid ads, product marketing and go-to-market. From $5,000/month.',
+      'Seven services in one system: AEO/GEO, SEO, content, AI agents, paid ads, product marketing and go-to-market. Plans from $5,000 a month.',
     canonicalPath: '/services',
     jsonLd,
   });
 
   return (
     <>
-      <PageTop onNavigate={onNavigate} trail={[{ label: 'Home', to: '/' }, { label: 'Services' }]} />
-      <header className={`${CONTAINER} pb-10 pt-12 text-center sm:pt-16`}>
-        <Reveal>
-          <HighlightHeadline
-            lines={['Get found, get chosen,', 'and follow up fast.']}
-            accent="#a78bfa"
-            className="mx-auto max-w-[860px]"
-          />
-          <p className="mx-auto mt-6 max-w-[580px] text-[16.5px] leading-[1.6] text-[#c5ccd8]">
-            Seven services, one team. Start with the one you need most and add others when they will help.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <BookCallCta />
-            <RouteLink to="/pricing" onNavigate={onNavigate} className="aph-btn-secondary">
-              See pricing
-            </RouteLink>
-          </div>
-        </Reveal>
-      </header>
+      <PageHero
+        onNavigate={onNavigate}
+        trail={[{ label: 'Home', to: '/' }, { label: 'Services' }]}
+        lines={['Get found, get chosen,', 'and follow up fast.']}
+        body="Seven services, one system. Start with the one you need most and add others when they will help."
+        seed={31007}
+        visual={<ServiceFinder onNavigate={onNavigate} />}
+      >
+        <BookCallCta />
+        <RouteLink to="/pricing" onNavigate={onNavigate} className="aph-btn-secondary">
+          See pricing
+        </RouteLink>
+      </PageHero>
 
       <section className={`${CONTAINER} space-y-5 py-10`} aria-label="All services">
         {SERVICES_DATA.map((s) => {
-          const accent = getServiceAccent(s.slug);
+          const accent = getServiceTone(s.slug);
           return (
             <Reveal key={s.slug}>
               <div
@@ -220,7 +282,6 @@ export const ServicesHubPage: React.FC<PageProps> = ({ onNavigate }) => {
       </section>
       <SystemSection />
       <TeamSection />
-      <VisibilityCheckForm source="services-hub" />
     </>
   );
 };
@@ -250,7 +311,7 @@ const CapabilityLinks: React.FC<{ service: ServiceItem; onNavigate: Navigate }> 
 
 export const ServicePage: React.FC<PageProps & { slug: string }> = ({ slug, onNavigate, onOpenContact }) => {
   const service = getServiceBySlug(slug)!;
-  const accent = getServiceAccent(slug);
+  const accent = getServiceTone(slug);
   const compare = SERVICE_COMPARISONS[slug];
   const path = `/services/${slug}`;
   const showCheck = VISIBILITY_SLUGS.includes(slug);
@@ -267,8 +328,8 @@ export const ServicePage: React.FC<PageProps & { slug: string }> = ({ slug, onNa
         '@type': 'Service',
         name: service.name,
         description: service.description,
-        url: `https://heydots.com${path}`,
-        provider: { '@type': 'Organization', name: 'HeyDots', url: 'https://heydots.com' },
+        url: `https://www.heydots.com${path}`,
+        provider: { '@type': 'Organization', name: 'HeyDots', url: 'https://www.heydots.com' },
       },
       faqSchema(service.faqs),
     ],
@@ -283,42 +344,38 @@ export const ServicePage: React.FC<PageProps & { slug: string }> = ({ slug, onNa
 
   return (
     <>
-      <PageTop
+      <PageHero
         onNavigate={onNavigate}
         trail={[{ label: 'Home', to: '/' }, { label: 'Services', to: '/services' }, { label: service.name }]}
-      />
+        lines={service.heroHeadline}
+        body={service.heroSub}
+        seed={7000 + SERVICES_DATA.indexOf(service) * 911}
+        visual={<EngineDiagram engine={SERVICE_ENGINES[slug]} name={service.name} accent={accent} />}
+      >
+        <BookCallCta />
+        <a href="#capabilities" className="aph-btn-secondary">
+          See what we do
+        </a>
+      </PageHero>
 
-      <header className={`${CONTAINER} pb-8 pt-12 text-center sm:pt-16`}>
-        <Reveal>
-          <HighlightHeadline lines={service.heroHeadline} accent={accent} className="mx-auto max-w-[920px]" />
-          <p className="mx-auto mt-6 max-w-[660px] text-[16.5px] leading-[1.65] text-[#c5ccd8] sm:text-[18px]">{service.heroSub}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <BookCallCta />
-            <a href={showCheck ? '#visibility-check' : '#capabilities'} className="aph-btn-secondary">
-              {showCheck ? 'Free AI visibility check' : 'See what we do'}
-            </a>
-          </div>
-        </Reveal>
-        <Reveal delay={0.1} className="mt-14">
-          <EngineDiagram engine={SERVICE_ENGINES[slug]} name={service.name} accent={accent} />
-        </Reveal>
-      </header>
+      <PageJump />
 
       <section className={SECTION}>
         <SplitHead label="The problem" title="Sound familiar?" body={`${service.outcome}. That is what we work toward, starting with what is in the way today.`} />
         <div className="mt-11 grid gap-5 md:grid-cols-3">
           {service.painPoints.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.06} className="h-full">
-              <div className="h-full rounded-[28px] p-7 sm:p-9" style={{ background: TINT.slate }}>
-                <h3 className="text-[21px] font-medium leading-[1.3] tracking-[-0.02em] text-[#f3f5fa]">{p.title}</h3>
-                <p className="mt-3 text-[15.5px] leading-[1.65] text-[#c5ccd8]">{p.detail}</p>
+              <div className="flex h-full flex-col rounded-[28px] border border-white/10 p-7 sm:p-9" style={{ background: `linear-gradient(200deg, ${[TINT.cobalt, TINT.violet, TINT.plum][i % 3]}, #0c0f1b 75%)` }}>
+                <span aria-hidden="true" className="text-[58px] font-medium leading-none tracking-[-0.06em] text-[#c4b5fd]">{i + 1}</span>
+                <h3 className="mt-12 text-[24px] font-medium leading-[1.2] tracking-[-0.03em] text-white">{p.title}</h3>
+                <p className="mt-3 text-[16.5px] leading-[1.6] text-[#d0d6e6]">{p.detail}</p>
               </div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <section id="capabilities" className={`${SECTION} scroll-mt-6`}>
+      <section id="capabilities" className={`${SECTION} scroll-mt-16`}>
         <SectionHead label="What we do" title={`Everything inside ${service.name}`} align="center" />
         <div className="mt-11 grid gap-5 md:grid-cols-2">
           {service.subServices.map((sub, i) => (
@@ -329,6 +386,7 @@ export const ServicePage: React.FC<PageProps & { slug: string }> = ({ slug, onNa
                 className={`${PANEL} group flex h-full min-h-[290px] flex-col p-7 transition-[filter] hover:brightness-125 focus-visible:outline-2 focus-visible:outline-[#c4b5fd] sm:p-10`}
                 style={{ background: TINTS[(i + 1) % 4] }}
               >
+                <SubServiceIcon slug={sub.slug} size={27} className="mb-8" />
                 <span className="flex items-start justify-between gap-4">
                   <span className="text-[25px] font-medium leading-[1.15] tracking-[-0.03em] text-white sm:text-[29px]" style={{ textWrap: 'balance' }}>
                     {sub.name}
@@ -373,17 +431,17 @@ export const ServicePage: React.FC<PageProps & { slug: string }> = ({ slug, onNa
         </>
       )}
 
-      <Playbook service={service} title="Your first 90 days" />
-      <IncludedTabs items={service.deliverables} title="What you get" />
+      <div id="plan" className="scroll-mt-20">
+        <Playbook service={service} title="Your first 90 days" />
+      </div>
+      <div id="included" className="scroll-mt-20">
+        <IncludedTabs items={service.deliverables} title="What you get" />
+      </div>
       <Signals signals={SERVICE_SIGNALS[slug]} />
-      <PriceStrip
-        name={service.name}
-        paidAds={slug === 'paid-ads'}
-        onNavigate={onNavigate}
-        onOpenContact={onOpenContact}
-      />
-      <Faq title="Common questions" items={service.faqs} />
-      {showCheck && <VisibilityCheckForm source={`service-${slug}`} />}
+      <PriceStrip slug={slug} onNavigate={onNavigate} />
+      <div id="questions" className="scroll-mt-20">
+        <Faq title="Common questions" items={service.faqs} />
+      </div>
 
       <section className={SECTION}>
         <SectionHead title="Works well with" />
@@ -396,7 +454,7 @@ export const ServicePage: React.FC<PageProps & { slug: string }> = ({ slug, onNa
               className="group flex flex-col rounded-[28px] p-7 transition-[filter] hover:brightness-125 sm:p-8"
               style={{ background: TINT.slate }}
             >
-              <ServiceIcon name={rel.icon} accent={getServiceAccent(rel.slug)} />
+              <ServiceIcon name={rel.icon} accent={getServiceTone(rel.slug)} />
               <span className="mt-5 text-[20px] font-medium tracking-[-0.02em] text-[#f3f5fa]">{rel.name}</span>
               <span className="mt-2 text-[14.5px] leading-[1.6] text-[#aeb5c0]">{rel.tagline}</span>
             </RouteLink>
@@ -419,7 +477,7 @@ export const SubServicePage: React.FC<PageProps & { slug: string; subSlug: strin
     service: ServiceItem;
     subService: SubServiceItem;
   };
-  const accent = getServiceAccent(slug);
+  const accent = getServiceTone(slug);
   const path = `/services/${slug}/${subSlug}`;
   const siblings = service.subServices.filter((s) => s.slug !== subSlug);
 
@@ -436,8 +494,8 @@ export const SubServicePage: React.FC<PageProps & { slug: string; subSlug: strin
         '@type': 'Service',
         name: sub.name,
         description: sub.blurb,
-        url: `https://heydots.com${path}`,
-        provider: { '@type': 'Organization', name: 'HeyDots', url: 'https://heydots.com' },
+        url: `https://www.heydots.com${path}`,
+        provider: { '@type': 'Organization', name: 'HeyDots', url: 'https://www.heydots.com' },
       },
       faqSchema(sub.faqs),
     ],
@@ -447,7 +505,7 @@ export const SubServicePage: React.FC<PageProps & { slug: string; subSlug: strin
 
   return (
     <>
-      <PageTop
+      <PageHero
         onNavigate={onNavigate}
         trail={[
           { label: 'Home', to: '/' },
@@ -455,44 +513,45 @@ export const SubServicePage: React.FC<PageProps & { slug: string; subSlug: strin
           { label: service.name, to: `/services/${slug}` },
           { label: sub.name },
         ]}
-      />
+        lines={sub.headline}
+        body={sub.blurb}
+        seed={9000 + sub.slug.length * 173}
+        visual={
+          <div className="mx-auto max-w-[860px]">
+            <ArtifactView artifact={SERVICE_ARTIFACTS[subSlug]} accent={accent} />
+          </div>
+        }
+      >
+        <BookCallCta />
+        <button type="button" onClick={() => onOpenContact(sub.name)} className="aph-btn-secondary">
+          Ask a question
+        </button>
+      </PageHero>
 
-      <header className={`${CONTAINER} pb-12 pt-12 text-center sm:pt-16`}>
-        <Reveal>
-          <HighlightHeadline lines={sub.headline} accent={accent} className="mx-auto max-w-[900px]" />
-          <p className="mx-auto mt-6 max-w-[620px] text-[16.5px] leading-[1.65] text-[#c5ccd8]">{sub.blurb}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <BookCallCta />
-            <button type="button" onClick={() => onOpenContact(sub.name)} className="aph-btn-secondary">
-              Ask a question
-            </button>
+      <section className={SECTION}>
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-[1.35fr_1fr]">
+          <Reveal className="h-full">
+            <div className={`${PANEL} flex h-full flex-col border border-[#8b7bff]/50 p-7 sm:p-12`} style={{ background: GLOW.violet }}>
+              <h2 className="text-[17px] text-[#d9d0ff]">Why it matters</h2>
+              <p className="mt-5 text-[24px] leading-[1.34] tracking-[-0.03em] text-white sm:text-[31px]" style={{ textWrap: 'pretty' }}>
+                {sub.problemSummary}
+              </p>
+            </div>
+          </Reveal>
+          <div className="grid gap-4 sm:gap-5">
+            {[
+              { title: 'Who it is for', body: sub.buyer, bg: TINT.slate },
+              { title: 'What you end up with', body: sub.outcome, bg: TINT.cobalt },
+            ].map((x, i) => (
+              <Reveal key={x.title} delay={0.06 + i * 0.05} className="h-full">
+                <div className="flex h-full flex-col justify-center rounded-[28px] p-7 sm:p-9" style={{ background: x.bg }}>
+                  <h3 className="text-[21px] font-medium tracking-[-0.025em] text-white">{x.title}</h3>
+                  <p className="mt-2.5 text-[16.5px] leading-[1.6] text-[#d0d6e6]">{x.body}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
-        </Reveal>
-        <Reveal delay={0.1} className="mx-auto mt-14 max-w-[820px]">
-          <ArtifactView artifact={SERVICE_ARTIFACTS[subSlug]} accent={accent} />
-        </Reveal>
-      </header>
-
-      <section className={`${SECTION} grid gap-10 lg:grid-cols-12 lg:gap-14`}>
-        <Reveal className="lg:col-span-7">
-          <h2 className="text-[13.5px] text-[#aeb5c0]">Why it matters</h2>
-          <p
-            className="mt-3 font-medium leading-[1.4] tracking-[-0.02em] text-[#edf0f5]"
-            style={{ fontSize: 'clamp(1.25rem, 2.3vw, 1.65rem)' }}
-          >
-            {sub.problemSummary}
-          </p>
-        </Reveal>
-        <Reveal delay={0.08} className="space-y-7 lg:col-span-5 lg:border-l lg:border-white/12 lg:pl-10">
-          <div>
-            <h3 className="text-[16px] font-medium text-[#f3f5fa]">Who it is for</h3>
-            <p className="mt-1.5 text-[15px] leading-[1.65] text-[#aeb5c0]">{sub.buyer}</p>
-          </div>
-          <div>
-            <h3 className="text-[16px] font-medium text-[#f3f5fa]">What you end up with</h3>
-            <p className="mt-1.5 text-[15px] leading-[1.65] text-[#aeb5c0]">{sub.outcome}</p>
-          </div>
-        </Reveal>
+        </div>
       </section>
 
       <section className={SECTION}>
@@ -515,12 +574,7 @@ export const SubServicePage: React.FC<PageProps & { slug: string; subSlug: strin
       <WithWithout compare={SERVICE_COMPARISONS[slug]} />
       <Playbook service={service} title={`How ${service.name} runs over 90 days`} />
       <Signals signals={SERVICE_SIGNALS[slug]} />
-      <PriceStrip
-        name={sub.name}
-        paidAds={slug === 'paid-ads'}
-        onNavigate={onNavigate}
-        onOpenContact={onOpenContact}
-      />
+      <PriceStrip slug={slug} onNavigate={onNavigate} />
       <Faq title="Common questions" items={sub.faqs} />
 
       <section className={`${SECTION} grid gap-8 lg:grid-cols-12 lg:gap-12`}>

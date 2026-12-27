@@ -145,72 +145,6 @@ export const BookCallCta: React.FC<{ label?: string; secondary?: boolean }> = ({
   </a>
 );
 
-/** Compact brand mark + breadcrumb used at the top of every inner page. */
-export const PageTop: React.FC<{
-  onNavigate: Navigate;
-  trail: { label: string; to?: string }[];
-}> = ({ onNavigate, trail }) => (
-  <div className={`${CONTAINER} flex flex-col items-center gap-3 pt-7 sm:pt-9`}>
-    <RouteLink
-      to="/"
-      onNavigate={onNavigate}
-      aria-label="HeyDots home"
-      className="font-pacifico text-[30px] leading-[1.4] text-white sm:text-[34px]"
-    >
-      HeyDots
-    </RouteLink>
-    <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center justify-center gap-x-2 text-[13px] text-[#aeb5c0]">
-        {trail.map((item, i) => (
-          <li key={item.label} className="flex items-center gap-2">
-            {item.to ? (
-              <RouteLink
-                to={item.to}
-                onNavigate={onNavigate}
-                className="inline-flex min-h-[32px] items-center transition-colors hover:text-white"
-              >
-                {item.label}
-              </RouteLink>
-            ) : (
-              <span aria-current="page" className="text-white">
-                {item.label}
-              </span>
-            )}
-            {i < trail.length - 1 && (
-              <span aria-hidden="true" className="text-[#858b94]">
-                /
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  </div>
-);
-
-/** Serif page headline with the second line sitting on a tinted highlight. */
-export const HighlightHeadline: React.FC<{
-  lines: [string, string];
-  accent: string;
-  className?: string;
-}> = ({ lines, accent, className = '' }) => (
-  <h1
-    className={`aph-serif-title ${className}`}
-    style={{ fontSize: 'clamp(2.4rem, 5.4vw, 4.2rem)', lineHeight: 1.2, textWrap: 'balance' }}
-  >
-    {lines[0]}{' '}
-    <span
-      className="inline-block rounded-[0.18em] px-[0.2em] pb-[0.06em]"
-      style={{
-        background: `${accent}38`,
-        boxShadow: `inset 0 0 0 1px ${accent}59`,
-      }}
-    >
-      {lines[1]}
-    </span>
-  </h1>
-);
-
 export const FaqList: React.FC<{ items: { question: string; answer: string }[] }> = ({ items }) => {
   const [open, setOpen] = useState<number | null>(0);
   const baseId = useId();
@@ -266,6 +200,6 @@ export const breadcrumbSchema = (trail: { label: string; path: string }[]) => ({
     '@type': 'ListItem',
     position: i + 1,
     name: t.label,
-    item: `https://heydots.com${t.path}`,
+    item: `https://www.heydots.com${t.path}`,
   })),
 });

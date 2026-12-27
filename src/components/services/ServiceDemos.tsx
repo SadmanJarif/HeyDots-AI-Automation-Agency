@@ -223,7 +223,7 @@ const AgentDemo: React.FC<{ accent: string }> = ({ accent }) => {
   const [step, setStep] = useState(0);
   useEffect(() => {
     if (reduced) return;
-    const t = window.setInterval(() => setStep((s) => (s + 1) % (AGENT_STEPS.length + 1)), 1500);
+    const t = window.setInterval(() => setStep((s) => (s + 1) % (AGENT_STEPS.length + 1)), 1600);
     return () => window.clearInterval(t);
   }, [reduced]);
   const reached = reduced ? AGENT_STEPS.length : step;

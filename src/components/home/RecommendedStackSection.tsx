@@ -1,9 +1,8 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { useTicker } from '../../lib/useTicker';
-import { CONTAINER, Reveal, SectionHead } from '../services/shared';
+import { BookCallCta, CONTAINER, Reveal, SectionHead } from '../services/shared';
 import { EngineIcon } from './engines';
-import { UrlCheckForm } from './UrlCheckForm';
 
 /** Bottom to top: what has to be true before an engine recommends a brand. */
 const LEVELS = [
@@ -86,7 +85,7 @@ const Stack: React.FC<{ active: number }> = ({ active }) => (
   </svg>
 );
 
-export const RecommendedStackSection: React.FC<{ onCheck: (domain: string) => void }> = ({ onCheck }) => {
+export const RecommendedStackSection: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
   const [picked, setPicked] = useState(false);
   const [active, setActive] = useTicker(ref, LEVELS.length, 2600, picked, 4);
@@ -130,7 +129,7 @@ export const RecommendedStackSection: React.FC<{ onCheck: (domain: string) => vo
             })}
           </ol>
           <div className="mt-9">
-            <UrlCheckForm onCheck={onCheck} />
+            <BookCallCta />
           </div>
         </div>
 

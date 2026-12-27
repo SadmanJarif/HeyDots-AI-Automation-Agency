@@ -153,17 +153,17 @@ async function startServer() {
     });
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir, { index: false }));
+    app.use(express.static(distDir, { index: false, redirect: false }));
 
     app.use('*', (req, res) => {
       const reqPath = req.originalUrl.split('?')[0].replace(/\/+$/, '') || '/';
-      const isKnownRoute = isKnownPath(reqPath);
-      const indexHtmlPath = path.resolve(distDir, 'index.html');
+      const file = path.join(distDir, decodeURIComponent(reqPath), 'index.html');
 
-      if (fs.existsSync(indexHtmlPath)) {
-        res.status(isKnownRoute ? 200 : 404).sendFile(indexHtmlPath);
+      // Every real page was pre-rendered at build time; anything else is a 404.
+      if (file.startsWith(distDir) && fs.existsSync(file)) {
+        res.sendFile(file);
       } else {
-        res.status(404).send('Not Found');
+        res.status(404).sendFile(path.join(distDir, '404.html'));
       }
     });
   }

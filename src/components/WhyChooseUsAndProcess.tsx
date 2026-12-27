@@ -79,7 +79,7 @@ export const WhyChooseUsAndProcess: React.FC<WhyChooseUsAndProcessProps> = ({
             Built for AI search. Run by people.
           </h2>
           <p className="text-[15.5px] text-[#bac2d0] max-w-[540px] leading-[1.6]">
-            Strategists, writers and engineers in one team. We get you recommended, then build the agents that handle the demand.
+            We get you recommended, then build the agents that handle the demand. A person checks everything before it goes out.
           </p>
         </motion.div>
 

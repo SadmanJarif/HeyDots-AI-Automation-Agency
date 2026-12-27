@@ -25,7 +25,7 @@ export async function submitToFormBold(
       plan: payload.plan || 'General Inquiry',
       message: payload.message,
       source: payload.source || 'HeyDots Website',
-      pageUrl: typeof window !== 'undefined' ? window.location.href : 'https://heydots.com',
+      pageUrl: typeof window !== 'undefined' ? window.location.href : 'https://www.heydots.com',
     }),
   });
 

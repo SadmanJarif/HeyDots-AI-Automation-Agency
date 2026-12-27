@@ -86,7 +86,7 @@ const PerformancesCard: React.FC = () => {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let currentRatio = 0.59; // Matches $284k / +18.6% at rest
+    let currentRatio = 0.59; // Matches $284k at rest
     let rafId = 0;
     const startTime = performance.now();
 
@@ -95,7 +95,7 @@ const PerformancesCard: React.FC = () => {
       const litFloat = clamped * TOTAL_PERF_BARS;
       const tipIndex = Math.max(0, Math.min(TOTAL_PERF_BARS - 1, Math.round(litFloat) - 1));
 
-      // Revenue & Delta synced cleanly to equalizer progression ($284k & +18.6% around 59%)
+      // Revenue & Delta synced cleanly to equalizer progression ($284k around 59%)
       const revenueK = Math.round(8 + Math.pow(clamped, 1.04) * 468);
       const deltaPct = (0.4 + clamped * 30.8).toFixed(1);
 
@@ -103,7 +103,7 @@ const PerformancesCard: React.FC = () => {
         amountRef.current.textContent = `$${revenueK}k`;
       }
       if (percentRef.current) {
-        percentRef.current.textContent = `+${deltaPct}%`;
+        percentRef.current.textContent = 'Example';
       }
 
       if (bloomRef.current) {
@@ -240,7 +240,7 @@ const PerformancesCard: React.FC = () => {
               ref={percentRef}
               className="text-[14px] sm:text-[15.5px] font-medium text-[#5ad396] leading-none tabular-nums"
             >
-              +18.6%
+              Example
             </span>
           </div>
 
@@ -248,7 +248,7 @@ const PerformancesCard: React.FC = () => {
             onPointerMove={handleBarPointerMove}
             onPointerLeave={handleBarPointerLeave}
             role="img"
-            aria-label="Interactive organic revenue equalizer showing growth up to $284k and +18.6%"
+            aria-label="Interactive organic revenue equalizer showing growth up to $284k"
             className="relative h-[54px] sm:h-[56px] flex items-end gap-[3px] sm:gap-[5px] md:gap-[6px] cursor-ew-resize select-none"
           >
             {/* Soft radial purple-white flare behind leading bar */}
@@ -682,7 +682,7 @@ const MAP_HOTSPOTS: MapHotspot[] = [
     id: 'us-west',
     city: 'San Francisco',
     region: 'US West',
-    growth: '+38%',
+    growth: 'Cited',
     volume: '142K',
     x: 0.36,
     y: 0.23,
@@ -695,7 +695,7 @@ const MAP_HOTSPOTS: MapHotspot[] = [
     id: 'us-east',
     city: 'New York',
     region: 'US East',
-    growth: '+54%',
+    growth: 'Named first',
     volume: '218K',
     x: 0.57,
     y: 0.24,
@@ -708,7 +708,7 @@ const MAP_HOTSPOTS: MapHotspot[] = [
     id: 'us-central',
     city: 'Austin',
     region: 'Central US',
-    growth: '+41%',
+    growth: 'Named second',
     volume: '116K',
     x: 0.46,
     y: 0.34,
@@ -721,7 +721,7 @@ const MAP_HOTSPOTS: MapHotspot[] = [
     id: 'mexico',
     city: 'Mexico City',
     region: 'LATAM North',
-    growth: '+62%',
+    growth: 'Named first',
     volume: '94K',
     x: 0.47,
     y: 0.48,
@@ -734,7 +734,7 @@ const MAP_HOTSPOTS: MapHotspot[] = [
     id: 'caribbean',
     city: 'Miami Hub',
     region: 'Caribbean',
-    growth: '+47%',
+    growth: 'Named second',
     volume: '83K',
     x: 0.68,
     y: 0.49,
@@ -747,7 +747,7 @@ const MAP_HOTSPOTS: MapHotspot[] = [
     id: 'brazil',
     city: 'São Paulo',
     region: 'Brazil',
-    growth: '+71%',
+    growth: 'Named first',
     volume: '164K',
     x: 0.87,
     y: 0.72,
@@ -760,7 +760,7 @@ const MAP_HOTSPOTS: MapHotspot[] = [
     id: 'south',
     city: 'Santiago',
     region: 'Southern Cone',
-    growth: '+33%',
+    growth: 'Cited',
     volume: '58K',
     x: 0.8,
     y: 0.86,

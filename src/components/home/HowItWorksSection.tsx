@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Check, Search } from 'lucide-react';
 import { useTicker } from '../../lib/useTicker';
-import { ArrowTile, BookCallCta, CONTAINER, FILL, Reveal, SectionHead } from '../services/shared';
+import { BookCallCta, CONTAINER, FILL, Reveal, SectionHead } from '../services/shared';
 import { ENGINES, EngineIcon, type EngineId } from './engines';
 
 const STEP_MS = 6500;
@@ -233,10 +233,7 @@ export const HowItWorksSection: React.FC = () => {
         align="center"
       />
       <Reveal className="mt-7 flex flex-wrap justify-center gap-3">
-        <a href="#visibility-check" className="aph-btn-primary gap-2">
-          Check my visibility <ArrowTile />
-        </a>
-        <BookCallCta secondary />
+        <BookCallCta />
       </Reveal>
       <Reveal className="mt-12">
         <div

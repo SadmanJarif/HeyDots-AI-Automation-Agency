@@ -1,6 +1,6 @@
 import React from 'react';
 import { Check, Code2, Compass, Moon, PenTool, Search, Sparkles, Users, X } from 'lucide-react';
-import { PlanCards } from './PricingPage';
+import { PlanCards } from './PlanCards';
 import {
   BookCallCta,
   CONTAINER,
@@ -120,7 +120,7 @@ export const SystemSection: React.FC = () => (
     <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-end">
       <SectionHead
         title="How we get you recommended"
-        body="Our strategists, writers and engineers follow one plan, so your search work, your content and your automations support each other."
+        body="Everything follows one plan, so your search work, your content and your automations support each other."
       />
       <Reveal delay={0.06} className="flex items-end gap-5 lg:justify-end">
         <span className="text-[112px] font-semibold leading-[0.8] tracking-[-0.06em] text-white">3</span>
@@ -186,12 +186,11 @@ export const TeamSection: React.FC = () => (
 
 export const PricingPreviewSection: React.FC<{
   onNavigate: Navigate;
-  onOpenContact: (plan?: string) => void;
-}> = ({ onNavigate, onOpenContact }) => (
+}> = ({ onNavigate }) => (
   <section id="pricing" className={`${SECTION} scroll-mt-6`}>
-    <SectionHead title="Clear prices, before the call" body="Pay once for an automation, or monthly for a team that runs your growth." align="center" />
+    <SectionHead title="Clear prices, before the call" body="Three plans to become the name AI recommends, and one price for a single AI agent." align="center" />
     <div className="mt-11">
-      <PlanCards onOpenContact={onOpenContact} />
+      <PlanCards />
     </div>
     <div className="mt-9 flex flex-wrap justify-center gap-3">
       <BookCallCta />

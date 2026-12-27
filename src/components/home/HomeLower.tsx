@@ -8,7 +8,6 @@ import { GrowthShowcaseBento } from '../GrowthShowcaseBento';
 import { PricingPreviewSection } from '../HomeGrowthSections';
 import { ManualProcessesSection } from '../ManualProcessesSection';
 import { TestimonialsFaqBlog } from '../TestimonialsFaqBlog';
-import { VisibilityCheckForm } from '../VisibilityCheckForm';
 import { WhatWeBuildSection } from '../WhatWeBuildSection';
 import { WhyChooseUsAndProcess } from '../WhyChooseUsAndProcess';
 import type { Navigate } from '../services/shared';
@@ -18,14 +17,12 @@ import { ServicesShowcase } from './ServicesShowcase';
 
 /** Everything below the AI visibility story. Loaded separately so the top of the page opens fast. */
 const HomeLower: React.FC<{
-  checkDomain?: string;
   onNavigate: Navigate;
   onOpenContact: (plan?: string) => void;
-}> = ({ checkDomain, onNavigate, onOpenContact }) => (
+}> = ({ onNavigate, onOpenContact }) => (
   <>
     <GrowthShowcaseBento />
     <ServicesShowcase onNavigate={onNavigate} />
-    <VisibilityCheckForm source="home" initialDomain={checkDomain} />
 
     {/* AI automation */}
     <ManualProcessesSection onOpenContact={onOpenContact} />
@@ -40,7 +37,7 @@ const HomeLower: React.FC<{
     <WhyChooseUsAndProcess onOpenContact={onOpenContact} />
     <ComparisonSection />
     <CaseStudiesAndPricing onOpenContact={onOpenContact} />
-    <PricingPreviewSection onNavigate={onNavigate} onOpenContact={onOpenContact} />
+    <PricingPreviewSection onNavigate={onNavigate} />
     <TestimonialsFaqBlog onOpenContact={onOpenContact} />
   </>
 );

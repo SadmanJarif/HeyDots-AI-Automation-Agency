@@ -10,7 +10,7 @@ import { INTRO_CALL_URL } from '../lib/introCall';
 import { FORMBOLD_ENDPOINT, submitToFormBold } from '../lib/formbold';
 import { RainbowButton } from './RainbowButton';
 import { GlossyAiButton } from './PillButtons';
-import FinalCtaBanner from '@/components/ui/final-cta-banner';
+import { ClosingCta } from './ClosingCta';
 
 interface FooterAndNavProps {
   onNavigate?: (to: string) => void;
@@ -254,26 +254,8 @@ export const FooterAndNav: React.FC<FooterAndNavProps> = ({
 
   return (
     <>
-      {/* READY TO START YOUR AI PROJECT CTA SECTION */}
-      {!hideCtaSection && (
-        <div
-          id="contact"
-          className="relative max-w-[1200px] mx-auto px-4 sm:px-5 pt-16 pb-20 sm:pt-24 sm:pb-28 scroll-mt-20"
-        >
-          <FinalCtaBanner
-            eyebrow="Start with a call"
-            heading="Ready to be the name AI recommends?"
-            body="Tell us what you sell and who buys it. We will show you where you are missing out and what we would fix first."
-            primaryLabel="Book a Call"
-            primaryHref={INTRO_CALL_URL}
-            secondaryLabel="Talk to an Expert"
-            onSecondaryClick={() => onOpenContact('Start AI Project')}
-          />
-        </div>
-      )}
-
-      {/* HEYDOTS FOOTER */}
-      <DriftbarFooter onNavigate={onNavigate} />
+      {!hideCtaSection && <ClosingCta onNavigate={goTo} />}
+      <DriftbarFooter onNavigate={goTo} joined={!hideCtaSection} />
 
       {/* FULL-SCREEN BLURRED BACKDROP OVERLAY WHEN MOBILE NAVBAR IS OPEN */}
       <AnimatePresence>
@@ -306,6 +288,7 @@ export const FooterAndNav: React.FC<FooterAndNavProps> = ({
           {isMobileMenuOpen && (
             <motion.div
               id="mobile-navigation-dialog"
+              data-lenis-prevent
               role="dialog"
               aria-modal="true"
               aria-label="Mobile navigation menu"
@@ -467,7 +450,7 @@ export const FooterAndNav: React.FC<FooterAndNavProps> = ({
                   Consultation Request Received
                 </p>
                 <p className="text-[13px] text-[#aeb5c0] mb-5">
-                  Thank you, {name}! Our engineering lead will reach out to{' '}
+                  Thank you, {name}! We will write to{' '}
                   <span className="text-[#edf0f5]">{email}</span> shortly.
                 </p>
                 <RainbowButton

@@ -54,7 +54,7 @@ const OrbitArt: React.FC = () => (
 /** A result climbing past the others. */
 const RankArt: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
-  const [step] = useTicker(ref, 4, 1500, false, 3);
+  const [step] = useTicker(ref, 4, 1600, false, 3);
   const pos = 3 - step;
   return (
     <div ref={ref} className="relative h-[176px]">
@@ -237,7 +237,7 @@ const LAYOUT: Record<string, { span: string; art: React.FC; background?: string 
 export const ServicesShowcase: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => (
   <section id="service" className={`${CONTAINER} scroll-mt-6 py-14 sm:py-20`}>
     <SplitHead
-      title="Seven services. One team that talks to itself."
+      title="Seven services. One system that works together."
       body="Getting recommended by AI is where we start. The other six make sure there is something worth recommending, and that no lead is lost afterwards."
     />
     <div className="mt-12 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-6">
