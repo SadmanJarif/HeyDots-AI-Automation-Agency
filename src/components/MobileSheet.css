@@ -1,0 +1,71 @@
+.msheet {
+  background:
+    radial-gradient(90% 55% at 50% 0%, rgba(76, 96, 255, 0.32) 0%, transparent 70%),
+    radial-gradient(70% 40% at 100% 100%, rgba(167, 139, 250, 0.22) 0%, transparent 70%),
+    #070a1e;
+  box-shadow: 0 -30px 80px -20px rgba(40, 60, 255, 0.45);
+}
+
+.msheet[open] {
+  animation: msheet-up 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.msheet::backdrop {
+  background: rgba(2, 4, 20, 0.6);
+  backdrop-filter: blur(6px);
+  animation: msheet-fade 0.3s ease both;
+}
+
+.msheet-handle {
+  width: 42px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.msheet-item {
+  animation: msheet-item 0.45s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  animation-delay: calc(var(--i, 0) * 35ms + 80ms);
+}
+
+.msheet-row {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+  transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.msheet-row:active {
+  transform: scale(0.97);
+}
+
+.msheet-row[aria-current='page'] {
+  border-color: rgba(196, 181, 253, 0.55);
+  background: linear-gradient(180deg, rgba(167, 139, 250, 0.24), rgba(99, 102, 241, 0.12));
+}
+
+.msheet-label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8f9bd6;
+}
+
+@keyframes msheet-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+@keyframes msheet-fade {
+  from { opacity: 0; }
+}
+
+@keyframes msheet-item {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msheet[open], .msheet::backdrop, .msheet-item { animation: none; }
+}

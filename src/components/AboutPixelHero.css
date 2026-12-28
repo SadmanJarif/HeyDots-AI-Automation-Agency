@@ -166,7 +166,11 @@
 .aph-rotator-word {
   display: inline-block;
   font-style: italic;
-  color: #bfe6ff;
+  padding-right: 0.06em;
+  background: linear-gradient(90deg, #a5e8ff 0%, #c9b8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   animation: aph-word-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
@@ -217,8 +221,22 @@
   }
 
   .aph-home-title {
-    font-size: clamp(2rem, 9.2vw, 2.45rem) !important;
-    line-height: 1.04;
+    font-size: clamp(2.05rem, 9.4vw, 2.5rem) !important;
+    line-height: 1.06;
+  }
+
+  /* The changing word gets its own fixed-height line, so nothing jumps. */
+  .aph-home-title .aph-rotator {
+    display: block;
+    height: 1.12em;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .aph-home-title > span:last-child {
+    margin-top: 0.1em;
+    color: #dbe6ff;
+    font-size: 0.86em;
   }
 
   .aph-home-lede {
