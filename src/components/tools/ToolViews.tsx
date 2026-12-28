@@ -1,6 +1,5 @@
 import React, { useId, useState } from 'react';
 import { AlertTriangle, Check, Copy, ExternalLink, X } from 'lucide-react';
-import type { SiteCheckResponse, SiteReport } from '../../lib/siteCheckTypes';
 import { BookCallCta } from '../services/shared';
 
 /* -------------------------------------------------------- Shared pieces */
@@ -70,88 +69,6 @@ const CopyButton: React.FC<{ text: string; label?: string; dark?: boolean }> = (
     >
       {done ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />} {done ? 'Copied' : label}
     </button>
-  );
-};
-
-/* --------------------------------------------------- 1. AI readiness check */
-
-const ICON = { good: Check, warn: AlertTriangle, fix: X };
-const TONE = { good: 'bg-[#c9f5e1] text-[#0b4a33]', warn: 'bg-[#ffe7b8] text-[#5c3d00]', fix: 'bg-[#ffd9e1] text-[#8f0f2f]' };
-const WORD = { good: 'Good', warn: 'Improve', fix: 'Fix first' };
-
-const Report: React.FC<{ r: SiteReport }> = ({ r }) => {
-  const order = { fix: 0, warn: 1, good: 2 };
-  const items = [...r.items].sort((a, b) => order[a.status] - order[b.status]);
-  const open = items.filter((i) => i.status !== 'good').length;
-  return (
-    <div className="mt-6 grid gap-4 lg:grid-cols-[300px_1fr]">
-      <div className="flex flex-col rounded-card bg-[#1b1147] p-7 text-white">
-        <p className="text-[16px] text-[#ddd6ff] [overflow-wrap:anywhere]">{r.url}</p>
-        <p className="mt-3"><span className="display text-[104px] !leading-[0.85]">{r.score}</span><span className="text-[18px] text-[#ddd6ff]"> of 100</span></p>
-        <p className="mt-4 text-[17px] leading-[1.5]">{open === 0 ? 'AI can read this page well.' : `${open} ${open === 1 ? 'thing' : 'things'} to improve.`}</p>
-        <p className="mt-3 text-[15px] leading-[1.55] text-[#ddd6ff]">This shows whether AI can read you. Whether it recommends you is the next question.</p>
-        <div className="mt-auto pt-6"><BookCallCta label="See what AI says" /></div>
-      </div>
-      <ul className="space-y-2">
-        {items.map((i) => {
-          const I = ICON[i.status];
-          return (
-            <li key={i.title} className="rounded-inner bg-white p-4 sm:p-5">
-              <p className="flex flex-wrap items-center gap-3 text-[17px] font-semibold tracking-[-0.015em]">
-                <span className={`inline-flex items-center gap-1.5 rounded-chip px-2.5 py-1 text-[14px] ${TONE[i.status]}`}><I size={14} strokeWidth={3} aria-hidden="true" />{WORD[i.status]}</span>
-                {i.title}
-              </p>
-              <p className="mt-2 text-[15.5px] leading-[1.5] text-[#414a70]">{i.found}{i.todo && <span className="font-medium text-navy"> {i.todo}</span>}</p>
-            </li>
-          );
-        })}
-      </ul>
-      <details className="rounded-inner bg-white p-5 lg:col-span-2">
-        <summary className="cursor-pointer text-[16.5px] font-semibold">Every crawler we checked</summary>
-        <ul className="mt-4 grid gap-x-8 gap-y-2 text-[15.5px] sm:grid-cols-2">
-          {r.crawlers.map((c) => (
-            <li key={c.agent} className="flex items-center justify-between gap-3 border-t border-[#d6d9ec] py-2.5">
-              <span><span className="font-medium">{c.agent}</span> <span className="text-[#525b80]">{c.owner}</span></span>
-              <span className={`shrink-0 rounded-chip px-2 py-0.5 text-[14px] font-medium ${c.allowed ? TONE.good : c.use === 'training' ? TONE.warn : TONE.fix}`}>{c.allowed ? 'Allowed' : 'Blocked'}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-[15px] text-[#525b80]">Blocking training crawlers is a fair choice. It does not remove you from AI search answers.</p>
-      </details>
-    </div>
-  );
-};
-
-const ReadinessCheck: React.FC = () => {
-  const id = useId();
-  const [site, setSite] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [data, setData] = useState<SiteCheckResponse | null>(null);
-  const run = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!site.trim()) return;
-    setBusy(true);
-    setData(null);
-    try {
-      const r = await fetch(`/api/site-check?site=${encodeURIComponent(site.trim())}`);
-      setData((await r.json()) as SiteCheckResponse);
-    } catch {
-      setData({ ok: false, error: 'The check did not answer. Please try again in a minute.' });
-    }
-    setBusy(false);
-  };
-  return (
-    <div>
-      <form onSubmit={run}>
-        <label htmlFor={id} className="mb-2 block text-[17px] font-medium">Your website</label>
-        <div className="flex gap-3 max-sm:flex-col">
-          <input id={id} value={site} onChange={(e) => setSite(e.target.value)} inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} placeholder="yourcompany.com" className="field !min-h-[62px] text-[19px]" />
-          <button type="submit" disabled={busy} className="min-h-[62px] shrink-0 cursor-pointer rounded-control bg-[#2a14b8] px-8 text-[17px] font-semibold text-white transition-colors hover:bg-[#1b0b8c] disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d4aff]">{busy ? 'Reading your page…' : 'Check my site'}</button>
-        </div>
-        <p className="mt-3 text-[15px] text-[#525b80]">We open your home page once. Nothing is saved, and there is no sign-up.</p>
-      </form>
-      <div role="status">{data && (data.ok === true ? <Report r={data} /> : <p className="mt-5 rounded-inner bg-[#ffd9e1] p-5 text-[16.5px] font-medium text-[#6d0a23]">{(data as { error: string }).error}</p>)}</div>
-    </div>
   );
 };
 
@@ -362,7 +279,6 @@ const Positioning: React.FC = () => {
 };
 
 export const TOOL_VIEWS: Record<string, React.FC> = {
-  'ai-readiness-check': ReadinessCheck,
   'buyer-question-builder': QuestionBuilder,
   'search-snippet-preview': SnippetPreview,
   'google-profile-scorecard': ProfileScore,

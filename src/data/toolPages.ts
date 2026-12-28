@@ -12,30 +12,6 @@ export interface ToolPageCopy {
 
 /** The words around each free tool. */
 export const TOOL_PAGES: Record<string, ToolPageCopy> = {
-  'ai-readiness-check': {
-    title: 'Free AI Readiness Check: Can AI Read Your Site? | HeyDots',
-    description: 'Enter your website and see if ChatGPT, Claude, Perplexity and Google can read it. Ten checks, a score and a clear fix list. Free, no sign-up.',
-    lines: ['Can AI read', 'your website?'],
-    how: ['Type your address and press the button.', 'We open your home page once, the way a crawler does.', 'You get a score and a list, with the biggest fix first.'],
-    aboutTitle: 'What we look at, and why',
-    about: [
-      'An AI engine can only recommend what it can read. Before it writes an answer, it often searches the web and opens a few pages. If your page is blocked, empty without JavaScript or vague, it moves on to the next one.',
-      'We check two files and one page: robots.txt, your sitemap and the HTML of your home page. Crawler access and readable text carry half of the score, because nothing else matters without them.',
-      'A high score does not mean AI recommends you. It means nothing technical is in the way. After that, it comes down to clear pages, honest facts and what other sites say about you.',
-    ],
-    tips: [
-      { title: 'Allow search crawlers', body: 'OAI-SearchBot, Claude-SearchBot and PerplexityBot fetch pages for answers. GPTBot and ClaudeBot collect training data. You can allow the first group and block the second.' },
-      { title: 'Send text in the HTML', body: 'If your site is built in the browser, use server rendering or static pages. Turn JavaScript off and reload: what you see is what many crawlers see.' },
-      { title: 'State the basics', body: 'Put what you sell, who it is for, where you work and what it costs in plain sentences near the top.' },
-    ],
-    faqs: [
-      { question: 'Do you save my website address?', answer: 'No. The check runs once, returns the result to your browser and keeps nothing. We only count requests for a minute to stop abuse.' },
-      { question: 'Why does it only check the home page?', answer: 'The home page shows most site-wide problems, such as blocked crawlers or missing text. For a full crawl of every page, book a call.' },
-      { question: 'My score is high. Why does ChatGPT not mention me?', answer: 'Reading your site is the first step. Engines also need reasons to trust you: matching facts on other sites, reviews and pages that answer the exact question.' },
-      { question: 'The check says my site blocks automated visits. Is that bad?', answer: 'Often, yes. Some firewalls block every unknown visitor, including AI crawlers. Ask your host to allow the crawlers listed in the report.' },
-    ],
-    guide: { label: 'Which AI crawlers to allow', to: '/blog/which-ai-crawlers-to-allow' },
-  },
   'buyer-question-builder': {
     title: 'Buyer Question Builder: 16 Prompts to Test AI | HeyDots',
     description: 'Fill in four blanks and get 16 real buyer questions to ask ChatGPT, Gemini, Claude and Perplexity. See if AI names your brand. Free, no sign-up.',

@@ -26,7 +26,6 @@
 - HeyDots does not guarantee rankings, AI recommendations or return on investment. Clients own the code, content and accounts.
 
 ## Free tools
-- [AI readiness check](https://www.heydots.com/free-tools/ai-readiness-check): Can AI read your website? Enter your address. We read your page the way an AI crawler does and list what to fix first.
 - [Buyer question builder](https://www.heydots.com/free-tools/buyer-question-builder): What do buyers ask AI about you? Fill in four blanks and get 16 questions to ask ChatGPT, Gemini, Claude and Perplexity.
 - [Search snippet preview](https://www.heydots.com/free-tools/search-snippet-preview): Will Google cut off your title? See your page as a search result and measure the title and description as you type.
 - [Google profile scorecard](https://www.heydots.com/free-tools/google-profile-scorecard): Is your Google profile finished? Tick what you have done. Get a score, and the next three jobs in order of value.

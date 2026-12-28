@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 import { SERVICE_INDEX } from '../data/serviceIndex';
-import { getTool, toolForService, toolPath } from '../data/tools';
+import { toolForService, toolPath } from '../data/tools';
 import { INTRO_CALL_URL } from '../lib/introCall';
 import { ACCENTS, PixelTile, type Accent, type PixelIconName } from './PixelIcon';
 import { ArrowTile, RouteLink, ServiceIcon, serviceAccent, type Navigate } from './services/shared';
@@ -117,7 +117,6 @@ export const ServicesPanel: React.FC<MenuProps & { triggerRef: React.RefObject<H
 
 const PAGES: { label: string; to: string; icon: PixelIconName; accent: Accent }[] = [
   { label: 'Pricing', to: '/pricing', icon: 'tag', accent: 'mint' },
-  { label: 'Free tools', to: '/free-tools', icon: 'gift', accent: 'sun' },
   { label: 'Blog', to: '/blog', icon: 'book', accent: 'pink' },
   { label: 'About', to: '/about', icon: 'people', accent: 'cobalt' },
 ];
@@ -127,7 +126,6 @@ const SHORT: Record<string, string> = { 'content-authority': 'Content', 'ai-agen
 /** Phone menu. A native dialog, so focus, Escape and the page behind are handled by the browser. */
 export const MobileSheet: React.FC<MenuProps> = ({ currentPath, onNavigate, onClose }) => {
   const ref = useRef<HTMLDialogElement>(null);
-  const check = getTool('ai-readiness-check')!;
   useEffect(() => {
     const d = ref.current;
     d?.showModal();
@@ -149,15 +147,6 @@ export const MobileSheet: React.FC<MenuProps> = ({ currentPath, onNavigate, onCl
           <X size={22} aria-hidden="true" />
         </button>
       </div>
-
-      <RouteLink to={toolPath(check.slug)} onNavigate={onNavigate} className="flex items-center gap-3.5 rounded-card bg-ice p-3 pr-4 text-navy">
-        <PixelTile name={check.icon} accent={check.accent} size={52} />
-        <span className="flex-1">
-          <span className="block text-[17.5px] font-semibold leading-[1.25] tracking-[-0.02em]">{check.hook}</span>
-          <span className="block text-[15px] text-[#414a70]">Free check, {check.time}</span>
-        </span>
-        <ArrowRight size={20} aria-hidden="true" />
-      </RouteLink>
 
       <div className="mt-5 flex items-center justify-between px-1">
         <h2 className="text-[17px] font-medium text-white">Services</h2>

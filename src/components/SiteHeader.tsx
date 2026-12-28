@@ -10,7 +10,6 @@ const MobileSheet = lazy(() => loadMenus().then((m) => ({ default: m.MobileSheet
 
 const LINKS = [
   { label: 'Pricing', to: '/pricing' },
-  { label: 'Free tools', to: '/free-tools' },
   { label: 'Blog', to: '/blog' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },

@@ -12,7 +12,7 @@ import { BookCallCta, CONTAINER, FaqList, GLOW, Reveal, RouteLink, SectionHead, 
 
 /** Each topic changes the hint, so people know what is useful to write. */
 const TOPICS: { name: string; icon: PixelIconName; accent: Accent; hint: string; tool: string }[] = [
-  { name: 'AI visibility', icon: 'spark', accent: 'violet', hint: 'What do you sell, and which competitors does AI name instead of you?', tool: 'ai-readiness-check' },
+  { name: 'AI visibility', icon: 'spark', accent: 'violet', hint: 'What do you sell, and which competitors does AI name instead of you?', tool: 'buyer-question-builder' },
   { name: 'SEO and content', icon: 'search', accent: 'cobalt', hint: 'Your website, and the searches you would like to win.', tool: 'search-snippet-preview' },
   { name: 'Google profile', icon: 'pin', accent: 'mint', hint: 'Your business name, your town and how many locations you have.', tool: 'google-profile-scorecard' },
   { name: 'AI agents', icon: 'bot', accent: 'sky', hint: 'The task you repeat most, and the tools it touches.', tool: 'slow-reply-calculator' },

@@ -6,7 +6,7 @@
 .aph-hero {
   position: relative;
   width: 100%;
-  min-height: 680px;
+  min-height: 620px;
   overflow: hidden;
   isolation: isolate;
   background:
@@ -21,17 +21,17 @@
 
 @media (min-width: 640px) {
   .aph-hero {
-    min-height: 750px;
+    min-height: 680px;
   }
 }
 
 @media (min-width: 1024px) {
   .aph-hero {
-    min-height: clamp(720px, 92vh, 880px);
+    min-height: clamp(660px, 84vh, 800px);
   }
 
   .aph-hero.aph-hero-home {
-    min-height: min(100svh, 860px);
+    min-height: min(90svh, 780px);
     height: auto;
   }
 }

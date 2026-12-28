@@ -30,13 +30,13 @@ const Hub: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => {
   );
   usePageMeta({
     title: 'Free AI Search, SEO and Growth Tools | HeyDots',
-    description: 'Nine free tools: check if AI can read your site, build buyer questions, preview search results and plan your numbers. No sign-up, no email.',
+    description: 'Eight free tools: build buyer questions, preview search results and plan your numbers. No sign-up, no email.',
     canonicalPath: '/free-tools',
     jsonLd,
   });
   return (
     <>
-      <PageHero onNavigate={onNavigate} trail={[{ label: 'Home', to: '/' }, { label: 'Free tools' }]} lines={['Useful first.', 'Sales call later.']} body="Nine small tools we built for our own work. No sign-up and no email. Start with the check most people run first." seed={6120} visual={<ToolPanel slug="ai-readiness-check" />} />
+      <PageHero onNavigate={onNavigate} trail={[{ label: 'Home', to: '/' }, { label: 'Free tools' }]} lines={['Useful first.', 'Sales call later.']} body="Eight small tools we built for our own work. No sign-up and no email. Start with the check most people run first." seed={6120} visual={<ToolPanel slug="buyer-question-builder" />} />
       <section className={SECTION}>
         <SectionHead title="One for every part of the job" />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

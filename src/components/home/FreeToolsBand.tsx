@@ -4,7 +4,7 @@ import { TOOLS, toolPath } from '../../data/tools';
 import { PixelTile } from '../PixelIcon';
 import { CONTAINER, Reveal, RouteLink, SectionHead, type Navigate } from '../services/shared';
 
-const PICKS = ['ai-readiness-check', 'buyer-question-builder', 'slow-reply-calculator', 'search-snippet-preview'];
+const PICKS = ['buyer-question-builder', 'slow-reply-calculator', 'search-snippet-preview', 'google-profile-scorecard'];
 
 /** Useful before anyone talks to us: four of the free tools. */
 const FreeToolsBand: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => (
