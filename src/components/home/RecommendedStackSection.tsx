@@ -6,7 +6,7 @@ import { ACCENTS, PixelTile, type Accent, type PixelIconName } from '../PixelIco
 import { BookCallCta, CONTAINER, SectionHead } from '../services/shared';
 import { ENGINES, EngineIcon } from './engines';
 
-/** Bottom to top: what has to be true before an engine recommends a brand. */
+/** Bottom to top in the 3D tower; scrolled top to bottom from Recommended down to Found. */
 const LEVELS: { name: string; icon: PixelIconName; accent: Accent; body: string; proof: string[] }[] = [
   { name: 'Found', icon: 'search', accent: 'sky', body: 'Engines can reach your pages and read them without errors.', proof: ['Crawlers allowed', 'Text in the HTML', 'Fast pages'] },
   { name: 'Understood', icon: 'doc', accent: 'cobalt', body: 'Your site says clearly what you sell, who it is for and what it costs.', proof: ['Plain wording', 'Real prices', 'Schema'] },
@@ -14,6 +14,9 @@ const LEVELS: { name: string; icon: PixelIconName; accent: Accent; body: string;
   { name: 'Cited', icon: 'chat', accent: 'sun', body: 'Your pages answer the question well enough to be used as a source.', proof: ['Direct answers', 'Comparisons', 'Original data'] },
   { name: 'Recommended', icon: 'heart', accent: 'pink', body: 'You are one of the few names the buyer is given.', proof: ['Named first', 'Described right', 'Chosen'] },
 ];
+
+/** Top-down scroll order: Recommended (4) -> Cited (3) -> Trusted (2) -> Understood (1) -> Found (0). */
+const SCROLL_ORDER = [4, 3, 2, 1, 0] as const;
 
 const CX = 300;
 const W = 210;
@@ -102,9 +105,9 @@ export const RecommendedStackSection: React.FC = () => {
   const trackRef = useRef<HTMLElement>(null);
   const progressBarRef = useRef<HTMLSpanElement>(null);
   const mobileCardRefs = useRef<(HTMLLIElement | null)[]>([]);
-  const [active, setActive] = useState(reduced ? 4 : 0);
+  const [active, setActive] = useState(4);
 
-  // Sync active layer automatically with scroll on both desktop (sticky scroll-track) and mobile (center card focus).
+  // Sync active layer top-down (Recommended -> Cited -> Trusted -> Understood -> Found) on scroll.
   useEffect(() => {
     if (reduced || typeof window === 'undefined') return;
     let raf = 0;
@@ -121,26 +124,28 @@ export const RecommendedStackSection: React.FC = () => {
         if (progressBarRef.current) {
           progressBarRef.current.style.transform = `scaleX(${Math.max(0.08, progress)})`;
         }
-        const idx = Math.min(LEVELS.length - 1, Math.floor(progress * LEVELS.length));
+        const step = Math.min(SCROLL_ORDER.length - 1, Math.floor(progress * SCROLL_ORDER.length));
+        const idx = SCROLL_ORDER[step];
         setActive((prev) => (prev === idx ? prev : idx));
         return;
       }
 
       // Mobile: activate whichever layer card is closest to the comfortable reading line below the sticky tower card.
       const focusY = window.innerHeight * 0.44;
-      let best = 0;
+      let bestStep = 0;
       let bestDist = Infinity;
-      mobileCardRefs.current.forEach((el, i) => {
+      mobileCardRefs.current.forEach((el, step) => {
         if (!el) return;
         const r = el.getBoundingClientRect();
         const center = r.top + r.height * 0.42;
         const dist = Math.abs(center - focusY);
         if (dist < bestDist) {
           bestDist = dist;
-          best = i;
+          bestStep = step;
         }
       });
-      setActive((prev) => (prev === best ? prev : best));
+      const idx = SCROLL_ORDER[bestStep];
+      setActive((prev) => (prev === idx ? prev : idx));
     };
 
     const schedule = () => {
@@ -159,20 +164,21 @@ export const RecommendedStackSection: React.FC = () => {
   }, [reduced]);
 
   const pick = useCallback(
-    (i: number) => {
-      setActive(i);
+    (levelIdx: number) => {
+      setActive(levelIdx);
       if (reduced || typeof window === 'undefined') return;
+      const step = LEVELS.length - 1 - levelIdx;
       if (window.innerWidth >= 1024) {
         const track = trackRef.current;
         if (!track) return;
         const rect = track.getBoundingClientRect();
         const trackTop = rect.top + window.scrollY;
         const span = Math.max(1, rect.height - window.innerHeight);
-        const targetY = trackTop + ((i + 0.5) / LEVELS.length) * span;
+        const targetY = trackTop + ((step + 0.5) / LEVELS.length) * span;
         scrollToTarget(Math.round(targetY));
         return;
       }
-      const el = mobileCardRefs.current[i];
+      const el = mobileCardRefs.current[step];
       if (el) {
         const y = el.getBoundingClientRect().top + window.scrollY - 170;
         scrollToTarget(Math.max(0, Math.round(y)));
@@ -181,6 +187,7 @@ export const RecommendedStackSection: React.FC = () => {
     [reduced]
   );
 
+  const currentStep = LEVELS.length - 1 - active;
   const current = LEVELS[active];
   const currentAccent = ACCENTS[current.accent];
 
@@ -210,28 +217,29 @@ export const RecommendedStackSection: React.FC = () => {
                     }}
                   >
                     <span className="h-1.5 w-1.5 rounded-full" style={{ background: currentAccent }} />
-                    Layer {active + 1} / {LEVELS.length} · {current.name}
+                    Layer {currentStep + 1} / {LEVELS.length} · {current.name}
                   </span>
                   <span className="relative h-1.5 w-28 overflow-hidden rounded-full bg-white/12">
                     <span
                       ref={progressBarRef}
                       className="absolute inset-0 origin-left rounded-full transition-colors duration-300"
                       style={{
-                        background: `linear-gradient(90deg, ${ACCENTS.sky}, ${currentAccent})`,
-                        transform: `scaleX(${(active + 1) / LEVELS.length})`,
+                        background: `linear-gradient(90deg, ${ACCENTS.pink}, ${currentAccent})`,
+                        transform: `scaleX(${(currentStep + 1) / LEVELS.length})`,
                       }}
                     />
                   </span>
-                  <span className="text-[13px] text-dim">Scroll to climb</span>
+                  <span className="text-[13px] text-dim">Scroll to explore</span>
                 </div>
               )}
             </div>
 
-            {/* Desktop interactive + scroll-synced layer list */}
+            {/* Desktop interactive + scroll-synced layer list (Recommended -> Cited -> Trusted -> Understood -> Found) */}
             <div className="hidden lg:col-start-1 lg:block">
               <ol className="flex flex-col-reverse gap-1.5">
                 {LEVELS.map((l, i) => {
                   const on = i === active;
+                  const visited = i > active;
                   const c = ACCENTS[l.accent];
                   return (
                     <li
@@ -246,12 +254,12 @@ export const RecommendedStackSection: React.FC = () => {
                         aria-expanded={on}
                         onClick={() => pick(i)}
                         className={`flex min-h-[58px] w-full cursor-pointer items-center gap-4 rounded-card px-3 text-left text-[19.5px] font-medium tracking-[-0.025em] focus-visible:outline-2 focus-visible:outline-[#c4b5fd] ${
-                          i <= active ? 'text-white' : 'text-dim hover:text-white'
+                          on || visited ? 'text-white' : 'text-dim hover:text-white'
                         }`}
                       >
-                        <PixelTile name={l.icon} accent={l.accent} size={40} className={i > active ? 'opacity-55' : ''} />
+                        <PixelTile name={l.icon} accent={l.accent} size={40} className={i < active ? 'opacity-55' : ''} />
                         <span className="flex-1">{l.name}</span>
-                        {i < active && <Check size={18} strokeWidth={2.8} aria-hidden="true" className="mr-2 text-mint" />}
+                        {visited && <Check size={18} strokeWidth={2.8} aria-hidden="true" className="mr-2 text-mint" />}
                       </button>
                       <div hidden={!on} className="min-h-[104px] pb-4 pl-[68px] pr-4">
                         <p className="text-[16px] leading-[1.55] text-soft">{l.body}</p>
@@ -291,7 +299,7 @@ export const RecommendedStackSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Mobile & tablet scroll-driven experience: compact sticky Tower + auto-activating cards */}
+          {/* Mobile & tablet scroll-driven experience: compact sticky Tower + auto-activating cards (Recommended -> Found) */}
           <div className="mt-6 lg:hidden">
             <div
               className="sticky top-3 z-20 mb-5 flex items-center gap-4 rounded-[22px] border bg-[#090d22]/92 px-4 py-3 shadow-[0_22px_50px_-14px_rgba(0,0,0,0.9)] backdrop-blur-xl transition-colors duration-300"
@@ -302,24 +310,27 @@ export const RecommendedStackSection: React.FC = () => {
               </div>
               <div className="min-w-0 flex-1">
                 <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#a9b6dc]">
-                  Layer {active + 1} of {LEVELS.length}
+                  Layer {currentStep + 1} of {LEVELS.length}
                 </p>
                 <p className="mt-0.5 text-[22px] font-semibold tracking-[-0.03em] text-white">{current.name}</p>
                 <div className="mt-2.5 flex items-center gap-1.5" role="group" aria-label="Jump to layer">
-                  {LEVELS.map((l, i) => (
-                    <button
-                      key={l.name}
-                      type="button"
-                      onClick={() => pick(i)}
-                      aria-label={`Layer ${i + 1}: ${l.name}`}
-                      aria-pressed={i === active}
-                      className="h-2 flex-1 cursor-pointer rounded-full transition-all duration-300"
-                      style={{
-                        background: i <= active ? ACCENTS[l.accent] : 'rgba(255,255,255,0.16)',
-                        opacity: i === active ? 1 : i < active ? 0.65 : 0.45,
-                      }}
-                    />
-                  ))}
+                  {SCROLL_ORDER.map((levelIdx, step) => {
+                    const l = LEVELS[levelIdx];
+                    return (
+                      <button
+                        key={l.name}
+                        type="button"
+                        onClick={() => pick(levelIdx)}
+                        aria-label={`Layer ${step + 1}: ${l.name}`}
+                        aria-pressed={levelIdx === active}
+                        className="h-2 flex-1 cursor-pointer rounded-full transition-all duration-300"
+                        style={{
+                          background: step <= currentStep ? ACCENTS[l.accent] : 'rgba(255,255,255,0.16)',
+                          opacity: step === currentStep ? 1 : step < currentStep ? 0.65 : 0.45,
+                        }}
+                      />
+                    );
+                  })}
                 </div>
                 {active === 4 && (
                   <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#f7f7fd] px-2.5 py-1 text-[12px] font-semibold text-navy">
@@ -331,17 +342,18 @@ export const RecommendedStackSection: React.FC = () => {
             </div>
 
             <ol className="space-y-3">
-              {LEVELS.map((l, i) => {
-                const on = i === active;
-                const done = i < active;
+              {SCROLL_ORDER.map((levelIdx, step) => {
+                const l = LEVELS[levelIdx];
+                const on = levelIdx === active;
+                const visited = step < currentStep;
                 const c = ACCENTS[l.accent];
                 return (
                   <li
                     key={l.name}
                     ref={(el) => {
-                      mobileCardRefs.current[i] = el;
+                      mobileCardRefs.current[step] = el;
                     }}
-                    onClick={() => setActive(i)}
+                    onClick={() => setActive(levelIdx)}
                     className="rounded-[22px] border p-5 transition-all duration-300"
                     style={{
                       borderColor: on ? `${c}77` : 'rgba(255,255,255,0.1)',
@@ -351,14 +363,14 @@ export const RecommendedStackSection: React.FC = () => {
                     }}
                   >
                     <div className="flex items-center gap-3.5">
-                      <PixelTile name={l.icon} accent={l.accent} size={42} className={i > active ? 'opacity-65' : ''} />
+                      <PixelTile name={l.icon} accent={l.accent} size={42} className={step > currentStep ? 'opacity-65' : ''} />
                       <div className="min-w-0 flex-1">
                         <span className="block font-mono-tech text-[11px] uppercase tracking-[0.11em] text-dim">
-                          0{i + 1}
+                          0{step + 1}
                         </span>
                         <span className="block text-[20px] font-medium tracking-[-0.025em] text-white">{l.name}</span>
                       </div>
-                      {done && (
+                      {visited && (
                         <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#10b981]/20 text-mint">
                           <Check size={15} strokeWidth={3} aria-hidden="true" />
                         </span>
