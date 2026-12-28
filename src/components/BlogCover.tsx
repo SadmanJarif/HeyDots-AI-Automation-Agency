@@ -16,7 +16,7 @@ const THEMES = [
 
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
-export const coverTitle = (p: BlogPost) => {
+export const coverTitle = (p: Pick<BlogPost, 'title' | 'coverTitle'>) => {
   if (p.coverTitle) return p.coverTitle;
   const short = p.title.split(/[:—?]/)[0].trim();
   return short.length > 58 ? `${short.slice(0, 55).replace(/\s+\S*$/, '')}…` : short;
@@ -247,7 +247,7 @@ const SPECIAL: Record<string, { art: React.FC; mod: string; theme: { bg: string;
 };
 
 /** Featured image drawn from the post itself, so each one is sharp, light and different. */
-export const BlogCover: React.FC<{ post: BlogPost; className?: string }> = ({ post, className = '' }) => {
+export const BlogCover: React.FC<{ post: Pick<BlogPost, 'slug' | 'category' | 'title' | 'coverTitle'>; className?: string }> = ({ post, className = '' }) => {
   const h = hash(post.slug);
   const sp = SPECIAL[post.slug];
   const theme = sp?.theme ?? THEMES[h % THEMES.length];

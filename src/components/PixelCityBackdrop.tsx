@@ -480,6 +480,8 @@ export const PixelCityBackdrop: React.FC<PixelCityBackdropProps> = ({
 
     const handleResize = () => {
       if (!built) return;
+      const rect = hero.getBoundingClientRect();
+      if (Math.max(320, Math.round(rect.width)) === width && Math.max(560, Math.round(rect.height)) === height) return;
       buildScene();
       drawFrame(performance.now());
     };
@@ -496,12 +498,19 @@ export const PixelCityBackdrop: React.FC<PixelCityBackdropProps> = ({
       targetPy = 0;
     };
 
-    // Windows twinkle a few times a second. Full speed only while the view follows the mouse.
+    let lastScroll = -1000;
+    const handleScroll = () => {
+      lastScroll = performance.now();
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    // Windows twinkle a few times a second. Full speed only while the view follows the mouse,
+    // and nothing at all during a scroll, which gets the whole frame to itself.
     function tick(now: number) {
       rafId = 0;
       if (!isVisible) return;
       const moving = Math.abs(targetPx - currentPx) > 0.004 || Math.abs(targetPy - currentPy) > 0.004;
-      if (moving || now - lastDraw > 85) {
+      if (now - lastScroll > 140 && (moving || now - lastDraw > 85)) {
         lastDraw = now;
         drawFrame(now);
       }
@@ -521,14 +530,13 @@ export const PixelCityBackdrop: React.FC<PixelCityBackdropProps> = ({
     const resizeObs = new ResizeObserver(handleResize);
     resizeObs.observe(hero);
 
-    window.addEventListener('resize', handleResize);
     hero.addEventListener('pointermove', handlePointerMove, { passive: true });
     hero.addEventListener('pointerleave', handlePointerLeave);
 
     return () => {
       observer.disconnect();
       resizeObs.disconnect();
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('scroll', handleScroll);
       hero.removeEventListener('pointermove', handlePointerMove);
       hero.removeEventListener('pointerleave', handlePointerLeave);
       if (rafId) window.cancelAnimationFrame(rafId);

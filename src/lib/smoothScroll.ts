@@ -12,7 +12,7 @@ export function startSmoothScroll() {
 
   const load = () =>
     import('lenis').then(({ default: Scroller }) => {
-      lenis ??= new Scroller({ autoRaf: true, lerp: 0.12, anchors: true });
+      lenis ??= new Scroller({ autoRaf: true, lerp: 0.09, anchors: true });
     });
   if ('requestIdleCallback' in window) window.requestIdleCallback(load, { timeout: 4000 });
   else globalThis.setTimeout(load, 1800);

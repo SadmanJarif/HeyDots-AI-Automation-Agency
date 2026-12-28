@@ -1,6 +1,7 @@
 import React, { useDeferredValue, useMemo, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
-import { BLOG_CATEGORIES, BLOG_POSTS, type BlogCategory, type BlogPost } from '../data/blogPosts';
+import { BLOG_INDEX } from '../data/blogIndex';
+import { BLOG_CATEGORIES, type BlogCategory, type BlogSummary } from '../data/blogTypes';
 import { SITE_URL, usePageMeta } from '../lib/usePageMeta';
 import { BlogCover } from './BlogCover';
 import { PageHero } from './PageHero';
@@ -8,7 +9,7 @@ import { CONTAINER, FILL, PANEL, RouteLink, breadcrumbSchema, type Navigate } fr
 
 const STEP = 12;
 
-export const PostCard: React.FC<{ post: BlogPost; onNavigate: Navigate; level?: 'h2' | 'h3' }> = ({ post, onNavigate, level: H = 'h3' }) => (
+export const PostCard: React.FC<{ post: BlogSummary; onNavigate: Navigate; level?: 'h2' | 'h3' }> = ({ post, onNavigate, level: H = 'h3' }) => (
   <article className="h-full">
     <RouteLink
       to={`/blog/${post.slug}`}
@@ -36,7 +37,7 @@ export const BlogPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => 
 
   const posts = useMemo(
     () =>
-      BLOG_POSTS.filter(
+      BLOG_INDEX.filter(
         (p) =>
           (category === 'All' || p.category === category) &&
           (!q || `${p.title} ${p.excerpt} ${p.targetKeyword} ${p.secondaryKeywords.join(' ')}`.toLowerCase().includes(q))
@@ -55,7 +56,7 @@ export const BlogPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => 
         '@type': 'Blog',
         name: 'HeyDots Blog',
         url: `${SITE_URL}/blog`,
-        blogPost: BLOG_POSTS.slice(0, 12).map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE_URL}/blog/${p.slug}`, datePublished: p.isoDate })),
+        blogPost: BLOG_INDEX.slice(0, 12).map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE_URL}/blog/${p.slug}`, datePublished: p.isoDate })),
       },
     ],
     []

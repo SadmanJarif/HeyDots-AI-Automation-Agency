@@ -47,6 +47,7 @@
 
 .site-bg {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  will-change: transform; /* its own layer, so scrolling never repaints the gradients */
   background:
     radial-gradient(58% 52% at 4% 100%, rgba(12, 56, 255, 0.5), transparent 70%),
     radial-gradient(52% 48% at 98% 98%, rgba(124, 92, 255, 0.38), transparent 72%),
@@ -61,7 +62,7 @@
 .eyebrow::before { content: ''; width: 8px; height: 8px; background: currentColor; box-shadow: 8px -8px 0 -2px color-mix(in srgb, currentColor 45%, transparent); }
 
 /* ---- scroll reveals: only hidden once JavaScript is known to run ---- */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--ease) var(--d, 0s), transform 0.6s var(--ease) var(--d, 0s); }
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.75s var(--ease) var(--d, 0s), transform 0.75s var(--ease) var(--d, 0s); }
 .js .reveal[data-in] { opacity: 1; transform: none; }
 .grow-x { transform-origin: 0 50%; }
 .grow-y { transform-origin: 50% 100%; }
@@ -70,6 +71,13 @@
 .js .reveal:not([data-in]) .grow-y { transform: scaleY(0); }
 .enter { animation: enter 0.45s var(--ease) both; animation-delay: var(--d, 0s); }
 @keyframes enter { from { opacity: 0; transform: translateY(14px); } }
+
+/* ---- moving between pages: a bar when the next page takes a moment, then a soft fade in ---- */
+.route-bar { position: fixed; inset: 0 0 auto; height: 3px; z-index: 101; opacity: 0; transform: scaleX(0); transform-origin: 0 50%; background: #fff; box-shadow: 0 0 14px #c4b5fd; pointer-events: none; transition: opacity 0.25s; }
+.route-bar[data-on] { opacity: 1; animation: route-bar 6s cubic-bezier(0.1, 0.8, 0.2, 1) 0.12s both; }
+@keyframes route-bar { from { transform: scaleX(0); } to { transform: scaleX(0.94); } }
+.page-in { animation: page-in 0.4s var(--ease); }
+@keyframes page-in { from { opacity: 0; } }
 
 /* Anything off screen stops moving. */
 [data-idle], [data-idle] *, [data-idle] *::before, [data-idle] *::after { animation-play-state: paused !important; }
@@ -135,7 +143,7 @@ dialog[open] { animation: sheet 0.3s var(--ease); }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .js .reveal:not([data-in]) .grow-x, .js .reveal:not([data-in]) .grow-y { transform: none; }
   .marquee { overflow-x: auto; }
-  .marquee-set, .enter, dialog[open] { animation: none; }
+  .marquee-set, .enter, .page-in, dialog[open] { animation: none; }
 }
 
 /* ==== older surfaces, still used by some sections ==== */

@@ -1,0 +1,1263 @@
+[
+ {
+  "id": "visibility-how-to-check-if-chatgpt-recommends-your-brand",
+  "slug": "how-to-check-if-chatgpt-recommends-your-brand",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-12-28",
+  "title": "How to check if ChatGPT recommends your brand",
+  "metaTitle": "How to check if ChatGPT recommends your brand | HeyDots",
+  "coverTitle": "Does ChatGPT recommend you?",
+  "targetKeyword": "check if ChatGPT recommends my brand",
+  "secondaryKeywords": [
+   "AI visibility test",
+   "brand mentions in ChatGPT",
+   "AI search audit"
+  ],
+  "excerpt": "A simple check you can do in an hour: which questions to ask, how to run them fairly, and how to read what comes back.",
+  "readTime": "5 min read",
+  "group": "visibility"
+ },
+ {
+  "id": "visibility-which-ai-crawlers-to-allow",
+  "slug": "which-ai-crawlers-to-allow",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-12-28",
+  "title": "GPTBot, OAI-SearchBot, ClaudeBot: which AI crawlers should you allow?",
+  "metaTitle": "Which AI bots should you let in? | HeyDots",
+  "coverTitle": "Which AI bots should you let in?",
+  "targetKeyword": "AI crawlers robots.txt",
+  "secondaryKeywords": [
+   "GPTBot",
+   "OAI-SearchBot",
+   "ClaudeBot",
+   "PerplexityBot"
+  ],
+  "excerpt": "Blocking the wrong bot can remove you from AI answers. Here is what each crawler does and a robots.txt you can copy.",
+  "readTime": "5 min read",
+  "group": "visibility"
+ },
+ {
+  "id": "visibility-seo-vs-aeo-vs-geo",
+  "slug": "seo-vs-aeo-vs-geo",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-12-28",
+  "title": "SEO, AEO and GEO: what is different, and what is just a new name",
+  "metaTitle": "SEO, AEO, GEO: what changes? | HeyDots",
+  "coverTitle": "SEO, AEO, GEO: what changes?",
+  "targetKeyword": "SEO vs AEO vs GEO",
+  "secondaryKeywords": [
+   "answer engine optimization",
+   "generative engine optimization",
+   "AI SEO"
+  ],
+  "excerpt": "Three acronyms, one website. What each term means, where the work overlaps, and where to spend your time first.",
+  "readTime": "4 min read",
+  "group": "visibility"
+ },
+ {
+  "id": "visibility-do-you-need-llms-txt",
+  "slug": "do-you-need-llms-txt",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-12-28",
+  "title": "Do you need an llms.txt file? An honest answer",
+  "metaTitle": "Do you need an llms.txt file? An honest answer | HeyDots",
+  "coverTitle": "Do you need llms.txt?",
+  "targetKeyword": "llms.txt",
+  "secondaryKeywords": [
+   "llms.txt example",
+   "how to create llms.txt",
+   "AI readable website"
+  ],
+  "excerpt": "What llms.txt is, what it does not do, and how to write one in twenty minutes if you still want it.",
+  "readTime": "4 min read",
+  "group": "visibility"
+ },
+ {
+  "id": "visibility-why-ai-recommends-your-competitors",
+  "slug": "why-ai-recommends-your-competitors",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-12-28",
+  "title": "Why AI recommends your competitors, and how to change it",
+  "metaTitle": "Why them and not you? | HeyDots",
+  "coverTitle": "Why them and not you?",
+  "targetKeyword": "why AI recommends competitors",
+  "secondaryKeywords": [
+   "AI share of voice",
+   "AI search competitors",
+   "get recommended by AI"
+  ],
+  "excerpt": "Six common reasons an AI answer names someone else, with a way to test each one and the fix that usually helps.",
+  "readTime": "5 min read",
+  "group": "visibility"
+ },
+ {
+  "id": "visibility-how-to-track-traffic-from-ai-assistants",
+  "slug": "how-to-track-traffic-from-ai-assistants",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-12-28",
+  "title": "How to track visitors and leads from AI assistants",
+  "metaTitle": "How to track visitors and leads from AI assistants | HeyDots",
+  "coverTitle": "Track visitors from AI",
+  "targetKeyword": "track traffic from ChatGPT",
+  "secondaryKeywords": [
+   "GA4 AI traffic",
+   "AI referral traffic",
+   "AI attribution"
+  ],
+  "excerpt": "Your analytics shows only part of it. Set up a simple report for AI visits, then ask one question that catches the rest.",
+  "readTime": "4 min read",
+  "group": "visibility"
+ },
+ {
+  "id": "visibility-write-pages-ai-can-quote",
+  "slug": "write-pages-ai-can-quote",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-12-28",
+  "title": "How to write a page that AI can quote",
+  "metaTitle": "How to write a page that AI can quote | HeyDots",
+  "coverTitle": "Write pages AI can quote",
+  "targetKeyword": "write content for AI search",
+  "secondaryKeywords": [
+   "content for AI answers",
+   "answer first writing",
+   "AI citations"
+  ],
+  "excerpt": "A page structure that works for people and for AI answers, with a before and after you can copy.",
+  "readTime": "4 min read",
+  "group": "visibility"
+ },
+ {
+  "id": "visibility-first-90-days-of-aeo",
+  "slug": "first-90-days-of-aeo",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-12-28",
+  "title": "What the first 90 days of AEO should look like",
+  "metaTitle": "What the first 90 days of AEO should look like | HeyDots",
+  "coverTitle": "Your first 90 days of AEO",
+  "targetKeyword": "AEO plan first 90 days",
+  "secondaryKeywords": [
+   "AEO roadmap",
+   "AEO checklist",
+   "GEO strategy"
+  ],
+  "excerpt": "A week-by-week plan you can run yourself or use to check whether an agency is doing real work.",
+  "readTime": "4 min read",
+  "group": "visibility"
+ },
+ {
+  "id": "visibility-how-to-choose-an-aeo-agency",
+  "slug": "how-to-choose-an-aeo-agency",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-12-28",
+  "title": "How to choose an AEO or GEO agency: 9 questions to ask",
+  "metaTitle": "9 questions for your AEO agency | HeyDots",
+  "coverTitle": "9 questions for your AEO agency",
+  "targetKeyword": "how to choose an AEO agency",
+  "secondaryKeywords": [
+   "GEO agency",
+   "AI search agency",
+   "AEO services"
+  ],
+  "excerpt": "We are an agency, so read this with that in mind. These questions work on us as well.",
+  "readTime": "4 min read",
+  "group": "visibility"
+ },
+ {
+  "id": "visibility-what-to-do-when-ai-sends-you-a-lead",
+  "slug": "what-to-do-when-ai-sends-you-a-lead",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-12-28",
+  "title": "What to do when AI sends you a lead",
+  "metaTitle": "What to do when AI sends you a lead | HeyDots",
+  "coverTitle": "AI sent you a lead. Now what?",
+  "targetKeyword": "leads from AI search",
+  "secondaryKeywords": [
+   "lead response",
+   "AI lead qualification",
+   "AI agents for sales"
+  ],
+  "excerpt": "People who come from an AI answer have already compared you. Here is how to reply so the interest is not wasted.",
+  "readTime": "4 min read",
+  "group": "visibility"
+ },
+ {
+  "id": "guide-how-much-does-aeo-cost",
+  "slug": "how-much-does-aeo-cost",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-12-28",
+  "title": "How much does AEO cost? Prices, plans and what you should get",
+  "metaTitle": "What does AEO cost? | HeyDots",
+  "coverTitle": "What does AEO cost?",
+  "targetKeyword": "how much does AEO cost",
+  "secondaryKeywords": [
+   "AEO pricing",
+   "GEO agency cost",
+   "answer engine optimization price"
+  ],
+  "excerpt": "What drives the price of answer engine optimization, what each budget buys, and the questions that expose a weak offer. With our own prices.",
+  "readTime": "3 min read",
+  "group": "new"
+ },
+ {
+  "id": "guide-how-long-does-aeo-take",
+  "slug": "how-long-does-aeo-take",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-12-28",
+  "title": "How long does AEO take to work?",
+  "metaTitle": "How long does AEO take to work? | HeyDots",
+  "coverTitle": "How long does AEO take?",
+  "targetKeyword": "how long does AEO take",
+  "secondaryKeywords": [
+   "AEO timeline",
+   "when does GEO work",
+   "AI visibility results"
+  ],
+  "excerpt": "What can change in days, what takes months, and which early signs show you are on the right track with answer engine optimization.",
+  "readTime": "3 min read",
+  "group": "new"
+ },
+ {
+  "id": "guide-ai-search-for-local-businesses",
+  "slug": "ai-search-for-local-businesses",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-12-28",
+  "title": "AI search for local businesses: how to be the name it gives",
+  "metaTitle": "AI search, for local | HeyDots",
+  "coverTitle": "AI search, for local",
+  "targetKeyword": "AI search for local businesses",
+  "secondaryKeywords": [
+   "local AEO",
+   "local business ChatGPT",
+   "Google Business Profile AI"
+  ],
+  "excerpt": "When someone asks AI for a dentist, plumber or café nearby, where does the answer come from? What local businesses can do about it this week.",
+  "readTime": "3 min read",
+  "group": "new"
+ },
+ {
+  "id": "guide-get-more-google-reviews",
+  "slug": "get-more-google-reviews",
+  "category": "Industry Playbooks",
+  "isoDate": "2026-12-28",
+  "title": "How to get more Google reviews without breaking the rules",
+  "metaTitle": "More Google reviews, fairly | HeyDots",
+  "coverTitle": "More Google reviews, fairly",
+  "targetKeyword": "how to get more Google reviews",
+  "secondaryKeywords": [
+   "ask for Google reviews",
+   "Google review rules",
+   "reply to bad reviews"
+  ],
+  "excerpt": "When to ask, what to say, what Google forbids and how to answer a bad review. With messages you can copy and send today.",
+  "readTime": "3 min read",
+  "group": "new"
+ },
+ {
+  "id": "guide-how-fast-should-you-reply-to-leads",
+  "slug": "how-fast-should-you-reply-to-leads",
+  "category": "Workflow Automation",
+  "isoDate": "2026-12-28",
+  "title": "How fast should you reply to a new lead?",
+  "metaTitle": "How fast should you reply to a new lead? | HeyDots",
+  "coverTitle": "How fast is fast enough?",
+  "targetKeyword": "how fast should you reply to leads",
+  "secondaryKeywords": [
+   "speed to lead",
+   "lead response time",
+   "automatic lead reply"
+  ],
+  "excerpt": "Why the first useful answer often wins, how to measure your own reply time in a week, and four fixes from free to fully automatic.",
+  "readTime": "3 min read",
+  "group": "new"
+ },
+ {
+  "id": "guide-what-is-an-ai-agent",
+  "slug": "what-is-an-ai-agent",
+  "category": "AI Agents",
+  "isoDate": "2026-12-28",
+  "title": "What is an AI agent? A plain explanation with examples",
+  "metaTitle": "What is an AI agent? | HeyDots",
+  "coverTitle": "What is an AI agent?",
+  "targetKeyword": "what is an AI agent",
+  "secondaryKeywords": [
+   "AI agent vs chatbot",
+   "AI agent examples",
+   "AI agents for small business"
+  ],
+  "excerpt": "How an AI agent differs from a chatbot and from simple automation, what it can do in a normal company, and when you should not use one.",
+  "readTime": "3 min read",
+  "group": "new"
+ },
+ {
+  "id": "blog-1",
+  "slug": "the-secret-behind-smarter-ai-agents",
+  "category": "AI Agents",
+  "isoDate": "2026-11-10",
+  "title": "The Secret Behind Smarter AI Agents: Context Engineering & Deterministic Guardrails",
+  "metaTitle": "The Secret Behind Smarter AI Agents | HeyDots",
+  "targetKeyword": "smarter AI agents",
+  "secondaryKeywords": [
+   "custom AI agents",
+   "AI agent guardrails",
+   "context engineering"
+  ],
+  "excerpt": "Why context engineering, deterministic tool guardrails, and structured memory separate production AI agents from brittle demos.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-16",
+  "slug": "build-production-ai-agents-2027-without-hallucinations",
+  "category": "AI Agents",
+  "isoDate": "2026-11-09",
+  "title": "How to Build Production AI Agents in 2027 Without Hallucinations or Runaway Costs",
+  "metaTitle": "How to build AI agents that hold up in production | HeyDots",
+  "targetKeyword": "production AI agents 2027",
+  "secondaryKeywords": [
+   "prevent AI hallucinations",
+   "AI agent cost optimization",
+   "enterprise AI agents"
+  ],
+  "excerpt": "A practical engineering guide to grounded retrieval, tiered model routing, token budgets, and automated evals for reliable 2027 AI agents.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-17",
+  "slug": "multi-agent-orchestration-explained-autonomous-systems",
+  "category": "AI Agents",
+  "isoDate": "2026-11-08",
+  "title": "Multi-Agent Orchestration Explained: Turning Siloed Tools into One Autonomous System",
+  "metaTitle": "Multi-Agent Orchestration Explained | HeyDots",
+  "targetKeyword": "multi-agent orchestration",
+  "secondaryKeywords": [
+   "multi-agent AI systems",
+   "autonomous workflows",
+   "supervisor agent pattern",
+   "AI orchestration agency"
+  ],
+  "excerpt": "Learn how supervisor-worker agent patterns coordinate CRM, support, finance, and analytics without turning into an unmanageable black box.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-18",
+  "slug": "ai-voice-agents-sales-appointment-booking-roi",
+  "category": "AI Agents",
+  "isoDate": "2026-11-07",
+  "title": "AI Voice Agents for Sales & Appointment Booking: Architecture, Latency & Real Value",
+  "metaTitle": "AI Voice Agents for Sales & Appointment Booking | HeyDots",
+  "targetKeyword": "AI voice agents for sales",
+  "secondaryKeywords": [
+   "AI appointment booking",
+   "conversational voice AI",
+   "inbound lead qualification",
+   "AI phone agent"
+  ],
+  "excerpt": "How modern sub-500ms AI voice agents answer every inbound call, qualify prospects, sync HubSpot, and book calendar slots 24/7.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-19",
+  "slug": "rag-vs-fine-tuning-2027-business-ai-guide",
+  "category": "AI Agents",
+  "isoDate": "2026-11-06",
+  "title": "RAG vs. Fine-Tuning in 2027: Choosing the Right Knowledge Architecture for Business AI",
+  "metaTitle": "RAG vs. Fine-Tuning in 2027 | HeyDots",
+  "targetKeyword": "RAG vs fine-tuning 2027",
+  "secondaryKeywords": [
+   "retrieval augmented generation",
+   "enterprise RAG architecture",
+   "custom LLM fine-tuning",
+   "AI knowledge base"
+  ],
+  "excerpt": "Stop wasting budget fine-tuning models on changing company docs. Here is the exact 2027 decision matrix for RAG, hybrid search, and fine-tuning.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-20",
+  "slug": "human-in-the-loop-ai-agents-approval-gates",
+  "category": "AI Agents",
+  "isoDate": "2026-11-05",
+  "title": "Human-in-the-Loop AI Agents: Designing Approval Gates for High-Stakes Operations",
+  "metaTitle": "Human-in-the-Loop AI Agents | HeyDots",
+  "targetKeyword": "human in the loop AI agents",
+  "secondaryKeywords": [
+   "HITL AI workflows",
+   "safe AI automation",
+   "AI approval workflows",
+   "observable AI agents"
+  ],
+  "excerpt": "How to keep the speed of AI agents and stay in control, using Slack/email approval gates and confidence routing.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-21",
+  "slug": "autonomous-ai-sdr-agents-b2b-outbound-pipeline",
+  "category": "AI Agents",
+  "isoDate": "2026-11-04",
+  "title": "Autonomous AI SDR Agents: How B2B Teams Book Better Meetings",
+  "metaTitle": "Autonomous AI SDR Agents | HeyDots",
+  "targetKeyword": "AI SDR agents",
+  "secondaryKeywords": [
+   "automated B2B lead generation",
+   "AI sales development",
+   "outbound AI automation",
+   "HubSpot AI agent"
+  ],
+  "excerpt": "Replace generic cold spam with signal-based AI SDR agents that research accounts, personalize outreach from live triggers, and qualify replies automatically.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-22",
+  "slug": "ai-support-agents-vs-legacy-chatbots-cut-tickets-50-percent",
+  "category": "AI Agents",
+  "isoDate": "2026-11-03",
+  "title": "AI Support Agents vs. Legacy Chatbots: What Really Changes",
+  "metaTitle": "AI Support Agents vs. Legacy Chatbots | HeyDots",
+  "targetKeyword": "AI customer support agents",
+  "secondaryKeywords": [
+   "AI support chatbot",
+   "reduce support ticket volume",
+   "Intercom AI integration",
+   "RAG support agent"
+  ],
+  "excerpt": "See how contextual RAG support agents resolve billing, order, and onboarding issues quickly, and when they should hand over to a person.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-23",
+  "slug": "evaluating-ai-agent-reliability-observability-playbook",
+  "category": "AI Agents",
+  "isoDate": "2026-11-02",
+  "title": "Evaluating AI Agent Reliability: Testing, Observability & SLA Monitoring Playbook",
+  "metaTitle": "Evaluating AI Agent Reliability | HeyDots",
+  "targetKeyword": "AI agent reliability testing",
+  "secondaryKeywords": [
+   "LLM observability",
+   "AI agent evals",
+   "AI monitoring SLA",
+   "production AI engineering"
+  ],
+  "excerpt": "How engineering-led agencies test prompts, monitor tool-call accuracy, and prevent silent regressions when LLM providers update models.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-24",
+  "slug": "enterprise-ai-agent-security-rbac-pii-redaction",
+  "category": "AI Agents",
+  "isoDate": "2026-11-01",
+  "title": "Enterprise AI Agent Security: Role-Based Access, PII Redaction & Audit Trails",
+  "metaTitle": "Enterprise AI Agent Security | HeyDots",
+  "targetKeyword": "enterprise AI agent security",
+  "secondaryKeywords": [
+   "AI data privacy",
+   "PII redaction LLM",
+   "prompt injection defense",
+   "secure AI agency"
+  ],
+  "excerpt": "Protect customer data and internal APIs from prompt injection, over-privileged tokens, and shadow AI leaks with practical 2027 security patterns.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-2",
+  "slug": "automating-customer-onboarding-with-ai",
+  "category": "Workflow Automation",
+  "isoDate": "2026-10-30",
+  "title": "Automating Customer Onboarding with AI: A Faster First Week",
+  "metaTitle": "Automating Customer Onboarding with AI | HeyDots",
+  "targetKeyword": "automating customer onboarding with AI",
+  "secondaryKeywords": [
+   "AI client onboarding",
+   "B2B onboarding automation",
+   "n8n onboarding workflow",
+   "SaaS onboarding AI"
+  ],
+  "excerpt": "How modern B2B teams shorten onboarding with intelligent document parsing, automated workspace provisioning, and proactive check-ins.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-26",
+  "slug": "n8n-vs-make-vs-zapier-vs-python-2027-automation-stack",
+  "category": "Workflow Automation",
+  "isoDate": "2026-10-29",
+  "title": "n8n vs. Make vs. Zapier vs. Custom Python Pipelines: The 2027 Automation Stack Guide",
+  "metaTitle": "n8n vs. Make vs. Zapier vs. Custom Python Pipelines | HeyDots",
+  "targetKeyword": "n8n vs Make vs Zapier 2027",
+  "secondaryKeywords": [
+   "best workflow automation tool",
+   "n8n AI agency",
+   "custom Python automation",
+   "automation stack comparison"
+  ],
+  "excerpt": "Stop overpaying for task-based Zapier bills or over-engineering simple flows. Here is how to pick the exact right automation engine in 2027.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-27",
+  "slug": "ai-financial-reporting-reconciliation-automation",
+  "category": "Workflow Automation",
+  "isoDate": "2026-10-28",
+  "title": "AI Financial Reporting & Reconciliation Automation: A Calmer Month End",
+  "metaTitle": "AI Financial Reporting & Reconciliation Automation | HeyDots",
+  "targetKeyword": "AI financial reporting automation",
+  "secondaryKeywords": [
+   "automated financial reconciliation",
+   "finance workflow automation",
+   "AI anomaly detection finance",
+   "CFO AI tools"
+  ],
+  "excerpt": "How finance teams eliminate multi-day spreadsheet reconciliation, and spot anomalies before month end.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-28",
+  "slug": "automated-lead-generation-crm-enrichment-pipelines",
+  "category": "Workflow Automation",
+  "isoDate": "2026-10-27",
+  "title": "Automated Lead Generation & CRM Enrichment Pipelines That Convert 24/7",
+  "metaTitle": "Automated Lead Generation & CRM Enrichment Pipelines That Convert 24/7",
+  "targetKeyword": "automated lead generation pipeline",
+  "secondaryKeywords": [
+   "AI CRM enrichment",
+   "lead routing automation",
+   "AI lead scoring",
+   "sales pipeline automation"
+  ],
+  "excerpt": "Turn raw website visitors and form fills into enriched, scored, and instantly engaged opportunities in HubSpot or Salesforce.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-29",
+  "slug": "ai-document-processing-invoice-extraction-automation",
+  "category": "Workflow Automation",
+  "isoDate": "2026-10-26",
+  "title": "AI Document Processing & Invoice Extraction: Eliminating Manual Data Entry",
+  "metaTitle": "AI Document Processing & Invoice Extraction | HeyDots",
+  "targetKeyword": "AI document processing automation",
+  "secondaryKeywords": [
+   "AI invoice extraction",
+   "PDF to ERP automation",
+   "intelligent document processing",
+   "OCR vs vision LLM"
+  ],
+  "excerpt": "Replace brittle template OCR with multimodal Vision LLM pipelines that parse invoices, contracts, and intake PDFs and check every field.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-30",
+  "slug": "automating-internal-operations-slack-hubspot-notion-erp",
+  "category": "Workflow Automation",
+  "isoDate": "2026-10-25",
+  "title": "Automating Internal Operations: Connecting Slack, HubSpot, Notion & ERP with AI",
+  "metaTitle": "Automating Internal Operations | HeyDots",
+  "targetKeyword": "internal operations AI automation",
+  "secondaryKeywords": [
+   "Slack AI bot",
+   "HubSpot Notion automation",
+   "operational AI workflows",
+   "business process automation"
+  ],
+  "excerpt": "Eliminate status-update meetings and tool-switching chaos by connecting your daily workspace tools through an intelligent internal AI ops layer.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-31",
+  "slug": "ai-ecommerce-catalog-inventory-automation-shopify",
+  "category": "Workflow Automation",
+  "isoDate": "2026-10-24",
+  "title": "AI-Powered E-Commerce Catalog & Inventory Automation for High-SKU Brands",
+  "metaTitle": "AI catalog and inventory automation for shops | HeyDots",
+  "targetKeyword": "AI ecommerce catalog automation",
+  "secondaryKeywords": [
+   "Shopify AI automation",
+   "automated product descriptions SEO",
+   "inventory sync AI",
+   "ecommerce AI agency"
+  ],
+  "excerpt": "How e-commerce brands launch seasonal products sooner with multimodal attribute extraction, SEO/GEO product copy, and real-time ERP inventory sync.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-32",
+  "slug": "audit-manual-bottlenecks-90-day-ai-automation-roadmap",
+  "category": "Workflow Automation",
+  "isoDate": "2026-10-23",
+  "title": "How to Audit Manual Bottlenecks and Build a 90-Day AI Automation Roadmap",
+  "metaTitle": "A 90-day AI automation roadmap | HeyDots",
+  "targetKeyword": "AI automation roadmap",
+  "secondaryKeywords": [
+   "AI workflow audit",
+   "90 day AI transformation",
+   "business process automation plan",
+   "AI consulting strategy"
+  ],
+  "excerpt": "A step-by-step scoring framework to identify your highest-ROI automation opportunities and sequence a low-risk 90-day rollout.",
+  "readTime": "3 min read",
+  "group": "agents"
+ },
+ {
+  "id": "blog-33",
+  "slug": "generative-engine-optimization-geo-2027-rank-chatgpt-perplexity",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-10-22",
+  "title": "Generative Engine Optimization (GEO) in 2027: How to Rank Inside ChatGPT & Perplexity",
+  "metaTitle": "Generative Engine Optimization (GEO) in 2027 | HeyDots",
+  "targetKeyword": "Generative Engine Optimization 2027",
+  "secondaryKeywords": [
+   "GEO SEO strategy",
+   "rank on ChatGPT",
+   "rank on Perplexity"
+  ],
+  "excerpt": "How B2B brands and agencies earn top citations inside ChatGPT, Perplexity, Claude, and Google AI Overviews using entity authority and structured content.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-34",
+  "slug": "answer-engine-optimization-aeo-blueprint-google-ai-overviews",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-10-21",
+  "title": "Answer Engine Optimization (AEO) Blueprint: Winning Google AI Overviews & Zero-Click Citations",
+  "metaTitle": "Answer Engine Optimization (AEO) Blueprint | HeyDots",
+  "targetKeyword": "Answer Engine Optimization AEO",
+  "secondaryKeywords": [
+   "Google AI Overviews SEO",
+   "FAQPage schema",
+   "zero click search strategy",
+   "AEO agency"
+  ],
+  "excerpt": "Structure your service and blog pages with direct-answer summaries, FAQPage JSON-LD, and comparison matrices to capture Google AI Overviews.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-35",
+  "slug": "how-llms-recommend-agencies-entity-authority-llms-txt",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-10-20",
+  "title": "How LLMs Recommend Agencies & B2B Vendors: Entity Authority, Schema & llms.txt Explained",
+  "metaTitle": "How LLMs Recommend Agencies & B2B Vendors | HeyDots",
+  "targetKeyword": "how LLMs recommend B2B vendors",
+  "secondaryKeywords": [
+   "llms.txt guide",
+   "entity SEO 2027",
+   "AI brand visibility"
+  ],
+  "excerpt": "Inside the exact signals ChatGPT, Claude, and Gemini use to decide which companies to recommend when a buyer asks for the best agency.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-36",
+  "slug": "technical-seo-geo-checklist-saas-agency-websites-2027",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-10-19",
+  "title": "Technical SEO + GEO Checklist for Modern SaaS & Agency Websites in 2027",
+  "metaTitle": "Technical SEO and GEO checklist | HeyDots",
+  "targetKeyword": "technical SEO GEO checklist 2027",
+  "secondaryKeywords": [
+   "SaaS technical SEO",
+   "SPA SEO Vercel",
+   "canonical URLs",
+   "Core Web Vitals 2027"
+  ],
+  "excerpt": "Fix SPA routing, canonical tags, dynamic meta headers, sitemaps, and Core Web Vitals so Google and AI crawlers index every single page cleanly.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-37",
+  "slug": "structuring-b2b-content-google-and-ai-assistants-cite",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-10-18",
+  "title": "Structuring High-Converting B2B Content So Both Google and AI Assistants Cite You",
+  "metaTitle": "How to structure B2B content AI will cite | HeyDots",
+  "targetKeyword": "B2B AI content structure",
+  "secondaryKeywords": [
+   "high converting B2B blog",
+   "AI citation content",
+   "client acquisition blog strategy",
+   "GEO copywriting"
+  ],
+  "excerpt": "The exact 6-block editorial template that turns B2B blog posts into both LLM citation magnets and inbound consultation generators.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-38",
+  "slug": "measuring-ai-search-visibility-gpt-claude-gemini-perplexity",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-10-17",
+  "title": "Measuring AI Search Visibility: Tracking Brand Mentions Across GPT, Claude, Gemini & Perplexity",
+  "metaTitle": "Measuring AI Search Visibility | HeyDots",
+  "targetKeyword": "measuring AI search visibility",
+  "secondaryKeywords": [
+   "track ChatGPT brand mentions",
+   "AI search analytics",
+   "Perplexity citation tracking",
+   "GEO KPIs"
+  ],
+  "excerpt": "How marketing and growth teams monitor share-of-voice across AI answer engines and tie LLM referrals directly to booked revenue.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-39",
+  "slug": "ai-automation-b2b-saas-support-churn-revops",
+  "category": "Industry Playbooks",
+  "isoDate": "2026-10-16",
+  "title": "AI Automation for B2B SaaS Companies: Support, Churn Prevention & RevOps",
+  "metaTitle": "AI Automation for B2B SaaS Companies | HeyDots",
+  "targetKeyword": "AI automation for B2B SaaS",
+  "secondaryKeywords": [
+   "SaaS AI agents",
+   "AI churn prevention",
+   "SaaS RevOps automation",
+   "B2B SaaS AI agency"
+  ],
+  "excerpt": "How SaaS founders and VP Customer Success teams automate tier-1 support, spot churn signals early, and scale net dollar retention.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-40",
+  "slug": "ai-automation-healthcare-clinics-patient-intake-scheduling",
+  "category": "Industry Playbooks",
+  "isoDate": "2026-10-15",
+  "title": "AI Automation for Healthcare & Clinics: Patient Intake, Scheduling & Triage Workflows",
+  "metaTitle": "AI Automation for Healthcare & Clinics | HeyDots",
+  "targetKeyword": "AI automation for healthcare clinics",
+  "secondaryKeywords": [
+   "AI patient intake",
+   "medical appointment scheduling AI",
+   "healthcare workflow automation",
+   "clinic voice AI"
+  ],
+  "excerpt": "Reduce front-desk overwhelm and patient no-shows with 24/7 AI scheduling, automated intake parsing, and compliant reminder workflows.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-41",
+  "slug": "ai-automation-real-estate-lead-qualification-follow-up",
+  "category": "Industry Playbooks",
+  "isoDate": "2026-10-14",
+  "title": "AI Automation for Real Estate & Property Management: Instant Lead Qualification & Follow-Up",
+  "metaTitle": "AI Automation for Real Estate & Property Management | HeyDots",
+  "targetKeyword": "AI automation for real estate",
+  "secondaryKeywords": [
+   "real estate AI lead qualification",
+   "property management AI agent",
+   "AI showing scheduler",
+   "real estate CRM automation"
+  ],
+  "excerpt": "Capture every Zillow, web, and phone inquiry in under 30 seconds, qualify budgets and timelines automatically, and fill showing calendars 24/7.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-42",
+  "slug": "ai-automation-law-firms-professional-services-intake",
+  "category": "Industry Playbooks",
+  "isoDate": "2026-10-13",
+  "title": "AI Automation for Law Firms & Professional Services: Document Review & Client Intake",
+  "metaTitle": "AI Automation for Law Firms & Professional Services | HeyDots",
+  "targetKeyword": "AI automation for law firms",
+  "secondaryKeywords": [
+   "legal client intake AI",
+   "professional services AI workflows",
+   "AI document summary legal",
+   "law firm automation"
+  ],
+  "excerpt": "Streamline matter intake, conflict checks, engagement letters, and citation-backed document review while keeping attorneys firmly in control.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-43",
+  "slug": "ai-automation-logistics-supply-chain-dispatch-tracking",
+  "category": "Industry Playbooks",
+  "isoDate": "2026-10-12",
+  "title": "AI Automation for Logistics & Supply Chain: Dispatch, Tracking & Exception Handling",
+  "metaTitle": "AI Automation for Logistics & Supply Chain | HeyDots",
+  "targetKeyword": "AI automation for logistics",
+  "secondaryKeywords": [
+   "supply chain AI agents",
+   "freight document automation",
+   "automated shipment tracking",
+   "logistics AI agency"
+  ],
+  "excerpt": "Automate BOL parsing, carrier status updates, detention alerts, and customer \"Where is my shipment?\" inquiries across your entire freight operation.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-44",
+  "slug": "ai-automation-marketing-creative-agencies-scale-delivery",
+  "category": "Industry Playbooks",
+  "isoDate": "2026-10-11",
+  "title": "AI Automation for Marketing & Creative Agencies: Scaling Delivery Without Adding Headcount",
+  "metaTitle": "AI Automation for Marketing & Creative Agencies | HeyDots",
+  "targetKeyword": "AI automation for marketing agencies",
+  "secondaryKeywords": [
+   "agency workflow automation",
+   "automated client reporting",
+   "AI agency operations",
+   "scale agency margins"
+  ],
+  "excerpt": "Boost agency EBITDA by automating weekly client performance reports, campaign QA, onboarding, and content research pipelines.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-3",
+  "slug": "the-future-of-ai-enhanced-customer-experience",
+  "category": "ROI & Strategy",
+  "isoDate": "2026-10-10",
+  "title": "The Future of AI-Enhanced Customer Experience: From Static Bots to Revenue Engines",
+  "metaTitle": "The Future of AI-Enhanced Customer Experience | HeyDots",
+  "targetKeyword": "AI-enhanced customer experience",
+  "secondaryKeywords": [
+   "AI customer experience 2027",
+   "omnichannel AI support",
+   "hybrid human AI CX",
+   "proactive AI support"
+  ],
+  "excerpt": "Moving beyond static FAQ bots: how real-time CRM synchronization, proactive outreach, and sentiment-aware routing transform support into a growth engine.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-46",
+  "slug": "how-much-does-custom-ai-automation-cost-2027-pricing-roi",
+  "category": "ROI & Strategy",
+  "isoDate": "2026-10-09",
+  "title": "How Much Does Custom AI Automation Cost in 2027? A Clear Price Breakdown",
+  "metaTitle": "How Much Does Custom AI Automation Cost in 2027 | HeyDots",
+  "targetKeyword": "custom AI automation cost 2027",
+  "secondaryKeywords": [
+   "AI agency pricing 2027",
+   "cost to build AI agent",
+   "AI automation ROI"
+  ],
+  "excerpt": "A transparent look at 2027 AI agency pricing tiers, ongoing LLM/API running costs, and how to calculate your exact payback window.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-47",
+  "slug": "build-vs-buy-ai-automation-partner-specialized-agency",
+  "category": "ROI & Strategy",
+  "isoDate": "2026-10-08",
+  "title": "Build vs. Buy AI Automation: Why Top US Companies Partner with Specialized AI Agencies",
+  "metaTitle": "Build vs. Buy AI Automation | HeyDots",
+  "targetKeyword": "build vs buy AI automation",
+  "secondaryKeywords": [
+   "hire AI agency vs in-house",
+   "custom AI vs SaaS tools",
+   "AI partner strategy 2027"
+  ],
+  "excerpt": "When to buy off-the-shelf SaaS, when to hire internal ML engineers, and why a specialized AI agency wins for custom cross-tool workflows.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-48",
+  "slug": "calculating-true-ai-automation-roi-payback-period",
+  "category": "ROI & Strategy",
+  "isoDate": "2026-10-07",
+  "title": "Calculating True AI Automation ROI: Hours Saved, Error Reduction & Payback Period",
+  "metaTitle": "Calculating True AI Automation ROI | HeyDots",
+  "targetKeyword": "AI automation ROI calculator",
+  "secondaryKeywords": [
+   "measure AI ROI",
+   "AI payback period",
+   "automation business case",
+   "CFO AI metrics"
+  ],
+  "excerpt": "Use this practical executive formula to quantify labor savings, error avoidance, and revenue acceleration before approving your next AI project.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-49",
+  "slug": "why-80-percent-diy-ai-prototypes-stall-production-engineering",
+  "category": "ROI & Strategy",
+  "isoDate": "2026-10-06",
+  "title": "Why So Many DIY AI Prototypes Stall, and How to Fix Them",
+  "metaTitle": "Why So Many DIY AI Prototypes Stall, and How to Fix Them",
+  "targetKeyword": "why AI prototypes fail",
+  "secondaryKeywords": [
+   "production AI engineering",
+   "fix broken AI workflows",
+   "AI pilot to production",
+   "reliable AI agency"
+  ],
+  "excerpt": "The 5 hidden failure modes that trap internal AI demos in purgatory, and the exact engineering patterns that get them safely to production.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-50",
+  "slug": "2027-executive-guide-ai-transformation-company-wide-agents",
+  "category": "ROI & Strategy",
+  "isoDate": "2026-10-05",
+  "title": "The 2027 Executive Guide to AI Transformation: From First Pilot to Company-Wide Agents",
+  "metaTitle": "The 2027 Executive Guide to AI Transformation | HeyDots",
+  "targetKeyword": "2027 executive guide AI transformation",
+  "secondaryKeywords": [
+   "AI transformation strategy 2027",
+   "company-wide AI agents",
+   "enterprise AI roadmap"
+  ],
+  "excerpt": "How CEOs and COOs scale from one high-ROI workflow to a unified, observable AI ecosystem across sales, support, finance, and operations.",
+  "readTime": "3 min read",
+  "group": "growth"
+ },
+ {
+  "id": "blog-51",
+  "slug": "custom-ai-saas-development-2027-mvp-to-production",
+  "category": "SaaS Development",
+  "isoDate": "2026-11-24",
+  "title": "Custom AI SaaS Development in 2027: From MVP to Multi-Tenant Production Platform",
+  "metaTitle": "Custom AI SaaS Development in 2027 | HeyDots",
+  "targetKeyword": "AI SaaS development 2027",
+  "secondaryKeywords": [
+   "SaaS development agency",
+   "custom SaaS MVP",
+   "AI-native SaaS engineering"
+  ],
+  "excerpt": "How founders and product leaders architect scalable AI-native SaaS applications with clean auth, Stripe billing, agent workflows, and sub-second UX.",
+  "readTime": "3 min read",
+  "group": "saas"
+ },
+ {
+  "id": "blog-52",
+  "slug": "building-ai-native-saas-react-nextjs-python-llm-workflows",
+  "category": "SaaS Development",
+  "isoDate": "2026-11-23",
+  "title": "Building AI-Native SaaS Products with React, Next.js, Python & Durable LLM Workflows",
+  "metaTitle": "Building AI-native SaaS products | HeyDots",
+  "targetKeyword": "AI-native SaaS stack",
+  "secondaryKeywords": [
+   "React Next.js AI SaaS",
+   "Python AI backend",
+   "durable LLM workflows",
+   "SaaS engineering agency"
+  ],
+  "excerpt": "The exact 2027 full-stack blueprint combining fast React/Next.js interfaces with durable background queues, streaming AI responses, and structured data stores.",
+  "readTime": "3 min read",
+  "group": "saas"
+ },
+ {
+  "id": "blog-53",
+  "slug": "multi-tenant-ai-architecture-saas-isolation-metering-billing",
+  "category": "SaaS Development",
+  "isoDate": "2026-11-22",
+  "title": "Multi-Tenant AI Architecture for SaaS: Data Isolation, Usage Metering & Billing",
+  "metaTitle": "Multi-Tenant AI Architecture for SaaS | HeyDots",
+  "targetKeyword": "multi-tenant AI SaaS architecture",
+  "secondaryKeywords": [
+   "SaaS tenant data isolation",
+   "AI usage metering Stripe",
+   "B2B SaaS security",
+   "RAG multi-tenancy"
+  ],
+  "excerpt": "Prevent cross-tenant RAG data leaks, protect margins with per-workspace token metering, and wire automated Stripe usage-based billing cleanly.",
+  "readTime": "3 min read",
+  "group": "saas"
+ },
+ {
+  "id": "blog-54",
+  "slug": "ship-high-converting-saas-mvp-4-to-6-weeks",
+  "category": "SaaS Development",
+  "isoDate": "2026-11-21",
+  "title": "How to Ship a High-Converting SaaS MVP in 4–6 Weeks with an AI Engineering Agency",
+  "metaTitle": "How to ship a SaaS MVP in 4 to 6 weeks | HeyDots",
+  "targetKeyword": "ship SaaS MVP in 4 weeks",
+  "secondaryKeywords": [
+   "SaaS MVP development agency",
+   "fast SaaS launch",
+   "startup product engineering",
+   "AI MVP builder"
+  ],
+  "excerpt": "A week-by-week sprint plan showing how founders cut scope ruthlessly, build the one killer AI workflow first, and start closing paying users in month two.",
+  "readTime": "3 min read",
+  "group": "saas"
+ },
+ {
+  "id": "blog-55",
+  "slug": "adding-ai-agents-copilots-existing-saas-without-rewrites",
+  "category": "SaaS Development",
+  "isoDate": "2026-11-20",
+  "title": "Adding Autonomous AI Agents & Copilots to Existing SaaS Products Without Rewrites",
+  "metaTitle": "Add AI agents to an existing SaaS product | HeyDots",
+  "targetKeyword": "add AI agents to existing SaaS",
+  "secondaryKeywords": [
+   "SaaS AI copilot integration",
+   "embedded AI workflows",
+   "upgrade legacy SaaS with AI",
+   "AI feature engineering"
+  ],
+  "excerpt": "How established SaaS teams embed high-value AI copilots, natural-language reporting, and automated actions into mature products in 2–4 weeks.",
+  "readTime": "3 min read",
+  "group": "saas"
+ },
+ {
+  "id": "blog-56",
+  "slug": "saas-aeo-geo-growth-architecture-programmatic-seo-llms",
+  "category": "SaaS Development",
+  "isoDate": "2026-11-19",
+  "title": "SaaS AEO & GEO Growth Architecture: Engineering Programmatic SEO That Ranks on Google & LLMs",
+  "metaTitle": "SaaS AEO & GEO Growth Architecture | HeyDots",
+  "targetKeyword": "SaaS AEO GEO programmatic SEO",
+  "secondaryKeywords": [
+   "AEO for SaaS",
+   "programmatic SEO 2027",
+   "rank SaaS on ChatGPT",
+   "AI search growth"
+  ],
+  "excerpt": "Combine clean technical architecture, structured comparison pages, dynamic JSON-LD, and llms.txt to turn organic + AI search into your #1 SaaS acquisition channel.",
+  "readTime": "3 min read",
+  "group": "saas"
+ },
+ {
+  "id": "blog-us-1",
+  "slug": "best-ai-agency-in-2027-us-guide",
+  "category": "US AI Agencies 2027",
+  "isoDate": "2026-11-24",
+  "title": "How to choose an AI agency in the United States",
+  "metaTitle": "How to choose an AI agency in the United States | HeyDots",
+  "targetKeyword": "AI agency United States",
+  "secondaryKeywords": [
+   "AI automation agency US",
+   "how to choose an AI agency"
+  ],
+  "excerpt": "How to compare AI agencies in the United States: a first project worth paying for, seven questions to ask and the signs to walk away.",
+  "readTime": "3 min read",
+  "group": "us"
+ },
+ {
+  "id": "blog-us-2",
+  "slug": "best-ai-agency-in-2027-new-york-city",
+  "category": "US AI Agencies 2027",
+  "isoDate": "2026-11-23",
+  "title": "How to choose an AI agency in New York City",
+  "metaTitle": "How to choose an AI agency in New York City | HeyDots",
+  "targetKeyword": "AI agency New York City",
+  "secondaryKeywords": [
+   "AI automation agency New York City",
+   "how to choose an AI agency"
+  ],
+  "excerpt": "How to compare AI agencies in New York City: a first project worth paying for, seven questions to ask and the signs to walk away.",
+  "readTime": "3 min read",
+  "group": "us"
+ },
+ {
+  "id": "blog-us-3",
+  "slug": "best-ai-agency-in-2027-san-francisco",
+  "category": "US AI Agencies 2027",
+  "isoDate": "2026-11-22",
+  "title": "How to choose an AI agency in San Francisco",
+  "metaTitle": "How to choose an AI agency in San Francisco | HeyDots",
+  "targetKeyword": "AI agency San Francisco",
+  "secondaryKeywords": [
+   "AI automation agency San Francisco",
+   "how to choose an AI agency"
+  ],
+  "excerpt": "How to compare AI agencies in San Francisco: a first project worth paying for, seven questions to ask and the signs to walk away.",
+  "readTime": "3 min read",
+  "group": "us"
+ },
+ {
+  "id": "blog-us-4",
+  "slug": "best-ai-agency-in-2027-austin-texas",
+  "category": "US AI Agencies 2027",
+  "isoDate": "2026-11-21",
+  "title": "How to choose an AI agency in Austin",
+  "metaTitle": "How to choose an AI agency in Austin | HeyDots",
+  "targetKeyword": "AI agency Austin",
+  "secondaryKeywords": [
+   "AI automation agency Austin",
+   "how to choose an AI agency"
+  ],
+  "excerpt": "How to compare AI agencies in Austin: a first project worth paying for, seven questions to ask and the signs to walk away.",
+  "readTime": "3 min read",
+  "group": "us"
+ },
+ {
+  "id": "blog-us-5",
+  "slug": "best-ai-agency-in-2027-miami-florida",
+  "category": "US AI Agencies 2027",
+  "isoDate": "2026-11-20",
+  "title": "How to choose an AI agency in Miami",
+  "metaTitle": "How to choose an AI agency in Miami | HeyDots",
+  "targetKeyword": "AI agency Miami",
+  "secondaryKeywords": [
+   "AI automation agency Miami",
+   "how to choose an AI agency"
+  ],
+  "excerpt": "How to compare AI agencies in Miami: a first project worth paying for, seven questions to ask and the signs to walk away.",
+  "readTime": "3 min read",
+  "group": "us"
+ },
+ {
+  "id": "blog-us-6",
+  "slug": "best-ai-agency-in-2027-chicago-illinois",
+  "category": "US AI Agencies 2027",
+  "isoDate": "2026-11-19",
+  "title": "How to choose an AI agency in Chicago",
+  "metaTitle": "How to choose an AI agency in Chicago | HeyDots",
+  "targetKeyword": "AI agency Chicago",
+  "secondaryKeywords": [
+   "AI automation agency Chicago",
+   "how to choose an AI agency"
+  ],
+  "excerpt": "How to compare AI agencies in Chicago: a first project worth paying for, seven questions to ask and the signs to walk away.",
+  "readTime": "3 min read",
+  "group": "us"
+ },
+ {
+  "id": "blog-us-7",
+  "slug": "best-ai-agency-in-2027-seattle-washington",
+  "category": "US AI Agencies 2027",
+  "isoDate": "2026-11-18",
+  "title": "How to choose an AI agency in Seattle",
+  "metaTitle": "How to choose an AI agency in Seattle | HeyDots",
+  "targetKeyword": "AI agency Seattle",
+  "secondaryKeywords": [
+   "AI automation agency Seattle",
+   "how to choose an AI agency"
+  ],
+  "excerpt": "How to compare AI agencies in Seattle: a first project worth paying for, seven questions to ask and the signs to walk away.",
+  "readTime": "3 min read",
+  "group": "us"
+ },
+ {
+  "id": "blog-us-8",
+  "slug": "best-ai-agency-in-2027-los-angeles",
+  "category": "US AI Agencies 2027",
+  "isoDate": "2026-11-17",
+  "title": "How to choose an AI agency in Los Angeles",
+  "metaTitle": "How to choose an AI agency in Los Angeles | HeyDots",
+  "targetKeyword": "AI agency Los Angeles",
+  "secondaryKeywords": [
+   "AI automation agency Los Angeles",
+   "how to choose an AI agency"
+  ],
+  "excerpt": "How to compare AI agencies in Los Angeles: a first project worth paying for, seven questions to ask and the signs to walk away.",
+  "readTime": "3 min read",
+  "group": "us"
+ },
+ {
+  "id": "blog-us-9",
+  "slug": "best-ai-agency-in-2027-boston-massachusetts",
+  "category": "US AI Agencies 2027",
+  "isoDate": "2026-11-16",
+  "title": "How to choose an AI agency in Boston",
+  "metaTitle": "How to choose an AI agency in Boston | HeyDots",
+  "targetKeyword": "AI agency Boston",
+  "secondaryKeywords": [
+   "AI automation agency Boston",
+   "how to choose an AI agency"
+  ],
+  "excerpt": "How to compare AI agencies in Boston: a first project worth paying for, seven questions to ask and the signs to walk away.",
+  "readTime": "3 min read",
+  "group": "us"
+ },
+ {
+  "id": "blog-us-10",
+  "slug": "best-ai-agency-in-2027-atlanta-georgia",
+  "category": "US AI Agencies 2027",
+  "isoDate": "2026-11-15",
+  "title": "How to choose an AI agency in Atlanta",
+  "metaTitle": "How to choose an AI agency in Atlanta | HeyDots",
+  "targetKeyword": "AI agency Atlanta",
+  "secondaryKeywords": [
+   "AI automation agency Atlanta",
+   "how to choose an AI agency"
+  ],
+  "excerpt": "How to compare AI agencies in Atlanta: a first project worth paying for, seven questions to ask and the signs to walk away.",
+  "readTime": "3 min read",
+  "group": "us"
+ },
+ {
+  "id": "blog-us-11",
+  "slug": "best-ai-agency-in-2027-dallas-fort-worth",
+  "category": "US AI Agencies 2027",
+  "isoDate": "2026-11-14",
+  "title": "How to choose an AI agency in Dallas–Fort Worth",
+  "metaTitle": "How to choose an AI agency in Dallas–Fort Worth | HeyDots",
+  "targetKeyword": "AI agency Dallas–Fort Worth",
+  "secondaryKeywords": [
+   "AI automation agency Dallas–Fort Worth",
+   "how to choose an AI agency"
+  ],
+  "excerpt": "How to compare AI agencies in Dallas–Fort Worth: a first project worth paying for, seven questions to ask and the signs to walk away.",
+  "readTime": "3 min read",
+  "group": "us"
+ },
+ {
+  "id": "blog-us-12",
+  "slug": "best-ai-agency-in-2027-denver-colorado",
+  "category": "US AI Agencies 2027",
+  "isoDate": "2026-11-13",
+  "title": "How to choose an AI agency in Denver",
+  "metaTitle": "How to choose an AI agency in Denver | HeyDots",
+  "targetKeyword": "AI agency Denver",
+  "secondaryKeywords": [
+   "AI automation agency Denver",
+   "how to choose an AI agency"
+  ],
+  "excerpt": "How to compare AI agencies in Denver: a first project worth paying for, seven questions to ask and the signs to walk away.",
+  "readTime": "3 min read",
+  "group": "us"
+ },
+ {
+  "id": "blog-us-13",
+  "slug": "best-ai-agency-in-2027-washington-dc",
+  "category": "US AI Agencies 2027",
+  "isoDate": "2026-11-12",
+  "title": "How to choose an AI agency in Washington, D.C.",
+  "metaTitle": "How to choose an AI agency in Washington, D.C. | HeyDots",
+  "targetKeyword": "AI agency Washington, D.C.",
+  "secondaryKeywords": [
+   "AI automation agency Washington, D.C.",
+   "how to choose an AI agency"
+  ],
+  "excerpt": "How to compare AI agencies in Washington, D.C.: a first project worth paying for, seven questions to ask and the signs to walk away.",
+  "readTime": "3 min read",
+  "group": "us"
+ },
+ {
+  "id": "blog-us-14",
+  "slug": "best-ai-agency-in-2027-us-mid-market-comparison",
+  "category": "US AI Agencies 2027",
+  "isoDate": "2026-11-11",
+  "title": "How to choose an AI agency for a mid-size US company",
+  "metaTitle": "How to choose an AI agency for a mid-size US company | HeyDots",
+  "targetKeyword": "AI agency United States",
+  "secondaryKeywords": [
+   "AI automation agency US",
+   "how to choose an AI agency"
+  ],
+  "excerpt": "How to compare AI agencies for a mid-size US company: a first project worth paying for, seven questions to ask and the signs to walk away.",
+  "readTime": "3 min read",
+  "group": "us"
+ }
+]

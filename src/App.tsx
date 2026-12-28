@@ -3,10 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState, useTransition } from 'react';
 import { TOOL_PATHS } from './data/tools';
 import { isValidServicePath } from './data/serviceIndex';
 import { isLegalPath } from './lib/legalPaths';
+import { PAGES } from './lib/routes';
 import { scrollToTarget } from './lib/smoothScroll';
 import { ClosingCta } from './components/ClosingCta';
 import DriftbarFooter from './components/DriftbarFooter';
@@ -15,18 +16,17 @@ import { SiteHeader } from './components/SiteHeader';
 import { HomePage } from './components/home/HomePage';
 import { RouteLink } from './components/services/shared';
 
-const BlogPage = lazy(() => import('./components/BlogPage').then((m) => ({ default: m.BlogPage })));
-const BlogPostPage = lazy(() => import('./components/BlogPostPage').then((m) => ({ default: m.BlogPostPage })));
-const AboutPage = lazy(() => import('./components/AboutPage').then((m) => ({ default: m.AboutPage })));
-const ContactPage = lazy(() => import('./components/ContactPage').then((m) => ({ default: m.ContactPage })));
-const PricingPage = lazy(() => import('./components/PricingPage').then((m) => ({ default: m.PricingPage })));
-const LegalPage = lazy(() => import('./components/LegalPage').then((m) => ({ default: m.LegalPage })));
-const ToolsPage = lazy(() => import('./components/tools/ToolsPage'));
+const BlogPage = lazy(() => PAGES.blog().then((m) => ({ default: m.BlogPage })));
+const BlogPostPage = lazy(() => PAGES.post().then((m) => ({ default: m.BlogPostPage })));
+const AboutPage = lazy(() => PAGES.about().then((m) => ({ default: m.AboutPage })));
+const ContactPage = lazy(() => PAGES.contact().then((m) => ({ default: m.ContactPage })));
+const PricingPage = lazy(() => PAGES.pricing().then((m) => ({ default: m.PricingPage })));
+const LegalPage = lazy(() => PAGES.legal().then((m) => ({ default: m.LegalPage })));
+const ToolsPage = lazy(PAGES.tools);
 const ContactDialog = lazy(() => import('./components/ContactDialog'));
-const services = () => import('./components/services/ServicePages');
-const ServicesHubPage = lazy(() => services().then((m) => ({ default: m.ServicesHubPage })));
-const ServicePage = lazy(() => services().then((m) => ({ default: m.ServicePage })));
-const SubServicePage = lazy(() => services().then((m) => ({ default: m.SubServicePage })));
+const ServicesHubPage = lazy(() => PAGES.services().then((m) => ({ default: m.ServicesHubPage })));
+const ServicePage = lazy(() => PAGES.services().then((m) => ({ default: m.ServicePage })));
+const SubServicePage = lazy(() => PAGES.services().then((m) => ({ default: m.SubServicePage })));
 
 /** Sections below the fold load on demand, so wait for the target before scrolling to it. */
 function scrollToSection(id: string, instant = false) {
@@ -43,15 +43,28 @@ export default function App({ ssrPath }: { ssrPath?: string }) {
   const [pathname, setPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname : ssrPath ?? '/'
   );
+  const [loading, startNavigation] = useTransition();
+  const arrival = useRef<{ hash?: string } | null>(null);
+  const [moved, setMoved] = useState(false);
   const [topic, setTopic] = useState<string | null>(null);
 
   useEffect(() => {
     const handlePopState = () => {
+      arrival.current = null;
       setPathname(window.location.pathname || '/');
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  // The old page stays on screen until the new one is ready; only then does the view move.
+  useLayoutEffect(() => {
+    const to = arrival.current;
+    if (!to) return;
+    arrival.current = null;
+    scrollToTarget(0, true);
+    if (to.hash) scrollToSection(to.hash, true);
+  }, [pathname]);
 
   // Open shared links such as /#faq at the right section.
   useEffect(() => {
@@ -73,16 +86,16 @@ export default function App({ ssrPath }: { ssrPath?: string }) {
 
     if (targetPath !== currentPath) {
       window.history.pushState({}, '', to);
-      setPathname(targetPath);
+      arrival.current = { hash: hashPart };
+      startNavigation(() => {
+        setMoved(true);
+        setPathname(targetPath);
+      });
     } else if (hashPart) {
       window.history.replaceState({}, '', `${targetPath}#${hashPart}`);
-    }
-
-    if (hashPart) {
-      window.setTimeout(() => scrollToSection(hashPart), targetPath !== currentPath ? 80 : 0);
+      scrollToSection(hashPart);
     } else {
-      // New pages open at the top; only same-page clicks animate.
-      scrollToTarget(0, targetPath !== currentPath);
+      scrollToTarget(0);
     }
   }, []);
 
@@ -131,11 +144,16 @@ export default function App({ ssrPath }: { ssrPath?: string }) {
         Skip to main content
       </a>
       <div className="scroll-progress" aria-hidden="true" />
+      <div className="route-bar" data-on={loading || undefined} aria-hidden="true" />
       <div className="site-bg" aria-hidden="true" />
       <div className="relative z-10">
         <SiteHeader currentPath={path} onNavigate={navigate} />
-        <main id="main-content">
-          <Suspense fallback={<div className="min-h-screen" />}>{page()}</Suspense>
+        <main id="main-content" aria-busy={loading || undefined}>
+          <Suspense fallback={<div className="min-h-screen" />}>
+            <div key={path} className={moved ? 'page-in' : undefined}>
+              {page()}
+            </div>
+          </Suspense>
         </main>
         {!quiet && <ClosingCta onNavigate={navigate} />}
         <DriftbarFooter onNavigate={navigate} joined={!quiet} />

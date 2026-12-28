@@ -86,3 +86,11 @@ export interface BlogPost {
   /** Legacy flat paragraphs kept for compatibility */
   body: string[];
 }
+
+export type BlogGroup = 'visibility' | 'new' | 'agents' | 'growth' | 'saas' | 'us';
+
+/** The part of a post that cards, search and links need. */
+export type BlogSummary = Pick<
+  BlogPost,
+  'id' | 'slug' | 'category' | 'isoDate' | 'title' | 'metaTitle' | 'coverTitle' | 'targetKeyword' | 'secondaryKeywords' | 'excerpt' | 'readTime'
+> & { group: BlogGroup };

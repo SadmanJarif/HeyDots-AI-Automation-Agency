@@ -1,6 +1,6 @@
-// Writes public/sitemap.xml and public/llms.txt from the site's own data. Run: npm run seo
+// Writes public/sitemap.xml, public/llms.txt and src/data/blogIndex.json from the site's own data. Run: npm run seo
 import fs from 'node:fs';
-import { BLOG_POSTS } from '../src/data/blogPosts';
+import { BLOG_POSTS, BLOG_SUMMARIES } from '../src/data/blogPosts';
 import { PLANS } from '../src/data/plans';
 import { TOOLS, toolPath } from '../src/data/tools';
 import { SERVICES_DATA } from '../src/data/servicesData';
@@ -11,6 +11,8 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const posts = BLOG_POSTS.filter((p) => p.category !== 'US AI Agencies 2027');
 
 if (new Set(BLOG_POSTS.map((p) => p.slug)).size !== BLOG_POSTS.length) throw new Error('Duplicate blog slug');
+
+fs.writeFileSync('src/data/blogIndex.json', `${JSON.stringify(BLOG_SUMMARIES, null, 1)}\n`);
 
 interface SitemapEntry {
   path: string;

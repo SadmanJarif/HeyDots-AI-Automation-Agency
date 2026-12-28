@@ -4,12 +4,41 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/services/google-business-profile", "destination": "/services/seo/google-business-profile", "permanent": true },
-    { "source": "/services/google-business-profile/:path*", "destination": "/services/seo/google-business-profile", "permanent": true },
-    { "source": "/services/paid-ads", "destination": "/services", "permanent": true },
-    { "source": "/services/paid-ads/:path*", "destination": "/services", "permanent": true }
+    {
+      "source": "/services/google-business-profile",
+      "destination": "/services/seo/google-business-profile",
+      "permanent": true
+    },
+    {
+      "source": "/services/google-business-profile/:path*",
+      "destination": "/services/seo/google-business-profile",
+      "permanent": true
+    },
+    {
+      "source": "/services/paid-ads",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/services/paid-ads/:path*",
+      "destination": "/services",
+      "permanent": true
+    }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
     {
       "source": "/assets/(.*)",
       "headers": [

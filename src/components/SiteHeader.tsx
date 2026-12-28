@@ -44,7 +44,7 @@ export const SiteHeader: React.FC<{ currentPath: string; onNavigate: Navigate }>
         )}
         <nav
           aria-label="Main"
-          className="pointer-events-auto relative flex w-full max-w-[440px] items-center justify-between gap-2 rounded-full border border-white/10 bg-[#0c1018]/90 py-1.5 pl-4 pr-1.5 shadow-[0_18px_50px_-22px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl md:w-auto md:max-w-none md:gap-1 md:pl-2"
+          className="pointer-events-auto relative flex w-full max-w-[440px] items-center justify-between gap-2 rounded-full border border-white/10 bg-[#0c1018]/[0.96] py-1.5 pl-4 pr-1.5 shadow-[0_18px_50px_-22px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] md:w-auto md:max-w-none md:gap-1 md:pl-2"
         >
           <span aria-hidden="true" className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#a78bfa]/80 to-transparent" />
           <RouteLink to="/" onNavigate={go} aria-label="HeyDots home" className={`inline-flex h-10 shrink-0 items-center rounded-full px-1.5 text-[#f4f6fb] transition-opacity hover:opacity-80 md:px-3 ${FOCUS}`}>

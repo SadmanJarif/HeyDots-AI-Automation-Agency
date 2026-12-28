@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { use, useEffect, useMemo, useState } from 'react';
 import sadman from '../assets/sadman-small.jpg';
 import hasin from '../assets/hasin-small.jpg';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
-import { getBlogPostBySlug, getRelatedBlogPosts, type BlogPost, type BlogSection } from '../data/blogPosts';
+import { getRelatedBlogPosts, loadBlogPost } from '../data/blogIndex';
+import type { BlogPost, BlogSection } from '../data/blogTypes';
 import { SITE_URL, usePageMeta } from '../lib/usePageMeta';
 import { BlogCover } from './BlogCover';
 import { PostCard } from './BlogPage';
@@ -12,6 +13,8 @@ import { PixelTile } from './PixelIcon';
 import { BookCallCta } from './services/shared';
 import { Wordmark } from './Wordmark';
 import './AboutPixelHero.css';
+
+export { loadBlogPost };
 
 const H2 = 'display text-[34px] sm:text-[46px]';
 
@@ -353,7 +356,11 @@ const Missing: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => {
   );
 };
 
+const Loaded: React.FC<{ load: Promise<BlogPost>; onNavigate: Navigate }> = ({ load, onNavigate }) => (
+  <Article post={use(load)} onNavigate={onNavigate} />
+);
+
 export const BlogPostPage: React.FC<{ slug: string; onNavigate: Navigate }> = ({ slug, onNavigate }) => {
-  const post = getBlogPostBySlug(slug);
-  return post ? <Article post={post} onNavigate={onNavigate} /> : <Missing onNavigate={onNavigate} />;
+  const load = loadBlogPost(slug);
+  return load ? <Loaded load={load} onNavigate={onNavigate} /> : <Missing onNavigate={onNavigate} />;
 };

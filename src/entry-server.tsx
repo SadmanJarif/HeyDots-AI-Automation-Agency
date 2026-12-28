@@ -1,7 +1,7 @@
 import React from 'react';
 import { prerenderToNodeStream } from 'react-dom/static';
 import App from './App';
-import { BLOG_POSTS } from './data/blogPosts';
+import { BLOG_INDEX } from './data/blogIndex';
 import { ALL_SERVICE_PATHS } from './data/serviceIndex';
 import { TOOL_PATHS } from './data/tools';
 import type { PageMeta } from './lib/usePageMeta';
@@ -19,7 +19,7 @@ export const ROUTES: string[] = [
   '/disclaimer',
   ...TOOL_PATHS,
   ...ALL_SERVICE_PATHS,
-  ...BLOG_POSTS.map((p) => `/blog/${p.slug}`),
+  ...BLOG_INDEX.map((p) => `/blog/${p.slug}`),
 ];
 
 export async function render(path: string): Promise<{ html: string; meta?: PageMeta }> {

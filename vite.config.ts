@@ -19,6 +19,8 @@ export default defineConfig(() => {
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
     build: {
+      // Read by scripts/prerender.mjs, which then deletes it.
+      manifest: true,
       rollupOptions: {
         output: {
           manualChunks(id: string) {

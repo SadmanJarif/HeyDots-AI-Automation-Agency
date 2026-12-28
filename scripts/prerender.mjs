@@ -18,6 +18,38 @@ const SITE = 'https://www.heydots.com';
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+// Each page links its own styles and code, so it is fully styled before any script runs.
+const manifestFile = path.join(dist, '.vite/manifest.json');
+const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
+const groupOf = Object.fromEntries(JSON.parse(fs.readFileSync('src/data/blogIndex.json', 'utf8')).map((p) => ['/blog/' + p.slug, p.group]));
+const BLOG_FILES = { visibility: 'Visibility', new: 'New', agents: 'Agents', growth: 'Growth', saas: 'Saas', us: 'US' };
+const LEGAL = ['/privacy', '/terms', '/cookie-policy', '/data-protection', '/disclaimer'];
+const sourcesFor = (route) => {
+  if (route === '/' || route === '/404') return [];
+  if (route.startsWith('/services')) return ['src/components/services/ServicePages.tsx'];
+  if (route.startsWith('/free-tools')) return ['src/components/tools/ToolsPage.tsx'];
+  if (groupOf[route]) return ['src/components/BlogPostPage.tsx', `src/data/blogPosts${BLOG_FILES[groupOf[route]]}.ts`];
+  if (LEGAL.includes(route)) return ['src/components/LegalPage.tsx'];
+  return [`src/components/${route[1].toUpperCase()}${route.slice(2)}Page.tsx`];
+};
+function headLinks(route) {
+  const js = new Set();
+  const css = new Set();
+  const visit = (key) => {
+    // A page that another page also uses is listed as a shared chunk, under its name.
+    const chunk = manifest[key] ?? Object.values(manifest).find((c) => c.name === path.basename(key).replace(/\.tsx?$/, ''));
+    if (!chunk) throw new Error(`${route}: ${key} is not in the build manifest`);
+    if (js.has(chunk.file)) return;
+    js.add(chunk.file);
+    chunk.css?.forEach((f) => css.add(f));
+    chunk.imports?.forEach(visit);
+  };
+  sourcesFor(route).forEach(visit);
+  return [...[...css].map((f) => `<link rel="stylesheet" crossorigin href="/${f}">`), ...[...js].map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`)]
+    .filter((tag) => !template.includes(tag.match(/href="([^"]+)"/)[1]))
+    .join('\n    ');
+}
+
 function page({ html, meta }, route) {
   if (!meta) throw new Error(`No page meta for ${route}`);
   const set = (doc, re, value) => {
@@ -37,11 +69,13 @@ function page({ html, meta }, route) {
     ['name="twitter:title"', meta.title],
     ['name="twitter:description"', meta.description],
     ['name="twitter:image"', image],
+    ['property="og:image:alt"', meta.title],
+    ['name="twitter:image:alt"', meta.title],
   ]) doc = set(doc, new RegExp(`(<meta\\s+${key}\\s+content=")[^"]*(")`), value);
   doc = set(doc, /(<link rel="canonical" href=")[^"]*(")/, SITE + meta.canonicalPath);
   const schema = [meta.jsonLd ?? []].flat()
     .map((b) => `<script type="application/ld+json" data-route-schema>${JSON.stringify(b).replace(/</g, '\\u003c')}</script>`).join('\n    ');
-  return doc.replace('</head>', () => `  ${schema}\n  </head>`).replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
+  return doc.replace('</head>', () => `  ${headLinks(route)}\n    ${schema}\n  </head>`).replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
 }
 
 let count = 0;
@@ -52,5 +86,6 @@ for (const route of [...ROUTES, '/404']) {
   fs.writeFileSync(file, doc);
   count += 1;
 }
+fs.rmSync(path.join(dist, '.vite'), { recursive: true });
 console.log(`Pre-rendered ${count} pages`);
 process.exit(0);

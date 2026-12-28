@@ -1,4 +1,4 @@
-import { BlogPost } from './blogTypes';
+import type { BlogGroup, BlogPost, BlogSummary } from './blogTypes';
 import { NEW_BLOG_POSTS } from './blogPostsNew';
 import { VISIBILITY_BLOG_POSTS } from './blogPostsVisibility';
 import { US_AGENCY_BLOG_POSTS } from './blogPostsUS';
@@ -6,15 +6,14 @@ import { AGENTS_AND_WORKFLOW_BLOG_POSTS } from './blogPostsAgents';
 import { SAAS_DEV_BLOG_POSTS } from './blogPostsSaas';
 import { GROWTH_PLAYBOOK_BLOG_POSTS } from './blogPostsGrowth';
 
-export * from './blogTypes';
-
-const ALL_POSTS: BlogPost[] = [
-  ...VISIBILITY_BLOG_POSTS,
-  ...NEW_BLOG_POSTS,
-  ...AGENTS_AND_WORKFLOW_BLOG_POSTS,
-  ...GROWTH_PLAYBOOK_BLOG_POSTS,
-  ...SAAS_DEV_BLOG_POSTS,
-  ...US_AGENCY_BLOG_POSTS,
+/** Every full article. Build scripts only: pages use blogIndex.ts, which loads articles on demand. */
+const GROUPS: [BlogGroup, BlogPost[]][] = [
+  ['visibility', VISIBILITY_BLOG_POSTS],
+  ['new', NEW_BLOG_POSTS],
+  ['agents', AGENTS_AND_WORKFLOW_BLOG_POSTS],
+  ['growth', GROWTH_PLAYBOOK_BLOG_POSTS],
+  ['saas', SAAS_DEV_BLOG_POSTS],
+  ['us', US_AGENCY_BLOG_POSTS],
 ];
 
 /** Shorter search titles for guides whose full title would be cut off. */
@@ -37,19 +36,22 @@ const shortTitle = (p: BlogPost) => {
   return main.length <= 55 ? `${main} | HeyDots` : main;
 };
 
-export const BLOG_POSTS: BlogPost[] = ALL_POSTS.map((p) => ({ ...p, metaTitle: shortTitle(p) }));
+export const BLOG_POSTS: BlogPost[] = GROUPS.flatMap(([, posts]) => posts);
 
-export function getBlogPostBySlug(slug: string): BlogPost | undefined {
-  return BLOG_POSTS.find((post) => post.slug === slug);
-}
-
-export function getRelatedBlogPosts(currentPost: BlogPost, count = 3): BlogPost[] {
-  const chosen = (currentPost.next ?? []).map(getBlogPostBySlug).filter((p): p is BlogPost => Boolean(p));
-  const sameCategory = BLOG_POSTS.filter(
-    (p) => p.id !== currentPost.id && p.category === currentPost.category
-  );
-  const otherCategory = BLOG_POSTS.filter(
-    (p) => p.id !== currentPost.id && p.category !== currentPost.category
-  );
-  return [...new Set([...chosen, ...sameCategory, ...otherCategory])].slice(0, count);
-}
+/** What lists, cards and search need. Written to blogIndex.json by `npm run seo`. */
+export const BLOG_SUMMARIES: BlogSummary[] = GROUPS.flatMap(([group, posts]) =>
+  posts.map((p) => ({
+    id: p.id,
+    slug: p.slug,
+    category: p.category,
+    isoDate: p.isoDate,
+    title: p.title,
+    metaTitle: shortTitle(p),
+    coverTitle: p.coverTitle,
+    targetKeyword: p.targetKeyword,
+    secondaryKeywords: p.secondaryKeywords,
+    excerpt: p.excerpt,
+    readTime: p.readTime,
+    group,
+  }))
+);
