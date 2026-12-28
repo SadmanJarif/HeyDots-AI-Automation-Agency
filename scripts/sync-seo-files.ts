@@ -12,20 +12,56 @@ const posts = BLOG_POSTS.filter((p) => p.category !== 'US AI Agencies 2027');
 
 if (new Set(BLOG_POSTS.map((p) => p.slug)).size !== BLOG_POSTS.length) throw new Error('Duplicate blog slug');
 
-const urls: [string, string][] = [
-  ...['/', '/services', '/free-tools', '/pricing', '/about', '/contact', '/blog'].map((p): [string, string] => [p, TODAY]),
-  ...SERVICES_DATA.flatMap((s): [string, string][] => [
-    [`/services/${s.slug}`, TODAY],
-    ...s.subServices.map((x): [string, string] => [`/services/${s.slug}/${x.slug}`, TODAY]),
+interface SitemapEntry {
+  path: string;
+  lastmod: string;
+  changefreq: 'daily' | 'weekly' | 'monthly' | 'yearly';
+  priority: string;
+}
+
+const urls: SitemapEntry[] = [
+  { path: '/', lastmod: TODAY, changefreq: 'weekly', priority: '1.0' },
+  { path: '/services', lastmod: TODAY, changefreq: 'weekly', priority: '0.9' },
+  { path: '/pricing', lastmod: TODAY, changefreq: 'weekly', priority: '0.9' },
+  { path: '/blog', lastmod: TODAY, changefreq: 'weekly', priority: '0.8' },
+  { path: '/free-tools', lastmod: TODAY, changefreq: 'monthly', priority: '0.8' },
+  { path: '/about', lastmod: TODAY, changefreq: 'monthly', priority: '0.8' },
+  { path: '/contact', lastmod: TODAY, changefreq: 'monthly', priority: '0.8' },
+  ...SERVICES_DATA.flatMap((s): SitemapEntry[] => [
+    { path: `/services/${s.slug}`, lastmod: TODAY, changefreq: 'weekly', priority: '0.9' },
+    ...s.subServices.map((x): SitemapEntry => ({
+      path: `/services/${s.slug}/${x.slug}`,
+      lastmod: TODAY,
+      changefreq: 'monthly',
+      priority: '0.8',
+    })),
   ]),
-  ...TOOLS.map((t): [string, string] => [toolPath(t.slug), TODAY]),
-  ...posts.map((p): [string, string] => [`/blog/${p.slug}`, p.isoDate]),
-  ...['/privacy', '/terms', '/cookie-policy', '/data-protection', '/disclaimer'].map((p): [string, string] => [p, '2026-12-28']),
+  ...TOOLS.map((t): SitemapEntry => ({
+    path: toolPath(t.slug),
+    lastmod: TODAY,
+    changefreq: 'monthly',
+    priority: '0.7',
+  })),
+  ...posts.map((p): SitemapEntry => ({
+    path: `/blog/${p.slug}`,
+    lastmod: p.isoDate,
+    changefreq: 'monthly',
+    priority: '0.7',
+  })),
+  ...['/privacy', '/terms', '/cookie-policy', '/data-protection', '/disclaimer'].map((p): SitemapEntry => ({
+    path: p,
+    lastmod: '2026-12-28',
+    changefreq: 'yearly',
+    priority: '0.3',
+  })),
 ];
 fs.writeFileSync(
   'public/sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map(([p, d]) => `  <url>\n    <loc>${SITE}${p}</loc>\n    <lastmod>${d}</lastmod>\n  </url>`)
+    .map(
+      ({ path, lastmod, changefreq, priority }) =>
+        `  <url>\n    <loc>${SITE}${path}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`
+    )
     .join('\n')}\n</urlset>\n`
 );
 
@@ -48,7 +84,7 @@ fs.writeFileSync(
 ## Main pages
 ${[
   link('Services', '/services', 'all six services'),
-  link('Free tools', '/free-tools', 'nine tools, no sign-up'),
+  link('Free tools', '/free-tools', `${TOOLS.length} free tools, no sign-up`),
   link('Pricing', '/pricing', 'every plan with its price'),
   link('About', '/about', 'the founders and how a project runs'),
   link('Blog', '/blog', 'guides on AI search and AI agents'),

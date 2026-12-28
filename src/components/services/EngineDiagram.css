@@ -1,12 +1,130 @@
-/* Dashed wire with a dash pattern that drifts from inputs to outcomes. */
+.eng-deck {
+  background: linear-gradient(180deg, #101536 0%, #080c1f 100%);
+  box-shadow:
+    0 34px 90px -28px rgba(1, 6, 36, 0.94),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.eng-beam {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 20;
+  background: linear-gradient(
+    90deg,
+    transparent 4%,
+    var(--eng-accent) 32%,
+    #7dd3fc 54%,
+    var(--eng-accent) 78%,
+    transparent 96%
+  );
+  opacity: 0.95;
+}
+
+.eng-stage {
+  background:
+    radial-gradient(56% 86% at 50% 50%, color-mix(in srgb, var(--eng-accent) 28%, transparent), transparent 72%),
+    radial-gradient(36% 65% at 100% 50%, rgba(52, 211, 153, 0.12), transparent 72%),
+    radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px) 0 0 / 22px 22px;
+}
+
+.eng-input-item {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.eng-input-item:hover {
+  border-color: color-mix(in srgb, var(--eng-accent) 50%, rgba(255, 255, 255, 0.16));
+  background: rgba(24, 31, 72, 0.95);
+}
+
+.eng-core-shell {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    var(--eng-accent) 34%,
+    #3b5bff 70%,
+    rgba(125, 211, 252, 0.5) 100%
+  );
+  box-shadow:
+    0 24px 62px -18px color-mix(in srgb, var(--eng-accent) 62%, transparent),
+    0 14px 34px -16px rgba(0, 0, 0, 0.85);
+}
+
+.eng-core {
+  background:
+    radial-gradient(110% 85% at 0% 0%, color-mix(in srgb, var(--eng-accent) 44%, transparent), transparent 62%),
+    radial-gradient(95% 85% at 100% 100%, rgba(12, 56, 255, 0.48), transparent 66%),
+    linear-gradient(180deg, #1b1754 0%, #0d1136 100%);
+}
+
+.eng-core-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 32%);
+}
+
+.eng-work-row {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s, background-color 0.22s;
+}
+
+.eng-work-row:hover {
+  transform: translateX(3px);
+  border-color: color-mix(in srgb, var(--eng-accent) 65%, white);
+  background: rgba(16, 22, 58, 0.9);
+}
+
+.eng-outcome-item {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(18, 24, 58, 0.88) 58%, rgba(12, 16, 40, 0.94) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eng-outcome-item:hover {
+  border-color: rgba(52, 211, 153, 0.55);
+  transform: translateY(-1px);
+}
+
+/* Luminous fiber connector with flowing data pulse */
 .eng-wire {
+  position: relative;
   justify-self: center;
   width: 2px;
   height: 44px;
-  margin: 12px 0;
-  background: repeating-linear-gradient(180deg, var(--eng-accent) 0 7px, transparent 7px 14px);
-  background-size: 100% 14px;
-  animation: eng-flow-y 0.9s linear infinite;
+  margin: 8px 0;
+  background: linear-gradient(180deg, transparent, var(--eng-accent), #7dd3fc);
+  opacity: 0.85;
+}
+
+.eng-packet {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 6px;
+  height: 14px;
+  margin-left: -3px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, transparent, #ffffff, var(--eng-accent));
+  box-shadow: 0 0 12px var(--eng-accent);
+  animation: eng-pulse-y 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.eng-arrow {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-radius: 99px;
+  background: #0d1233;
+  border: 1px solid color-mix(in srgb, var(--eng-accent) 55%, rgba(255, 255, 255, 0.2));
+  color: #e0ecff;
+  transform: rotate(90deg);
 }
 
 @media (min-width: 1024px) {
@@ -14,26 +132,64 @@
     width: 100%;
     height: 2px;
     margin: 0;
-    background: repeating-linear-gradient(90deg, var(--eng-accent) 0 7px, transparent 7px 14px);
-    background-size: 14px 100%;
-    animation-name: eng-flow-x;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.12), var(--eng-accent), #7dd3fc);
+  }
+
+  .eng-packet {
+    top: 50%;
+    left: 0;
+    width: 18px;
+    height: 6px;
+    margin-left: 0;
+    margin-top: -3px;
+    background: linear-gradient(90deg, transparent, #ffffff, #7dd3fc);
+    animation-name: eng-pulse-x;
+  }
+
+  .eng-arrow {
+    left: auto;
+    right: -4px;
+    bottom: auto;
+    top: 50%;
+    margin-left: 0;
+    margin-top: -10px;
+    transform: none;
   }
 }
 
-@keyframes eng-flow-y {
-  to {
-    background-position: 0 14px;
+@keyframes eng-pulse-y {
+  0% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(36px);
+    opacity: 0;
   }
 }
 
-@keyframes eng-flow-x {
-  to {
-    background-position: 14px 0;
+@keyframes eng-pulse-x {
+  0% {
+    transform: translateX(-6px);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(42px);
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .eng-wire {
+  .eng-packet {
     animation: none;
+    display: none;
   }
 }

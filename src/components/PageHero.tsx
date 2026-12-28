@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { PixelCityBackdrop } from './PixelCityBackdrop';
-import { CONTAINER, Reveal, RouteLink, type Navigate } from './services/shared';
+import { CONTAINER, RouteLink, type Navigate } from './services/shared';
 import { Wordmark } from './Wordmark';
 import './PageHero.css';
 
@@ -65,7 +65,9 @@ export const PageHero: React.FC<{
       </header>
       {visual && (
         <div className={`${CONTAINER} page-hero-visual relative z-20`}>
-          <Reveal>{visual}</Reveal>
+          <div className="enter" style={{ '--d': '0.08s' } as React.CSSProperties}>
+            {visual}
+          </div>
         </div>
       )}
     </>

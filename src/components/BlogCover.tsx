@@ -121,55 +121,129 @@ const ART: Record<BlogCategory, React.FC<{ v: number }>> = {
 };
 
 
-/* Hand-made art for posts that deserve their own picture. */
+/* Hand-made product UI art for featured AEO guides. */
 const Plan90 = () => (
   <>
-    <p className="bc-row"><b>Your first 90 days</b></p>
-    {[['Week 1', 'Audit done'], ['Week 4', 'Pages live'], ['Week 12', 'Named by AI']].map(([w, t], i) => (
-      <p key={w} className={`bc-item ${i === 2 ? 'bc-on' : ''}`}>
-        <em className="bc-tag">{w}</em> <span>{t}</span> <Check size={13} strokeWidth={3} />
-      </p>
-    ))}
+    <div className="bc-s-head">
+      <b className="bc-s-title">90-day AEO plan</b>
+      <span className="bc-s-pill bc-s-pill--ok">Day 90</span>
+    </div>
+    <div className="bc-s-track" aria-hidden="true">
+      <i style={{ width: '100%' }} />
+    </div>
+    <div className="bc-s-steps">
+      {[
+        ['D14', 'Baseline audit', false],
+        ['D60', 'Key pages live', false],
+        ['D90', 'Named by AI', true],
+      ].map(([day, label, hi]) => (
+        <p key={day as string} className={`bc-s-step ${hi ? 'bc-s-step--hi' : ''}`}>
+          <em className="bc-s-day">{day as string}</em>
+          <span className="bc-s-label">{label as string}</span>
+          <span className={`bc-s-check ${hi ? 'bc-s-check--hi' : ''}`}>
+            <Check size={10} strokeWidth={3.2} />
+          </span>
+        </p>
+      ))}
+    </div>
   </>
 );
 
 const AiLead = () => (
   <>
-    <p className="bc-row"><EngineIcon id="chatgpt" size={22} /> <b>New lead</b></p>
-    <p className="bc-bubble">I found you on ChatGPT. Free Thursday?</p>
-    <p className="bc-bubble bc-me">Yes, 10:00 works. Booked.</p>
-    <p className="bc-item bc-on"><span>Replied in 2 min</span> <Check size={13} strokeWidth={3} /></p>
+    <div className="bc-s-head">
+      <span className="bc-s-engine">
+        <EngineIcon id="chatgpt" size={18} />
+        <b className="bc-s-title">ChatGPT lead</b>
+      </span>
+      <span className="bc-s-pill bc-s-pill--ok">
+        <i className="bc-s-dot" /> 2m
+      </span>
+    </div>
+    <div className="bc-s-chat">
+      <p className="bc-s-msg">Found you on ChatGPT. Free Thu?</p>
+      <p className="bc-s-msg bc-s-msg--me">Yes — Thu 10:00 works.</p>
+    </div>
+    <p className="bc-s-booked">
+      <span className="bc-s-check bc-s-check--mint">
+        <Check size={10} strokeWidth={3.2} />
+      </span>
+      <span>Booked · Synced in CRM</span>
+    </p>
   </>
 );
 
 const Crawlers = () => (
   <>
-    <p className="bc-row"><b>robots.txt</b></p>
-    {[['OAI-SearchBot', true], ['PerplexityBot', true], ['Google-Extended', true], ['CCBot', false]].map(([n, ok]) => (
-      <p key={n as string} className={`bc-item ${ok ? 'bc-on' : 'bc-off'}`}>
-        <span>{n as string}</span> {ok ? <Check size={13} strokeWidth={3} /> : <X size={13} strokeWidth={3} />}
-      </p>
-    ))}
+    <div className="bc-s-head">
+      <b className="bc-s-title bc-s-mono">robots.txt</b>
+      <span className="bc-s-pill bc-s-pill--muted">3 allow · 1 block</span>
+    </div>
+    <div className="bc-s-bots">
+      {[
+        ['OAI-SearchBot', true],
+        ['PerplexityBot', true],
+        ['Claude-SearchBot', true],
+        ['GPTBot', false],
+      ].map(([bot, allow]) => (
+        <p key={bot as string} className={`bc-s-bot ${allow ? '' : 'bc-s-bot--block'}`}>
+          <span className="bc-s-bot-name">{bot as string}</span>
+          <span className={`bc-s-badge ${allow ? 'bc-s-badge--allow' : 'bc-s-badge--block'}`}>
+            {allow ? <Check size={9} strokeWidth={3.2} /> : <X size={9} strokeWidth={3.2} />}
+            {allow ? 'Allow' : 'Block'}
+          </span>
+        </p>
+      ))}
+    </div>
   </>
 );
 
 const LlmsTxt = () => (
   <>
-    <p className="bc-row"><b>/llms.txt</b></p>
-    <span className="bc-code">
-      <i># Your brand</i>
-      <i>{'>'} What we do, in one line</i>
-      <i>- /pricing</i>
-      <i>- /services</i>
-    </span>
+    <div className="bc-s-bar">
+      <span className="bc-s-dots" aria-hidden="true">
+        <i style={{ background: '#fb7185' }} />
+        <i style={{ background: '#fcd34d' }} />
+        <i style={{ background: '#34d399' }} />
+      </span>
+      <span className="bc-s-tab">/llms.txt</span>
+    </div>
+    <div className="bc-s-editor">
+      <p><i>1</i><span className="bc-c-h1"># Your Brand</span></p>
+      <p><i>2</i><span className="bc-c-q">&gt; One-line summary</span></p>
+      <p><i>3</i><span className="bc-c-h2">## Key pages</span></p>
+      <p><i>4</i><span className="bc-c-li">- /services</span></p>
+      <p><i>5</i><span className="bc-c-li">- /pricing</span></p>
+    </div>
+    <div className="bc-s-foot">
+      <i className="bc-s-dot" />
+      <span>Markdown</span>
+      <em>200 OK</em>
+    </div>
   </>
 );
 
-const SPECIAL: Record<string, { art: React.FC; theme: { bg: string; ink: string } }> = {
-  'first-90-days-of-aeo': { art: Plan90, theme: { bg: 'linear-gradient(150deg,#ffd6a5,#ff9fb2)', ink: '#2a0f2e' } },
-  'what-to-do-when-ai-sends-you-a-lead': { art: AiLead, theme: { bg: 'linear-gradient(150deg,#a7f3d0,#5eead4)', ink: '#06302a' } },
-  'which-ai-crawlers-to-allow': { art: Crawlers, theme: { bg: 'linear-gradient(150deg,#1e1b4b,#7c3aed)', ink: '#ffffff' } },
-  'do-you-need-llms-txt': { art: LlmsTxt, theme: { bg: 'linear-gradient(150deg,#fde68a,#fbbf24)', ink: '#2b1a00' } },
+const SPECIAL: Record<string, { art: React.FC; mod: string; theme: { bg: string; ink: string } }> = {
+  'first-90-days-of-aeo': {
+    art: Plan90,
+    mod: 'bc--special bc--plan',
+    theme: { bg: 'linear-gradient(145deg,#e0e7ff 0%,#c7d2fe 46%,#ddd6fe 100%)', ink: '#14133b' },
+  },
+  'what-to-do-when-ai-sends-you-a-lead': {
+    art: AiLead,
+    mod: 'bc--special bc--lead',
+    theme: { bg: 'linear-gradient(145deg,#d1fae5 0%,#8ff0cd 50%,#a5f3fc 100%)', ink: '#062c29' },
+  },
+  'which-ai-crawlers-to-allow': {
+    art: Crawlers,
+    mod: 'bc--special bc--bots',
+    theme: { bg: 'linear-gradient(145deg,#0d1240 0%,#261a7d 52%,#5b3df5 100%)', ink: '#ffffff' },
+  },
+  'do-you-need-llms-txt': {
+    art: LlmsTxt,
+    mod: 'bc--special bc--code',
+    theme: { bg: 'linear-gradient(145deg,#cffafe 0%,#bae6fd 52%,#c7d2fe 100%)', ink: '#0c1938' },
+  },
 };
 
 /** Featured image drawn from the post itself, so each one is sharp, light and different. */
@@ -179,7 +253,7 @@ export const BlogCover: React.FC<{ post: BlogPost; className?: string }> = ({ po
   const theme = sp?.theme ?? THEMES[h % THEMES.length];
   const Art: React.FC<{ v: number }> = sp ? sp.art : ART[post.category];
   return (
-    <div aria-hidden="true" className={`bc ${className}`} style={{ background: theme.bg, color: theme.ink }}>
+    <div aria-hidden="true" className={`bc ${sp?.mod ?? ''} ${className}`} style={{ background: theme.bg, color: theme.ink }}>
       <div className="bc-copy">
         <Wordmark className="bc-brand" />
         <span className={`bc-title ${coverTitle(post).length > 40 ? 'bc-title--long' : ''}`}>{coverTitle(post)}</span>

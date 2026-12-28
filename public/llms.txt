@@ -11,7 +11,7 @@
 
 ## Main pages
 - [Services](https://www.heydots.com/services): all six services
-- [Free tools](https://www.heydots.com/free-tools): nine tools, no sign-up
+- [Free tools](https://www.heydots.com/free-tools): 8 free tools, no sign-up
 - [Pricing](https://www.heydots.com/pricing): every plan with its price
 - [About](https://www.heydots.com/about): the founders and how a project runs
 - [Blog](https://www.heydots.com/blog): guides on AI search and AI agents

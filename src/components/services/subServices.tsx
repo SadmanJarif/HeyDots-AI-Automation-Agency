@@ -39,8 +39,14 @@ const SUB: Record<string, [LucideIcon, string]> = {
 
 export const subNote = (slug: string) => SUB[slug]?.[1] ?? '';
 
-const accentOf = (slug: string) =>
-  ACCENTS[serviceAccent(SERVICE_INDEX.find((s) => s.subServices.some((x) => x.slug === slug))?.icon ?? 'sparkles')];
+const ACCENT_BY_SUB: Record<string, string> = Object.fromEntries(
+  SERVICE_INDEX.flatMap((s) => {
+    const color = ACCENTS[serviceAccent(s.icon)];
+    return s.subServices.map((x) => [x.slug, color]);
+  })
+);
+
+const accentOf = (slug: string) => ACCENT_BY_SUB[slug] ?? ACCENTS.violet;
 
 export const SubServiceIcon: React.FC<{ slug: string; size?: number; className?: string }> = ({ slug, size = 20, className = '' }) => {
   const Icon = SUB[slug]?.[0] ?? (slug.includes('audit') ? FileSearch : Wrench);

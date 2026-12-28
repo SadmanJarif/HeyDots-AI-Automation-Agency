@@ -13,7 +13,10 @@ User-agent: Claude-User
 User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Amazonbot
 Allow: /
 Disallow: /api/
 
 Sitemap: https://www.heydots.com/sitemap.xml
+# AI site guide: https://www.heydots.com/llms.txt

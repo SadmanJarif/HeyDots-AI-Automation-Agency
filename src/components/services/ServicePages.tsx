@@ -8,7 +8,7 @@ import {
   type ServiceItem,
   type SubServiceItem,
 } from '../../data/servicesData';
-import { SERVICE_ARTIFACTS, SERVICE_COMPARISONS, SERVICE_ENGINES, SERVICE_SIGNALS, getServiceTone } from '../../data/serviceVisuals';
+import { SERVICE_ARTIFACTS, SERVICE_COMPARISONS, SERVICE_ENGINES, SERVICE_SIGNALS, getServiceAccent, getServiceTone } from '../../data/serviceVisuals';
 import { MONTHLY_PLANS, SERVICE_IN_PLANS } from '../../data/plans';
 import { usePageMeta } from '../../lib/usePageMeta';
 import { AgentProcessTimelineSection } from '../AgentProcessTimelineSection';
@@ -196,23 +196,69 @@ const NEEDS = [
 
 /** Start from the problem instead of the service name. */
 const ServiceFinder: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => (
-  <div className={`${PANEL} border border-white/15 bg-[#0c1020] p-5 sm:p-10`}>
-    <h2 className="px-1 text-[23px] font-medium tracking-[-0.03em] text-white sm:text-[28px]">What sounds most like you?</h2>
-    <ul className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+  <div
+    className={`${PANEL} relative overflow-hidden border border-[#8b7bff]/30 text-left shadow-[0_34px_90px_-28px_rgba(1,6,36,0.92),inset_0_1px_0_rgba(255,255,255,0.12)]`}
+    style={{
+      background:
+        'radial-gradient(90% 60% at 100% 0%, rgba(124, 92, 255, 0.24), transparent 62%), radial-gradient(70% 55% at 0% 100%, rgba(56, 189, 248, 0.14), transparent 65%), linear-gradient(180deg, #101536 0%, #080c1f 100%)',
+    }}
+  >
+    <div
+      aria-hidden="true"
+      className="absolute inset-x-0 top-0 h-[2px]"
+      style={{ background: 'linear-gradient(90deg, transparent 4%, #7c5cff 30%, #7dd3fc 55%, #a78bfa 80%, transparent 96%)' }}
+    />
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.09] bg-white/[0.025] px-5 py-4 sm:px-8">
+      <div className="flex items-center gap-3">
+        <span aria-hidden="true" className="flex gap-1.5">
+          <i className="h-2.5 w-2.5 rounded-full bg-[#fb7185]" />
+          <i className="h-2.5 w-2.5 rounded-full bg-[#fcd34d]" />
+          <i className="h-2.5 w-2.5 rounded-full bg-[#34d399]" />
+        </span>
+        <span aria-hidden="true" className="h-3.5 w-px bg-white/15" />
+        <h2 className="text-[16px] font-semibold tracking-[-0.015em] text-white sm:text-[18px]">What sounds most like you?</h2>
+      </div>
+      <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 font-mono-tech text-[11px] uppercase tracking-[0.11em] text-[#d6e3ff]">
+        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#34d399] shadow-[0_0_10px_#34d399]" />
+        6 services · 1 system
+      </span>
+    </div>
+    <ul
+      className="grid gap-3.5 p-5 sm:p-8 md:grid-cols-2 lg:grid-cols-3"
+      style={{
+        backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px)',
+        backgroundSize: '20px 20px',
+      }}
+    >
       {NEEDS.map((n) => {
         const s = getServiceBySlug(n.to)!;
+        const glow = getServiceAccent(n.to);
         return (
           <li key={n.to}>
             <RouteLink
               to={`/services/${n.to}`}
               onNavigate={onNavigate}
-              className="group flex h-full min-h-[128px] flex-col justify-between rounded-card border border-white/10 bg-white/[0.05] p-5 transition-colors hover:border-[#a78bfa] hover:bg-[#8b5cf6]/20 focus-visible:outline-2 focus-visible:outline-[#c4b5fd]"
+              className="group relative flex h-full min-h-[164px] flex-col justify-between overflow-hidden rounded-[22px] border border-white/[0.1] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/30 focus-visible:outline-2 focus-visible:outline-[#c4b5fd]"
+              style={{
+                background: `radial-gradient(95% 80% at 100% 0%, ${glow}2c 0%, transparent 62%), linear-gradient(180deg, rgba(20, 26, 62, 0.92) 0%, rgba(10, 14, 34, 0.95) 100%)`,
+                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.08)',
+              }}
             >
-              <span className="text-[18.5px] font-medium leading-[1.3] tracking-[-0.02em] text-white">{n.need}</span>
-              <span className="mt-5 flex items-center justify-between text-[15.5px] text-[#c4b5fd]">
-                {s.name}
-                <ArrowRight size={18} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
-              </span>
+              <div className="flex items-start justify-between gap-3">
+                <ServiceIcon name={s.icon} size={40} />
+                <span
+                  aria-hidden="true"
+                  className="grid h-8 w-8 place-items-center rounded-full border border-white/12 bg-white/[0.06] text-white/80 transition-all duration-200 group-hover:translate-x-0.5 group-hover:border-white/30 group-hover:bg-white/15 group-hover:text-white"
+                >
+                  <ArrowRight size={15} />
+                </span>
+              </div>
+              <div className="mt-5">
+                <span className="block text-[18px] font-medium leading-[1.3] tracking-[-0.02em] text-white">{n.need}</span>
+                <span className="mt-2.5 inline-flex items-center gap-1.5 text-[14px] font-semibold" style={{ color: glow }}>
+                  {s.name}
+                </span>
+              </div>
             </RouteLink>
           </li>
         );
