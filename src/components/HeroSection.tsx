@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import sadman from '../assets/sadman-small.jpg';
 import hasin from '../assets/hasin-small.jpg';
 import { BRAND_LOGOS } from '../data/clavionData';
@@ -12,6 +12,24 @@ const FACES = [
   { src: sadman, alt: 'Sadman, founder of HeyDots', pos: 'object-top' },
   { src: hasin, alt: 'Hasin, founder of HeyDots', pos: '' },
 ];
+const WORDS = ['AI.', 'ChatGPT.', 'Google.', 'Gemini.', 'Perplexity.'];
+
+/** Cycles the engine name in the headline. Screen readers hear the full line once. */
+const RotatingWord: React.FC = () => {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = window.setInterval(() => setI((n) => (n + 1) % WORDS.length), 2400);
+    return () => window.clearInterval(t);
+  }, []);
+  return (
+    <span className="aph-rotator">
+      <span className="sr-only">AI.</span>
+      <span key={i} aria-hidden="true" className="aph-rotator-word">{WORDS[i]}</span>
+    </span>
+  );
+};
+
 const late = (d: number, marginBottom?: string) => ({ '--d': `${d}s`, marginBottom }) as React.CSSProperties;
 
 /** The headline and intro are never hidden, so they show up with the first paint. */
@@ -37,7 +55,7 @@ export const HeroSection: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
         </p>
 
         <h1 className="aph-serif-title aph-home-title max-w-[900px]" style={{ fontSize: 'clamp(2.5rem, min(6.5vw, 9vh), 5.2rem)', marginBottom: 'clamp(0.7rem, 1.9vh, 1.2rem)' }}>
-          <span className="block">Get recommended by AI.</span> <span className="block">Grow with one system.</span>
+          <span className="block">Get recommended by <RotatingWord /></span> <span className="block">Grow with one system.</span>
         </h1>
 
         <p className="aph-home-lede max-w-[540px] leading-[1.58] text-[#e6eeff]" style={{ fontSize: 'clamp(1rem, 2.1vh, 1.13rem)', marginBottom: 'clamp(1rem, 2.5vh, 1.55rem)' }}>
