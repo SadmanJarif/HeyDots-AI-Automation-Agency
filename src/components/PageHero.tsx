@@ -13,11 +13,12 @@ export const PageHero: React.FC<{
   seed?: number;
   children?: React.ReactNode;
   visual?: React.ReactNode;
-}> = ({ onNavigate, trail, lines, body, seed = 5120, children, visual }) => {
+  compact?: boolean;
+}> = ({ onNavigate, trail, lines, body, seed = 5120, children, visual, compact }) => {
   const ref = useRef<HTMLElement | null>(null);
   return (
     <>
-      <header ref={ref} className={`aph-hero page-hero ${visual ? 'page-hero--visual' : ''}`}>
+      <header ref={ref} className={`aph-hero page-hero ${visual ? 'page-hero--visual' : ''} ${compact ? 'page-hero--compact' : ''}`}>
         <PixelCityBackdrop containerRef={ref} seed={seed} />
         <div className="relative z-10 flex flex-col items-center gap-2 pt-7 sm:pt-8">
           <RouteLink

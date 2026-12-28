@@ -8,21 +8,21 @@
 }
 
 .page-hero-copy {
-  padding-top: clamp(2.25rem, 6vh, 3.75rem);
-  padding-bottom: 10rem;
+  padding-top: clamp(2rem, 5.5vh, 3.4rem);
+  padding-bottom: 9rem;
 }
 
 /* The visual rises out of the skyline. */
 .page-hero--visual .page-hero-copy {
-  padding-bottom: 15rem;
+  padding-bottom: 13.5rem;
 }
 
 .page-hero-visual {
-  margin-top: -12rem;
+  margin-top: -11rem;
 }
 
 .page-hero-title {
-  font-size: clamp(2.5rem, 5.9vw, 4.7rem);
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
   line-height: 1.06;
   text-wrap: balance;
 }
@@ -36,6 +36,20 @@
   color: #0620bd;
   text-shadow: none;
   box-shadow: 0 24px 60px -18px rgba(1, 8, 60, 0.75);
+}
+
+/* Blog: a much shorter top, the lead post sits higher. */
+.page-hero--compact .page-hero-copy {
+  padding-top: clamp(1.5rem, 4vh, 2.5rem);
+  padding-bottom: 10.5rem;
+}
+
+.page-hero--compact .page-hero-title {
+  font-size: clamp(2.2rem, 4.6vw, 3.7rem);
+}
+
+.page-hero--compact + .page-hero-visual {
+  margin-top: -8.5rem;
 }
 
 /* Closing call to action: the same city, with the footer as the ground below it. */

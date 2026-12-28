@@ -75,22 +75,23 @@ export const BlogPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => 
         lines={['AI search,', 'explained simply.']}
         body="Guides you can use the same day: how to get recommended, how to check it, and what to do with the leads."
         seed={17320}
+        compact
         visual={
           lead ? (
             <RouteLink
               to={`/blog/${lead.slug}`}
               onNavigate={onNavigate}
-              className={`${PANEL} group grid overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:grid-cols-[1.25fr_1fr]`}
+              className={`${PANEL} group mx-auto grid max-w-[980px] overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:grid-cols-[1.1fr_1fr]`}
               style={{ background: '#f7f7fd', color: '#14172b' }}
             >
-              <BlogCover post={lead} className="lg:h-full" />
-              <span className="flex flex-col p-7 sm:p-11">
+              <BlogCover post={lead} className="max-h-[300px] lg:h-full lg:max-h-[360px]" />
+              <span className="flex flex-col p-6 sm:p-8">
                 <span className="w-fit rounded-full px-4 py-1.5 text-[15px] font-medium" style={FILL.violet}>
                   Start here
                 </span>
-                <h2 className="display mt-7 text-[36px] !text-navy sm:text-[46px]">{lead.title}</h2>
-                <span className="mt-4 text-[17px] leading-[1.6] text-[#3f4560]">{lead.excerpt}</span>
-                <span className="mt-auto flex items-center justify-between gap-4 pt-9 text-[16px] font-medium">
+                <h2 className="display mt-5 text-[28px] !text-navy sm:text-[34px]">{lead.title}</h2>
+                <span className="mt-3 text-[16px] leading-[1.55] text-[#3f4560]">{lead.excerpt}</span>
+                <span className="mt-auto flex items-center justify-between gap-4 pt-6 text-[15px] font-medium">
                   {lead.readTime}
                   <span className="grid h-12 w-12 place-items-center rounded-full bg-[#1b1147] text-white transition-transform group-hover:translate-x-1">
                     <ArrowRight size={20} aria-hidden="true" />

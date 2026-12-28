@@ -117,7 +117,7 @@ export default function DriftbarFooter({ onNavigate, joined = false }: { onNavig
         </div>
       </div>
 
-      <Wordmark className="footer-wordmark pointer-events-none relative z-[1] mx-auto mt-14 h-auto w-[88%] max-w-[1180px] text-white" />
+      <Wordmark className="footer-wordmark pointer-events-none relative z-[1] mx-auto mt-14 block h-auto w-[72%] max-w-[900px] text-white" />
 
       <div className={`${CONTAINER} relative z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pb-28 max-sm:pt-5 text-[15.5px] text-white`}>
         <p>© 2024–2026 HeyDots. All rights reserved.</p>

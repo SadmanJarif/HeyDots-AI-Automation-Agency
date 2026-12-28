@@ -36,15 +36,15 @@ export const HeroSection: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
           AI search, SEO, agents &amp; GTM
         </p>
 
-        <h1 className="aph-serif-title max-w-[900px]" style={{ fontSize: 'clamp(2.5rem, min(6.9vw, 9.6vh), 5.6rem)', marginBottom: 'clamp(0.7rem, 1.9vh, 1.2rem)' }}>
+        <h1 className="aph-serif-title aph-home-title max-w-[900px]" style={{ fontSize: 'clamp(2.5rem, min(6.5vw, 9vh), 5.2rem)', marginBottom: 'clamp(0.7rem, 1.9vh, 1.2rem)' }}>
           <span className="block">Get recommended by AI.</span> <span className="block">Grow with one system.</span>
         </h1>
 
-        <p className="max-w-[540px] leading-[1.58] text-[#e6eeff]" style={{ fontSize: 'clamp(1rem, 2.1vh, 1.13rem)', marginBottom: 'clamp(1rem, 2.5vh, 1.55rem)' }}>
+        <p className="aph-home-lede max-w-[540px] leading-[1.58] text-[#e6eeff]" style={{ fontSize: 'clamp(1rem, 2.1vh, 1.13rem)', marginBottom: 'clamp(1rem, 2.5vh, 1.55rem)' }}>
           We get your brand into AI answers and search results. Then our AI agents turn that attention into booked calls.
         </p>
 
-        <div className="enter flex flex-wrap items-center justify-center gap-3" style={late(0.12, 'clamp(1.05rem, 2.6vh, 1.7rem)')}>
+        <div className="enter aph-home-ctas flex flex-wrap items-center justify-center gap-3" style={late(0.12, 'clamp(1.05rem, 2.6vh, 1.7rem)')}>
           <BookCallCta />
           <RouteLink to="/pricing" onNavigate={onNavigate} className="aph-btn-secondary">
             See pricing
