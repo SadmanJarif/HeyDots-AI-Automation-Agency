@@ -2,7 +2,8 @@ import React from 'react';
 import { prerenderToNodeStream } from 'react-dom/static';
 import App from './App';
 import { BLOG_POSTS } from './data/blogPosts';
-import { ALL_SERVICE_PATHS } from './data/servicesData';
+import { ALL_SERVICE_PATHS } from './data/serviceIndex';
+import { TOOL_PATHS } from './data/tools';
 import type { PageMeta } from './lib/usePageMeta';
 
 export const ROUTES: string[] = [
@@ -16,6 +17,7 @@ export const ROUTES: string[] = [
   '/cookie-policy',
   '/data-protection',
   '/disclaimer',
+  ...TOOL_PATHS,
   ...ALL_SERVICE_PATHS,
   ...BLOG_POSTS.map((p) => `/blog/${p.slug}`),
 ];

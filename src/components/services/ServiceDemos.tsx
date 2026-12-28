@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useReducedMotion } from 'motion/react';
+import { useReducedMotion } from '../../lib/inView';
 import { ArrowBigUp, Check, MessageSquare, X } from 'lucide-react';
 import type { Cell, ServiceArtifact, Tone } from '../../data/serviceVisuals';
 import { CARD } from './shared';
@@ -25,10 +25,10 @@ const Frame: React.FC<{
     />
     <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-3.5">
       <p className="text-[14px] font-medium text-[#edf0f5]">{title}</p>
-      <span className="rounded-full border border-white/12 px-2.5 py-0.5 text-[12px] text-[#aeb5c0]">Example</span>
+      <span className="rounded-full border border-white/12 px-2.5 py-0.5 text-[12px] text-dim">Example</span>
     </div>
     <div className="p-4 sm:p-5">{children}</div>
-    <figcaption className="border-t border-white/[0.07] px-5 py-3.5 text-[13.5px] leading-[1.55] text-[#aeb5c0]">
+    <figcaption className="border-t border-white/[0.07] px-5 py-3.5 text-[13.5px] leading-[1.55] text-dim">
       {caption}
     </figcaption>
   </figure>
@@ -43,7 +43,7 @@ const Segmented: React.FC<{
   <div
     role="group"
     aria-label={label}
-    className="mb-4 flex rounded-[12px] border border-white/10 bg-black/30 p-1"
+    className="mb-4 flex rounded-control border border-white/10 bg-black/30 p-1"
   >
     {options.map((o, i) => (
       <button
@@ -51,8 +51,8 @@ const Segmented: React.FC<{
         type="button"
         aria-pressed={value === i}
         onClick={() => onChange(i)}
-        className={`min-h-[44px] flex-1 cursor-pointer rounded-[9px] px-2 text-[13px] font-medium leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-[#c4b5fd] ${
-          value === i ? 'bg-white/[0.12] text-white' : 'text-[#aeb5c0] hover:text-white'
+        className={`min-h-[44px] flex-1 cursor-pointer rounded-chip px-2 text-[13px] font-medium leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-[#c4b5fd] ${
+          value === i ? 'bg-white/[0.12] text-white' : 'text-dim hover:text-white'
         }`}
       >
         {o}
@@ -89,32 +89,32 @@ const AnswerDemo: React.FC<{ accent: string }> = ({ accent }) => {
     >
       <Segmented label="Compare answers" options={['Where many start', 'What we work toward']} value={after} onChange={setAfter} />
       <p
-        className="ml-auto w-fit max-w-[88%] rounded-[16px] rounded-br-[5px] px-4 py-2.5 text-[14px] text-white"
+        className="ml-auto w-fit max-w-[88%] rounded-inner rounded-br-[5px] px-4 py-2.5 text-[14px] text-white"
         style={{ background: `${accent}40` }}
       >
         Which scheduling tool should a 30-person clinic use?
       </p>
-      <p className="mb-3 mt-4 text-[13.5px] text-[#aeb5c0]">Three options come up most often:</p>
+      <p className="mb-3 mt-4 text-[13.5px] text-dim">Three options come up most often:</p>
       <ol className="space-y-2" aria-live="polite">
         {vendors.map(([name, note], i) => {
           const you = name === 'Your brand';
           return (
             <li
               key={name}
-              className="flex items-center gap-3 rounded-[12px] border border-white/[0.08] bg-white/[0.03] px-3.5 py-3"
+              className="flex items-center gap-3 rounded-control border border-white/[0.08] bg-white/[0.03] px-3.5 py-3"
               style={you ? { borderColor: `${accent}99`, background: `${accent}24` } : undefined}
             >
               <span className="w-4 text-[13px] tabular-nums text-[#8d95a6]">{i + 1}</span>
               <span className="min-w-0">
                 <span className="block text-[14px] font-medium text-[#f3f5fa]">{name}</span>
-                <span className="block text-[13px] text-[#aeb5c0]">{note}</span>
+                <span className="block text-[13px] text-dim">{note}</span>
               </span>
             </li>
           );
         })}
         <li
-          className={`flex items-center gap-3 rounded-[12px] border border-dashed px-3.5 py-3 text-[13.5px] ${
-            named ? 'border-white/12 text-[#aeb5c0]' : 'border-[#fb7185]/50 text-[#fda4af]'
+          className={`flex items-center gap-3 rounded-control border border-dashed px-3.5 py-3 text-[13.5px] ${
+            named ? 'border-white/12 text-dim' : 'border-[#fb7185]/50 text-[#fda4af]'
           }`}
         >
           {named ? <Check size={16} aria-hidden="true" /> : <X size={16} aria-hidden="true" />}
@@ -151,13 +151,13 @@ const CrawlDemo: React.FC<{ accent: string }> = ({ accent }) => {
               ['Contract', 'Monthly'],
             ].map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-3">
-                <dt className="text-[#aeb5c0]">{k}</dt>
+                <dt className="text-dim">{k}</dt>
                 <dd className="text-right font-medium text-[#f3f5fa]">{v}</dd>
               </div>
             ))}
           </dl>
         ) : (
-          <pre className="overflow-x-auto font-mono-tech text-[12.5px] leading-[2] text-[#aeb5c0]">
+          <pre className="overflow-x-auto font-mono-tech text-[12.5px] leading-[2] text-dim">
             {`<title>Home</title>\n`}
             <span className="text-[#fda4af]">{`<link rel="canonical" href="/">\n`}</span>
             {`<body>\n`}
@@ -196,13 +196,13 @@ const ContentDemo: React.FC<{ accent: string }> = ({ accent }) => {
   const out = CONTENT_OUTPUTS[i];
   return (
     <Frame title="One 30-minute interview" accent={accent} caption="One conversation with your founder, written up for three different readers.">
-      <blockquote className="mb-4 border-l-2 pl-4 text-[14.5px] italic leading-[1.6] text-[#d5dce6]" style={{ borderColor: accent }}>
+      <blockquote className="mb-4 border-l-2 pl-4 text-[14.5px] italic leading-[1.6] text-soft" style={{ borderColor: accent }}>
         “They think they need more staff. They need to know on Tuesday that Friday is short.”
       </blockquote>
       <Segmented label="Choose an output" options={CONTENT_OUTPUTS.map((o) => o.label)} value={i} onChange={setI} />
-      <div className="min-h-[176px] rounded-[12px] border border-white/[0.08] bg-white/[0.03] p-4" aria-live="polite">
+      <div className="min-h-[176px] rounded-control border border-white/[0.08] bg-white/[0.03] p-4" aria-live="polite">
         <p className="mb-2 text-[15px] font-medium text-[#f3f5fa]">{out.title}</p>
-        <p className="whitespace-pre-line text-[14px] leading-[1.65] text-[#aeb5c0]">{out.body}</p>
+        <p className="whitespace-pre-line text-[14px] leading-[1.65] text-dim">{out.body}</p>
       </div>
     </Frame>
   );
@@ -246,7 +246,7 @@ const AgentDemo: React.FC<{ accent: string }> = ({ accent }) => {
               </span>
               <span>
                 <span className="block text-[14.5px] font-medium text-[#f3f5fa]">{label}</span>
-                <span className="block text-[13.5px] text-[#aeb5c0]">{detail}</span>
+                <span className="block text-[13.5px] text-dim">{detail}</span>
               </span>
             </li>
           );
@@ -274,33 +274,33 @@ const AdsDemo: React.FC<{ accent: string }> = ({ accent }) => {
       <div className="min-h-[250px]" aria-live="polite">
         {i === 0 ? (
           <>
-            <p className="ml-auto w-fit max-w-[88%] rounded-[16px] rounded-br-[5px] bg-white/[0.1] px-4 py-2.5 text-[14px] text-white">
+            <p className="ml-auto w-fit max-w-[88%] rounded-inner rounded-br-[5px] bg-white/[0.1] px-4 py-2.5 text-[14px] text-white">
               Alternatives to Vendor A for a small clinic?
             </p>
-            <p className="mt-4 text-[14px] leading-[1.6] text-[#aeb5c0]">
+            <p className="mt-4 text-[14px] leading-[1.6] text-dim">
               Vendor B and Vendor C are both common picks for smaller teams. Vendor B has stronger reporting.
             </p>
-            <div className="mt-4 rounded-[14px] border p-4" style={{ borderColor: `${accent}80`, background: `${accent}1a` }}>
-              <p className="flex justify-between text-[13px] text-[#d5dce6]">
+            <div className="mt-4 rounded-inner border p-4" style={{ borderColor: `${accent}80`, background: `${accent}1a` }}>
+              <p className="flex justify-between text-[13px] text-soft">
                 <span>Your brand</span>
                 <span>Sponsored</span>
               </p>
               <p className="mt-1.5 text-[15.5px] font-medium text-white">Clinic rotas, set up in a week</p>
-              <p className="mt-1 text-[13.5px] text-[#d5dce6]">See the plan for teams under 50.</p>
+              <p className="mt-1 text-[13.5px] text-soft">See the plan for teams under 50.</p>
             </div>
           </>
         ) : (
-          <div className="rounded-[14px] border border-white/10 bg-white/[0.03] p-4">
-            <p className="text-[13px] text-[#aeb5c0]">
+          <div className="rounded-inner border border-white/10 bg-white/[0.03] p-4">
+            <p className="text-[13px] text-dim">
               u/yourbrand <span style={{ color: accent }}>Promoted</span>
             </p>
             <p className="mt-2 text-[16px] font-medium leading-[1.4] text-white">
               We build rota software for clinics. Here’s the price, and what it can’t do yet.
             </p>
-            <p className="mt-2 text-[14px] leading-[1.6] text-[#aeb5c0]">
+            <p className="mt-2 text-[14px] leading-[1.6] text-dim">
               No payroll, no mobile app for managers. It does fill open shifts by text, and you can cancel monthly.
             </p>
-            <div className="mt-4 flex gap-5 text-[13px] text-[#aeb5c0]" aria-hidden="true">
+            <div className="mt-4 flex gap-5 text-[13px] text-dim" aria-hidden="true">
               <span className="flex items-center gap-1.5">
                 <ArrowBigUp size={17} /> Vote
               </span>
@@ -328,14 +328,14 @@ const MessageDemo: React.FC<{ accent: string }> = ({ accent }) => {
   const place = MESSAGE_PLACES[i];
   return (
     <Frame title="One message, everywhere" accent={accent} caption="A buyer should hear the same promise on your site, on the call and inside the product.">
-      <div className="mb-4 rounded-[12px] border p-4" style={{ borderColor: `${accent}80`, background: `${accent}1a` }}>
-        <p className="text-[13px] text-[#d5dce6]">The message</p>
+      <div className="mb-4 rounded-control border p-4" style={{ borderColor: `${accent}80`, background: `${accent}1a` }}>
+        <p className="text-[13px] text-soft">The message</p>
         <p className="mt-1 text-[16px] font-medium leading-[1.45] text-white">Clinics can fill an open shift with one text.</p>
       </div>
       <Segmented label="Choose where it is used" options={MESSAGE_PLACES.map((p) => p.label)} value={i} onChange={setI} />
-      <div className="min-h-[136px] rounded-[12px] border border-white/[0.08] bg-white/[0.03] p-4" aria-live="polite">
+      <div className="min-h-[136px] rounded-control border border-white/[0.08] bg-white/[0.03] p-4" aria-live="polite">
         <p className="text-[16px] font-medium leading-[1.4] text-[#f3f5fa]">{place.title}</p>
-        <p className="mt-2 text-[14px] leading-[1.65] text-[#aeb5c0]">{place.body}</p>
+        <p className="mt-2 text-[14px] leading-[1.65] text-dim">{place.body}</p>
       </div>
     </Frame>
   );
@@ -365,10 +365,10 @@ const GtmDemo: React.FC<{ accent: string }> = ({ accent }) => {
         }}
       />
       <div className="min-h-[166px]">
-        <p className="text-[13px] text-[#aeb5c0]">Found</p>
+        <p className="text-[13px] text-dim">Found</p>
         <p className="mb-4 mt-1 text-[15px] text-[#f3f5fa]">{agent.input}</p>
-        <p className="text-[13px] text-[#aeb5c0]">Prepared</p>
-        <p className="mt-1 rounded-[12px] border border-white/[0.08] bg-white/[0.03] p-3.5 text-[14.5px] leading-[1.6] text-[#f3f5fa]">
+        <p className="text-[13px] text-dim">Prepared</p>
+        <p className="mt-1 rounded-control border border-white/[0.08] bg-white/[0.03] p-3.5 text-[14.5px] leading-[1.6] text-[#f3f5fa]">
           {agent.output}
         </p>
       </div>
@@ -376,7 +376,7 @@ const GtmDemo: React.FC<{ accent: string }> = ({ accent }) => {
         type="button"
         aria-pressed={approved}
         onClick={() => setApproved((a) => !a)}
-        className="mt-4 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-[12px] border text-[14px] font-medium text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#c4b5fd]"
+        className="mt-4 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-control border text-[14px] font-medium text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#c4b5fd]"
         style={{ borderColor: approved ? '#34d399' : `${accent}99`, background: approved ? '#34d39926' : `${accent}26` }}
       >
         {approved && <Check size={16} aria-hidden="true" />}
@@ -413,7 +413,7 @@ const ProfileDemo: React.FC<{ accent: string }> = ({ accent }) => {
       <dl aria-live="polite">
         {PROFILE[i].map(([k, v, ok]) => (
           <div key={k} className="flex min-h-[52px] items-center gap-3 border-b border-white/[0.07] py-2.5 last:border-0">
-            <dt className="w-[104px] shrink-0 text-[14px] text-[#aeb5c0]">{k}</dt>
+            <dt className="w-[104px] shrink-0 text-[14px] text-dim">{k}</dt>
             <dd className="flex flex-1 items-center justify-between gap-3 text-[15px] text-[#f3f5fa]">
               {v}
               {ok ? <Check size={17} aria-hidden="true" className="shrink-0 text-[#6ee7b7]" /> : <X size={17} aria-hidden="true" className="shrink-0 text-[#fda4af]" />}
@@ -466,7 +466,7 @@ export const ArtifactView: React.FC<{ artifact: ServiceArtifact; accent: string 
             <thead>
               <tr>
                 {artifact.columns.map((c) => (
-                  <th key={c} scope="col" className="border-b border-white/12 px-3 py-3 text-[13px] font-medium text-[#aeb5c0]">
+                  <th key={c} scope="col" className="border-b border-white/12 px-3 py-3 text-[13px] font-medium text-dim">
                     {c}
                   </th>
                 ))}
@@ -476,7 +476,7 @@ export const ArtifactView: React.FC<{ artifact: ServiceArtifact; accent: string 
               {artifact.rows.map((row, r) => (
                 <tr key={r} className="border-b border-white/[0.06] last:border-0">
                   {row.map((cell, c) => (
-                    <td key={c} className={`px-3 py-3.5 ${c === 0 ? 'text-[#f3f5fa]' : 'text-[#aeb5c0]'}`}>
+                    <td key={c} className={`px-3 py-3.5 ${c === 0 ? 'text-[#f3f5fa]' : 'text-dim'}`}>
                       {renderCell(cell)}
                     </td>
                   ))}
@@ -491,7 +491,7 @@ export const ArtifactView: React.FC<{ artifact: ServiceArtifact; accent: string 
       body = (
         <pre
           tabIndex={0}
-          className="overflow-x-auto font-mono-tech text-[13px] leading-[1.9] text-[#d5dce6] focus-visible:outline-2 focus-visible:outline-[#c4b5fd]"
+          className="overflow-x-auto font-mono-tech text-[13px] leading-[1.9] text-soft focus-visible:outline-2 focus-visible:outline-[#c4b5fd]"
         >
           {artifact.lines.map((l, i) => (
             <span key={i} className={`block ${l.tone ? TONES[l.tone] : ''}`}>
@@ -508,7 +508,7 @@ export const ArtifactView: React.FC<{ artifact: ServiceArtifact; accent: string 
             <div key={i} className={`max-w-[84%] ${m.side === 'right' ? 'ml-auto' : ''}`}>
               <p className={`mb-1 text-[12.5px] text-[#8d95a6] ${m.side === 'right' ? 'text-right' : ''}`}>{m.from}</p>
               <p
-                className={`rounded-[16px] px-4 py-2.5 text-[14px] leading-[1.55] text-[#f3f5fa] ${
+                className={`rounded-inner px-4 py-2.5 text-[14px] leading-[1.55] text-[#f3f5fa] ${
                   m.side === 'right' ? 'rounded-br-[5px] bg-white/[0.09]' : 'rounded-bl-[5px]'
                 }`}
                 style={m.side === 'left' ? { background: `${accent}2e` } : undefined}
@@ -535,7 +535,7 @@ export const ArtifactView: React.FC<{ artifact: ServiceArtifact; accent: string 
               />
               <span>
                 <span className="block text-[14.5px] font-medium text-[#f3f5fa]">{s.label}</span>
-                <span className="block text-[14px] text-[#aeb5c0]">{s.detail}</span>
+                <span className="block text-[14px] text-dim">{s.detail}</span>
               </span>
             </li>
           ))}
@@ -545,11 +545,11 @@ export const ArtifactView: React.FC<{ artifact: ServiceArtifact; accent: string 
     case 'compare':
       body = (
         <div className="grid gap-3 md:grid-cols-2">
-          <div className="rounded-[14px] border border-white/[0.08] bg-white/[0.02] p-5">
+          <div className="rounded-inner border border-white/[0.08] bg-white/[0.02] p-5">
             <p className="mb-2 text-[13px] text-[#fda4af]">{artifact.beforeLabel}</p>
-            <p className="text-[16px] leading-[1.55] text-[#aeb5c0]">{artifact.before}</p>
+            <p className="text-[16px] leading-[1.55] text-dim">{artifact.before}</p>
           </div>
-          <div className="rounded-[14px] border p-5" style={{ borderColor: `${accent}73`, background: `${accent}1a` }}>
+          <div className="rounded-inner border p-5" style={{ borderColor: `${accent}73`, background: `${accent}1a` }}>
             <p className="mb-2 text-[13px] text-[#6ee7b7]">{artifact.afterLabel}</p>
             <p className="text-[16px] leading-[1.55] text-white">{artifact.after}</p>
           </div>

@@ -1,18 +1,22 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import sadman from '../assets/sadman-small.jpg';
 import hasin from '../assets/hasin-small.jpg';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { getBlogPostBySlug, getRelatedBlogPosts, type BlogPost, type BlogSection } from '../data/blogPosts';
 import { SITE_URL, usePageMeta } from '../lib/usePageMeta';
 import { BlogCover } from './BlogCover';
 import { PostCard } from './BlogPage';
 import { ArrowTile, CONTAINER, FILL, FaqList, GLOW, RouteLink, TINT, breadcrumbSchema, faqSchema, type Navigate } from './services/shared';
+import { toolForService, toolPath } from '../data/tools';
+import { PixelTile } from './PixelIcon';
+import { BookCallCta } from './services/shared';
+import { Wordmark } from './Wordmark';
 import './AboutPixelHero.css';
 
-const H2 = 'text-[27px] font-medium leading-[1.18] tracking-[-0.035em] text-white sm:text-[34px]';
+const H2 = 'display text-[34px] sm:text-[46px]';
 
 const Section: React.FC<{ s: BlogSection }> = ({ s }) => (
-  <section id={s.id} className="scroll-mt-10">
+  <section id={s.id} className="">
     <h2 className={H2}>{s.heading}</h2>
     <div className="mt-5 space-y-5 text-[17.5px] leading-[1.75] text-[#d0d6e2] sm:text-[18.5px]">
       {s.paragraphs.map((p) => (
@@ -30,12 +34,12 @@ const Section: React.FC<{ s: BlogSection }> = ({ s }) => (
       )}
     </div>
     {s.code && (
-      <pre data-lenis-prevent className="mt-6 overflow-x-auto rounded-[20px] border border-white/12 bg-[#0c1020] p-5 text-[15px] leading-[1.7] text-[#dfe6ff] sm:p-7">
+      <pre data-lenis-prevent className="mt-6 overflow-x-auto rounded-card border border-white/12 bg-[#0c1020] p-5 text-[15px] leading-[1.7] text-[#dfe6ff] sm:p-7">
         <code className="font-mono-tech">{s.code}</code>
       </pre>
     )}
     {s.callout && (
-      <aside className="mt-7 rounded-[22px] p-6 sm:p-7" style={FILL.violet}>
+      <aside className="mt-7 rounded-card p-6 sm:p-7" style={FILL.violet}>
         <p className="text-[19px] font-semibold tracking-[-0.02em]">{s.callout.label}</p>
         <p className="mt-1.5 text-[17px] leading-[1.6]">{s.callout.text}</p>
       </aside>
@@ -64,14 +68,14 @@ const useActive = (ids: string[]) => {
 };
 
 const Figure: React.FC<{ figure: NonNullable<BlogPost['figure']> }> = ({ figure }) => (
-  <figure className="overflow-hidden rounded-[32px] border border-[#7ea4ff]/50 p-6 sm:p-10" style={{ background: 'radial-gradient(100% 120% at 100% 0%,#3d5cff,#0523cc 52%,#03158a)' }}>
+  <figure className="overflow-hidden rounded-panel border border-[#7ea4ff]/50 p-6 sm:p-10" style={{ background: 'radial-gradient(100% 120% at 100% 0%,#3d5cff,#0523cc 52%,#03158a)' }}>
     <figcaption className="aph-serif-title text-[36px] sm:text-[46px]" style={{ lineHeight: 1 }}>
       {figure.title}
     </figcaption>
     <ol className="mt-8 grid gap-3 sm:grid-cols-2">
       {figure.steps.map((s, i) => (
-        <li key={s.title} className={`flex gap-4 rounded-[20px] bg-white p-5 text-[#14172b] ${figure.steps.length % 2 && i === figure.steps.length - 1 ? 'sm:col-span-2' : ''}`}>
-          <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-[#0620bd] text-[17px] font-semibold text-white">
+        <li key={s.title} className={`flex gap-4 rounded-card bg-white p-5 text-[#14172b] ${figure.steps.length % 2 && i === figure.steps.length - 1 ? 'sm:col-span-2' : ''}`}>
+          <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-control bg-[#0620bd] text-[17px] font-semibold text-white">
             {i + 1}
           </span>
           <span>
@@ -83,6 +87,21 @@ const Figure: React.FC<{ figure: NonNullable<BlogPost['figure']> }> = ({ figure 
     </ol>
   </figure>
 );
+
+/** A free tool that fits the topic, offered halfway through the guide. */
+const ToolCard: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onNavigate }) => {
+  const tool = toolForService(post.category === 'AI Search & GEO' ? 'aeo-geo' : post.service?.to.split('/')[2] ?? (post.category === 'ROI & Strategy' ? 'gtm' : 'ai-agents-automation'));
+  return (
+    <RouteLink to={toolPath(tool.slug)} onNavigate={onNavigate} className="group flex items-center gap-5 rounded-panel bg-ice p-6 text-navy transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c4b5fd] sm:p-8">
+      <PixelTile name={tool.icon} accent={tool.accent} size={60} />
+      <span className="flex-1">
+        <span className="display block text-[29px] !text-navy sm:text-[34px]">{tool.hook}</span>
+        <span className="mt-1.5 block text-[16px] leading-[1.5] text-[#414a70]">{tool.blurb}</span>
+      </span>
+      <ArrowRight size={24} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-1 max-sm:hidden" />
+    </RouteLink>
+  );
+};
 
 const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onNavigate }) => {
   const jsonLd = useMemo(
@@ -102,9 +121,9 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
         dateModified: post.isoDate,
         author:
           post.author.name === 'HeyDots'
-            ? { '@type': 'Organization', name: 'HeyDots', url: SITE_URL }
+            ? { '@id': `${SITE_URL}/#organization` }
             : { '@type': 'Person', name: post.author.name, jobTitle: post.author.role },
-        publisher: { '@type': 'Organization', name: 'HeyDots', url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/favicon.png` } },
+        publisher: { '@id': `${SITE_URL}/#organization` },
         wordCount: [post.excerpt, ...post.sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])])].join(' ').split(/\s+/).length,
         articleSection: post.category,
         keywords: [post.targetKeyword, ...post.secondaryKeywords].join(', '),
@@ -137,8 +156,8 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
       >
         <div className={CONTAINER}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <RouteLink to="/" onNavigate={onNavigate} aria-label="HeyDots home" className="font-pacifico text-[30px] leading-[1.4] text-white">
-              HeyDots
+            <RouteLink to="/" onNavigate={onNavigate} aria-label="HeyDots home" className="text-white">
+              <Wordmark className="h-[38px] w-auto" />
             </RouteLink>
             <nav aria-label="Breadcrumb">
               <ol className="flex items-center gap-2 text-[15px] text-[#d6e3ff]">
@@ -168,20 +187,20 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
                 <span>{post.readTime}</span>
               </p>
             </div>
-            <BlogCover post={post} className="rounded-[28px] shadow-[0_40px_80px_-30px_rgba(1,6,50,0.9)]" />
+            <BlogCover post={post} className="rounded-panel shadow-[0_40px_80px_-30px_rgba(1,6,50,0.9)]" />
           </div>
         </div>
       </header>
 
       <div className={`${CONTAINER} grid gap-12 py-14 sm:py-20 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-20`}>
         <aside className="hidden lg:block">
-          <nav aria-label="In this guide" className="sticky top-10">
+          <nav aria-label="In this guide" className="sticky top-12">
             <p className="text-[16px] font-medium text-white">In this guide</p>
             <ol className="mt-4 border-l border-white/15">
               {post.sections.map((s) => (
                 <li key={s.id}>
                   <a href={`#${s.id}`} aria-current={active === s.id ? 'true' : undefined}
-                    className={`-ml-px block border-l-2 py-2 pl-5 text-[15px] leading-[1.4] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#c4b5fd] ${active === s.id ? 'border-[#a78bfa] font-medium text-white' : 'border-transparent text-[#98a1b2]'}`}>
+                    className={`-ml-px block border-l-2 py-2 pl-5 text-[15px] leading-[1.4] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#c4b5fd] ${active === s.id ? 'border-[#a78bfa] font-medium text-white' : 'border-transparent text-dim'}`}>
                     {s.heading}
                   </a>
                 </li>
@@ -191,7 +210,7 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
         </aside>
 
         <article className="min-w-0 max-w-[740px] space-y-14">
-          <div className="rounded-[28px] p-6 sm:p-9" style={{ background: TINT.violet }}>
+          <div className="rounded-panel p-6 sm:p-9" style={{ background: TINT.violet }}>
             <h2 className="text-[22px] font-medium tracking-[-0.03em] text-white">The short version</h2>
             <ul className="mt-5 space-y-3.5">
               {post.keyTakeaways.map((t) => (
@@ -205,12 +224,12 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
             </ul>
           </div>
 
-          <details className="rounded-[24px] border border-white/15 bg-[#0f121d] lg:hidden">
+          <details className="rounded-card border border-white/15 bg-[#0d1129] lg:hidden">
             <summary className="flex min-h-[60px] cursor-pointer items-center px-6 text-[17px] font-medium text-white">In this guide</summary>
             <ol className="px-6 pb-5">
               {post.sections.map((s) => (
                 <li key={s.id}>
-                  <a href={`#${s.id}`} className="flex min-h-[44px] items-center text-[16px] leading-[1.35] text-[#c5ccd8]">
+                  <a href={`#${s.id}`} className="flex min-h-[44px] items-center text-[16px] leading-[1.35] text-soft">
                     {s.heading}
                   </a>
                 </li>
@@ -222,13 +241,14 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
             <React.Fragment key={s.id}>
               <Section s={s} />
               {i === 0 && post.figure && <Figure figure={post.figure} />}
+              {i === Math.floor(post.sections.length / 2) && <ToolCard post={post} onNavigate={onNavigate} />}
             </React.Fragment>
           ))}
 
           {table && (
             <section>
               <h2 className={H2}>{table.title}</h2>
-              <div tabIndex={0} role="region" aria-label={table.title} data-lenis-prevent className="mt-6 overflow-x-auto rounded-[22px] border border-white/12 bg-[#0f121d] focus-visible:outline-2 focus-visible:outline-[#c4b5fd]">
+              <div tabIndex={0} role="region" aria-label={table.title} data-lenis-prevent className="mt-6 overflow-x-auto rounded-card border border-white/12 bg-[#0d1129] focus-visible:outline-2 focus-visible:outline-[#c4b5fd]">
                 <table className="w-full min-w-[520px] border-collapse text-left text-[16px] leading-[1.45]">
                   <thead className="bg-white/[0.06] text-white">
                     <tr>
@@ -243,7 +263,7 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
                     {table.rows.map((r) => (
                       <tr key={r[0]} className="border-t border-white/10 align-top">
                         {r.map((c, i) => (
-                          <td key={i} className={`p-4 sm:px-5 ${i ? 'text-[#c5ccd8]' : 'font-medium text-white'}`}>
+                          <td key={i} className={`p-4 sm:px-5 ${i ? 'text-soft' : 'font-medium text-white'}`}>
                             {c}
                           </td>
                         ))}
@@ -282,7 +302,7 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
               <img src={sadman} alt="Sadman Jarif" className="h-16 w-16 rounded-full object-cover object-top" loading="lazy" />
               <img src={hasin} alt="Hasin Chowdhury" className="-ml-4 h-16 w-16 rounded-full border-[3px] border-black object-cover" loading="lazy" />
             </span>
-            <p className="text-[16.5px] leading-[1.6] text-[#c5ccd8]">
+            <p className="text-[16.5px] leading-[1.6] text-soft">
               <span className="font-medium text-white">Published by HeyDots.</span> We help companies get recommended by AI and build the agents that answer the demand.{' '}
               <RouteLink to="/about" onNavigate={onNavigate} className="text-white underline underline-offset-4">
                 About the company
@@ -290,18 +310,21 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
             </p>
           </div>
 
-          <div className="rounded-[28px] border border-[#8b7bff]/50 p-7 sm:p-10" style={{ background: GLOW.violet }}>
-            <p className="text-[26px] font-medium leading-[1.15] tracking-[-0.035em] text-white sm:text-[32px]">Want us to do this for you?</p>
+          <div className="rounded-panel border border-[#8b7bff]/50 p-7 sm:p-10" style={{ background: GLOW.violet }}>
+            <p className="display text-[38px] sm:text-[48px]">Want us to do this for you?</p>
             <p className="mt-2.5 text-[17px] leading-[1.6] text-white">See how HeyDots handles it, with prices on the site.</p>
-            <RouteLink to={service.to} onNavigate={onNavigate} className="aph-btn-primary mt-7 gap-2">
-              {service.label} <ArrowTile />
-            </RouteLink>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <BookCallCta />
+              <RouteLink to={service.to} onNavigate={onNavigate} className="aph-btn-secondary">
+                {service.label}
+              </RouteLink>
+            </div>
           </div>
         </article>
       </div>
 
       <section className={`${CONTAINER} pb-6`} aria-labelledby="more">
-        <h2 id="more" className="text-[34px] font-normal leading-[1.1] tracking-[-0.035em] text-white sm:text-[46px]">
+        <h2 id="more" className="display h-section">
           Read next
         </h2>
         <ul className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">

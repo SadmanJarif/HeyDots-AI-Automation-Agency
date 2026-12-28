@@ -1,5 +1,5 @@
 import React, { useId, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { motion } from '../../lib/motion';
 import { Check } from 'lucide-react';
 import type { ServiceCardDetail } from '../../data/servicesData';
 import type { ServiceComparison, ServiceSignals } from '../../data/serviceVisuals';
@@ -13,7 +13,7 @@ export const WithWithout: React.FC<{ compare: ServiceComparison }> = ({ compare 
     <SectionHead title={compare.heading} align="center" />
     <div className="mx-auto mt-12 max-w-[1000px]">
       <div className="grid grid-cols-2 gap-4 text-[15px] sm:grid-cols-[1fr_120px_1fr] sm:gap-0">
-        <p className="text-[#98a1b2] sm:text-right">{compare.oldTitle}</p>
+        <p className="text-dim sm:text-right">{compare.oldTitle}</p>
         <span className="hidden sm:block" />
         <p className="font-medium text-[#c4b5fd]">With HeyDots</p>
       </div>
@@ -21,7 +21,7 @@ export const WithWithout: React.FC<{ compare: ServiceComparison }> = ({ compare 
         {compare.newWay.map((t, i) => (
           <li key={t} className="border-t border-white/[0.12]">
             <Reveal className="grid grid-cols-2 items-center gap-4 py-7 sm:grid-cols-[1fr_120px_1fr] sm:gap-0 sm:py-8">
-              <p className="text-[16px] leading-[1.45] text-[#98a1b2] sm:text-right sm:text-[19px]">{compare.oldWay[i]}</p>
+              <p className="text-[16px] leading-[1.45] text-dim sm:text-right sm:text-[19px]">{compare.oldWay[i]}</p>
               <span
                 aria-hidden="true"
                 className="hidden bg-clip-text text-center text-[58px] font-medium leading-none tracking-[-0.05em] text-transparent sm:block"
@@ -73,7 +73,7 @@ export const IncludedTabs: React.FC<{ items: ServiceCardDetail[]; title: string 
                   if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); move(i - 1); }
                 }}
                 className={`flex min-h-[60px] cursor-pointer items-center gap-4 border-b border-white/[0.12] py-3 text-left text-[17px] leading-[1.35] tracking-[-0.015em] transition-colors focus-visible:outline-2 focus-visible:outline-[#c4b5fd] ${
-                  on ? 'font-medium text-white' : 'text-[#98a1b2] hover:text-white'
+                  on ? 'font-medium text-white' : 'text-dim hover:text-white'
                 }`}
               >
                 <span
@@ -95,7 +95,7 @@ export const IncludedTabs: React.FC<{ items: ServiceCardDetail[]; title: string 
               aria-labelledby={`${id}-t${i}`}
               className={`col-start-1 row-start-1 flex flex-col transition-opacity duration-300 ${i === active ? 'opacity-100' : 'invisible opacity-0'}`}
             >
-              <span aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-[17px]" style={FILL.violet}>
+              <span aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-inner" style={FILL.violet}>
                 <Check size={24} strokeWidth={2.6} />
               </span>
               <h3 className="mt-8 text-[26px] font-medium leading-[1.15] tracking-[-0.03em] text-white sm:text-[34px]">{d.title}</h3>
@@ -116,7 +116,7 @@ const SignalChart: React.FC<{ kind: number; id: string }> = ({ kind, id }) =>
       {[22, 30, 28, 44, 52, 70, 92].map((h, i) => (
         <motion.span
           key={i}
-          className="flex-1 origin-bottom rounded-[7px]"
+          className="flex-1 origin-bottom rounded-chip"
           style={{ height: `${h}%`, background: i === 6 ? 'linear-gradient(180deg,#d9d0ff,#8b5cf6 60%,#0c38ff)' : 'rgba(255,255,255,.12)' }}
           initial={{ scaleY: 0 }}
           whileInView={{ scaleY: 1 }}
@@ -158,10 +158,10 @@ export const Signals: React.FC<{ signals: ServiceSignals }> = ({ signals }) => {
               <h3 className="px-1 text-[23px] font-medium tracking-[-0.03em] text-white">{g.title}</h3>
               <ul className="mt-6 grid gap-4 sm:grid-cols-2">
                 {g.items.map((s, i) => (
-                  <li key={s.name} className="flex flex-col rounded-[22px] bg-[#080b1a]/70 p-5">
+                  <li key={s.name} className="flex flex-col rounded-card bg-[#080b1a]/70 p-5">
                     <SignalChart kind={g.offset + i} id={`${id}-${g.offset + i}`} />
                     <p className="mt-5 text-[17px] font-medium leading-[1.3] text-white">{s.name}</p>
-                    <p className="mt-1.5 text-[15px] leading-[1.55] text-[#c5ccd8]">{s.note}</p>
+                    <p className="mt-1.5 text-[15px] leading-[1.55] text-soft">{s.note}</p>
                   </li>
                 ))}
               </ul>
@@ -169,7 +169,7 @@ export const Signals: React.FC<{ signals: ServiceSignals }> = ({ signals }) => {
           </Reveal>
         ))}
       </div>
-      <p className="mt-6 text-center text-[14px] text-[#98a1b2]">Charts are drawings of the report, not client data.</p>
+      <p className="mt-6 text-center text-[14px] text-dim">Charts are drawings of the report, not client data.</p>
     </section>
   );
 };

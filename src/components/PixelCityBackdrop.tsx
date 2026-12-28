@@ -207,7 +207,7 @@ export const PixelCityBackdrop: React.FC<PixelCityBackdropProps> = ({
       const rect = hero.getBoundingClientRect();
       width = Math.max(320, Math.round(rect.width));
       height = Math.max(560, Math.round(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = 1; // Square pixels on whole coordinates look the same at any density.
 
       topCanvas.width = Math.round(width * dpr);
       topCanvas.height = Math.round(height * dpr);
@@ -469,10 +469,17 @@ export const PixelCityBackdrop: React.FC<PixelCityBackdropProps> = ({
       skyCtx.restore();
     };
 
-    buildScene();
-    drawFrame(performance.now());
+    let built = false;
+    let lastDraw = 0;
+    const start = () => {
+      if (built) return;
+      built = true;
+      buildScene();
+      drawFrame(performance.now());
+    };
 
     const handleResize = () => {
+      if (!built) return;
       buildScene();
       drawFrame(performance.now());
     };
@@ -489,11 +496,25 @@ export const PixelCityBackdrop: React.FC<PixelCityBackdropProps> = ({
       targetPy = 0;
     };
 
+    // Windows twinkle a few times a second. Full speed only while the view follows the mouse.
+    function tick(now: number) {
+      rafId = 0;
+      if (!isVisible) return;
+      const moving = Math.abs(targetPx - currentPx) > 0.004 || Math.abs(targetPy - currentPy) > 0.004;
+      if (moving || now - lastDraw > 85) {
+        lastDraw = now;
+        drawFrame(now);
+      }
+      rafId = window.requestAnimationFrame(tick);
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible) start();
+        if (isVisible && !prefersReduced && !rafId) rafId = window.requestAnimationFrame(tick);
       },
-      { threshold: 0.02 }
+      { rootMargin: '200px 0px' }
     );
     observer.observe(hero);
 
@@ -503,16 +524,6 @@ export const PixelCityBackdrop: React.FC<PixelCityBackdropProps> = ({
     window.addEventListener('resize', handleResize);
     hero.addEventListener('pointermove', handlePointerMove, { passive: true });
     hero.addEventListener('pointerleave', handlePointerLeave);
-
-    if (!prefersReduced) {
-      const tick = (now: number) => {
-        if (isVisible) {
-          drawFrame(now);
-        }
-        rafId = window.requestAnimationFrame(tick);
-      };
-      rafId = window.requestAnimationFrame(tick);
-    }
 
     return () => {
       observer.disconnect();

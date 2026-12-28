@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion } from '../lib/motion';
 import { Check } from 'lucide-react';
 import { useTicker } from '../lib/useTicker';
 import { EngineIcon, type EngineId } from './home/engines';
@@ -28,7 +28,7 @@ export const HeroAnswers: React.FC = () => {
             key={i}
             {...pop}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-[22px] rounded-bl-[6px] bg-[#c4b5fd] px-5 py-4 text-[17px] font-medium leading-[1.35] text-[#1b1147] shadow-[0_24px_50px_-16px_rgba(1,8,60,0.8)]"
+            className="rounded-card rounded-bl-[6px] bg-[#c4b5fd] px-5 py-4 text-[17px] font-medium leading-[1.35] text-[#1b1147] shadow-[0_24px_50px_-16px_rgba(1,8,60,0.8)]"
           >
             {r.ask}
           </motion.p>
@@ -40,12 +40,12 @@ export const HeroAnswers: React.FC = () => {
             key={i}
             {...pop}
             transition={{ duration: 0.45, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-[22px] rounded-br-[6px] bg-white p-4 text-[#14172b] shadow-[0_24px_50px_-16px_rgba(1,8,60,0.8)]"
+            className="rounded-card rounded-br-[6px] bg-white p-4 text-[#14172b] shadow-[0_24px_50px_-16px_rgba(1,8,60,0.8)]"
           >
             <p className="flex items-center gap-2 text-[14px] text-[#4c5268]">
               <EngineIcon id={r.id} size={26} /> {r.engine}
             </p>
-            <p className="mt-2.5 flex w-fit items-center gap-1.5 rounded-[9px] bg-[#e4deff] px-2.5 py-1 text-[17px] font-semibold">
+            <p className="mt-2.5 flex w-fit items-center gap-1.5 rounded-chip bg-[#e4deff] px-2.5 py-1 text-[17px] font-semibold">
               <Check size={16} strokeWidth={3} /> Your brand
             </p>
             <p className="mt-2 text-[15.5px] leading-[1.4]">{r.reply}</p>

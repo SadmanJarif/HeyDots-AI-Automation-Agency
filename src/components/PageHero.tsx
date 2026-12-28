@@ -1,10 +1,8 @@
 import React, { useRef } from 'react';
-import { motion } from 'motion/react';
 import { PixelCityBackdrop } from './PixelCityBackdrop';
 import { CONTAINER, Reveal, RouteLink, type Navigate } from './services/shared';
+import { Wordmark } from './Wordmark';
 import './PageHero.css';
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** Cobalt pixel-city top shared by every inner page. `children` holds the buttons, `visual` overlaps the skyline. */
 export const PageHero: React.FC<{
@@ -26,12 +24,12 @@ export const PageHero: React.FC<{
             to="/"
             onNavigate={onNavigate}
             aria-label="HeyDots home"
-            className="font-pacifico text-[30px] leading-[1.4] text-white sm:text-[34px]"
+            className="mb-2 text-white"
           >
-            HeyDots
+            <Wordmark className="h-[40px] w-auto" />
           </RouteLink>
           <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center justify-center gap-x-2 px-4 text-[14px] text-[#cfdcff]">
+            <ol className="flex flex-wrap items-center justify-center gap-x-2 px-4 text-[15px] text-[#cfdcff]">
               {trail.map((item, i) => (
                 <li key={item.label} className="flex items-center gap-2">
                   {item.to ? (
@@ -51,22 +49,17 @@ export const PageHero: React.FC<{
         </div>
         <div className={`${CONTAINER} page-hero-copy relative z-10 w-full text-center`}>
           <h1 className="aph-serif-title page-hero-title mx-auto max-w-[980px]">
-            <motion.span className="block" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}>
+            <span className="block">
               {lines[0]}
-            </motion.span>{' '}
-            <motion.span
-              className="page-hero-mark"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: EASE, delay: 0.08 }}
-            >
+            </span>{' '}
+            <span className="page-hero-mark">
               {lines[1]}
-            </motion.span>
+            </span>
           </h1>
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.16 }}>
+          <div>
             <p className="mx-auto mt-6 max-w-[640px] text-[17px] leading-[1.6] text-[#e3ebff] sm:text-[18.5px]" style={{ textWrap: 'balance' }}>{body}</p>
             {children && <div className="mt-8 flex flex-wrap justify-center gap-3">{children}</div>}
-          </motion.div>
+          </div>
         </div>
       </header>
       {visual && (

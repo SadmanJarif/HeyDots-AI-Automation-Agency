@@ -15,9 +15,8 @@
 }
 
 .bc-brand {
-  font-family: 'Pacifico', cursive;
-  font-size: 5cqw;
-  line-height: 1.4;
+  width: 19cqw;
+  height: auto;
 }
 
 .bc-title {

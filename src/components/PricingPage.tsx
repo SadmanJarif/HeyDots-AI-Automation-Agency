@@ -4,6 +4,7 @@ import { AD_SPEND_NOTE, PLANS } from '../data/plans';
 import { SERVICES_DATA } from '../data/servicesData';
 import { SITE_URL, usePageMeta } from '../lib/usePageMeta';
 import { ComparisonSection } from './ComparisonAndTransformationSection';
+import { BreakEven } from './BreakEven';
 import { MonthStatement } from './MonthStatement';
 import { PageHero } from './PageHero';
 import { PlanCards } from './PlanCards';
@@ -193,6 +194,8 @@ export const PricingPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
         }
       />
 
+      <BreakEven />
+
       <MonthStatement />
 
       <section className={`${CONTAINER} py-16 sm:py-24`}>
@@ -200,17 +203,17 @@ export const PricingPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
           title="What is inside every monthly plan"
           body="You are paying for finished work, not advice. This is what you get before we add anything from Scale or Dominate."
         />
-        <ul className="mt-12 grid overflow-hidden rounded-[32px] border border-white/12 bg-[#0b0e19] sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid overflow-hidden rounded-panel border border-white/12 bg-[#0b0e19] sm:grid-cols-2 lg:grid-cols-4">
           {INSIDE.map((x, i) => (
             <li
               key={x.title}
               className={`border-white/12 p-7 sm:p-8 ${i ? 'border-t' : ''} ${i < 2 ? 'sm:border-t-0' : ''} ${i < 4 ? 'lg:border-t-0' : ''} ${i % 2 ? 'sm:border-l' : ''} ${i % 4 ? 'lg:border-l' : ''}`}
             >
-              <span aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-[17px]" style={FILL.violet}>
+              <span aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-inner" style={FILL.violet}>
                 <x.icon size={24} />
               </span>
               <h3 className="mt-9 text-[21px] font-medium leading-[1.2] tracking-[-0.03em] text-white">{x.title}</h3>
-              <p className="mt-2.5 text-[16px] leading-[1.6] text-[#bac2d0]">{x.body}</p>
+              <p className="mt-2.5 text-[16px] leading-[1.6] text-soft">{x.body}</p>
             </li>
           ))}
         </ul>
@@ -224,7 +227,7 @@ export const PricingPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
           <ol className="mt-10 lg:mt-0">
             {CONTROL.map((c, i) => (
               <li key={c.title} className="grid grid-cols-[44px_1fr] gap-4 border-t border-white/30 py-6 last:pb-0 lg:first:border-t-0 lg:first:pt-0">
-                <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-[13px] bg-white text-[17px] font-semibold text-[#0620bd]">
+                <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-control bg-white text-[17px] font-semibold text-[#0620bd]">
                   {i + 1}
                 </span>
                 <div>
@@ -245,7 +248,7 @@ export const PricingPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
             aria-label="Plan comparison"
             tabIndex={0}
             data-lenis-prevent-horizontal
-            className="overflow-x-auto rounded-[32px] border border-white/12 bg-[#0b0e19] focus-visible:outline-2 focus-visible:outline-[#c4b5fd]"
+            className="overflow-x-auto rounded-panel border border-white/12 bg-[#0b0e19] focus-visible:outline-2 focus-visible:outline-[#c4b5fd]"
           >
             <table className="w-full min-w-[980px] border-collapse text-left text-[16px] leading-[1.45]">
               <thead>
@@ -263,10 +266,10 @@ export const PricingPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
                   <tr key={row.label} className="border-t border-white/10 align-top">
                     <th scope="row" className="p-6 font-medium text-white">
                       {row.label}
-                      {row.note && <span className="mt-1 block text-[14.5px] font-normal text-[#98a1b2]">{row.note}</span>}
+                      {row.note && <span className="mt-1 block text-[14.5px] font-normal text-dim">{row.note}</span>}
                     </th>
                     {row.values.map((v, i) => (
-                      <td key={i} className={`p-6 text-[#d0d6e6] ${i === 1 ? 'bg-[#1d1654]' : ''}`}>
+                      <td key={i} className={`p-6 text-soft ${i === 1 ? 'bg-[#1d1654]' : ''}`}>
                         <Value v={v} />
                       </td>
                     ))}
@@ -277,7 +280,7 @@ export const PricingPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
           </div>
         </Reveal>
         <Reveal className="mt-5">
-          <div className="flex flex-col gap-6 rounded-[32px] p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between" style={FILL.violet}>
+          <div className="flex flex-col gap-6 rounded-panel p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between" style={FILL.violet}>
             <div>
               <h3 className="text-[25px] font-medium leading-[1.15] tracking-[-0.035em] sm:text-[31px]">Bigger builds are quoted on a call</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
@@ -300,7 +303,7 @@ export const PricingPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
             <li key={s.when}>
               <Reveal delay={i * 0.06} className="h-full">
                 <div
-                  className="flex h-full min-h-[280px] flex-col rounded-[28px] border border-white/12 p-7"
+                  className="flex h-full min-h-[280px] flex-col rounded-panel border border-white/12 p-7"
                   style={{ background: i === 3 ? GLOW.violet : [TINT.slate, '#121638', '#171848'][i] }}
                 >
                   <span className="aph-serif-title text-[44px]" style={{ lineHeight: 1 }}>
@@ -323,14 +326,14 @@ export const PricingPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
               <RouteLink
                 to={`/services/${x.slug}`}
                 onNavigate={onNavigate}
-                className="flex h-full min-h-[150px] flex-col justify-between rounded-[24px] border border-white/10 bg-[#0f121d] p-5 transition-colors hover:border-[#a78bfa] focus-visible:outline-2 focus-visible:outline-[#c4b5fd]"
+                className="flex h-full min-h-[150px] flex-col justify-between rounded-card border border-white/10 bg-[#0d1129] p-5 transition-colors hover:border-[#a78bfa] focus-visible:outline-2 focus-visible:outline-[#c4b5fd]"
               >
-                <ServiceIcon name={x.icon} accent="#c4b5fd" />
+                <ServiceIcon name={x.icon} />
                 <span className="mt-6 text-[18px] font-medium leading-[1.2] tracking-[-0.02em] text-white">{x.name}</span>
               </RouteLink>
             </li>
           ))}
-          <li className="flex min-h-[110px] flex-col justify-center gap-1 rounded-[24px] p-5 sm:col-span-2 lg:col-span-4 lg:px-7 text-[18px] font-medium leading-[1.25] tracking-[-0.02em]" style={FILL.cobalt}>
+          <li className="flex min-h-[110px] flex-col justify-center gap-1 rounded-card p-5 sm:col-span-2 lg:col-span-4 lg:px-7 text-[18px] font-medium leading-[1.25] tracking-[-0.02em]" style={FILL.cobalt}>
             <span>Most teams start with two</span>
             <span className="text-[15.5px] font-normal leading-[1.45]">You can change the mix as you learn.</span>
           </li>
@@ -346,7 +349,7 @@ export const PricingPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
           ].map((col) => (
             <Reveal key={col.title} className="h-full">
               <div
-                className={`${PANEL} h-full border p-7 sm:p-12 ${col.ok ? 'border-[#7ea4ff]/50' : 'border-white/10 bg-[#0f121d]'}`}
+                className={`${PANEL} h-full border p-7 sm:p-12 ${col.ok ? 'border-[#7ea4ff]/50' : 'border-white/10 bg-[#0d1129]'}`}
                 style={col.ok ? { background: GLOW.cobalt } : undefined}
               >
                 <h3 className="text-[28px] font-medium tracking-[-0.035em] text-white">{col.title}</h3>

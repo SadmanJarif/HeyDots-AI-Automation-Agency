@@ -1,4 +1,5 @@
 import { BlogCategory, BlogPost } from './blogTypes';
+import { buildGuide } from './buildGuide';
 
 interface TopicSpec {
   id: string;
@@ -718,7 +719,7 @@ const AGENTS_AND_WORKFLOW_SPECS: TopicSpec[] = [
     tableHeaders: ['Phase', 'Timeline', 'Primary Deliverable', 'Expected Impact'],
     tableRows: [
       ['Phase 1: Audit & Blueprint', 'Weeks 1–2', 'Scored ROI matrix + architecture spec', 'Eliminates wasted build spend'],
-      ['Phase 2: Quick Wins', 'Weeks 3–4', '2–3 high-frequency workflow automations', '10–15 hrs/week saved immediately'],
+      ['Phase 2: Quick Wins', 'Weeks 3–4', '2–3 high-frequency workflow automations', 'First hours back'],
       ['Phase 3: Core AI Agent', 'Weeks 5–8', 'Production RAG / Ops / Sales agent', 'Less manual work'],
       ['Phase 4: Scale & Optimize', 'Weeks 9–12', 'Telemetry, evals & team expansion', 'Compounding multi-dept ROI'],
     ],
@@ -731,120 +732,4 @@ const AGENTS_AND_WORKFLOW_SPECS: TopicSpec[] = [
   },
 ];
 
-function buildTopicPost(spec: TopicSpec): BlogPost {
-  const sections = [
-    {
-      id: 'executive-context',
-      heading: `Why ${spec.title.split(':')[0]} Matters in 2027`,
-      paragraphs: [
-        `${spec.problemStatement} As businesses scale into 2027, manual workarounds and disconnected scripts compound into real margin drag, slower customer response times, and employee burnout.`,
-        `${spec.usAngle} By replacing ad-hoc experiments with disciplined systems architecture, teams turn AI from a novelty into dependable core infrastructure.`,
-      ],
-      bullets: [
-        `Core engineering approach: ${spec.coreFrameworkName}`,
-        `Primary focus keyword & capability: ${spec.targetKeyword}`,
-      ],
-    },
-    {
-      id: 'core-framework',
-      heading: `${spec.coreFrameworkName}: Step-by-Step Architecture`,
-      paragraphs: [
-        `${spec.architectureSummary} Every component is designed to be observable, testable, and easy for your internal stakeholders to understand.`,
-        `Rather than relying on fragile single-prompt hacks, we structure the workflow into clear deterministic boundaries with explicit validation at every handoff.`,
-      ],
-      bullets: spec.frameworkSteps,
-      callout: {
-        label: 'Production Principle',
-        text: `Keep probabilistic AI focused on reasoning, classification, and synthesis—while deterministic code enforces schemas, math, permissions, and API retries.`,
-      },
-    },
-    {
-      id: 'implementation-playbook',
-      heading: 'Production Implementation Blueprint & Best Practices',
-      paragraphs: [
-        `Deploying ${spec.targetKeyword} cleanly requires aligning data hygiene, API rate limits, and human review paths before launch. We start by instrumenting a representative sample of real historical records so edge cases surface in staging—not in front of customers.`,
-        `Once live, every execution writes structured telemetry (latency, confidence score, token cost, and outcome status) so your leadership team can verify exact ROI weekly.`,
-      ],
-      bullets: [
-        'Validate input payloads and normalize CRM/ERP identifiers before invoking any model.',
-        'Enforce confidence thresholds with seamless human-in-the-loop escalation.',
-        'Version-control prompts, schemas, and routing configs alongside automated regression tests.',
-        'Monitor cost-per-task and P95 latency continuously with proactive Slack alerts.',
-      ],
-    },
-    {
-      id: 'business-impact',
-      heading: 'Measuring Real Business ROI & Scaling Across Teams',
-      paragraphs: [
-        `The biggest gain is rarely just hours saved. It is speed, consistency, and handling busy periods without letting customers wait.`,
-        `Once your first production system stabilizes, the same verified data connectors and guardrails accelerate every subsequent workflow across sales, support, onboarding, and finance.`,
-      ],
-      bullets: [
-        'Track hard weekly hours reclaimed and error-rate drops from Day 1.',
-        'Measure speed-to-lead, first-response time, and CSAT alongside cost savings.',
-        'Reinvest Phase 1 payback directly into adjacent high-value automations.',
-      ],
-    },
-    {
-      id: 'getting-started',
-      heading: 'How HeyDots Ships This in 2–4 Weeks',
-      paragraphs: [
-        `You do not need a 6-month consulting engagement to see production results. HeyDots scopes clear deliverables up front, builds directly against your existing tools, and hands over full documentation and ownership upon launch.`,
-        `Whether you need a focused automation sprint or a full multi-agent architecture, we guide you from initial audit through live optimization.`,
-      ],
-    },
-  ];
-
-  const keyTakeaways = [
-    spec.problemStatement,
-    `HeyDots solves this using ${spec.coreFrameworkName}: ${spec.frameworkSteps[0]} and ${spec.frameworkSteps[1]}.`,
-    `${spec.usAngle}`,
-  ];
-
-  const visualBlock = {
-    badge: `${spec.category} • Architecture`,
-    title: spec.coreFrameworkName,
-    subtitle: spec.architectureSummary,
-    metrics: [
-      { label: 'Build Timeline', value: '2–4 Weeks' },
-      { label: 'Guardrails', value: 'Deterministic' },
-      { label: 'Oversight', value: 'Human-Guided' },
-    ],
-    steps: spec.frameworkSteps,
-  };
-
-  return {
-    id: spec.id,
-    slug: spec.slug,
-    category: spec.category,
-    date: spec.date,
-    isoDate: spec.isoDate,
-    title: spec.title,
-    metaTitle: `${spec.title} | HeyDots`,
-    metaDescription: spec.excerpt,
-    targetKeyword: spec.targetKeyword,
-    secondaryKeywords: spec.secondaryKeywords,
-    author: {
-      name: spec.authorName,
-      role: spec.authorRole,
-    },
-    image: spec.image,
-    accent: spec.accent,
-    heroStat: '',
-    excerpt: spec.excerpt,
-    readTime: spec.readTime,
-    keyTakeaways,
-    sections,
-    visualBlock,
-    comparisonTable: {
-      title: spec.tableTitle,
-      subtitle: 'Structured benchmark comparing legacy approaches against production AI engineering.',
-      headers: spec.tableHeaders,
-      rows: spec.tableRows,
-    },
-    faqs: spec.faqPairs.map((f) => ({ question: f.q, answer: f.a })),
-    body: sections.flatMap((s) => s.paragraphs),
-  };
-}
-
-export const AGENTS_AND_WORKFLOW_BLOG_POSTS: BlogPost[] = AGENTS_AND_WORKFLOW_SPECS.map(buildTopicPost);
+export const AGENTS_AND_WORKFLOW_BLOG_POSTS: BlogPost[] = AGENTS_AND_WORKFLOW_SPECS.map(buildGuide);

@@ -1,29 +1,26 @@
 import React from 'react';
 import { Check, Code2, Compass, Moon, PenTool, Search, Sparkles, Users, X } from 'lucide-react';
-import { PlanCards } from './PlanCards';
 import {
   BookCallCta,
   CONTAINER,
   FILL,
   PANEL,
   Reveal,
-  RouteLink,
   SectionHead,
   SplitHead,
   TINT,
-  type Navigate,
 } from './services/shared';
 
 const SECTION = `${CONTAINER} py-14 sm:py-20`;
 
 /* --------------------------------------------------------------- The shift */
 
-const MINI = 'absolute rounded-[16px] bg-[#f7f7fb] text-[#14172b] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.7)]';
+const MINI = 'absolute rounded-inner bg-[#f7f7fb] text-[#14172b] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.7)]';
 const Line: React.FC<{ w: string }> = ({ w }) => <span className="block h-1.5 rounded-full bg-[#d6d8e3]" style={{ width: w }} />;
 
 const ShiftArt: React.FC<{ icon: React.ElementType; from: string; to: string; children: React.ReactNode }> = ({ icon: Icon, from, to, children }) => (
-  <div aria-hidden="true" className="relative h-[270px] overflow-hidden rounded-[28px]" style={{ background: `radial-gradient(90% 90% at 50% 105%, ${from}, ${to} 75%)` }}>
-    <span className="absolute left-5 top-5 grid h-12 w-12 place-items-center rounded-[14px] bg-[#f7f7fb] text-[#1b1147]">
+  <div aria-hidden="true" className="relative h-[270px] overflow-hidden rounded-panel" style={{ background: `radial-gradient(90% 90% at 50% 105%, ${from}, ${to} 75%)` }}>
+    <span className="absolute left-5 top-5 grid h-12 w-12 place-items-center rounded-inner bg-[#f7f7fb] text-[#1b1147]">
       <Icon size={21} />
     </span>
     {children}
@@ -69,7 +66,7 @@ export const ShiftSection: React.FC = () => (
                 <p className="flex items-center gap-2 text-[12px] text-[#4c5268]"><Sparkles size={14} /> AI answer</p>
                 {['Competitor A', 'Competitor B', 'Competitor C', 'Your brand'].map((n, i) => (
                   <p key={n} className={`mt-2.5 flex items-center gap-3 ${i === 3 ? 'text-[#5d6379]' : ''}`}>
-                    <span className="grid h-5 w-5 place-items-center rounded-[6px] bg-[#e9e9f2] text-[11px]">{i === 3 ? '?' : i + 1}</span>
+                    <span className="grid h-5 w-5 place-items-center rounded-chip bg-[#e9e9f2] text-[12.5px]">{i === 3 ? '?' : i + 1}</span>
                     <span className="flex-1">{n}</span>
                     {i === 3 ? <X size={15} className="text-[#be123c]" /> : <Check size={15} className="text-[#5b3df5]" />}
                   </p>
@@ -100,7 +97,7 @@ export const ShiftSection: React.FC = () => (
         <Reveal key={c.title} delay={i * 0.06}>
           {c.art}
           <h3 className="mt-6 text-[21px] font-medium leading-[1.3] tracking-[-0.02em] text-[#f3f5fa]" style={{ textWrap: 'balance' }}>{c.title}</h3>
-          <p className="mt-2.5 text-[15.5px] leading-[1.6] text-[#c5ccd8]">{c.body}</p>
+          <p className="mt-2.5 text-[15.5px] leading-[1.6] text-soft">{c.body}</p>
         </Reveal>
       ))}
     </div>
@@ -124,7 +121,7 @@ export const SystemSection: React.FC = () => (
       />
       <Reveal delay={0.06} className="flex items-end gap-5 lg:justify-end">
         <span className="text-[112px] font-semibold leading-[0.8] tracking-[-0.06em] text-white">3</span>
-        <span className="max-w-[130px] text-[16px] leading-[1.4] text-[#c5ccd8]">steps in your first 90 days</span>
+        <span className="max-w-[130px] text-[16px] leading-[1.4] text-soft">steps in your first 90 days</span>
       </Reveal>
     </div>
     <ol className="mt-12 grid gap-5 md:grid-cols-3 lg:gap-7">
@@ -132,9 +129,9 @@ export const SystemSection: React.FC = () => (
         <li key={s.title}>
           <Reveal delay={i * 0.07} className="h-full">
             <div className={`${PANEL} flex h-full min-h-[340px] flex-col p-7 sm:p-10`} style={{ background: s.tint }}>
-              <span className="grid h-14 w-14 place-items-center rounded-[17px] text-[20px] font-semibold tabular-nums" style={s.fill}>{i + 1}</span>
+              <span className="grid h-14 w-14 place-items-center rounded-inner text-[20px] font-semibold tabular-nums" style={s.fill}>{i + 1}</span>
               <h3 className="mt-auto pt-10 text-[28px] font-medium tracking-[-0.03em] text-white">{s.title}</h3>
-              <p className="mt-3 text-[16px] leading-[1.6] text-[#d5dce6]">{s.body}</p>
+              <p className="mt-3 text-[16px] leading-[1.6] text-soft">{s.body}</p>
             </div>
           </Reveal>
         </li>
@@ -156,7 +153,7 @@ export const TeamSection: React.FC = () => (
     <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <div>
         <SectionHead title="People who ship it, not another tool to manage" />
-        <Reveal delay={0.05} className="mt-6 max-w-[500px] space-y-4 text-[16.5px] leading-[1.65] text-[#c5ccd8]">
+        <Reveal delay={0.05} className="mt-6 max-w-[500px] space-y-4 text-[16.5px] leading-[1.65] text-soft">
           <p>We work inside the tools you already have, from your website and CRM to Slack and your inbox.</p>
           <p>We start with read-only access. You see every draft and every change before it goes live, and you own all of it.</p>
           <p>Would your team rather make the changes? We hand over the exact copy, code and instructions.</p>
@@ -167,36 +164,17 @@ export const TeamSection: React.FC = () => (
         {ROLES.map((r, i) => (
           <li key={r.title}>
             <Reveal delay={i * 0.06}>
-              <div className="flex gap-5 rounded-[28px] p-7 sm:p-8" style={{ background: TINT.slate }}>
-                <span aria-hidden="true" className="grid h-14 w-14 shrink-0 place-items-center rounded-[17px]" style={r.fill}><r.icon size={23} /></span>
+              <div className="flex gap-5 rounded-panel p-7 sm:p-8" style={{ background: TINT.slate }}>
+                <span aria-hidden="true" className="grid h-14 w-14 shrink-0 place-items-center rounded-inner" style={r.fill}><r.icon size={23} /></span>
                 <div>
                   <h3 className="text-[21px] font-medium tracking-[-0.02em] text-white">{r.title}</h3>
-                  <p className="mt-1.5 text-[15.5px] leading-[1.6] text-[#c5ccd8]">{r.body}</p>
+                  <p className="mt-1.5 text-[15.5px] leading-[1.6] text-soft">{r.body}</p>
                 </div>
               </div>
             </Reveal>
           </li>
         ))}
       </ul>
-    </div>
-  </section>
-);
-
-/* ----------------------------------------------------------------- Pricing */
-
-export const PricingPreviewSection: React.FC<{
-  onNavigate: Navigate;
-}> = ({ onNavigate }) => (
-  <section id="pricing" className={`${SECTION} scroll-mt-6`}>
-    <SectionHead title="Clear prices, before the call" body="Three plans to become the name AI recommends, and one price for a single AI agent." align="center" />
-    <div className="mt-11">
-      <PlanCards />
-    </div>
-    <div className="mt-9 flex flex-wrap justify-center gap-3">
-      <BookCallCta />
-      <RouteLink to="/pricing" onNavigate={onNavigate} className="aph-btn-secondary">
-        Compare plans
-      </RouteLink>
     </div>
   </section>
 );

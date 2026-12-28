@@ -52,20 +52,20 @@ export const PromptBuilder: React.FC = () => {
                   autoComplete="off"
                   onChange={(e) => setValues((s) => ({ ...s, [f.id]: e.target.value }))}
                   placeholder={f.placeholder}
-                  className="min-h-[54px] w-full rounded-[13px] border border-[#5168c9] bg-white px-4 text-[16.5px] text-[#14172b] placeholder:text-[#6b7285] focus:outline-2 focus:outline-[#6d4aff]"
+                  className="min-h-[54px] w-full rounded-control border border-[#5168c9] bg-white px-4 text-[16.5px] text-[#14172b] placeholder:text-[#6b7285] focus:outline-2 focus:outline-[#6d4aff]"
                 />
               </div>
             ))}
           </div>
           <ul className="space-y-3">
             {prompts.map((p, i) => (
-              <li key={i} className="flex items-start justify-between gap-4 rounded-[22px] bg-[#f8f9ff] p-5 sm:p-6">
+              <li key={i} className="flex items-start justify-between gap-4 rounded-card bg-[#f8f9ff] p-5 sm:p-6">
                 <p className="min-w-0 text-[17px] font-medium leading-[1.45] text-[#14172b] [overflow-wrap:anywhere]">{p}</p>
                 <button
                   type="button"
                   onClick={() => copy(p, i)}
                   aria-label={copied === i ? 'Copied' : `Copy question ${i + 1}`}
-                  className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-[13px] bg-[#1b1147] text-white transition-colors hover:bg-[#2b1d66] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d4aff]"
+                  className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-control bg-[#1b1147] text-white transition-colors hover:bg-[#2b1d66] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d4aff]"
                 >
                   {copied === i ? <Check size={18} /> : <Copy size={18} />}
                 </button>

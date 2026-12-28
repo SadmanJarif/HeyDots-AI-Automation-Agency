@@ -1,10 +1,9 @@
 import React from 'react';
 import { FAQ_ITEMS } from '../data/clavionData';
-import { SITE_URL, usePageMeta } from '../lib/usePageMeta';
+import { usePageMeta } from '../lib/usePageMeta';
 import { faqSchema } from './services/shared';
 
 const HOME_SCHEMA = [
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'HeyDots', url: SITE_URL },
   faqSchema(FAQ_ITEMS),
 ];
 

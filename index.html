@@ -12,13 +12,12 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://www.heydots.com/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="shortcut icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
 
     <!-- Additional SEO Meta Tags -->
-    <meta name="theme-color" content="#0a0d14" />
-    <meta name="msapplication-TileColor" content="#0a0d14" />
+    <meta name="theme-color" content="#04050f" />
+    <meta name="msapplication-TileColor" content="#04050f" />
     <meta name="application-name" content="HeyDots" />
     <meta name="apple-mobile-web-app-title" content="HeyDots" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -54,45 +53,18 @@
     />
     <meta name="twitter:image:alt" content="HeyDots: get recommended by AI" />
 
-    <!-- Schema.org Structured Data (JSON-LD) - Organization -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "HeyDots",
-        "url": "https://www.heydots.com",
-        "logo": "https://www.heydots.com/favicon.png",
-        "image": "https://www.heydots.com/assets/social/heydots.jpg",
-        "description": "HeyDots gets brands recommended by AI search and builds the AI agents that handle the demand.",
-        "founder": [{"@type": "Person", "name": "Sadman Jarif"}, {"@type": "Person", "name": "Hasin Chowdhury"}],
-        "email": "info@heydots.com",
-        "areaServed": "Global",
-        "foundingDate": "2024",
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "contactType": "sales",
-          "email": "info@heydots.com",
-          "availableLanguage": "English"
-        },
-        "sameAs": ["https://www.linkedin.com/company/heydots"],
-        "serviceType": ["AEO/GEO", "SEO", "Google Business Profile Optimization & Management", "Content & Authority", "AI Agents & Automation", "Paid Ads", "Product Marketing", "GTM Strategy & Agents"]
-      }
-    </script>
+        <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.heydots.com/#organization","name":"HeyDots","url":"https://www.heydots.com","logo":{"@type":"ImageObject","url":"https://www.heydots.com/icon-512.png","width":512,"height":512},"image":"https://www.heydots.com/assets/social/heydots.jpg","description":"HeyDots gets brands recommended by AI search and builds the AI agents that handle the demand.","foundingDate":"2024","founder":[{"@type":"Person","name":"Sadman Jarif","jobTitle":"Founder and CEO"},{"@type":"Person","name":"Hasin Chowdhury","jobTitle":"Co-founder and COO"}],"email":"info@heydots.com","areaServed":"Worldwide","contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"info@heydots.com","url":"https://www.heydots.com/contact","availableLanguage":"English"},"sameAs":["https://www.linkedin.com/company/heydots"],"knowsAbout":["Answer engine optimization","Generative engine optimization","Search engine optimization","Google Business Profile management","AI agents","Marketing automation","Paid advertising","Product marketing"]},{"@type":"WebSite","@id":"https://www.heydots.com/#website","name":"HeyDots","url":"https://www.heydots.com","publisher":{"@id":"https://www.heydots.com/#organization"},"inLanguage":"en"}]}</script>
 
-    <link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>document.documentElement.classList.add('js')</script>
     <script
       defer
       src="https://cloud.umami.is/script.js"
       data-website-id="1a9fe0fb-c5f1-4122-8b16-3f1a0537d614"
     ></script>
   </head>
-  <body class="bg-black text-[#edf0f5] antialiased selection:bg-[#66bcd3]/30 selection:text-white overflow-x-clip">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

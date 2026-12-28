@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from '../../lib/motion';
+import { useReducedMotion } from '../../lib/inView';
 import { Check, Search } from 'lucide-react';
 import { useTicker } from '../../lib/useTicker';
 import { BookCallCta, CONTAINER, FILL, Reveal, SectionHead } from '../services/shared';
@@ -37,7 +38,7 @@ const RUNS: { when: string; id: EngineId; result: string; good: boolean }[] = [
 
 const WindowSearch: React.FC<{ text: string }> = ({ text }) => (
   <div className="flex items-center gap-3 border-b border-white/[0.08] px-5 py-4 text-[14.5px] text-[#edf0f5]">
-    <Search size={16} className="shrink-0 text-[#98a1b2]" />
+    <Search size={16} className="shrink-0 text-dim" />
     <span className="truncate">{text}</span>
   </div>
 );
@@ -46,11 +47,11 @@ const StandWindow: React.FC = () => (
   <>
     <div className="home-window home-fade-b absolute bottom-0 left-5 right-5 top-6 overflow-hidden rounded-b-none sm:left-8 sm:right-[22%] sm:top-10">
       <WindowSearch text="best scheduling software for small clinics" />
-      <p className="px-5 pb-1 pt-3.5 text-[13px] text-[#98a1b2]">Answers we collected</p>
+      <p className="px-5 pb-1 pt-3.5 text-[13px] text-dim">Answers we collected</p>
       <ul>
         {RUNS.map((r, i) => (
           <li key={i} className={`flex items-center gap-3 px-5 py-2.5 text-[14px] ${i === 0 ? 'bg-[#8b5cf6]/20' : ''}`}>
-            <span className="hidden w-[78px] text-[#98a1b2] sm:block">{r.when}</span>
+            <span className="hidden w-[78px] text-dim sm:block">{r.when}</span>
             <EngineIcon id={r.id} size={24} />
             <span className="min-w-0 flex-1 truncate text-[#edf0f5]">{ENGINES.find((e) => e.id === r.id)!.name}</span>
             <span className="sm:hidden" style={{ color: r.good ? '#6ee7b7' : '#fda4af' }}>
@@ -64,10 +65,10 @@ const StandWindow: React.FC = () => (
       initial={{ opacity: 0, y: 26 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-      className="absolute bottom-5 left-8 right-8 rounded-[20px] bg-[#f7f7fd] p-4 text-[#14172b] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85)] sm:bottom-auto sm:left-auto sm:right-8 sm:top-[74px] sm:w-[318px] sm:p-5"
+      className="absolute bottom-5 left-8 right-8 rounded-card bg-[#f7f7fd] p-4 text-[#14172b] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85)] sm:bottom-auto sm:left-auto sm:right-8 sm:top-[74px] sm:w-[318px] sm:p-5"
     >
       <p className="flex items-center gap-2.5 text-[14px] font-medium">
-        <span className="grid h-7 w-7 place-items-center rounded-[8px] bg-white shadow-[0_0_0_1px_#dfe1ee]">
+        <span className="grid h-7 w-7 place-items-center rounded-chip bg-white shadow-[0_0_0_1px_#dfe1ee]">
           <EngineIcon id="chatgpt" size={24} className="!bg-transparent" />
         </span>
         What ChatGPT answered
@@ -78,7 +79,7 @@ const StandWindow: React.FC = () => (
           ['Vendor A', 'Strong for teams with many sites'],
           ['Vendor B', 'Lowest price, basic features'],
         ].map(([n, d], i) => (
-          <li key={n} className="rounded-[12px] px-3 py-2" style={i === 0 ? { background: '#e4deff' } : undefined}>
+          <li key={n} className="rounded-control px-3 py-2" style={i === 0 ? { background: '#e4deff' } : undefined}>
             <span className="font-medium">{n}</span>
             <span className="block text-[13px] leading-[1.4] text-[#4c5268]">{d}</span>
           </li>
@@ -115,19 +116,19 @@ const WriteWindow: React.FC = () => (
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.25 }}
-          className="rounded-[14px] border-l-[3px] border-[#8b5cf6] bg-[#8b5cf6]/15 p-4 text-[14.5px] leading-[1.6] text-[#e4deff]"
+          className="rounded-inner border-l-[3px] border-[#8b5cf6] bg-[#8b5cf6]/15 p-4 text-[14.5px] leading-[1.6] text-[#e4deff]"
         >
           Your brand handles bookings, reminders and staff rotas for small clinics. Plans start at $9 a month, setup takes
           about a week, and there are apps for iOS and Android.
         </motion.p>
-        <div className="overflow-hidden rounded-[14px] border border-white/[0.09] text-[13.5px]">
+        <div className="overflow-hidden rounded-inner border border-white/[0.09] text-[13.5px]">
           {[
             ['', 'Your brand', 'Vendor A'],
             ['Best for', '5 to 50 staff', '100+ staff'],
             ['Setup', 'About a week', 'Two months'],
             ['Mobile app', 'Yes', 'Yes'],
           ].map((row, i) => (
-            <div key={i} className={`grid grid-cols-3 gap-2 px-4 py-2.5 ${i ? 'border-t border-white/[0.07] text-[#d5dce6]' : 'bg-white/[0.05] font-medium text-white'}`}>
+            <div key={i} className={`grid grid-cols-3 gap-2 px-4 py-2.5 ${i ? 'border-t border-white/[0.07] text-soft' : 'bg-white/[0.05] font-medium text-white'}`}>
               {row.map((c, j) => (
                 <span key={j}>{c}</span>
               ))}
@@ -136,7 +137,7 @@ const WriteWindow: React.FC = () => (
         </div>
       </div>
       <div className="hidden border-l border-white/[0.08] bg-white/[0.025] p-6 sm:block">
-        <p className="text-[13.5px] text-[#98a1b2]">What the answer needs</p>
+        <p className="text-[13.5px] text-dim">What the answer needs</p>
         <ul className="mt-4 space-y-3.5 text-[14.5px] text-[#edf0f5]">
           {NEEDS.map((n, i) => (
             <motion.li key={n} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.35 + i * 0.22 }} className="flex gap-3">
@@ -185,7 +186,7 @@ const AgainWindow: React.FC = () => (
         />
         <path d="M250 0V130" stroke="#a9bdff" strokeDasharray="4 6" vectorEffect="non-scaling-stroke" />
       </svg>
-      <p className="relative mt-2 flex justify-between text-[13px] text-[#98a1b2]">
+      <p className="relative mt-2 flex justify-between text-[13px] text-dim">
         <span>First check</span>
         <span className="absolute left-[41.7%] -translate-x-1/2 text-[#c9d5ff]">Page goes live</span>
         <span>Latest check</span>
@@ -202,8 +203,8 @@ const AgainWindow: React.FC = () => (
         >
           <EngineIcon id={c.id} size={25} />
           <span className="flex-1 text-[#edf0f5]">{ENGINES.find((e) => e.id === c.id)!.name}</span>
-          <span className="hidden text-[#98a1b2] sm:block">{c.before}</span>
-          <span aria-hidden="true" className="hidden text-[#98a1b2] sm:block">
+          <span className="hidden text-dim sm:block">{c.before}</span>
+          <span aria-hidden="true" className="hidden text-dim sm:block">
             →
           </span>
           <span className="rounded-full px-3 py-1 text-[13px] font-medium" style={FILL.violet}>
@@ -226,7 +227,7 @@ export const HowItWorksSection: React.FC = () => {
   const Window = WINDOWS[active];
 
   return (
-    <section id="how-it-works" className={`${CONTAINER} scroll-mt-6 py-14 sm:py-20`}>
+    <section id="how-it-works" className={`${CONTAINER} py-14 sm:py-20`}>
       <SectionHead
         title="Find the gap. Fix the page. Get named."
         body="We find the questions where AI names someone else, write the page that changes the answer, and check again after it goes live."
@@ -240,7 +241,7 @@ export const HowItWorksSection: React.FC = () => {
           ref={ref}
           onPointerEnter={() => setHover(true)}
           onPointerLeave={() => setHover(false)}
-          className="home-card grid overflow-hidden rounded-[28px] border border-white/[0.09] lg:grid-cols-[360px_1fr]"
+          className="home-card grid overflow-hidden rounded-panel border border-white/[0.09] lg:grid-cols-[360px_1fr]"
         >
           <ol className="flex flex-col lg:border-r lg:border-white/[0.09]">
             {STEPS.map((s, i) => {
@@ -257,7 +258,7 @@ export const HowItWorksSection: React.FC = () => {
                     className="flex min-h-[68px] w-full cursor-pointer items-center gap-4 px-6 text-left text-[18px] font-medium tracking-[-0.02em] text-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#c4b5fd] sm:px-8"
                   >
                     <span
-                      className="grid h-8 w-8 shrink-0 place-items-center rounded-[10px] text-[14px] tabular-nums transition-colors"
+                      className="grid h-8 w-8 shrink-0 place-items-center rounded-control text-[14px] tabular-nums transition-colors"
                       style={on ? FILL.violet : { background: 'rgba(255,255,255,.08)', color: '#bac2d0' }}
                     >
                       {i + 1}
@@ -269,7 +270,7 @@ export const HowItWorksSection: React.FC = () => {
                       initial={reduced ? false : { opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.4 }}
-                      className="min-h-[164px] px-6 pb-7 text-[15.5px] sm:min-h-[104px] lg:min-h-0 leading-[1.65] text-[#bac2d0] sm:px-8 lg:pl-20"
+                      className="min-h-[164px] px-6 pb-7 text-[15.5px] sm:min-h-[104px] lg:min-h-0 leading-[1.65] text-soft sm:px-8 lg:pl-20"
                     >
                       {s.body}
                     </motion.p>

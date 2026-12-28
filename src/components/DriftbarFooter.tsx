@@ -1,16 +1,17 @@
 import React from 'react';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
-import { SERVICES_DATA } from '../data/servicesData';
+import { SERVICE_INDEX } from '../data/serviceIndex';
 import { scrollToTarget } from '../lib/smoothScroll';
 import { INTRO_CALL_URL } from '../lib/introCall';
 import { PixelRise } from './PixelRise';
+import { Wordmark } from './Wordmark';
 import './AboutPixelHero.css';
 import './PageHero.css';
 import { ENGINES, EngineIcon } from './home/engines';
 import { CONTAINER, RouteLink, type Navigate } from './services/shared';
 
 const COLUMNS: { title: string; links: { label: string; to: string }[] }[] = [
-  { title: 'Services', links: SERVICES_DATA.map((s) => ({ label: s.name, to: `/services/${s.slug}` })) },
+  { title: 'Services', links: SERVICE_INDEX.map((s) => ({ label: s.name, to: `/services/${s.slug}` })) },
   {
     title: 'Company',
     links: [
@@ -19,6 +20,7 @@ const COLUMNS: { title: string; links: { label: string; to: string }[] }[] = [
       { label: 'How we work', to: '/#process' },
       { label: 'Blog', to: '/blog' },
       { label: 'Contact', to: '/contact' },
+      { label: 'Free tools', to: '/free-tools' },
     ],
   },
   {
@@ -44,7 +46,7 @@ const COLUMNS: { title: string; links: { label: string; to: string }[] }[] = [
 ];
 
 const LINK =
-  'inline-flex min-h-[44px] items-center text-[16px] text-[#c9d2ea] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#c4b5fd] sm:min-h-[38px]';
+  'inline-flex min-h-[44px] items-center text-[16px] text-soft transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#c4b5fd] sm:min-h-[38px]';
 
 /** The ground under the closing skyline: black where they meet, lit from the horizon below. */
 export default function DriftbarFooter({ onNavigate, joined = false }: { onNavigate?: Navigate; joined?: boolean }) {
@@ -53,7 +55,7 @@ export default function DriftbarFooter({ onNavigate, joined = false }: { onNavig
     <footer id="footer" className={`site-footer relative overflow-hidden ${joined ? '' : 'mt-16 rounded-t-[36px] sm:rounded-t-[56px]'}`}>
       <PixelRise />
       <div className={`${CONTAINER} relative z-10 pt-10 sm:pt-14`}>
-        <div className="rounded-[32px] border border-white/20 bg-[#060b26]/80 backdrop-blur-xl sm:rounded-[40px]">
+        <div className="rounded-panel border border-white/20 bg-[#060b26]/80 backdrop-blur-xl ">
           <div className="grid gap-9 p-6 sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16 lg:p-14">
             <div>
               <p className="aph-serif-title max-w-[600px] text-[39px] sm:text-[58px]" style={{ lineHeight: 1.03, textWrap: 'balance' }}>
@@ -76,7 +78,7 @@ export default function DriftbarFooter({ onNavigate, joined = false }: { onNavig
                 href={INTRO_CALL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-h-[84px] items-center justify-between gap-4 rounded-[24px] py-4 bg-white px-6 text-[#0a1a5c] transition-colors hover:bg-[#dfe6ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="group flex min-h-[84px] items-center justify-between gap-4 rounded-card py-4 bg-white px-6 text-[#0a1a5c] transition-colors hover:bg-[#dfe6ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>
                   <span className="block text-[20px] font-semibold tracking-[-0.025em]">Book a call</span>
@@ -86,7 +88,7 @@ export default function DriftbarFooter({ onNavigate, joined = false }: { onNavig
               </a>
               <a
                 href="mailto:info@heydots.com"
-                className="group flex min-h-[84px] items-center justify-between gap-4 rounded-[24px] py-4 border border-white/25 px-6 text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="group flex min-h-[84px] items-center justify-between gap-4 rounded-card py-4 border border-white/25 px-6 text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>
                   <span className="block text-[20px] font-semibold tracking-[-0.025em]">info@heydots.com</span>
@@ -115,9 +117,7 @@ export default function DriftbarFooter({ onNavigate, joined = false }: { onNavig
         </div>
       </div>
 
-      <p aria-hidden="true" className="footer-wordmark pointer-events-none relative z-[1] mt-6 select-none px-4 text-center font-pacifico">
-        HeyDots
-      </p>
+      <Wordmark className="footer-wordmark pointer-events-none relative z-[1] mx-auto mt-14 h-auto w-[88%] max-w-[1180px] text-white" />
 
       <div className={`${CONTAINER} relative z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pb-28 max-sm:pt-5 text-[15.5px] text-white`}>
         <p>© 2024–2026 HeyDots. All rights reserved.</p>

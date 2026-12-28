@@ -3,9 +3,9 @@ import { Mail } from 'lucide-react';
 import { FAQ_ITEMS, TESTIMONIALS } from '../data/clavionData';
 import sadman from '../assets/sadman-small.jpg';
 import hasin from '../assets/hasin-small.jpg';
-import { BookCallCta, CONTAINER, FaqList, GLOW, PANEL, Reveal, SectionHead } from './services/shared';
+import { BookCallCta, CONTAINER, FaqList, GLOW, Initials, PANEL, Reveal, SectionHead } from './services/shared';
 
-const Testimonials: React.FC = () => {
+export const Testimonials: React.FC = () => {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const id = useId();
@@ -62,14 +62,14 @@ const Testimonials: React.FC = () => {
                   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); move(i + 1); }
                   if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); move(i - 1); }
                 }}
-                className={`flex cursor-pointer flex-col items-center gap-3 rounded-[24px] border p-4 text-center transition-colors focus-visible:outline-2 focus-visible:outline-[#c4b5fd] sm:p-5 lg:flex-row lg:gap-4 lg:text-left ${
-                  on ? 'border-[#a78bfa] bg-[#1a1440]' : 'border-white/10 bg-[#0f121d] hover:border-white/30'
+                className={`flex cursor-pointer flex-col items-center gap-3 rounded-card border p-4 text-center transition-colors focus-visible:outline-2 focus-visible:outline-[#c4b5fd] sm:p-5 lg:flex-row lg:gap-4 lg:text-left ${
+                  on ? 'border-[#a78bfa] bg-[#1a1440]' : 'border-white/10 bg-[#0d1129] hover:border-white/30'
                 }`}
               >
-                <img src={t.avatar} alt="" className="h-14 w-14 shrink-0 rounded-full object-cover lg:h-16 lg:w-16" loading="lazy" />
+                <Initials name={t.name} size={56} />
                 <span>
                   <span className="block text-[15px] font-medium leading-[1.25] text-white sm:text-[17px]">{t.name}</span>
-                  <span className="mt-1 hidden text-[14.5px] leading-[1.4] text-[#bac2d0] sm:block">{t.role}</span>
+                  <span className="mt-1 hidden text-[14.5px] leading-[1.4] text-soft sm:block">{t.role}</span>
                 </span>
               </button>
             );
@@ -80,13 +80,13 @@ const Testimonials: React.FC = () => {
   );
 };
 
-const Questions: React.FC<{ onOpenContact: (plan?: string) => void }> = ({ onOpenContact }) => (
-  <section id="faq" className={`${CONTAINER} scroll-mt-6 py-14 sm:py-20`}>
+export const Questions: React.FC<{ onOpenContact: (plan?: string) => void }> = ({ onOpenContact }) => (
+  <section id="faq" className={`${CONTAINER} py-14 sm:py-20`}>
     <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
       <div className="lg:sticky lg:top-10">
         <SectionHead title="Your questions, answered" body="What people ask us about AI answers, automation and working together." />
         <Reveal delay={0.06}>
-          <div className="mt-9 max-w-[400px] rounded-[28px] border border-[#7ea4ff]/50 p-6 sm:p-7" style={{ background: GLOW.cobalt }}>
+          <div className="mt-9 max-w-[400px] rounded-panel border border-[#7ea4ff]/50 p-6 sm:p-7" style={{ background: GLOW.cobalt }}>
             <div className="flex">
               <img src={sadman} alt="Sadman Jarif, founder" className="h-16 w-16 rounded-full border-[3px] border-[#f7f7fd] object-cover object-top" loading="lazy" />
               <img src={hasin} alt="Hasin Chowdhury, co-founder" className="-ml-4 h-16 w-16 rounded-full border-[3px] border-[#f7f7fd] object-cover object-center" loading="lazy" />
@@ -107,11 +107,4 @@ const Questions: React.FC<{ onOpenContact: (plan?: string) => void }> = ({ onOpe
       </Reveal>
     </div>
   </section>
-);
-
-export const TestimonialsFaqBlog: React.FC<{ onOpenContact: (plan?: string) => void }> = ({ onOpenContact }) => (
-  <>
-    <Testimonials />
-    <Questions onOpenContact={onOpenContact} />
-  </>
 );

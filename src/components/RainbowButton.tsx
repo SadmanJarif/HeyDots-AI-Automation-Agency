@@ -21,7 +21,7 @@ export const SectionKicker: React.FC<SectionKickerProps> = ({ text, className = 
             'linear-gradient(90deg, rgba(10, 13, 20, 0) 0%, rgba(133, 139, 148, 0.45) 100%)',
         }}
       />
-      <p className="font-mono-tech text-[11px] sm:text-[12px] uppercase tracking-[0.12em] text-[#aeb5c0] whitespace-nowrap">
+      <p className="font-mono-tech text-[12.5px] sm:text-[12px] uppercase tracking-[0.12em] text-dim whitespace-nowrap">
         {text}
       </p>
       <span
@@ -172,7 +172,7 @@ export const RainbowButton: React.FC<RainbowButtonProps> = ({
   const innerContent = (
     <span className="relative inline-flex items-center justify-center gap-2.5 overflow-hidden">
       {/* Leading Icon Badge */}
-      <span className="btn-icon-badge w-6 h-6 rounded-[6px] bg-white/10 group-hover:bg-[#8b5cf6] text-white flex items-center justify-center shrink-0 transition-all duration-300">
+      <span className="btn-icon-badge w-6 h-6 rounded-chip bg-white/10 group-hover:bg-[#8b5cf6] text-white flex items-center justify-center shrink-0 transition-all duration-300">
         <ButtonLeadingIcon label={label} variant={variant} />
       </span>
 
@@ -223,13 +223,13 @@ export const RainbowButton: React.FC<RainbowButtonProps> = ({
   );
 
   if (variant === 'rainbow') {
-    const wrapperClasses = `group relative inline-flex items-center justify-center min-h-[44px] p-[1.5px] rounded-[11px] bg-clavion-rainbow shadow-clavion-rainbow hover:-translate-y-0.5 transition-all duration-200 active:scale-[0.99] cursor-pointer ${
+    const wrapperClasses = `group relative inline-flex items-center justify-center min-h-[44px] p-[1.5px] rounded-control bg-clavion-rainbow shadow-clavion-rainbow hover:-translate-y-0.5 transition-all duration-200 active:scale-[0.99] cursor-pointer ${
       fullWidth ? 'w-full' : ''
     } ${className}`;
 
     const innerSurface = (
       <span
-        className={`rainbow-btn-surface inline-flex items-center justify-center min-h-[42px] px-4 py-2.5 rounded-[9.5px] bg-[#0a0d14] group-hover:bg-[#111520] transition-colors font-mono-tech text-[12px] font-medium tracking-[0.04em] uppercase text-[#edf0f5] whitespace-nowrap shrink-0 ${
+        className={`rainbow-btn-surface inline-flex items-center justify-center min-h-[42px] px-4 py-2.5 rounded-chip bg-[#0a0d14] group-hover:bg-[#111520] transition-colors font-mono-tech text-[12px] font-medium tracking-[0.04em] uppercase text-[#edf0f5] whitespace-nowrap shrink-0 ${
           fullWidth ? 'w-full' : ''
         }`}
       >
@@ -253,13 +253,13 @@ export const RainbowButton: React.FC<RainbowButtonProps> = ({
   }
 
   // Dark / secondary button variant (BOOK AN INTRO CALL, START A NEW PROJECT, READ FULL STORY)
-  const darkWrapperClasses = `group relative inline-flex items-center justify-center min-h-[44px] p-[1px] rounded-[11px] bg-clavion-dark-btn-border hover:-translate-y-0.5 transition-all duration-200 active:translate-y-[1px] cursor-pointer ${
+  const darkWrapperClasses = `group relative inline-flex items-center justify-center min-h-[44px] p-[1px] rounded-control bg-clavion-dark-btn-border hover:-translate-y-0.5 transition-all duration-200 active:translate-y-[1px] cursor-pointer ${
     fullWidth ? 'w-full' : ''
   } ${className}`;
 
   const darkInnerSurface = (
     <span
-      className={`secondary-dark-btn-surface inline-flex items-center justify-center min-h-[42px] px-4 py-2.5 rounded-[10px] bg-[#161920] group-hover:bg-[#1c2029] transition-colors font-mono-tech text-[12px] font-medium tracking-[0.04em] uppercase text-[#edf0f5] whitespace-nowrap shrink-0 ${
+      className={`secondary-dark-btn-surface inline-flex items-center justify-center min-h-[42px] px-4 py-2.5 rounded-control bg-[#161920] group-hover:bg-[#1c2029] transition-colors font-mono-tech text-[12px] font-medium tracking-[0.04em] uppercase text-[#edf0f5] whitespace-nowrap shrink-0 ${
         fullWidth ? 'w-full' : ''
       }`}
     >

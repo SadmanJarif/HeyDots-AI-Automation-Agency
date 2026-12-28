@@ -1,34 +1,144 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* ---- fonts: self-hosted, with fallbacks sized to match so text does not jump ---- */
+@font-face { font-family: 'Inter'; src: url('/fonts/inter-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; src: url('/fonts/inter-latin-ext.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-latin-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'); size-adjust: 106.5%; ascent-override: 90.96%; descent-override: 22.65%; line-gap-override: 0%; }
+@font-face { font-family: 'Display Fallback'; src: local('Times New Roman'); size-adjust: 82.86%; ascent-override: 119.48%; descent-override: 37.41%; line-gap-override: 0%; }
+
+@theme {
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* One blue-tinted family, from the night sky behind the city to the text on top of it. */
+  --color-ink: #04050f;
+  --color-surface: #0a0d1e;
+  --color-raised: #10142b;
+  --color-soft: #c6cee6;
+  --color-dim: #9ba6c8;
+  --color-cobalt: #0c38ff;
+  --color-violet: #7c5cff;
+  --color-lilac: #c4b5fd;
+  --color-ice: #dfe6ff;
+  --color-mint: #8ff0cd;
+  --color-rose: #ffb3c4;
+  --color-navy: #14172b;
+
+  --radius-panel: 32px;
+  --radius-card: 24px;
+  --radius-inner: 16px;
+  --radius-control: 12px;
+  --radius-chip: 8px;
+}
+
+:root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
 
 @layer base {
-  :root {
-    --bg-primary: #0a0d14;
-    --bg-card: #161920;
-    --bg-card-elevated: #1c1f26;
-    --text-primary: #edf0f5;
-    --text-muted: #aeb5c0;
-    --text-dim: #858b94;
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-card: rgba(255, 255, 255, 0.1);
-  }
-
-  html {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #000000;
-    color: #edf0f5;
-    overflow-x: clip;
-  }
-
-  body {
-    background-color: #000000;
-    color: #edf0f5;
-    overflow-x: clip;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
+  html { background-color: var(--color-ink); color: #f3f5fd; overflow-x: clip; scroll-padding-top: 20px; }
+  body { background-color: var(--color-ink); color: #f3f5fd; overflow-x: clip; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  ::selection { background: rgba(124, 92, 255, 0.55); color: #fff; }
+  html:has(dialog[open]) { overflow: hidden; }
 }
+
+.jump-targets [id] { scroll-margin-top: 64px; }
+
+.site-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(58% 52% at 4% 100%, rgba(12, 56, 255, 0.5), transparent 70%),
+    radial-gradient(52% 48% at 98% 98%, rgba(124, 92, 255, 0.38), transparent 72%),
+    radial-gradient(80% 50% at 50% -8%, rgba(12, 56, 255, 0.2), transparent 62%),
+    var(--color-ink);
+}
+
+/* ---- type ---- */
+.display { font-family: 'Instrument Serif', 'Display Fallback', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1.03; color: #fff; text-wrap: balance; }
+.h-section { font-size: clamp(2.5rem, 5.1vw, 4.15rem); }
+.eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 15px; font-weight: 500; color: var(--color-lilac); }
+.eyebrow::before { content: ''; width: 8px; height: 8px; background: currentColor; box-shadow: 8px -8px 0 -2px color-mix(in srgb, currentColor 45%, transparent); }
+
+/* ---- scroll reveals: only hidden once JavaScript is known to run ---- */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--ease) var(--d, 0s), transform 0.6s var(--ease) var(--d, 0s); }
+.js .reveal[data-in] { opacity: 1; transform: none; }
+.grow-x { transform-origin: 0 50%; }
+.grow-y { transform-origin: 50% 100%; }
+.grow-x, .grow-y { transition: transform 0.8s var(--ease) var(--d, 0s); }
+.js .reveal:not([data-in]) .grow-x { transform: scaleX(0); }
+.js .reveal:not([data-in]) .grow-y { transform: scaleY(0); }
+.enter { animation: enter 0.45s var(--ease) both; animation-delay: var(--d, 0s); }
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } }
+
+/* Anything off screen stops moving. */
+[data-idle], [data-idle] *, [data-idle] *::before, [data-idle] *::after { animation-play-state: paused !important; }
+
+/* ---- pixel icon tile ---- */
+.pixel-tile { display: grid; flex-shrink: 0; place-items: center; color: var(--tile); background: linear-gradient(160deg, color-mix(in srgb, var(--tile) 26%, #0b0f24), #0b0f24 85%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 38%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
+
+/* ---- marquee: two equal sets, each moves by exactly its own width, so the loop never jumps ---- */
+.marquee { display: flex; overflow: hidden; gap: var(--gap, 16px); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.marquee-set { display: flex; flex-shrink: 0; min-width: 100%; align-items: center; justify-content: space-around; gap: var(--gap, 16px); animation: marquee var(--t, 40s) linear infinite; }
+.marquee[data-reverse] .marquee-set { animation-direction: reverse; }
+.marquee:hover .marquee-set { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(calc(-100% - var(--gap, 16px))); } }
+
+/* ---- reading progress, drawn by the browser ---- */
+.scroll-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { display: block; position: fixed; inset: 0 0 auto; height: 3px; z-index: 100; transform-origin: 0 50%; background: linear-gradient(90deg, #7c5cff, #c4b5fd, #0c38ff); animation: progress linear both; animation-timeline: scroll(); }
+  @keyframes progress { from { transform: scaleX(0); } }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lit { view-timeline: --lit block; }
+    .lit span { animation: lit linear both; animation-timeline: --lit; animation-range: cover calc(18% + var(--i) * 38%) cover calc(24% + var(--i) * 38%); }
+  }
+  @keyframes lit { from { opacity: 0.22; } }
+}
+
+/* ---- print: clean pages for the free playbooks ---- */
+@media print {
+  .site-bg, header.fixed, .aph-canvas, .aph-float-layer, nav, footer, .closing-cta, .scroll-progress, body > div > div > div:has(> nav) { display: none !important; }
+  body, html, main * { background: #fff !important; color: #111 !important; box-shadow: none !important; }
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* ---- buttons ---- */
+.aph-btn-primary, .aph-btn-secondary {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 50px; padding: 0.7rem 1.4rem;
+  border-radius: 14px; font-size: 16px; font-weight: 600; letter-spacing: -0.015em; cursor: pointer; white-space: nowrap;
+  transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), background-color 0.2s, border-color 0.2s;
+}
+.aph-btn-primary { background: #fff; color: #120b3d; box-shadow: 0 14px 34px -14px rgba(2, 8, 60, 0.9), inset 0 -2px 0 rgba(124, 92, 255, 0.28); }
+.aph-btn-primary:hover { transform: translateY(-2px); background: #f1eeff; box-shadow: 0 20px 44px -14px rgba(76, 48, 240, 0.85), inset 0 -2px 0 rgba(124, 92, 255, 0.4); }
+.aph-btn-secondary { background: rgba(7, 10, 30, 0.78); color: #fff; border: 1px solid rgba(255, 255, 255, 0.24); }
+.aph-btn-secondary:hover { transform: translateY(-2px); background: rgba(17, 22, 56, 0.95); border-color: rgba(196, 181, 253, 0.75); }
+.aph-btn-primary:active, .aph-btn-secondary:active { transform: scale(0.98); }
+.aph-btn-primary:focus-visible, .aph-btn-secondary:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; }
+
+/* ---- form fields ---- */
+.field { width: 100%; min-height: 54px; padding: 0.8rem 1rem; border-radius: 12px; border: 1px solid #7c84a8; background: #fff; color: #14172b; font-size: 16.5px; }
+.field::placeholder { color: #6b7285; }
+.field:focus { outline: 2px solid #6d4aff; outline-offset: 1px; border-color: #6d4aff; }
+textarea.field { min-height: 130px; line-height: 1.55; resize: vertical; }
+
+/* ---- dialogs ---- */
+@layer base { dialog { margin: auto; padding: 0; border: 0 solid; background: none; color: inherit; max-width: none; max-height: none; } }
+dialog::backdrop { background: rgba(3, 5, 20, 0.72); backdrop-filter: blur(6px); }
+dialog[open] { animation: sheet 0.3s var(--ease); }
+@keyframes sheet { from { opacity: 0; transform: translateY(28px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal:not([data-in]) .grow-x, .js .reveal:not([data-in]) .grow-y { transform: none; }
+  .marquee { overflow-x: auto; }
+  .marquee-set, .enter, dialog[open] { animation: none; }
+}
+
+/* ==== older surfaces, still used by some sections ==== */
 
 .font-mono-tech {
   font-family: 'JetBrains Mono', monospace;
@@ -302,18 +412,6 @@
 
 .ascii-wave-glyph {
   color: #ffffff;
-}
-
-.scroll-progress-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  width: 100%;
-  transform-origin: 0 50%;
-  z-index: 100;
-  background: linear-gradient(90deg, #5b3df5, #a78bfa, #3b82f6);
-  box-shadow: 0 0 12px rgba(139, 92, 246, 0.6);
 }
 
 /* Glossy purple pill used for primary actions. */

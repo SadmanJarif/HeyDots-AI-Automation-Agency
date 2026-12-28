@@ -19,11 +19,18 @@ const PIXELS = (() => {
   });
 })();
 
+const light = (p: (typeof PIXELS)[number], i: number) => (
+  <rect key={i} x={p.x} y={p.y} width="8" height="8" fill={p.white ? '#fff' : '#8fa8ff'} opacity={p.o.toFixed(2)} />
+);
+
 /** City lights that rise from the horizon at the bottom of the footer. */
 export const PixelRise: React.FC = () => (
   <svg aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" className="pixel-rise absolute inset-x-0 bottom-0 h-[620px] w-full">
-    {PIXELS.map((p, i) => (
-      <rect key={i} x={p.x} y={p.y} width="8" height="8" fill={p.white ? '#fff' : '#8fa8ff'} opacity={p.o.toFixed(2)} className={i % 4 ? undefined : 'pixel-blink'} style={i % 4 ? undefined : { animationDelay: `${p.d.toFixed(1)}s` }} />
+    {PIXELS.map((p, i) => (i % 4 ? light(p, i) : null))}
+    {[0, 1, 2].map((g) => (
+      <g key={g} className="pixel-blink" style={{ animationDelay: `${g * -1.7}s` }}>
+        {PIXELS.map((p, i) => (i % 4 === 0 && (i / 4) % 3 === g ? light(p, i) : null))}
+      </g>
     ))}
   </svg>
 );

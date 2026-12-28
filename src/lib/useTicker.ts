@@ -1,5 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react';
-import { useInView, useReducedMotion } from 'motion/react';
+import { useInView, useReducedMotion } from './inView';
 
 /**
  * Cycles 0..count-1 while the element is on screen.

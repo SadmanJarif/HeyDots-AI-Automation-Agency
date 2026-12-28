@@ -75,12 +75,6 @@
   }
 }
 
-.footer-wordmark {
-  font-size: clamp(4.6rem, 21.5vw, 20rem);
-  line-height: 1.62;
-  color: #fff;
-  text-shadow: 0 0.06em 0.28em rgba(3, 10, 70, 0.6);
-}
 
 @media (prefers-reduced-motion: reduce) {
   .pixel-blink {

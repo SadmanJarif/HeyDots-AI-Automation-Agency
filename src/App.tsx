@@ -4,40 +4,29 @@
  */
 
 import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
-import { motion, useScroll } from 'motion/react';
-import { BlogPost, CaseStudy } from './data/clavionData';
-import { Hero as SiteRadialBackground } from '@/components/ui/tailwind-css-background-snippet';
-import { HeroSection } from './components/HeroSection';
-import { FooterAndNav } from './components/FooterAndNav';
-import { RainbowButton } from './components/RainbowButton';
-import { isLegalPath, LegalPage } from './components/LegalPage';
-import { isValidServicePath } from './data/servicesData';
+import { TOOL_PATHS } from './data/tools';
+import { isValidServicePath } from './data/serviceIndex';
+import { isLegalPath } from './lib/legalPaths';
 import { scrollToTarget } from './lib/smoothScroll';
-import { HomeMeta, NotFoundMeta } from './components/RouteMeta';
-import { ShiftSection } from './components/HomeGrowthSections';
-import { BuyerJourneySection } from './components/home/BuyerJourneySection';
-import { BuyerAnswersSection } from './components/home/BuyerAnswersSection';
-import { HowItWorksSection } from './components/home/HowItWorksSection';
-import { RecommendedStackSection } from './components/home/RecommendedStackSection';
-import './components/home/home.css';
+import { ClosingCta } from './components/ClosingCta';
+import DriftbarFooter from './components/DriftbarFooter';
+import { NotFoundMeta } from './components/RouteMeta';
+import { SiteHeader } from './components/SiteHeader';
+import { HomePage } from './components/home/HomePage';
+import { RouteLink } from './components/services/shared';
 
-const HomeLower = lazy(() => import('./components/home/HomeLower'));
 const BlogPage = lazy(() => import('./components/BlogPage').then((m) => ({ default: m.BlogPage })));
 const BlogPostPage = lazy(() => import('./components/BlogPostPage').then((m) => ({ default: m.BlogPostPage })));
 const AboutPage = lazy(() => import('./components/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('./components/ContactPage').then((m) => ({ default: m.ContactPage })));
-const PricingPage = lazy(() =>
-  import('./components/PricingPage').then((m) => ({ default: m.PricingPage }))
-);
-const ServicesHubPage = lazy(() =>
-  import('./components/services/ServicePages').then((m) => ({ default: m.ServicesHubPage }))
-);
-const ServicePage = lazy(() =>
-  import('./components/services/ServicePages').then((m) => ({ default: m.ServicePage }))
-);
-const SubServicePage = lazy(() =>
-  import('./components/services/ServicePages').then((m) => ({ default: m.SubServicePage }))
-);
+const PricingPage = lazy(() => import('./components/PricingPage').then((m) => ({ default: m.PricingPage })));
+const LegalPage = lazy(() => import('./components/LegalPage').then((m) => ({ default: m.LegalPage })));
+const ToolsPage = lazy(() => import('./components/tools/ToolsPage'));
+const ContactDialog = lazy(() => import('./components/ContactDialog'));
+const services = () => import('./components/services/ServicePages');
+const ServicesHubPage = lazy(() => services().then((m) => ({ default: m.ServicesHubPage })));
+const ServicePage = lazy(() => services().then((m) => ({ default: m.ServicePage })));
+const SubServicePage = lazy(() => services().then((m) => ({ default: m.SubServicePage })));
 
 /** Sections below the fold load on demand, so wait for the target before scrolling to it. */
 function scrollToSection(id: string, instant = false) {
@@ -51,14 +40,10 @@ function scrollToSection(id: string, instant = false) {
 }
 
 export default function App({ ssrPath }: { ssrPath?: string }) {
-  const { scrollYProgress } = useScroll();
   const [pathname, setPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname : ssrPath ?? '/'
   );
-  const [contactModalPlan, setContactModalPlan] = useState<string | null>(null);
-  const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(null);
-  const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPost | null>(null);
-  const [infoModalPage, setInfoModalPage] = useState<'about' | 'privacy' | '404' | null>(null);
+  const [topic, setTopic] = useState<string | null>(null);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -101,138 +86,65 @@ export default function App({ ssrPath }: { ssrPath?: string }) {
     }
   }, []);
 
-  const normalizedPath = pathname === '/index.html' ? '/' : pathname.replace(/\/+$/, '') || '/';
-  const isHomeRoute = normalizedPath === '/';
-  const isAboutRoute = normalizedPath === '/about';
-  const isContactRoute = normalizedPath === '/contact';
-  const isBlogRoute = normalizedPath === '/blog';
-  const isBlogPostRoute = normalizedPath.startsWith('/blog/');
-  const blogPostSlug = isBlogPostRoute ? normalizedPath.replace('/blog/', '') : null;
-  const isLegalRoute = isLegalPath(normalizedPath);
-  const isPricingRoute = normalizedPath === '/pricing';
-  const isServiceRoute = isValidServicePath(normalizedPath);
-  const [, , serviceSlug, subServiceSlug] = normalizedPath.split('/');
-  const isNotFoundRoute = !isPricingRoute && !isServiceRoute && !isHomeRoute && !isAboutRoute && !isContactRoute && !isBlogRoute && !isBlogPostRoute && !isLegalRoute;
+  const path = pathname === '/index.html' ? '/' : pathname.replace(/\/+$/, '') || '/';
+  const [, first, serviceSlug, subServiceSlug] = path.split('/');
 
-  const handleOpenContact = (defaultPlan = 'AI Consultation') => {
-    setContactModalPlan(defaultPlan);
+  const openContact = useCallback((about = 'General question') => setTopic(about), []);
+  const closeContact = useCallback(() => setTopic(null), []);
+
+  const page = () => {
+    if (path === '/') return <HomePage onNavigate={navigate} onOpenContact={openContact} />;
+    if (path === '/about') return <AboutPage onNavigate={navigate} />;
+    if (path === '/pricing') return <PricingPage onNavigate={navigate} />;
+    if (path === '/contact') return <ContactPage onNavigate={navigate} />;
+    if (path === '/blog') return <BlogPage onNavigate={navigate} />;
+    if (first === 'blog' && serviceSlug && !subServiceSlug) return <BlogPostPage key={path} slug={serviceSlug} onNavigate={navigate} />;
+    if (isLegalPath(path)) return <LegalPage path={path} onNavigate={navigate} />;
+    if (TOOL_PATHS.includes(path)) return <ToolsPage key={path} slug={serviceSlug} onNavigate={navigate} />;
+    if (isValidServicePath(path)) {
+      const props = { onNavigate: navigate, onOpenContact: openContact };
+      if (subServiceSlug) return <SubServicePage key={path} slug={serviceSlug} subSlug={subServiceSlug} {...props} />;
+      if (serviceSlug) return <ServicePage key={path} slug={serviceSlug} {...props} />;
+      return <ServicesHubPage {...props} />;
+    }
+    return (
+      <section className="mx-auto flex min-h-[80vh] max-w-[760px] flex-col items-center justify-center px-5 py-28 text-center">
+        <NotFoundMeta />
+        <p className="eyebrow">Page not found</p>
+        <h1 className="display h-section mt-4">This page moved, or never existed</h1>
+        <p className="mt-4 max-w-[480px] text-[17px] leading-[1.6] text-soft">Try the home page, or check our free tools while you are here.</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <RouteLink to="/" onNavigate={navigate} className="aph-btn-primary">Go to the home page</RouteLink>
+          <RouteLink to="/free-tools" onNavigate={navigate} className="aph-btn-secondary">See free tools</RouteLink>
+        </div>
+      </section>
+    );
   };
+  const quiet = path === '/contact' || isLegalPath(path);
 
   return (
-    <div className="min-h-screen relative bg-black text-[#edf0f5] selection:bg-[#66bcd3]/30 selection:text-white">
-      {/* Accessible Skip-to-Content Link (DEF-8) */}
+    <div className="relative min-h-screen">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#66bcd3] focus:text-black focus:font-semibold focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-control focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-navy"
       >
         Skip to main content
       </a>
-
-      <motion.div className="scroll-progress-bar" style={{ scaleX: scrollYProgress }} />
-
-      {/* Global Full-Website Pure Obsidian-to-Violet (#000 -> #63e) Radial Background */}
-      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <SiteRadialBackground className="h-full" />
-      </div>
-
-      {/* Main Content Layer */}
+      <div className="scroll-progress" aria-hidden="true" />
+      <div className="site-bg" aria-hidden="true" />
       <div className="relative z-10">
+        <SiteHeader currentPath={path} onNavigate={navigate} />
         <main id="main-content">
-          {isNotFoundRoute ? (
-            <section className="min-h-[80vh] max-w-[680px] mx-auto px-5 py-24 flex flex-col items-center justify-center text-center">
-              <p className="font-mono-tech text-[12px] uppercase tracking-[0.16em] text-[#e06368] mb-3">
-                [ ERROR 404 — PAGE NOT FOUND ]
-              </p>
-              <NotFoundMeta />
-              <h1 className="text-[36px] sm:text-[48px] font-medium text-clavion-gradient tracking-[-0.03em] leading-[1.12] mb-4">
-                We could not find that page
-              </h1>
-              <p className="text-[15px] text-[#aeb5c0] max-w-[440px] leading-[1.6] mb-8">
-                The page <code className="text-[#edf0f5] font-mono-tech">{normalizedPath}</code> does not exist. Return to the main{' '}
-                <span className="font-pacifico text-[#f3f5fa]">HeyDots</span> workspace below.
-              </p>
-              <RainbowButton label="BACK TO HOME" variant="rainbow" onClick={() => navigate('/')} />
-            </section>
-          ) : isAboutRoute ? (
-            <Suspense fallback={<div className="min-h-screen" />}>
-              <AboutPage onNavigate={navigate} />
-            </Suspense>
-          ) : isPricingRoute ? (
-            <Suspense fallback={<div className="min-h-screen" />}>
-              <PricingPage onNavigate={navigate} />
-            </Suspense>
-          ) : isServiceRoute ? (
-            <Suspense fallback={<div className="min-h-screen" />}>
-              {subServiceSlug ? (
-                <SubServicePage
-                  key={normalizedPath}
-                  slug={serviceSlug}
-                  subSlug={subServiceSlug}
-                  onNavigate={navigate}
-                  onOpenContact={handleOpenContact}
-                />
-              ) : serviceSlug ? (
-                <ServicePage
-                  key={normalizedPath}
-                  slug={serviceSlug}
-                  onNavigate={navigate}
-                  onOpenContact={handleOpenContact}
-                />
-              ) : (
-                <ServicesHubPage onNavigate={navigate} onOpenContact={handleOpenContact} />
-              )}
-            </Suspense>
-          ) : isContactRoute ? (
-            <Suspense fallback={<div className="min-h-screen" />}>
-              <ContactPage onNavigate={navigate} />
-            </Suspense>
-          ) : isBlogRoute ? (
-            <Suspense fallback={<div className="min-h-screen" />}>
-              <BlogPage onNavigate={navigate} />
-            </Suspense>
-          ) : isBlogPostRoute && blogPostSlug ? (
-            <Suspense fallback={<div className="min-h-screen" />}>
-              <BlogPostPage key={blogPostSlug} slug={blogPostSlug} onNavigate={navigate} />
-            </Suspense>
-          ) : isLegalRoute ? (
-            <LegalPage path={normalizedPath} onNavigate={navigate} />
-          ) : (
-            <>
-              <HomeMeta />
-              <HeroSection />
-
-              <ShiftSection />
-
-              <BuyerJourneySection />
-
-              <BuyerAnswersSection />
-
-              <HowItWorksSection />
-
-              <RecommendedStackSection />
-
-              <Suspense fallback={<div className="min-h-screen" />}>
-                <HomeLower onNavigate={navigate} onOpenContact={handleOpenContact} />
-              </Suspense>
-            </>
-          )}
+          <Suspense fallback={<div className="min-h-screen" />}>{page()}</Suspense>
         </main>
-
-        <FooterAndNav
-          onNavigate={navigate}
-          currentPath={normalizedPath}
-          hideCtaSection={isContactRoute || isLegalRoute}
-          onOpenContact={handleOpenContact}
-          contactModalPlan={contactModalPlan}
-          onCloseContact={() => setContactModalPlan(null)}
-          selectedCaseStudy={selectedCaseStudy}
-          onCloseCaseStudy={() => setSelectedCaseStudy(null)}
-          selectedBlogPost={selectedBlogPost}
-          onCloseBlogPost={() => setSelectedBlogPost(null)}
-          infoModalPage={infoModalPage}
-          onSelectInfoModal={(page) => setInfoModalPage(page)}
-        />
+        {!quiet && <ClosingCta onNavigate={navigate} />}
+        <DriftbarFooter onNavigate={navigate} joined={!quiet} />
       </div>
+      {topic && (
+        <Suspense fallback={null}>
+          <ContactDialog topic={topic} onClose={closeContact} />
+        </Suspense>
+      )}
     </div>
   );
 }

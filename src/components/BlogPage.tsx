@@ -13,14 +13,14 @@ export const PostCard: React.FC<{ post: BlogPost; onNavigate: Navigate; level?: 
     <RouteLink
       to={`/blog/${post.slug}`}
       onNavigate={onNavigate}
-      className="group flex h-full flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#0f121d] transition-colors hover:border-[#a78bfa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c4b5fd]"
+      className="group flex h-full flex-col overflow-hidden rounded-panel border border-white/10 bg-[#0d1129] transition-colors hover:border-[#a78bfa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c4b5fd]"
     >
       <BlogCover post={post} />
       <span className="flex flex-1 flex-col p-6">
         <H className="text-[20px] font-medium leading-[1.25] tracking-[-0.025em] text-white">{post.title}</H>
-        <span className="mt-2.5 line-clamp-3 text-[15.5px] leading-[1.55] text-[#bac2d0]">{post.excerpt}</span>
-        <span className="mt-auto flex flex-wrap justify-between gap-2 pt-6 text-[14.5px] text-[#98a1b2]">
-          <span>{post.category}</span>
+        <span className="mt-2.5 line-clamp-3 text-[15.5px] leading-[1.55] text-soft">{post.excerpt}</span>
+        <span className="mt-auto flex flex-wrap justify-between gap-2 pt-6 text-[14.5px] text-dim">
+          <span>{post.category === 'US AI Agencies 2027' ? 'Choosing an agency' : post.category}</span>
           <span>{post.readTime}</span>
         </span>
       </span>
@@ -88,7 +88,7 @@ export const BlogPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => 
                 <span className="w-fit rounded-full px-4 py-1.5 text-[15px] font-medium" style={FILL.violet}>
                   Start here
                 </span>
-                <h2 className="mt-7 text-[29px] font-medium leading-[1.12] tracking-[-0.035em] sm:text-[38px]">{lead.title}</h2>
+                <h2 className="display mt-7 text-[36px] !text-navy sm:text-[46px]">{lead.title}</h2>
                 <span className="mt-4 text-[17px] leading-[1.6] text-[#3f4560]">{lead.excerpt}</span>
                 <span className="mt-auto flex items-center justify-between gap-4 pt-9 text-[16px] font-medium">
                   {lead.readTime}
@@ -106,11 +106,11 @@ export const BlogPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => 
 
       <section className={`${CONTAINER} py-14 sm:py-20`} aria-labelledby="all-posts">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <h2 id="all-posts" className="text-[34px] font-normal leading-[1.1] tracking-[-0.035em] text-white sm:text-[46px]">
+          <h2 id="all-posts" className="display h-section">
             {browsing ? 'Every guide' : `${posts.length} ${posts.length === 1 ? 'guide' : 'guides'}`}
           </h2>
-          <label className="flex min-h-[52px] w-full items-center gap-3 rounded-[16px] border border-white/20 bg-[#0c1020] px-4 focus-within:border-[#a78bfa] lg:w-[340px]">
-            <Search size={18} aria-hidden="true" className="text-[#98a1b2]" />
+          <label className="flex min-h-[52px] w-full items-center gap-3 rounded-inner border border-white/20 bg-[#0c1020] px-4 focus-within:border-[#a78bfa] lg:w-[340px]">
+            <Search size={18} aria-hidden="true" className="text-dim" />
             <span className="sr-only">Search guides</span>
             <input
               type="search"
@@ -134,16 +134,16 @@ export const BlogPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => 
                 setCategory(c);
                 setShown(STEP);
               }}
-              className={`min-h-[44px] cursor-pointer rounded-full border px-4 text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c4b5fd] ${
-                category === c ? 'border-white bg-white font-medium text-[#14172b]' : 'border-white/20 text-[#d5dce6] hover:border-white/50 hover:text-white'
+              className={`min-h-[44px] cursor-pointer rounded-control border px-4 text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c4b5fd] ${
+                category === c ? 'border-white bg-white font-medium text-[#14172b]' : 'border-white/20 text-soft hover:border-white/50 hover:text-white'
               }`}
             >
-              {c}
+              {c === 'US AI Agencies 2027' ? 'Choosing an agency' : c}
             </button>
           ))}
         </div>
         {posts.length === 0 ? (
-          <div className="mt-12 rounded-[28px] bg-[#0f121d] p-10 text-center">
+          <div className="mt-12 rounded-panel bg-[#0d1129] p-10 text-center">
             <p className="text-[21px] font-medium text-white">Nothing found for “{query.trim()}”</p>
             <button
               type="button"

@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Check, X } from 'lucide-react';
 import type { BlogCategory, BlogPost } from '../data/blogTypes';
 import { EngineIcon } from './home/engines';
+import { Wordmark } from './Wordmark';
 import './BlogCover.css';
 
 const THEMES = [
@@ -127,7 +128,7 @@ export const BlogCover: React.FC<{ post: BlogPost; className?: string }> = ({ po
   return (
     <div aria-hidden="true" className={`bc ${className}`} style={{ background: theme.bg, color: theme.ink }}>
       <div className="bc-copy">
-        <span className="bc-brand">HeyDots</span>
+        <Wordmark className="bc-brand" />
         <span className="bc-title">{coverTitle(post)}</span>
       </div>
       <div className="bc-art">

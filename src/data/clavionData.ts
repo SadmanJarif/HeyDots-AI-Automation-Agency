@@ -70,17 +70,15 @@ export interface FaqItem {
   answer: string;
 }
 
-export { BLOG_POSTS, BLOG_CATEGORIES, getBlogPostBySlug, getRelatedBlogPosts } from './blogPosts';
-export type { BlogPost, BlogCategory, BlogSection, BlogComparisonTable, BlogVisualBlock, BlogFaq } from './blogTypes';
-
+/** Client logos, drawn in white so they sit well together. */
 export const BRAND_LOGOS: BrandLogo[] = [
-  { id: 'aeodot', name: 'AEODOT', src: '/assets/partners/aeodot.png', width: 2131, height: 738 },
-  { id: 'asha-shilajit', name: 'Asha Shilajit', src: '/assets/partners/asha-shilajit.png', width: 667, height: 292, invert: true },
-  { id: 'air', name: 'Air', src: '/assets/partners/air.png', width: 200, height: 174 },
-  { id: 'outshine-media', name: 'Outshine Media', src: '/assets/partners/outshine-media.png', width: 512, height: 434 },
-  { id: 'media-growth-strategy', name: 'Media Growth Strategy', src: '/assets/partners/media-growth-strategy.png', width: 512, height: 180 },
-  { id: 'catcoz', name: 'Catcoz', src: '/assets/partners/catcoz.png', width: 512, height: 115 },
-  { id: 'frambit', name: 'Frambit', src: '/assets/partners/frambit.png', width: 512, height: 122 },
+  { id: 'aeodot', name: 'AEODOT', src: '/assets/partners/aeodot-white.webp', width: 525, height: 96 },
+  { id: 'asha-shilajit', name: 'Asha Shilajit', src: '/assets/partners/asha-shilajit-white.webp', width: 274, height: 96 },
+  { id: 'air', name: 'Air', src: '/assets/partners/air-white.webp', width: 117, height: 96 },
+  { id: 'outshine-media', name: 'Outshine Media', src: '/assets/partners/outshine-media-white.webp', width: 115, height: 96 },
+  { id: 'media-growth-strategy', name: 'Media Growth Strategy', src: '/assets/partners/media-growth-strategy-white.webp', width: 273, height: 96 },
+  { id: 'catcoz', name: 'Catcoz', src: '/assets/partners/catcoz-white.webp', width: 441, height: 96 },
+  { id: 'frambit', name: 'Frambit', src: '/assets/partners/frambit-white.webp', width: 403, height: 96 },
 ];
 
 export const DIY_CHAOS_ICONS: ChaosIcon[] = [

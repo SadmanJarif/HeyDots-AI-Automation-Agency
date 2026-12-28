@@ -6,7 +6,9 @@ import {
   generateWorkflowBlueprintSummary,
   validateContactForm,
 } from './src/utils/clavionLogic.ts';
-import { isValidServicePath } from './src/data/servicesData.ts';
+import { isValidServicePath } from './src/data/serviceIndex.ts';
+import { TOOL_PATHS } from './src/data/tools.ts';
+import { allowRequest, checkSite } from './src/server/siteCheck.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -41,7 +43,7 @@ const KNOWN_PAGE_PATHS = new Set([
 const isBlogPostPath = (path: string) => path.startsWith('/blog/');
 
 const isKnownPath = (path: string) =>
-  KNOWN_PAGE_PATHS.has(path) || isBlogPostPath(path) || isValidServicePath(path);
+  KNOWN_PAGE_PATHS.has(path) || TOOL_PATHS.includes(path) || isBlogPostPath(path) || isValidServicePath(path);
 
 async function startServer() {
   const app = express();
@@ -89,6 +91,16 @@ async function startServer() {
       count: storedLeads.length,
       leads: storedLeads,
     });
+  });
+
+  // Free tool: reads a public page the way an AI crawler does
+  app.get('/api/site-check', async (req, res) => {
+    if (!allowRequest(req.ip ?? 'unknown')) {
+      res.status(429).json({ ok: false, error: 'That is a lot of checks. Please wait a minute.' });
+      return;
+    }
+    const report = await checkSite(String(req.query.site ?? '').slice(0, 300));
+    res.set('Cache-Control', 'no-store').status(report.ok ? 200 : 422).json(report);
   });
 
   // Interactive AI workflow prompt endpoint (DEF-7)

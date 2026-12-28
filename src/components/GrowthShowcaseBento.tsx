@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'motion/react';
-import { SectionKicker } from './RainbowButton';
+import { motion } from '../lib/motion';
+import { Marquee, SectionHead } from './services/shared';
 
 const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -41,7 +41,7 @@ const BentoShell: React.FC<BentoShellProps> = ({
       transition={{ duration: 0.55, ease: SMOOTH_EASE, delay }}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`group relative min-w-0 overflow-hidden rounded-[18px] border border-white/[0.08] hover:border-[#8b5cf6]/45 bg-gradient-to-b from-[#13141b]/95 via-[#0e0f14]/98 to-[#090a0e]/98 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_18px_45px_rgba(0,0,0,0.65)] transition-[border-color,box-shadow] duration-300 ${className}`}
+      className={`group relative min-w-0 overflow-hidden rounded-panel border border-white/15 hover:border-[#8b5cf6]/45 bg-gradient-to-b from-[#141a3c] via-[#0f1430] to-[#0a0e22] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_18px_45px_rgba(0,0,0,0.65)] transition-[border-color,box-shadow] duration-300 ${className}`}
     >
       {/* Subtle reactive pointer radial sheen (no React re-renders) */}
       <div
@@ -216,7 +216,7 @@ const PerformancesCard: React.FC = () => {
     >
       <div ref={containerRef} className="relative z-10 flex flex-col justify-between h-full gap-4">
         <div>
-          <p className="text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#787f8e] mb-1.5">
+          <p className="text-[14px] font-medium text-lilac mb-1.5">
             RESULTS
           </p>
           <h3 className="text-[17px] sm:text-[19px] font-medium text-[#f3f5fa] tracking-[-0.02em] mb-1">
@@ -373,34 +373,14 @@ const BusinessGrowthCard: React.FC = () => {
           }}
         >
           {GROWTH_PILL_ROWS.map((row, rowIdx) => {
-            const loopItems = [...row.items, ...row.items, ...row.items];
             return (
-              <div key={rowIdx} className="w-full overflow-hidden">
-                <div
-                  className={
-                    row.direction === 'left'
-                      ? 'animate-marquee-slow-left flex items-center gap-2.5'
-                      : 'animate-marquee-slow-right flex items-center gap-2.5'
-                  }
-                >
-                  {loopItems.map((token, idx) =>
-                    token.text ? (
-                      <span
-                        key={`${rowIdx}-${idx}`}
-                        className="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] text-[11px] font-medium text-[#9cb0c0] whitespace-nowrap shrink-0 group-hover:border-white/[0.14] group-hover:text-[#c7d9e7] transition-colors"
-                      >
-                        {token.text}
-                      </span>
-                    ) : (
-                      <span
-                        key={`${rowIdx}-${idx}`}
-                        aria-hidden="true"
-                        className={`${token.spacerWidth || 'w-14'} h-[27px] rounded-full bg-white/[0.025] border border-white/[0.05] shrink-0`}
-                      />
-                    )
-                  )}
-                </div>
-              </div>
+              <Marquee key={rowIdx} seconds={30 + rowIdx * 6} gap={10} reverse={row.direction !== 'left'}>
+                {row.items.filter((token) => token.text).map((token, idx) => (
+                  <span key={idx} className="shrink-0 rounded-control bg-white/[0.12] px-3.5 py-2 text-[14px] font-medium text-white">
+                    {token.text}
+                  </span>
+                ))}
+              </Marquee>
             );
           })}
         </div>
@@ -543,7 +523,7 @@ const IntegrationsCard: React.FC = () => {
                   <div
                     key={`${dupIdx}-${item.id}`}
                     style={{ top: `${item.topPx}px` }}
-                    className={`absolute ${item.laneClass} inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-2 rounded-[11px] bg-[#161822]/95 border border-white/[0.08] hover:border-[#8b5cf6]/50 shadow-[0_10px_26px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)] text-[11.5px] sm:text-[12.5px] font-medium text-[#d8dce6] whitespace-nowrap transition-colors duration-200`}
+                    className={`absolute ${item.laneClass} inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-2 rounded-control bg-[#161822]/95 border border-white/[0.08] hover:border-[#8b5cf6]/50 shadow-[0_10px_26px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)] text-[14px] font-medium text-[#d8dce6] whitespace-nowrap transition-colors duration-200`}
                   >
                     <IntegrationBrandIcon id={item.id} />
                     <span>{item.label}</span>
@@ -556,7 +536,7 @@ const IntegrationsCard: React.FC = () => {
 
         {/* Bottom Copy */}
         <div className="relative z-10 p-5 sm:p-6 pt-2 shrink-0">
-          <p className="text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#787f8e] mb-1.5">
+          <p className="text-[14px] font-medium text-lilac mb-1.5">
             INTEGRATIONS
           </p>
           <h3 className="text-[17px] sm:text-[19px] font-medium text-[#f3f5fa] tracking-[-0.02em] mb-1">
@@ -1231,13 +1211,13 @@ const RegionalGrowthCard: React.FC = () => {
                 boxShadow: `0 0 8px rgb(${activeHub.rgb.join(',')})`,
               }}
             />
-            <span className="text-[11px] font-medium text-[#edf0f5] whitespace-nowrap">
+            <span className="text-[12.5px] font-medium text-[#edf0f5] whitespace-nowrap">
               {activeHub.city}
             </span>
-            <span className="text-[10.5px] font-medium text-[#5ad396] tabular-nums whitespace-nowrap">
+            <span className="text-[12.5px] font-medium text-[#5ad396] tabular-nums whitespace-nowrap">
               {activeHub.growth}
             </span>
-            <span className="hidden sm:inline text-[10px] text-[#8f96a6] tabular-nums whitespace-nowrap">
+            <span className="hidden sm:inline text-[12.5px] text-[#8f96a6] tabular-nums whitespace-nowrap">
               · {activeHub.volume}
             </span>
           </button>
@@ -1245,7 +1225,7 @@ const RegionalGrowthCard: React.FC = () => {
 
         {/* Bottom Copy */}
         <div className="relative z-10 p-5 sm:p-6 pt-2 shrink-0">
-          <p className="text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#787f8e] mb-1.5">
+          <p className="text-[14px] font-medium text-lilac mb-1.5">
             REGIONAL GROWTH
           </p>
           <h3 className="text-[17px] sm:text-[19px] font-medium text-[#f3f5fa] tracking-[-0.02em] mb-1">
@@ -1526,7 +1506,7 @@ const BacklinkGrowthCard: React.FC = () => {
           {/* Floating Callout Pill 1: Avg 12.2K */}
           <div
             style={{ left: `${chartGeometry.avgPctX}%` }}
-            className="pointer-events-none absolute top-3 -translate-x-1/2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[7px] bg-[#1b1d26]/95 border border-white/[0.1] shadow-[0_8px_20px_rgba(0,0,0,0.6)] backdrop-blur-sm"
+            className="pointer-events-none absolute top-3 -translate-x-1/2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-chip bg-[#1b1d26]/95 border border-white/[0.1] shadow-[0_8px_20px_rgba(0,0,0,0.6)] backdrop-blur-sm"
           >
             <span className="inline-flex items-end gap-[1.5px] h-2.5" aria-hidden="true">
               <span className="w-[2px] h-1.5 rounded-[1px] bg-[#38bdf8]" />
@@ -1535,7 +1515,7 @@ const BacklinkGrowthCard: React.FC = () => {
             </span>
             <span
               ref={avgValRef}
-              className="text-[10.5px] sm:text-[11px] font-medium text-[#edf0f5] whitespace-nowrap tabular-nums"
+              className="text-[14px] font-medium text-[#edf0f5] whitespace-nowrap tabular-nums"
             >
               Avg 12.2K
             </span>
@@ -1544,7 +1524,7 @@ const BacklinkGrowthCard: React.FC = () => {
           {/* Floating Callout Pill 2: Low 3.2K */}
           <div
             style={{ left: `${chartGeometry.lowPctX}%` }}
-            className="pointer-events-none absolute top-3 -translate-x-1/2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[7px] bg-[#1b1d26]/95 border border-white/[0.1] shadow-[0_8px_20px_rgba(0,0,0,0.6)] backdrop-blur-sm"
+            className="pointer-events-none absolute top-3 -translate-x-1/2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-chip bg-[#1b1d26]/95 border border-white/[0.1] shadow-[0_8px_20px_rgba(0,0,0,0.6)] backdrop-blur-sm"
           >
             <span className="inline-flex items-end gap-[1.5px] h-2.5" aria-hidden="true">
               <span className="w-[2px] h-2 rounded-[1px] bg-[#f43f5e]" />
@@ -1553,7 +1533,7 @@ const BacklinkGrowthCard: React.FC = () => {
             </span>
             <span
               ref={lowValRef}
-              className="text-[10.5px] sm:text-[11px] font-medium text-[#edf0f5] whitespace-nowrap tabular-nums"
+              className="text-[14px] font-medium text-[#edf0f5] whitespace-nowrap tabular-nums"
             >
               Low 3.2K
             </span>
@@ -1565,7 +1545,7 @@ const BacklinkGrowthCard: React.FC = () => {
               style={{
                 left: `${Math.min(86, Math.max(14, (activeHoverPt.x / SVG_W) * 100))}%`,
               }}
-              className="pointer-events-none absolute bottom-3 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-[#7c3aed]/90 border border-white/25 text-[10.5px] font-medium text-white shadow-lg tabular-nums"
+              className="pointer-events-none absolute bottom-3 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-[#7c3aed]/90 border border-white/25 text-[12.5px] font-medium text-white shadow-lg tabular-nums"
             >
               {activeHoverK}K links
             </div>
@@ -1574,7 +1554,7 @@ const BacklinkGrowthCard: React.FC = () => {
 
         {/* Bottom Copy */}
         <div className="relative z-10 p-5 sm:p-6 pt-1 shrink-0">
-          <p className="text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#787f8e] mb-1.5">
+          <p className="text-[14px] font-medium text-lilac mb-1.5">
             BACKLINK GROWTH
           </p>
           <h3 className="text-[17px] sm:text-[19px] font-medium text-[#f3f5fa] tracking-[-0.02em] mb-1">
@@ -1597,27 +1577,9 @@ export const GrowthShowcaseBento: React.FC = () => {
   return (
     <section
       id="growth"
-      className="max-w-[1200px] mx-auto px-4 sm:px-5 py-14 sm:py-18 scroll-mt-20 overflow-hidden"
+      className="max-w-[1200px] mx-auto px-4 sm:px-5 py-14 sm:py-18 overflow-hidden"
     >
-      {/* Matching Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.55, ease: SMOOTH_EASE }}
-        className="flex flex-col items-center text-center mb-10 sm:mb-12"
-      >
-        <SectionKicker text="VISIBILITY TO REVENUE" className="mb-3" />
-        <h2
-          className="text-clavion-gradient font-normal tracking-[-0.035em] leading-[1.1] pb-1 max-w-[560px] mb-3"
-          style={{ fontSize: 'clamp(2rem, 4vw, 3.1rem)', textWrap: 'balance' }}
-        >
-          See what being recommended is worth
-        </h2>
-        <p className="text-[15.5px] text-[#bac2d0] max-w-[520px] leading-[1.6]">
-          We tie AI answers, search and links back to leads and sales, so you know which work to do more of.
-        </p>
-      </motion.div>
+      <SectionHead className="mb-11" label="Visibility to revenue" title="See what being recommended is worth" body="We tie AI answers, search and links back to leads and sales, so you know which work to do more of." />
 
       {/* Responsive Asymmetric Pinwheel Bento Grid:
           - Mobile (<768px): 1 column cleanly stacked
@@ -1630,7 +1592,7 @@ export const GrowthShowcaseBento: React.FC = () => {
         <BusinessGrowthCard />
         <BacklinkGrowthCard />
       </div>
-      <p className="mt-6 text-center text-[14px] text-[#98a1b2]">Charts show example data, not client results.</p>
+      <p className="mt-6 text-center text-[14px] text-dim">Charts show example data, not client results.</p>
     </section>
   );
 };

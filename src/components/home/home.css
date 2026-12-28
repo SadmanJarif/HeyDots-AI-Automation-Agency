@@ -1,7 +1,7 @@
 /* Shared surfaces and motion for the landing page sections in this folder. */
 
 .home-card {
-  background: linear-gradient(180deg, #111527 0%, #0a0d18 100%);
+  background: linear-gradient(180deg, #131938 0%, #0a0e22 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.07),
     0 26px 60px -30px rgba(0, 0, 0, 0.9);
@@ -76,6 +76,9 @@
   mask-image: radial-gradient(closest-side, #000 20%, transparent);
 }
 
+.tower-layer { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.tower-layer path { transition: fill 0.45s, stroke 0.45s; }
+
 /* ---- dashes and dots that travel along a path ---- */
 .home-flow {
   stroke-dasharray: 5 9;
@@ -95,7 +98,7 @@
 
 @media (min-width: 1024px) {
   .home-orbit-art {
-    --r: 186px;
+    --r: 150px;
   }
 }
 

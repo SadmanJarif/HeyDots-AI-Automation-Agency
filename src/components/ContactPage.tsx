@@ -1,48 +1,57 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, CalendarDays, Check, Mail } from 'lucide-react';
-import { GlobeWireframe } from '@/components/ui/contact-with-globe';
-import sadman from '../assets/sadman-small.jpg';
-import hasin from '../assets/hasin-small.jpg';
-import { validateContactForm } from '../utils/clavionLogic';
+import { ArrowUpRight, Check, ExternalLink } from 'lucide-react';
+import sadman from '../assets/sadman.webp';
+import hasin from '../assets/hasin.webp';
+import { TOOLS, toolPath } from '../data/tools';
 import { INTRO_CALL_URL } from '../lib/introCall';
-import { submitToFormBold } from '../lib/formbold';
-import { usePageMeta } from '../lib/usePageMeta';
+import { SITE_URL, usePageMeta } from '../lib/usePageMeta';
+import { ContactForm } from './ContactForm';
 import { PageHero } from './PageHero';
-import { ArrowTile, CONTAINER, FILL, FaqList, GLOW, PANEL, Reveal, SectionHead, TINT, breadcrumbSchema, type Navigate } from './services/shared';
+import { PixelTile, type Accent, type PixelIconName } from './PixelIcon';
+import { BookCallCta, CONTAINER, FaqList, GLOW, Reveal, RouteLink, SectionHead, breadcrumbSchema, faqSchema, type Navigate } from './services/shared';
 
-const TOPICS = ['AI visibility', 'SEO and content', 'Google Business Profile', 'AI agents', 'Paid ads', 'Something else'];
+/** Each topic changes the hint, so people know what is useful to write. */
+const TOPICS: { name: string; icon: PixelIconName; accent: Accent; hint: string; tool: string }[] = [
+  { name: 'AI visibility', icon: 'spark', accent: 'violet', hint: 'What do you sell, and which competitors does AI name instead of you?', tool: 'ai-readiness-check' },
+  { name: 'SEO and content', icon: 'search', accent: 'cobalt', hint: 'Your website, and the searches you would like to win.', tool: 'search-snippet-preview' },
+  { name: 'Google profile', icon: 'pin', accent: 'mint', hint: 'Your business name, your town and how many locations you have.', tool: 'google-profile-scorecard' },
+  { name: 'AI agents', icon: 'bot', accent: 'sky', hint: 'The task you repeat most, and the tools it touches.', tool: 'slow-reply-calculator' },
+  { name: 'Paid ads', icon: 'horn', accent: 'sun', hint: 'What you sell, your monthly budget and what a customer is worth.', tool: 'ad-budget-calculator' },
+  { name: 'Something else', icon: 'chat', accent: 'pink', hint: 'Tell us what is on your mind.', tool: 'positioning-builder' },
+];
+
+const PEOPLE = [
+  { photo: sadman, name: 'Sadman Jarif', role: 'Founder and CEO', talk: 'Talk to Sadman about AI visibility, strategy and how a system should work.' },
+  { photo: hasin, name: 'Hasin Chowdhury', role: 'Co-founder and COO', talk: 'Talk to Hasin about delivery, timing and how your team would work with ours.' },
+];
 
 const AFTER = [
-  { title: 'We read it', body: 'A founder reads every message, not a bot.' },
-  { title: 'We reply within one business day', body: 'With an answer, or with the few questions we need to ask.' },
-  { title: 'We talk, if it makes sense', body: 'If we are not the right fit, we will say so.' },
+  ['We read it', 'A founder reads every message, not a bot.'],
+  ['We look first', 'We open your site and ask AI about your market before we reply.'],
+  ['You hear back', 'Within one business day, with an answer or the few questions we still have.'],
+  ['We talk, if it makes sense', 'If we are not the right fit, we say so and point you somewhere better.'],
 ];
+
+const LEAVE_WITH = ['Who AI names today when your buyers ask', 'The two or three gaps we would close first', 'A price, or an honest “you do not need us yet”'];
 
 const FAQS = [
   { question: 'Do I need to prepare anything for the call?', answer: 'No. It helps to know who your best customers are and which competitors come up most, but we can work that out together.' },
+  { question: 'Is the call a sales pitch?', answer: 'It is a working conversation. We look at your case with you, and you keep the notes. If one of our plans fits, we tell you which one and what it costs.' },
   { question: 'Will you sign an NDA?', answer: 'Yes. Tell us in your message and we will send one, or sign yours, before you share details.' },
   { question: 'Do you work with companies in other countries?', answer: 'Yes. We work remotely and agree call times that suit your time zone.' },
+  { question: 'How soon could we start?', answer: 'It depends on the work and on what is already booked. We give you a start date with the proposal.' },
 ];
 
-const INPUT =
-  'w-full rounded-[14px] border border-[#a9aec0] bg-white px-4 text-[17px] text-[#14172b] placeholder:text-[#6b7285] focus:outline-2 focus:outline-[#5b3df5]';
-
-const Label: React.FC<{ htmlFor: string; children: React.ReactNode }> = ({ htmlFor, children }) => (
-  <label htmlFor={htmlFor} className="mb-2 block text-[15.5px] font-medium">
-    {children}
-  </label>
-);
-
 export const ContactPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => {
-  const [topic, setTopic] = useState(TOPICS[0]);
-  const [values, setValues] = useState({ name: '', email: '', company: '', message: '' });
-  const [error, setError] = useState<string | null>(null);
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
-  const set = (k: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setValues((v) => ({ ...v, [k]: e.target.value }));
-
+  const [i, setI] = useState(0);
+  const topic = TOPICS[i];
+  const tool = TOOLS.find((t) => t.slug === topic.tool)!;
   const jsonLd = useMemo(
-    () => [breadcrumbSchema([{ label: 'Home', path: '/' }, { label: 'Contact', path: '/contact' }])],
+    () => [
+      breadcrumbSchema([{ label: 'Home', path: '/' }, { label: 'Contact', path: '/contact' }]),
+      { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact HeyDots', url: `${SITE_URL}/contact`, mainEntity: { '@id': `${SITE_URL}/#organization` } },
+      faqSchema(FAQS),
+    ],
     []
   );
   usePageMeta({
@@ -52,200 +61,93 @@ export const ContactPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
     jsonLd,
   });
 
-  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const payload = {
-      name: values.name.trim(),
-      email: values.email.trim(),
-      company: values.company.trim(),
-      message: values.message.trim(),
-    };
-    const check = validateContactForm(payload);
-    if (!check.valid) {
-      setError(check.error || 'Please check your details and try again.');
-      return;
-    }
-    setError(null);
-    setStatus('sending');
-    try {
-      const result = await submitToFormBold({ ...payload, plan: topic, source: 'Contact Page' });
-      if (!result.ok) {
-        setError(result.error || 'We could not send that. Please try again, or email info@heydots.com.');
-        setStatus('idle');
-        return;
-      }
-      setStatus('sent');
-    } catch {
-      setError('We could not send that. Please try again, or email info@heydots.com.');
-      setStatus('idle');
-    }
-  };
-
-  const form =
-    status === 'sent' ? (
-      <div role="status" className="flex h-full flex-col justify-center">
-        <span aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-full" style={FILL.violet}>
-          <Check size={30} strokeWidth={2.6} />
-        </span>
-        <h2 className="mt-7 text-[32px] font-medium leading-[1.12] tracking-[-0.035em] sm:text-[42px]">Thanks, {values.name.trim()}.</h2>
-        <p className="mt-3 max-w-[440px] text-[17px] leading-[1.6] text-[#3f4560]">
-          We have your message and will write to {values.email.trim()} within one business day.
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            setValues((v) => ({ ...v, message: '' }));
-            setStatus('idle');
-          }}
-          className="mt-8 min-h-[50px] w-fit cursor-pointer rounded-[13px] border border-[#1b1147] px-6 text-[16px] font-medium"
-        >
-          Send another message
-        </button>
-      </div>
-    ) : (
-      <form onSubmit={submit} noValidate>
-        <h2 className="text-[28px] font-medium leading-[1.12] tracking-[-0.035em] sm:text-[36px]">Write to us</h2>
-        <fieldset className="mt-7">
-          <legend className="mb-3 text-[15.5px] font-medium">What is it about?</legend>
-          <div className="flex flex-wrap gap-2">
-            {TOPICS.map((t) => (
-              <label
-                key={t}
-                className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-full border px-4 text-[15.5px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#5b3df5] ${
-                  topic === t ? 'border-[#1b1147] bg-[#1b1147] text-white' : 'border-[#a9aec0] bg-white hover:border-[#1b1147]'
-                }`}
-              >
-                <input type="radio" name="topic" value={t} checked={topic === t} onChange={() => setTopic(t)} className="sr-only" />
-                {t}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2">
-          <div>
-            <Label htmlFor="c-name">Your name</Label>
-            <input id="c-name" name="name" required autoComplete="name" value={values.name} onChange={set('name')} className={`${INPUT} min-h-[54px]`} />
-          </div>
-          <div>
-            <Label htmlFor="c-email">Work email</Label>
-            <input id="c-email" name="email" type="email" required autoComplete="email" value={values.email} onChange={set('email')} className={`${INPUT} min-h-[54px]`} />
-          </div>
-          <div className="sm:col-span-2">
-            <Label htmlFor="c-company">Company or website (optional)</Label>
-            <input id="c-company" name="company" autoComplete="organization" value={values.company} onChange={set('company')} className={`${INPUT} min-h-[54px]`} />
-          </div>
-          <div className="sm:col-span-2">
-            <Label htmlFor="c-message">How can we help?</Label>
-            <textarea
-              id="c-message"
-              name="message"
-              required
-              rows={5}
-              value={values.message}
-              onChange={set('message')}
-              placeholder="What you sell, who buys it, and what is not working"
-              className={`${INPUT} resize-y py-3.5 leading-[1.5]`}
-            />
-          </div>
-        </div>
-        {error && (
-          <p role="alert" className="mt-5 rounded-[13px] bg-[#ffe4e9] px-4 py-3 text-[15.5px] text-[#9f1239]">
-            {error}
-          </p>
-        )}
-        <button
-          type="submit"
-          disabled={status === 'sending'}
-          className="mt-6 flex min-h-[58px] w-full cursor-pointer items-center justify-between rounded-[15px] bg-[#1b1147] px-6 text-[17px] font-semibold text-white transition-colors hover:bg-[#2b1d66] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5b3df5] disabled:opacity-60"
-        >
-          {status === 'sending' ? 'Sending…' : 'Send message'} <ArrowTile />
-        </button>
-      </form>
-    );
-
   return (
     <>
       <PageHero
         onNavigate={onNavigate}
         trail={[{ label: 'Home', to: '/' }, { label: 'Contact' }]}
         lines={['Tell us what', 'you are stuck on.']}
-        body="Write a few lines or book a call. You will talk to a founder, and hear back within one business day."
+        body="Pick a topic and write two lines, or choose a time to talk. Either way, a founder answers."
         seed={60221}
         visual={
-          <div className="grid gap-4 sm:gap-5 lg:grid-cols-[1.45fr_1fr]">
-            <div className={`${PANEL} bg-[#f7f7fd] p-6 text-[#14172b] sm:p-12`}>{form}</div>
-            <div className="grid gap-4 sm:gap-5">
-              <a
-                href={INTRO_CALL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${PANEL} group flex flex-col border border-[#a78bfa]/60 p-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:p-9`}
-                style={{ background: GLOW.violet }}
-              >
-                <span className="flex items-start justify-between">
-                  <span className="flex">
-                    <img src={sadman} alt="Sadman Jarif" className="h-[74px] w-[74px] rounded-full border-[3px] border-[#f7f7fd] object-cover object-top" />
-                    <img src={hasin} alt="Hasin Chowdhury" className="-ml-4 h-[74px] w-[74px] rounded-full border-[3px] border-[#f7f7fd] object-cover object-center" />
-                  </span>
-                  <ArrowUpRight size={26} aria-hidden="true" className="text-white transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-                </span>
-                <span className="mt-8 text-[28px] font-medium leading-[1.12] tracking-[-0.035em] text-white">Book 30 minutes</span>
-                <span className="mt-2 text-[16.5px] leading-[1.55] text-white">The fastest way to an answer. Pick a time that suits you.</span>
-                <span className="mt-7 flex items-center gap-2.5 text-[16px] font-medium text-white">
-                  <CalendarDays size={19} aria-hidden="true" /> See open times
-                </span>
-              </a>
-              <a
-                href="mailto:info@heydots.com"
-                className={`${PANEL} relative flex min-h-[260px] flex-col justify-end overflow-hidden border border-white/12 p-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:p-9`}
-                style={{ background: TINT.slate }}
-              >
-                <span aria-hidden="true" className="absolute -right-20 -top-24 h-[320px] w-[320px] opacity-80">
-                  <GlobeWireframe
-                    className="h-full w-full text-violet-300"
-                    variant="wireframe"
-                    autoRotate
-                    autoRotateSpeed={0.45}
-                    strokeWidth={0.8}
-                    strokeColor="#a9bdff"
-                    graticuleColor="#8b7bff"
-                    graticuleOpacity={0.28}
-                    sphereOutlineColor="#a9bdff"
-                    sphereOutlineWidth={1.25}
-                    showGraticule
-                  />
-                </span>
-                <span className="relative flex items-center gap-2.5 text-[16px] text-[#bac2d0]">
-                  <Mail size={18} aria-hidden="true" /> Or send an email
-                </span>
-                <span className="relative mt-1.5 text-[23px] font-medium tracking-[-0.03em] text-white sm:text-[26px]">info@heydots.com</span>
-              </a>
+          <div className="grid overflow-hidden rounded-panel text-left shadow-[0_50px_110px_-40px_rgba(0,2,40,0.95)] lg:grid-cols-[1.5fr_1fr]">
+            <div className="bg-[#f7f7fd] p-5 text-navy sm:p-11">
+              <fieldset>
+                <legend className="display text-[34px] !text-navy sm:text-[42px]">What is it about?</legend>
+                <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {TOPICS.map((t, k) => (
+                    <label key={t.name} className="flex min-h-[66px] cursor-pointer items-center gap-3 rounded-inner border-2 border-transparent bg-[#e6e8f7] px-3 text-[15.5px] font-medium leading-[1.2] transition-colors hover:bg-[#dcdff5] has-[:checked]:border-[#6d4aff] has-[:checked]:bg-[#e4deff] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#6d4aff]">
+                      <input type="radio" name="topic" checked={k === i} onChange={() => setI(k)} className="sr-only" />
+                      <PixelTile name={t.icon} accent={t.accent} size={40} />
+                      {t.name}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <div className="mt-8"><ContactForm topic={topic.name} source="Contact page" messageHint={topic.hint} /></div>
+            </div>
+            <div className="flex flex-col p-7 text-white sm:p-11" style={{ background: GLOW.violet }}>
+              <h2 className="display text-[40px] sm:text-[50px]">Or talk for 30 minutes</h2>
+              <p className="mt-3 text-[17px] leading-[1.6] text-[#e4deff]">Pick a time that suits you. You leave with:</p>
+              <ul className="mt-6 space-y-3.5">
+                {LEAVE_WITH.map((x) => <li key={x} className="flex gap-3.5 text-[17px] font-medium leading-[1.45]"><Check size={21} strokeWidth={2.8} aria-hidden="true" className="mt-0.5 shrink-0 text-mint" />{x}</li>)}
+              </ul>
+              <div className="mt-auto pt-12">
+                <BookCallCta label="See open times" />
+                <ul className="mt-8 border-t border-white/35 text-[17px] font-medium">
+                  <li><a href="mailto:info@heydots.com" className="flex min-h-[60px] items-center justify-between border-b border-white/35 hover:underline">info@heydots.com <ArrowUpRight size={20} aria-hidden="true" /></a></li>
+                  <li><a href="https://www.linkedin.com/company/heydots" target="_blank" rel="noopener noreferrer" className="flex min-h-[60px] items-center justify-between hover:underline">HeyDots on LinkedIn <ExternalLink size={18} aria-hidden="true" /></a></li>
+                </ul>
+              </div>
             </div>
           </div>
         }
       />
 
       <section className={`${CONTAINER} py-16 sm:py-24`}>
-        <SectionHead title="What happens after you write" />
-        <ol className="mt-10 grid gap-x-10 md:grid-cols-3">
-          {AFTER.map((a, i) => (
-            <li key={a.title} className="border-t border-white/20 py-7">
-              <span aria-hidden="true" className="text-[54px] font-medium leading-none tracking-[-0.06em] text-[#c4b5fd]">
-                {i + 1}
-              </span>
-              <h3 className="mt-6 text-[22px] font-medium leading-[1.2] tracking-[-0.03em] text-white">{a.title}</h3>
-              <p className="mt-2 text-[16.5px] leading-[1.6] text-[#bac2d0]">{a.body}</p>
+        <SectionHead title="Two people. No ticket queue." body="You write to the founders, and the founders write back." />
+        <ul className="mt-11 grid gap-5 md:grid-cols-2">
+          {PEOPLE.map((p, k) => (
+            <li key={p.name}>
+              <Reveal delay={k * 0.07}>
+                <figure className="group relative overflow-hidden rounded-panel">
+                  <img src={p.photo} alt={`${p.name}, ${p.role} of HeyDots`} width={760} height={832} loading="lazy" decoding="async" className="aspect-[1/1.02] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#04093a] via-[#04093a]/85 to-transparent p-7 pt-28 sm:p-10 sm:pt-32">
+                    <span className="display block text-[40px] sm:text-[50px]">{p.name}</span>
+                    <span className="mt-1 block text-[16px] text-lilac">{p.role}</span>
+                    <span className="mt-3 block max-w-[420px] text-[17px] leading-[1.55] text-white">{p.talk}</span>
+                  </figcaption>
+                </figure>
+              </Reveal>
             </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={`${CONTAINER} pb-16 sm:pb-24`}>
+        <SectionHead title="What happens after you write" />
+        <ol className="mt-11 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {AFTER.map(([t, b], k) => (
+            <li key={t}><Reveal delay={k * 0.07} className="border-t-[3px] border-lilac pt-5"><span aria-hidden="true" className="display text-[52px]">{k + 1}</span><h3 className="mt-2 text-[21px] font-medium leading-[1.25] tracking-[-0.025em] text-white">{t}</h3><p className="mt-2 text-[16.5px] leading-[1.6] text-soft">{b}</p></Reveal></li>
           ))}
         </ol>
       </section>
 
-      <section className={`${CONTAINER} grid gap-10 pb-10 lg:grid-cols-[1fr_1.7fr] lg:gap-16`}>
+      <section className={`${CONTAINER} pb-16 sm:pb-24`}>
+        <RouteLink to={toolPath(tool.slug)} onNavigate={onNavigate} className="group flex flex-wrap items-center gap-6 rounded-panel bg-ice p-7 text-navy transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c4b5fd] sm:p-11">
+          <PixelTile name={tool.icon} accent={tool.accent} size={72} />
+          <span className="min-w-[240px] flex-1"><span className="block text-[16px] text-[#414a70]">Not ready to talk? Start with this.</span><span className="display mt-1 block text-[clamp(2rem,4vw,3rem)] !text-navy">{tool.hook}</span></span>
+          <span className="aph-btn-secondary !bg-[#1b1147]">Free, {tool.time}</span>
+        </RouteLink>
+      </section>
+
+      <section className={`${CONTAINER} grid items-start gap-10 pb-10 lg:grid-cols-[1fr_1.7fr] lg:gap-16`}>
         <SectionHead title="Before you ask" />
-        <Reveal>
-          <FaqList items={FAQS} />
-        </Reveal>
+        <FaqList items={FAQS} />
       </section>
     </>
   );
 };
+
+/** Kept next to the page so the booking address has one obvious owner. */
+export const CONTACT_CALL_URL = INTRO_CALL_URL;

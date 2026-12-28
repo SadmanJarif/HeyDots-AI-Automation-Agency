@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion } from 'motion/react';
+import { motion } from '../../lib/motion';
 import { Globe, MessagesSquare, Play, Sparkles, Star } from 'lucide-react';
 import { useTicker } from '../../lib/useTicker';
 import { CONTAINER, FILL, GLOW, Reveal, SplitHead, TINT } from '../services/shared';
@@ -36,7 +36,7 @@ export const BuyerJourneySection: React.FC = () => {
       />
       <div className="mt-12 grid gap-4 sm:gap-5 lg:grid-cols-2">
         <Reveal className="h-full">
-          <div ref={ref} className="h-full rounded-[28px] border border-white/[0.09] p-5 sm:p-8" style={{ background: TINT.slate }}>
+          <div ref={ref} className="h-full rounded-panel border border-white/[0.09] p-5 sm:p-8" style={{ background: TINT.slate }}>
             <h3 className="text-[21px] font-medium tracking-[-0.025em] text-white sm:text-[23px]">The steps you never see</h3>
             <ol className="relative mt-6 space-y-2.5">
               <span aria-hidden="true" className="absolute bottom-9 left-[37px] top-9 w-[2px] bg-white/10" />
@@ -53,7 +53,7 @@ export const BuyerJourneySection: React.FC = () => {
                 return (
                   <li
                     key={j.title}
-                    className="flex items-center gap-4 rounded-[18px] border px-4 py-3.5 transition-colors duration-500"
+                    className="flex items-center gap-4 rounded-inner border px-4 py-3.5 transition-colors duration-500"
                     style={{
                       borderColor: last ? '#a78bfa' : i === active ? 'rgba(167,139,250,.55)' : 'rgba(255,255,255,.07)',
                       background: last ? 'rgba(139,92,246,.16)' : 'rgba(255,255,255,.03)',
@@ -68,7 +68,7 @@ export const BuyerJourneySection: React.FC = () => {
                     </span>
                     <span>
                       <span className="block text-[17px] font-medium leading-[1.3] text-white">{j.title}</span>
-                      <span className="block text-[14.5px] leading-[1.4] text-[#bac2d0]">{j.note}</span>
+                      <span className="block text-[14.5px] leading-[1.4] text-soft">{j.note}</span>
                     </span>
                   </li>
                 );
@@ -77,13 +77,13 @@ export const BuyerJourneySection: React.FC = () => {
           </div>
         </Reveal>
         <Reveal delay={0.06} className="h-full">
-          <div className="flex h-full flex-col rounded-[28px] border border-[#7ea4ff]/50 p-6 sm:p-8" style={{ background: GLOW.cobalt }}>
+          <div className="flex h-full flex-col rounded-panel border border-[#7ea4ff]/50 p-6 sm:p-8" style={{ background: GLOW.cobalt }}>
             <h3 className="text-[21px] font-medium tracking-[-0.025em] text-white sm:text-[23px]">We measure both sides</h3>
             <p className="mt-2 text-[15.5px] leading-[1.6] text-[#d9e1ff]">
               Tracking tools catch the clicks. A simple “How did you find us?” on your forms catches the rest. Together they
               show what AI search really brings in.
             </p>
-            <div className="mt-7 flex-1 space-y-8 rounded-[22px] bg-[#070b22]/70 p-5 sm:p-7">
+            <div className="mt-7 flex-1 space-y-8 rounded-card bg-[#070b22]/70 p-5 sm:p-7">
               {SOURCES.map((s) => (
                 <div key={s.title}>
                   <div className="flex items-end justify-between gap-4">

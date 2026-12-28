@@ -1,23 +1,21 @@
 import React, { useId, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, Bot, MapPin, Megaphone, Package, PenTool, Plus, Rocket, Search, Sparkles } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
 import type { ServiceIconName } from '../../data/servicesData';
 import { INTRO_CALL_URL } from '../../lib/introCall';
+import { PixelTile, type Accent, type PixelIconName } from '../PixelIcon';
 import '../AboutPixelHero.css';
 
 export type Navigate = (to: string) => void;
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
 export const CONTAINER = 'max-w-[1200px] mx-auto px-4 sm:px-5';
 /** Large flat colour blocks: the main layout device on landing and service pages. */
-export const PANEL = 'rounded-[28px] sm:rounded-[36px]';
+export const PANEL = 'rounded-panel';
 export const TINT = {
   violet: '#1a1440',
   cobalt: '#0b1a4d',
   sky: '#0c2440',
   plum: '#25123f',
-  slate: '#0f121d',
+  slate: '#0d1129',
 } as const;
 export const FILL = {
   violet: { background: '#c4b5fd', color: '#1b1147' },
@@ -32,52 +30,61 @@ export const GLOW = {
   cobalt: 'linear-gradient(180deg, #080b18 0%, #0a1c66 44%, #0c38ff 88%, #7ea4ff 100%)',
 } as const;
 
-export const CARD = 'rounded-[22px] border border-[#858b94]/20 bg-clavion-card';
+export const CARD = 'rounded-card border border-[#858b94]/20 bg-clavion-card';
 
-const ICONS = {
-  sparkles: Sparkles,
-  search: Search,
-  'map-pin': MapPin,
-  'pen-tool': PenTool,
-  bot: Bot,
-  megaphone: Megaphone,
-  package: Package,
-  rocket: Rocket,
-} satisfies Record<ServiceIconName, React.ElementType>;
+const SERVICE_LOOK: Record<ServiceIconName, [PixelIconName, Accent]> = {
+  sparkles: ['spark', 'violet'],
+  search: ['search', 'cobalt'],
+  'map-pin': ['pin', 'mint'],
+  'pen-tool': ['pen', 'pink'],
+  bot: ['bot', 'sky'],
+  megaphone: ['horn', 'sun'],
+  package: ['box', 'peach'],
+  rocket: ['rocket', 'rose'],
+};
+export const serviceAccent = (name: ServiceIconName): Accent => SERVICE_LOOK[name][1];
 
-export const ServiceIcon: React.FC<{ name: ServiceIconName; accent: string; size?: number }> = ({
-  name,
-  accent,
-  size = 20,
-}) => {
-  const Icon = ICONS[name];
+/** The pixel icon of a service, always in that service's own colour. */
+export const ServiceIcon: React.FC<{ name: ServiceIconName; size?: number }> = ({ name, size = 48 }) => (
+  <PixelTile name={SERVICE_LOOK[name][0]} accent={SERVICE_LOOK[name][1]} size={size} />
+);
+
+/** Fades in the first time it scrolls into view. See lib/pageEffects.ts. */
+export const Reveal: React.FC<{ children: React.ReactNode; className?: string; delay?: number }> = ({
+  children,
+  className = '',
+  delay = 0,
+}) => (
+  <div className={`reveal ${className}`} style={delay ? ({ '--d': `${delay}s` } as React.CSSProperties) : undefined}>
+    {children}
+  </div>
+);
+
+/** Endless strip. Two equal sets, so the loop has no visible jump. */
+export const Marquee: React.FC<{ children: React.ReactNode; seconds?: number; gap?: number; reverse?: boolean; className?: string }> = ({
+  children,
+  seconds = 40,
+  gap = 16,
+  reverse,
+  className = '',
+}) => (
+  <div className={`marquee ${className}`} data-reverse={reverse || undefined} style={{ '--gap': `${gap}px`, '--t': `${seconds}s` } as React.CSSProperties}>
+    <div className="marquee-set">{children}</div>
+    <div className="marquee-set" aria-hidden="true">{children}</div>
+  </div>
+);
+
+/** Initials instead of a photo, for people in example screens. */
+export const Initials: React.FC<{ name: string; size?: number }> = ({ name, size = 32 }) => {
+  const tones = [FILL.violet, FILL.cobalt, FILL.sky, FILL.plum];
   return (
     <span
       aria-hidden="true"
-      className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] border"
-      style={{ color: accent, borderColor: `${accent}55`, background: `${accent}1f` }}
+      className="grid shrink-0 place-items-center rounded-full font-semibold"
+      style={{ ...tones[name.length % 4], width: size, height: size, fontSize: Math.max(12, size * 0.38) }}
     >
-      <Icon size={size} strokeWidth={1.8} />
+      {name.split(' ').map((w) => w[0]).join('').slice(0, 2)}
     </span>
-  );
-};
-
-export const Reveal: React.FC<{
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}> = ({ children, className, delay = 0 }) => {
-  const reduced = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduced ? false : { opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, ease: EASE, delay }}
-    >
-      {children}
-    </motion.div>
   );
 };
 
@@ -103,7 +110,7 @@ export const RouteLink: React.FC<
 export const ArrowTile: React.FC<{ color?: string }> = ({ color = '#c4b5fd' }) => (
   <span
     aria-hidden="true"
-    className="-mr-3 ml-1 grid h-7 w-7 shrink-0 place-items-center rounded-[8px] text-[#120b3d]"
+    className="-mr-2.5 ml-1 grid h-8 w-8 shrink-0 place-items-center rounded-chip text-[#120b3d]"
     style={{ background: color }}
   >
     <ArrowRight size={15} />
@@ -115,27 +122,26 @@ export const SplitHead: React.FC<{ label?: string; title: string; body: string }
   <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
     <SectionHead label={label} title={title} />
     <Reveal delay={0.06}>
-      <p className="max-w-[520px] text-[16px] leading-[1.65] text-[#c5ccd8] sm:text-[17px]">{body}</p>
+      <p className="max-w-[520px] text-[16.5px] leading-[1.65] text-soft sm:text-[17.5px]">{body}</p>
     </Reveal>
   </div>
 );
 
 export const SectionHead: React.FC<{
   label?: string;
-  title: string;
+  title: React.ReactNode;
   body?: string;
   align?: 'left' | 'center';
   className?: string;
 }> = ({ label, title, body, align = 'left', className = '' }) => (
-  <Reveal className={`${align === 'center' ? 'mx-auto text-center' : ''} max-w-[680px] ${className}`}>
-    {label && <p className="mb-3 text-[15px] text-[#c5ccd8]">{label}</p>}
-    <h2
-      className="text-clavion-gradient pb-1 font-normal leading-[1.1] tracking-[-0.035em]"
-      style={{ fontSize: 'clamp(2rem, 4vw, 3.1rem)', textWrap: 'balance' }}
-    >
-      {title}
-    </h2>
-    {body && <p className="mt-3 text-[15px] leading-[1.65] text-[#aeb5c0] sm:text-[16px]">{body}</p>}
+  <Reveal className={`${align === 'center' ? 'mx-auto text-center' : ''} max-w-[760px] ${className}`}>
+    {label && <p className="eyebrow mb-4">{label}</p>}
+    <h2 className="display h-section">{title}</h2>
+    {body && (
+      <p className={`mt-4 max-w-[620px] text-[16.5px] leading-[1.65] text-soft sm:text-[17.5px] ${align === 'center' ? 'mx-auto' : ''}`} style={{ textWrap: 'pretty' }}>
+        {body}
+      </p>
+    )}
   </Reveal>
 );
 
@@ -164,7 +170,7 @@ export const FaqList: React.FC<{ items: { question: string; answer: string }[] }
                 className="flex min-h-[72px] w-full cursor-pointer items-center justify-between gap-5 py-5 text-left text-[17px] font-medium leading-[1.35] tracking-[-0.015em] text-[#f3f5fa] focus-visible:outline-2 focus-visible:outline-[#c4b5fd] sm:text-[18.5px]"
               >
                 {faq.question}
-                <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-[11px] bg-white/[0.1]">
+                <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-control bg-white/[0.1]">
                   <Plus size={17} className={`transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} />
                 </span>
               </button>
@@ -173,7 +179,7 @@ export const FaqList: React.FC<{ items: { question: string; answer: string }[] }
             <div
               id={`${baseId}-${i}`}
               hidden={!isOpen}
-              className="max-w-[680px] pb-7 text-[15.5px] leading-[1.7] text-[#c5ccd8]"
+              className="max-w-[680px] pb-7 text-[15.5px] leading-[1.7] text-soft"
             >
               {faq.answer}
             </div>

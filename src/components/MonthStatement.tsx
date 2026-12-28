@@ -17,7 +17,7 @@ export const MonthStatement: React.FC = () => {
               type="button"
               aria-pressed={i === n}
               onClick={() => setI(n)}
-              className={`flex min-h-[64px] cursor-pointer flex-col justify-center rounded-[18px] border px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c4b5fd] lg:flex-row lg:items-center lg:justify-between lg:px-6 ${
+              className={`flex min-h-[64px] cursor-pointer flex-col justify-center rounded-inner border px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c4b5fd] lg:flex-row lg:items-center lg:justify-between lg:px-6 ${
                 i === n ? 'border-[#c4b5fd] bg-[#c4b5fd] text-[#1b1147]' : 'border-white/20 text-white hover:border-white/50'
               }`}
             >
@@ -31,7 +31,7 @@ export const MonthStatement: React.FC = () => {
         </div>
       </div>
 
-      <div className="rounded-[32px] bg-[#f6f6fe] p-6 text-[#14172b] sm:rounded-[40px] sm:p-12" aria-live="polite">
+      <div className="rounded-panel bg-[#f6f6fe] p-6 text-[#14172b]  sm:p-12" aria-live="polite">
         <h3 className="aph-serif-title text-[40px] sm:text-[58px]" style={{ lineHeight: 0.98, color: 'inherit', textShadow: 'none' }}>
           One month of {plan.short}
         </h3>

@@ -25,9 +25,6 @@ export default defineConfig(() => {
             if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
               return 'react-vendor';
             }
-            if (id.includes('node_modules/motion/') || id.includes('node_modules/framer-motion/') || id.includes('node_modules/lucide-react/')) {
-              return 'ui-vendor';
-            }
           },
         },
       },

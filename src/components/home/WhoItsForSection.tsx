@@ -37,7 +37,7 @@ export const WhoItsForSection: React.FC = () => (
               {w.title}
             </h3>
             <div className="text-[16.5px] leading-[1.65] sm:col-start-2 lg:col-start-3">
-              <p className="text-[#bac2d0]">{w.body}</p>
+              <p className="text-soft">{w.body}</p>
               <p className="mt-3 text-white">{w.help}</p>
             </div>
           </Reveal>

@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import { BLOG_POSTS } from '../src/data/blogPosts';
 import { AD_SPEND_NOTE, PLANS } from '../src/data/plans';
+import { TOOLS, toolPath } from '../src/data/tools';
 import { SERVICES_DATA } from '../src/data/servicesData';
 
 const SITE = 'https://www.heydots.com';
@@ -12,13 +13,14 @@ const posts = BLOG_POSTS.filter((p) => p.category !== 'US AI Agencies 2027');
 if (new Set(BLOG_POSTS.map((p) => p.slug)).size !== BLOG_POSTS.length) throw new Error('Duplicate blog slug');
 
 const urls: [string, string][] = [
-  ...['/', '/services', '/pricing', '/about', '/contact', '/blog'].map((p): [string, string] => [p, TODAY]),
+  ...['/', '/services', '/free-tools', '/pricing', '/about', '/contact', '/blog'].map((p): [string, string] => [p, TODAY]),
   ...SERVICES_DATA.flatMap((s): [string, string][] => [
     [`/services/${s.slug}`, TODAY],
     ...s.subServices.map((x): [string, string] => [`/services/${s.slug}/${x.slug}`, TODAY]),
   ]),
+  ...TOOLS.map((t): [string, string] => [toolPath(t.slug), TODAY]),
   ...posts.map((p): [string, string] => [`/blog/${p.slug}`, p.isoDate]),
-  ...['/privacy', '/terms', '/cookie-policy', '/data-protection', '/disclaimer'].map((p): [string, string] => [p, '2026-11-20']),
+  ...['/privacy', '/terms', '/cookie-policy', '/data-protection', '/disclaimer'].map((p): [string, string] => [p, '2026-12-28']),
 ];
 fs.writeFileSync(
   'public/sitemap.xml',
@@ -46,6 +48,7 @@ fs.writeFileSync(
 ## Main pages
 ${[
   link('Services', '/services', 'all eight services'),
+  link('Free tools', '/free-tools', 'nine tools, no sign-up'),
   link('Pricing', '/pricing', 'every plan with its price'),
   link('About', '/about', 'the founders and how a project runs'),
   link('Blog', '/blog', 'guides on AI search and AI agents'),
@@ -57,6 +60,9 @@ ${PLANS.map((p) => `- ${p.name}: ${p.prefix ? 'from ' : ''}${p.price} ${p.period
 - Software, SaaS, CRM, website and bundle work: quoted on a call.
 - ${AD_SPEND_NOTE}
 - HeyDots does not guarantee rankings, AI recommendations or return on investment. Clients own the code, content and accounts.
+
+## Free tools
+${TOOLS.map((t) => link(t.name, toolPath(t.slug), `${t.hook} ${t.blurb}`)).join('\n')}
 
 ## Services
 ${SERVICES_DATA.map(

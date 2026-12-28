@@ -1,8 +1,8 @@
 import React, { useMemo, useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { motion } from '../lib/motion';
 import { Check } from 'lucide-react';
-import sadman from '../assets/sadman.jpg';
-import hasin from '../assets/hasin.jpg';
+import sadman from '../assets/sadman.webp';
+import hasin from '../assets/hasin.webp';
 import { SERVICES_DATA } from '../data/servicesData';
 import { SITE_URL, usePageMeta } from '../lib/usePageMeta';
 import { ENGINES, EngineIcon } from './home/engines';
@@ -117,24 +117,16 @@ const PRINCIPLE_LOOK = ['#101533', '#17184a', '#251c6b', '#3a28a0', '#4c33d6'];
 const WORDS =
   'Buyers no longer search the way they did. They ask a machine who to trust, and they receive a few names. Our work is to make sure yours is one of them, and that every person it sends you gets an answer.'.split(' ');
 
-const Word: React.FC<{ progress: MotionValue<number>; at: number; children: string }> = ({ progress, at, children }) => {
-  const opacity = useTransform(progress, [at, at + 0.08], [0.22, 1]);
-  return <motion.span style={{ opacity }}>{children} </motion.span>;
-};
-
-/** The company statement, lit word by word as it is read. */
-const Statement: React.FC = () => {
-  const ref = useRef<HTMLParagraphElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 45%'] });
-  return (
-    <section className={`${CONTAINER} py-24 sm:py-40`}>
-      <p ref={ref} className="aph-serif-title mx-auto max-w-[1060px] text-[38px] sm:text-[72px]" style={{ lineHeight: 1.08 }}>
-        {reduced ? WORDS.join(' ') : WORDS.map((w, i) => <Word key={i} progress={scrollYProgress} at={(i / WORDS.length) * 0.9}>{w}</Word>)}
-      </p>
-    </section>
-  );
-};
+/** The company statement, lit word by word as it is read. The browser drives it from the scroll position. */
+const Statement: React.FC = () => (
+  <section className={`${CONTAINER} py-24 sm:py-40`}>
+    <p className="display lit mx-auto max-w-[1060px] text-[38px] !leading-[1.08] sm:text-[72px]">
+      {WORDS.map((w, i) => (
+        <span key={i} style={{ '--i': i / WORDS.length } as React.CSSProperties}>{w} </span>
+      ))}
+    </p>
+  </section>
+);
 
 /** One stage of the skyline: every stage stands a little taller than the last. */
 const Tower: React.FC<{ level: number }> = ({ level }) => {
@@ -177,7 +169,7 @@ export const AboutPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) =>
         visual={
           <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {FACTS.map((f, i) => (
-              <div key={f.label} className="flex min-h-[170px] flex-col-reverse justify-between rounded-[28px] p-6 sm:min-h-[230px] sm:rounded-[36px] sm:p-8" style={FACT_LOOK[i]}>
+              <div key={f.label} className="flex min-h-[170px] flex-col-reverse justify-between rounded-panel p-6 sm:min-h-[230px]  sm:p-8" style={FACT_LOOK[i]}>
                 <dt className="text-[16px] leading-[1.35] sm:text-[18px]">{f.label}</dt>
                 <dd className="aph-serif-title text-[74px] sm:text-[112px]" style={{ lineHeight: 0.85, color: 'inherit', textShadow: 'none' }}>
                   {f.value}
@@ -223,21 +215,21 @@ export const AboutPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) =>
         </div>
       </section>
 
-      <section id="founders" className={`${SECTION} scroll-mt-4`} aria-labelledby="leadership">
+      <section id="founders" className={`${SECTION} `} aria-labelledby="leadership">
         <div className="text-center">
           <h2 id="leadership" className="aph-serif-title text-[64px] sm:text-[128px]" style={{ lineHeight: 0.92 }}>
             Leadership
           </h2>
-          <p className="mx-auto mt-5 max-w-[520px] text-[17.5px] leading-[1.6] text-[#c5ccd8]">HeyDots is led by its two founders, who remain directly involved in client work.</p>
+          <p className="mx-auto mt-5 max-w-[520px] text-[17.5px] leading-[1.6] text-soft">HeyDots is led by its two founders, who remain directly involved in client work.</p>
         </div>
         <div className="mt-16 space-y-20 sm:mt-24 sm:space-y-32">
           {FOUNDERS.map((f, i) => (
             <article key={f.name} className="grid items-end gap-8 lg:grid-cols-12 lg:gap-0">
               <Reveal className={`lg:row-start-1 ${i ? 'lg:col-start-6 lg:col-end-13' : 'lg:col-start-1 lg:col-end-8'}`}>
-                <img src={f.photo} alt={`${f.name}, ${f.role} of HeyDots`} className="aspect-[1/1.08] w-full rounded-[32px] object-cover object-top sm:rounded-[44px]" loading="lazy" />
+                <img src={f.photo} alt={`${f.name}, ${f.role} of HeyDots`} className="aspect-[1/1.08] w-full rounded-panel object-cover object-top " loading="lazy" />
               </Reveal>
               <Reveal delay={0.1} className={`relative z-10 max-lg:-mt-24 max-lg:px-4 lg:row-start-1 lg:pb-14 ${i ? 'lg:col-start-1 lg:col-end-7' : 'lg:col-start-7 lg:col-end-13'}`}>
-                <div className={`rounded-[28px] border p-6 sm:rounded-[36px] sm:p-10 ${i ? 'border-[#7ea4ff]/50' : 'border-[#a78bfa]/60'}`} style={{ background: i ? 'linear-gradient(170deg,#0a1130,#0d2aa8)' : 'linear-gradient(170deg,#120f2e,#3b25b5)' }}>
+                <div className={`rounded-panel border p-6  sm:p-10 ${i ? 'border-[#7ea4ff]/50' : 'border-[#a78bfa]/60'}`} style={{ background: i ? 'linear-gradient(170deg,#0a1130,#0d2aa8)' : 'linear-gradient(170deg,#120f2e,#3b25b5)' }}>
                   <h3 className="aph-serif-title text-[48px] sm:text-[76px]" style={{ lineHeight: 0.94 }}>
                     {f.name}
                   </h3>
@@ -273,7 +265,7 @@ export const AboutPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) =>
           <ul className="space-y-4">
             {PROMISES.map((p, i) => (
               <li key={p.title} className="lg:sticky" style={{ top: 48 + i * 18 }}>
-                <div className="flex min-h-[250px] flex-col justify-between gap-10 rounded-[32px] border border-white/15 p-7 text-white shadow-[0_-18px_40px_-20px_rgba(0,0,0,0.8)] sm:p-10" style={{ background: PRINCIPLE_LOOK[i] }}>
+                <div className="flex min-h-[250px] flex-col justify-between gap-10 rounded-panel border border-white/15 p-7 text-white shadow-[0_-18px_40px_-20px_rgba(0,0,0,0.8)] sm:p-10" style={{ background: PRINCIPLE_LOOK[i] }}>
                   <h3 className="text-[30px] leading-[1.05] tracking-[-0.04em] sm:text-[42px]">{p.title}</h3>
                   <p className="max-w-[560px] text-[17px] leading-[1.65]">{p.body}</p>
                 </div>
@@ -315,12 +307,12 @@ export const AboutPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) =>
               <RouteLink
                 to={`/services/${s.slug}`}
                 onNavigate={onNavigate}
-                className="flex h-full min-h-[88px] items-center gap-4 rounded-[24px] border border-white/10 bg-[#0f121d] p-5 transition-colors hover:border-[#a78bfa] focus-visible:outline-2 focus-visible:outline-[#c4b5fd]"
+                className="flex h-full min-h-[88px] items-center gap-4 rounded-card border border-white/10 bg-[#0d1129] p-5 transition-colors hover:border-[#a78bfa] focus-visible:outline-2 focus-visible:outline-[#c4b5fd]"
               >
-                <ServiceIcon name={s.icon} accent="#c4b5fd" />
+                <ServiceIcon name={s.icon} />
                 <span>
                   <span className="block text-[18px] font-medium tracking-[-0.02em] text-white">{s.name}</span>
-                  <span className="mt-0.5 block text-[14.5px] leading-[1.4] text-[#bac2d0]">{s.tagline}</span>
+                  <span className="mt-0.5 block text-[14.5px] leading-[1.4] text-soft">{s.tagline}</span>
                 </span>
               </RouteLink>
             </li>
@@ -329,7 +321,7 @@ export const AboutPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) =>
             <RouteLink
               to="/pricing"
               onNavigate={onNavigate}
-              className="flex h-full min-h-[88px] items-center justify-between gap-4 rounded-[24px] border border-[#8b7bff]/50 px-7 py-5 text-[20px] font-medium tracking-[-0.025em] text-white focus-visible:outline-2 focus-visible:outline-[#c4b5fd]"
+              className="flex h-full min-h-[88px] items-center justify-between gap-4 rounded-card border border-[#8b7bff]/50 px-7 py-5 text-[20px] font-medium tracking-[-0.025em] text-white focus-visible:outline-2 focus-visible:outline-[#c4b5fd]"
               style={{ background: 'linear-gradient(100deg,#1d1654,#5b3df5)' }}
             >
               See what it costs <ArrowTile />
@@ -339,7 +331,7 @@ export const AboutPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) =>
       </section>
 
       <section className={SECTION}>
-        <div className="rounded-[32px] bg-[#f4f5fd] p-6 text-[#14172b] sm:rounded-[44px] sm:p-14">
+        <div className="rounded-panel bg-[#f4f5fd] p-6 text-[#14172b]  sm:p-14">
           <h2 className="aph-serif-title text-[52px] sm:text-[88px]" style={{ lineHeight: 0.95, color: 'inherit', textShadow: 'none' }}>
             Company details
           </h2>

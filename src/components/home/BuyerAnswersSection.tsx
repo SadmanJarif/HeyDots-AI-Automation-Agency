@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef } from 'react';
-import { motion } from 'motion/react';
+import { motion } from '../../lib/motion';
 import { Check, FileText, Sparkles } from 'lucide-react';
 import { useTicker } from '../../lib/useTicker';
 import { CONTAINER, FILL, GLOW, Reveal, SectionHead } from '../services/shared';
@@ -16,7 +16,7 @@ const Card: React.FC<{
   return (
     <Reveal delay={delay} className="h-full">
       <article
-        className="home-card flex h-full flex-col overflow-hidden rounded-[28px] border border-white/[0.09]"
+        className="home-card flex h-full flex-col overflow-hidden rounded-panel border border-white/[0.09]"
         style={background ? { background, borderColor: 'rgba(167,139,250,.5)' } : undefined}
       >
         <div aria-hidden="true" className="relative h-[290px] overflow-hidden sm:h-[320px]">
@@ -24,7 +24,7 @@ const Card: React.FC<{
         </div>
         <div className="mt-auto px-6 pb-8 pt-5 sm:px-10 sm:pb-10">
           <h3 className="text-[21px] font-medium tracking-[-0.025em] text-white sm:text-[23px]">{title}</h3>
-          <p className={`mt-2 max-w-[440px] text-[15.5px] leading-[1.6] ${lit ? 'text-white' : 'text-[#bac2d0]'}`}>{body}</p>
+          <p className={`mt-2 max-w-[440px] text-[15.5px] leading-[1.6] ${lit ? 'text-white' : 'text-soft'}`}>{body}</p>
         </div>
       </article>
     </Reveal>
@@ -122,7 +122,7 @@ const EngineCheck: React.FC = () => {
     <div ref={ref} className="home-window absolute inset-x-5 bottom-0 top-7 rounded-b-none border-b-0 sm:inset-x-10 sm:top-9">
       <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3.5 text-[14px] sm:px-5">
         <span className="font-medium text-white">Latest check</span>
-        <span className="flex items-center gap-2 text-[#bac2d0]">
+        <span className="flex items-center gap-2 text-soft">
           5 of 5 engines
           <span className="grid h-5 w-5 place-items-center rounded-full" style={FILL.violet}>
             <Check size={12} strokeWidth={3.4} />
@@ -159,7 +159,7 @@ const PageFix: React.FC = () => {
   const live = step === 1;
   return (
     <div ref={ref} className="home-window home-fade-b absolute inset-x-5 bottom-0 top-7 rounded-b-none border-b-0 sm:inset-x-10 sm:top-9">
-      <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3 text-[14px] text-[#d5dce6] sm:px-5">
+      <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3 text-[14px] text-soft sm:px-5">
         <span className="flex min-w-0 items-center gap-2">
           <FileText size={15} className="shrink-0 text-[#a9bdff]" />
           <span className="truncate">yourbrand.com/mobile-app</span>
@@ -188,7 +188,7 @@ const PageFix: React.FC = () => {
                 <Sparkles size={11} /> New answer
               </span>
             </p>
-            <p className="mt-1 text-[#bac2d0]">Yes. Your brand is on iOS and Android, and rotas sync with the web version.</p>
+            <p className="mt-1 text-soft">Yes. Your brand is on iOS and Android, and rotas sync with the web version.</p>
           </div>
         </div>
         <Bar w="92%" />
@@ -240,7 +240,7 @@ const Share: React.FC = () => (
 );
 
 export const BuyerAnswersSection: React.FC = () => (
-  <section id="ai-visibility" className={`${CONTAINER} scroll-mt-6 py-14 sm:py-20`}>
+  <section id="ai-visibility" className={`${CONTAINER} py-14 sm:py-20`}>
     <SectionHead
       title="See what AI tells your buyers"
       body="We ask the questions your customers ask, in every major engine. Then we fix what stops the answer from naming you."
@@ -265,6 +265,6 @@ export const BuyerAnswersSection: React.FC = () => (
         <Share />
       </Card>
     </div>
-    <p className="mt-6 text-center text-[14px] text-[#98a1b2]">These screens show a made-up brand, not a client result.</p>
+    <p className="mt-6 text-center text-[14px] text-dim">These screens show a made-up brand, not a client result.</p>
   </section>
 );

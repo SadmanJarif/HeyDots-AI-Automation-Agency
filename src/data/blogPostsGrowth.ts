@@ -1,4 +1,5 @@
 import { BlogCategory, BlogPost } from './blogTypes';
+import { buildGuide } from './buildGuide';
 
 interface GrowthSpec {
   id: string;
@@ -719,10 +720,10 @@ const GROWTH_PLAYBOOK_SPECS: GrowthSpec[] = [
     tableTitle: '4-Stage Executive AI Transformation Roadmap (2027)',
     tableHeaders: ['Stage', 'Focus', 'Timeline', 'Primary KPI'],
     tableRows: [
-      ['Stage 1: Quick Wins', '2–3 repetitive workflows', 'Month 1', '15+ hrs/week reclaimed'],
+      ['Stage 1: Quick Wins', '2–3 repetitive workflows', 'Month 1', 'Hours given back'],
       ['Stage 2: Core Agents', 'Support, Onboarding & Lead Ops', 'Months 2–3', 'Less routine work'],
       ['Stage 3: Unified Stack', 'Shared RAG + ERP/CRM governance', 'Months 4–6', 'Shared quality checks'],
-      ['Stage 4: AI-Native Ops', 'Continuous evals & new agent rollout', 'Ongoing', 'Compounding EBITDA margin'],
+      ['Stage 4: AI-Native Ops', 'Continuous evals & new agent rollout', 'Ongoing', 'Better margins'],
     ],
     usAngle: 'Partnering with the best AI agency in 2027 lets US executives compress an 18-month internal learning curve into one focused quarter.',
     faqPairs: [
@@ -733,115 +734,4 @@ const GROWTH_PLAYBOOK_SPECS: GrowthSpec[] = [
   },
 ];
 
-function buildGrowthPost(spec: GrowthSpec): BlogPost {
-  const sections = [
-    {
-      id: 'strategic-overview',
-      heading: `${spec.title.split(':')[0]}: Strategic Overview for 2027`,
-      paragraphs: [
-        `${spec.problemStatement} In 2027, businesses that treat ${spec.targetKeyword} as a structured engineering discipline consistently outperform competitors still relying on ad-hoc tools.`,
-        `${spec.usAngle} Below is the exact framework HeyDots uses to deliver measurable, auditable outcomes without unnecessary complexity.`,
-      ],
-      bullets: [
-        `Core system framework: ${spec.coreFrameworkName}`,
-        `Built to rank & perform across Google Search, AI Overviews, and modern LLMs.`,
-      ],
-    },
-    {
-      id: 'core-framework',
-      heading: `${spec.coreFrameworkName}: How It Works`,
-      paragraphs: [
-        `${spec.architectureSummary} By breaking the problem into clear, verifiable stages, leadership teams gain predictable execution and zero black-box surprises.`,
-        `Every layer integrates cleanly with your existing stack so adoption happens in days rather than quarters.`,
-      ],
-      bullets: spec.frameworkSteps,
-      callout: {
-        label: 'HeyDots Strategic Insight',
-        text: `The highest-ROI 2027 AI systems pair structured, machine-readable data with clear human oversight—maximizing both operational reliability and search/AI visibility.`,
-      },
-    },
-    {
-      id: 'execution-blueprint',
-      heading: 'Step-by-Step Execution Blueprint',
-      paragraphs: [
-        `Moving from strategy to production starts with baseline measurement. Before deploying ${spec.targetKeyword}, we capture your current cycle times, conversion rates, or visibility benchmarks so every improvement is proven in hard numbers.`,
-        `Next, we ship an incremental production slice in 2–4 weeks, stress-test real-world edge cases, and roll out full team enablement with clean documentation.`,
-      ],
-      bullets: [
-        'Establish baseline KPIs (hours, conversion rate, accuracy, or AI citation share).',
-        'Connect verified data sources with strict validation and access controls.',
-        'Ship a production pilot in 2–4 weeks with human-in-the-loop QA.',
-        'Monitor performance continuously and expand to adjacent workflows.',
-      ],
-    },
-    {
-      id: 'roi-and-benchmarks',
-      heading: 'Benchmarks, ROI & Client Impact',
-      paragraphs: [
-        `Because the underlying architecture is modular, each win lowers the cost and timeline of the next initiative.`,
-        `Whether you are optimizing customer experience, scaling vertical operations, or capturing top placement in Google and AI assistants, disciplined execution compounds every quarter.`,
-      ],
-    },
-    {
-      id: 'next-steps-heydots',
-      heading: 'Partnering with HeyDots in 2027',
-      paragraphs: [
-        `HeyDots is trusted by 30+ clients globally to design, build, and optimize custom AI agents, automated workflows, and high-converting digital systems.`,
-        `Ready to see how this applies to your exact stack? Book a free consultation to receive a tailored roadmap and transparent build estimate.`,
-      ],
-    },
-  ];
-
-  const keyTakeaways = [
-    spec.problemStatement,
-    `Apply ${spec.coreFrameworkName}: ${spec.frameworkSteps[0]} paired with ${spec.frameworkSteps[1]}.`,
-    spec.usAngle,
-  ];
-
-  const visualBlock = {
-    badge: `${spec.category} • 2027 Playbook`,
-    title: spec.coreFrameworkName,
-    subtitle: spec.architectureSummary,
-    metrics: [
-      { label: 'Sprint Speed', value: '2–4 Weeks' },
-      { label: 'Client Trust', value: '30+ Teams' },
-      { label: 'Control Model', value: 'Human + AI' },
-    ],
-    steps: spec.frameworkSteps,
-  };
-
-  return {
-    id: spec.id,
-    slug: spec.slug,
-    category: spec.category,
-    date: spec.date,
-    isoDate: spec.isoDate,
-    title: spec.title,
-    metaTitle: `${spec.title} | HeyDots`,
-    metaDescription: spec.excerpt,
-    targetKeyword: spec.targetKeyword,
-    secondaryKeywords: spec.secondaryKeywords,
-    author: {
-      name: spec.authorName,
-      role: spec.authorRole,
-    },
-    image: spec.image,
-    accent: spec.accent,
-    heroStat: '',
-    excerpt: spec.excerpt,
-    readTime: spec.readTime,
-    keyTakeaways,
-    sections,
-    visualBlock,
-    comparisonTable: {
-      title: spec.tableTitle,
-      subtitle: 'Side-by-side comparison to guide executive decision-making in 2027.',
-      headers: spec.tableHeaders,
-      rows: spec.tableRows,
-    },
-    faqs: spec.faqPairs.map((f) => ({ question: f.q, answer: f.a })),
-    body: sections.flatMap((s) => s.paragraphs),
-  };
-}
-
-export const GROWTH_PLAYBOOK_BLOG_POSTS: BlogPost[] = GROWTH_PLAYBOOK_SPECS.map(buildGrowthPost);
+export const GROWTH_PLAYBOOK_BLOG_POSTS: BlogPost[] = GROWTH_PLAYBOOK_SPECS.map(buildGuide);

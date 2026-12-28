@@ -17,13 +17,13 @@ export const PlanCards: React.FC<{ pick?: string | null }> = ({ pick }) => (
     <div className="grid gap-5 lg:grid-cols-3">
       {MONTHLY_PLANS.map((p, i) => {
         const light = i === 2;
-        const soft = light ? 'text-[#393f63]' : 'text-[#d0d6e6]';
+        const soft = light ? 'text-[#393f63]' : 'text-soft';
         const line = light ? 'border-[#14172b]/20' : 'border-white/20';
         const on = pick === p.name;
         return (
           <Reveal key={p.name} delay={i * 0.06} className={`h-full ${on ? 'max-lg:order-first' : ''}`}>
             <article
-              className={`relative flex h-full flex-col rounded-[32px] border p-7 sm:p-9 ${light ? 'text-[#14172b]' : 'text-white'} ${on ? 'ring-4 ring-white ring-offset-4 ring-offset-[#0620bd]' : ''}`}
+              className={`relative flex h-full flex-col rounded-panel border p-7 sm:p-9 ${light ? 'text-[#14172b]' : 'text-white'} ${on ? 'ring-4 ring-white ring-offset-4 ring-offset-[#0620bd]' : ''}`}
               style={{ background: LOOK[i].background, borderColor: LOOK[i].border }}
             >
               <h3 className="flex min-h-[34px] items-center justify-between gap-3 text-[20px] font-medium tracking-[-0.025em]">
@@ -43,7 +43,7 @@ export const PlanCards: React.FC<{ pick?: string | null }> = ({ pick }) => (
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Book a call about ${p.name}`}
-                className={`mt-7 flex min-h-[56px] items-center justify-between rounded-[16px] px-6 text-[16.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a78bfa] ${
+                className={`mt-7 flex min-h-[56px] items-center justify-between rounded-inner px-6 text-[16.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a78bfa] ${
                   light ? 'bg-[#1b1147] text-white hover:bg-[#2b1d66]' : 'bg-white text-[#120b3d] hover:bg-[#e4deff]'
                 }`}
               >
@@ -91,18 +91,18 @@ export const PlanCards: React.FC<{ pick?: string | null }> = ({ pick }) => (
     <Reveal className="mt-5">
       <article
         className={`${PANEL} grid gap-9 border p-7 text-white sm:p-10 lg:grid-cols-[1fr_1.35fr_auto] lg:items-center lg:gap-12 ${pick === BUILD_PLAN.name ? 'ring-4 ring-white' : ''}`}
-        style={{ background: 'linear-gradient(100deg,#0b1a4d,#0f121d 70%)', borderColor: 'rgba(126,164,255,.45)' }}
+        style={{ background: 'linear-gradient(100deg,#0b1a4d,#0d1129 70%)', borderColor: 'rgba(126,164,255,.45)' }}
       >
         <div>
           <h3 className="text-[20px] font-medium tracking-[-0.025em]">{BUILD_PLAN.name}</h3>
           <p className="mt-4 flex flex-wrap items-end gap-x-2.5">
-            <span className="pb-1 text-[16px] text-[#d0d6e6]">from</span>
+            <span className="pb-1 text-[16px] text-soft">from</span>
             <span className="aph-serif-title text-[62px]" style={{ lineHeight: 0.9, textShadow: 'none' }}>
               {BUILD_PLAN.price}
             </span>
-            <span className="pb-1 text-[16px] text-[#d0d6e6]">{BUILD_PLAN.period}</span>
+            <span className="pb-1 text-[16px] text-soft">{BUILD_PLAN.period}</span>
           </p>
-          <p className="mt-4 text-[15.5px] leading-[1.5] text-[#d0d6e6]">
+          <p className="mt-4 text-[15.5px] leading-[1.5] text-soft">
             <span className="font-medium text-white">Best for:</span> one clear process you want automated
           </p>
         </div>

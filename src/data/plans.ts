@@ -44,7 +44,7 @@ export const MONTHLY_PLANS: Plan[] = [
       'AI visibility tracking across AI engines',
       'Monthly report with what changed and what is next',
     ],
-    extras: ['Full audit and written 90-day plan', 'Technical fixes and schema', 'Competitor tracking', 'Shared Slack channel'],
+    extras: ['Full audit and written 90-day plan', 'You approve every page before it goes live', 'Wrong facts about you corrected across your profiles', 'Technical fixes and schema', 'Competitor tracking', 'Shared Slack channel'],
     bestFor: 'B2B and SaaS companies that need pipeline from AI search',
   },
   {
@@ -74,7 +74,7 @@ export const MONTHLY_PLANS: Plan[] = [
       'Digital PR and authority content',
       'AI agents and automation builds included',
     ],
-    extras: ['Comparison and use-case pages', 'Conversion copy for key pages', 'Lead follow-up agent', 'Strategy call every two weeks'],
+    extras: ['Answers compared with your main competitors', 'Comparison and use-case pages', 'Conversion copy for key pages', 'Lead follow-up agent', 'Strategy call every two weeks'],
     bestFor: 'Companies competing in a crowded category',
   },
   {

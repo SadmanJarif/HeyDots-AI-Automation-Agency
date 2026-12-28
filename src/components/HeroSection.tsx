@@ -1,212 +1,87 @@
 import React, { useRef } from 'react';
-import { motion } from 'motion/react';
+import sadman from '../assets/sadman-small.jpg';
+import hasin from '../assets/hasin-small.jpg';
 import { BRAND_LOGOS } from '../data/clavionData';
-import { INTRO_CALL_URL } from '../lib/introCall';
-import { ArrowTile } from './services/shared';
 import { HeroAnswers } from './HeroAnswers';
 import { PixelCityBackdrop } from './PixelCityBackdrop';
+import { BookCallCta, Marquee, RouteLink, type Navigate } from './services/shared';
+import { Wordmark } from './Wordmark';
 import './AboutPixelHero.css';
 
-const HERO_EASE = [0.22, 1, 0.36, 1] as const;
-
-const TRUSTED_FACES = [
-  { src: '/assets/clavion/C1EN7t1PkviRju6c2OgDIdKVBo.jpg', alt: 'HeyDots client' },
-  { src: '/assets/clavion/r4hCpcC2BSjUh7yG1NodeQGem9k.jpg', alt: 'HeyDots client' },
-  { src: '/assets/clavion/mTPhSAaQlUSkjdTXB0TZUqi3E.jpg', alt: 'HeyDots client' },
-  { src: '/assets/clavion/VF9V184MwL6lVi1H5HxAgomY5M.jpg', alt: 'HeyDots client' },
+const FACES = [
+  { src: sadman, alt: 'Sadman, founder of HeyDots', pos: 'object-top' },
+  { src: hasin, alt: 'Hasin, founder of HeyDots', pos: '' },
 ];
+const late = (d: number, marginBottom?: string) => ({ '--d': `${d}s`, marginBottom }) as React.CSSProperties;
 
-export const HeroSection: React.FC = () => {
+/** The headline and intro are never hidden, so they show up with the first paint. */
+export const HeroSection: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => {
   const heroRef = useRef<HTMLElement | null>(null);
-  const repeatedLogos = [...BRAND_LOGOS, ...BRAND_LOGOS, ...BRAND_LOGOS];
-
   return (
-    <section
-      id="home"
-      ref={heroRef}
-      aria-label="HeyDots Home Hero"
-      className="aph-hero aph-hero-home scroll-mt-20"
-    >
+    <section id="home" ref={heroRef} aria-label="Introduction" className="aph-hero aph-hero-home">
       <PixelCityBackdrop containerRef={heroRef} seed={71309} />
 
-      {/* Centered Top HeyDots Brand Mark */}
-      <header className="aph-topbar">
-        <motion.a
-          href="#home"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: HERO_EASE }}
-          className="inline-flex items-center justify-center min-h-[38px] px-3 focus:outline-none group"
-          aria-label="HeyDots Home"
-        >
-          <span
-            className="font-pacifico text-white tracking-[0.01em] drop-shadow-[0_2px_16px_rgba(255,255,255,0.28)] group-hover:scale-[1.03] transition-transform"
-            style={{ fontSize: 'clamp(1.85rem, 3.8vh, 2.3rem)' }}
-          >
-            HeyDots
-          </span>
-        </motion.a>
-      </header>
+      <div className="aph-topbar">
+        <Wordmark title="HeyDots" className="h-[44px] w-auto text-white drop-shadow-[0_2px_16px_rgba(255,255,255,0.28)]" />
+      </div>
 
       <HeroAnswers />
 
-      {/* Center Editorial Content Stack */}
-      <div className="aph-hero-home-content relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6">
-        {/* Subtle Kicker Pill */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: HERO_EASE, delay: 0.04 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.1] border border-white/[0.2] backdrop-blur-md"
-          style={{ marginBottom: 'clamp(0.75rem, 1.9vh, 1.25rem)' }}
+      <div className="aph-hero-home-content relative z-10 flex flex-1 flex-col items-center justify-center px-4 text-center sm:px-6">
+        <p
+          className="enter inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[12px] uppercase tracking-[0.13em] text-[#e6f0ff]"
+          style={late(0.04, 'clamp(0.75rem, 1.9vh, 1.25rem)')}
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#7dd3fc] shadow-[0_0_10px_#7dd3fc]" />
-          <span className="font-mono-tech text-[10.5px] sm:text-[11px] uppercase tracking-[0.15em] text-[#e6f0ff]">
-            AI SEARCH, SEO, AGENTS & GTM
-          </span>
-        </motion.div>
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#7dd3fc] shadow-[0_0_10px_#7dd3fc]" />
+          AI search, SEO, agents &amp; GTM
+        </p>
 
-        {/* Main H1 Display Heading in Instrument Serif */}
-        <h1
-          className="aph-serif-title max-w-[900px]"
-          style={{
-            fontSize: 'clamp(2.5rem, min(6.9vw, 9.6vh), 5.6rem)',
-            marginBottom: 'clamp(0.7rem, 1.9vh, 1.2rem)',
-          }}
-        >
-          <motion.span
-            className="block"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: HERO_EASE, delay: 0.08 }}
-          >
-            Get recommended by AI.
-          </motion.span>
-          <motion.span
-            className="block"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: HERO_EASE, delay: 0.16 }}
-          >
-            Grow with one system.
-          </motion.span>
+        <h1 className="aph-serif-title max-w-[900px]" style={{ fontSize: 'clamp(2.5rem, min(6.9vw, 9.6vh), 5.6rem)', marginBottom: 'clamp(0.7rem, 1.9vh, 1.2rem)' }}>
+          <span className="block">Get recommended by AI.</span> <span className="block">Grow with one system.</span>
         </h1>
 
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: HERO_EASE, delay: 0.24 }}
-          className="leading-[1.58] text-[#e6eeff] max-w-[540px]"
-          style={{
-            fontSize: 'clamp(1rem, 2.1vh, 1.13rem)',
-            marginBottom: 'clamp(1rem, 2.5vh, 1.55rem)',
-          }}
-        >
+        <p className="max-w-[540px] leading-[1.58] text-[#e6eeff]" style={{ fontSize: 'clamp(1rem, 2.1vh, 1.13rem)', marginBottom: 'clamp(1rem, 2.5vh, 1.55rem)' }}>
           We get your brand into AI answers and search results. Then our AI agents turn that attention into booked calls.
-        </motion.p>
+        </p>
 
-        {/* Primary & Secondary CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: HERO_EASE, delay: 0.32 }}
-          className="flex flex-wrap items-center justify-center gap-3"
-          style={{ marginBottom: 'clamp(1.05rem, 2.6vh, 1.7rem)' }}
-        >
-          <a href={INTRO_CALL_URL} target="_blank" rel="noopener noreferrer" className="aph-btn-primary gap-2">
-            Book a call <ArrowTile />
-          </a>
-          <a href="/pricing" className="aph-btn-secondary">
+        <div className="enter flex flex-wrap items-center justify-center gap-3" style={late(0.12, 'clamp(1.05rem, 2.6vh, 1.7rem)')}>
+          <BookCallCta />
+          <RouteLink to="/pricing" onNavigate={onNavigate} className="aph-btn-secondary">
             See pricing
-          </a>
-        </motion.div>
+          </RouteLink>
+        </div>
 
-        {/* Overlapping Client Avatars + Verified Social Proof */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: HERO_EASE, delay: 0.4 }}
-          className="flex flex-col items-center gap-1.5"
-          style={{ marginBottom: 'clamp(1.1rem, 2.9vh, 2rem)' }}
-        >
+        <div className="enter flex flex-col items-center gap-1.5" style={late(0.2, 'clamp(1.1rem, 2.9vh, 2rem)')}>
           <div className="flex flex-wrap items-center justify-center gap-2.5">
-            <div className="flex items-center">
-              {TRUSTED_FACES.map((face, index) => (
-                <motion.img
-                  key={face.src}
-                  src={face.src}
-                  alt={face.alt}
-                  whileHover={{ y: -3, scale: 1.1, zIndex: 20 }}
-                  transition={{ type: 'spring', stiffness: 360, damping: 22 }}
-                  className={`relative h-9 w-9 sm:h-10 sm:w-10 rounded-full border-2 border-white object-cover shadow-[0_6px_16px_rgba(2,12,74,0.55)] ${
-                    index === 0 ? '' : '-ml-2.5'
-                  }`}
-                  referrerPolicy="no-referrer"
-                />
+            <span className="flex">
+              {FACES.map((f, i) => (
+                <img key={f.alt} src={f.src} alt={f.alt} width={40} height={40} className={`h-10 w-10 rounded-full border-2 border-white object-cover shadow-[0_6px_16px_rgba(2,12,74,0.55)] ${f.pos} ${i ? '-ml-2.5' : ''}`} />
               ))}
-            </div>
-            <p className="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-medium text-white">
-              Trusted by 30+ clients
-              <svg
-                className="h-4 w-4 text-[#7dd3fc]"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M12 2.2a9.8 9.8 0 1 0 0 19.6 9.8 9.8 0 0 0 0-19.6Zm4.1 7.3-4.7 5.6a1 1 0 0 1-1.5.1L7.8 12.7a1 1 0 1 1 1.4-1.4l1.4 1.4 4-4.7a1 1 0 0 1 1.5 1.3Z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </p>
+            </span>
+            <p className="text-[14.5px] font-medium text-white">Founder-led by Sadman and Hasin</p>
           </div>
-          <p className="text-[14px] text-[#d6e3ff]">
-            Founder-led. From first audit to live campaigns.
-          </p>
-        </motion.div>
+          <p className="text-[14.5px] text-[#d6e3ff]">From first audit to live campaigns.</p>
+        </div>
 
-        {/* All Partner Logos Marquee over Sleek Translucent Horizon Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: HERO_EASE, delay: 0.48 }}
-          className="w-full max-w-[820px] flex flex-col items-center"
-        >
-          <p className="font-mono-tech text-[10px] sm:text-[10.5px] uppercase tracking-[0.14em] text-[#c9dfff]/80 mb-2.5">
-            Trusted by forward-thinking brands
+        <div className="enter flex w-full max-w-[820px] flex-col items-center" style={late(0.28)}>
+          <p className="mb-2.5 inline-flex items-center gap-1.5 text-[14px] text-[#d6e3ff]">
+            Trusted by 30+ clients
+            <svg className="h-4 w-4 text-[#7dd3fc]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M12 2.2a9.8 9.8 0 1 0 0 19.6 9.8 9.8 0 0 0 0-19.6Zm4.1 7.3-4.7 5.6a1 1 0 0 1-1.5.1L7.8 12.7a1 1 0 1 1 1.4-1.4l1.4 1.4 4-4.7a1 1 0 0 1 1.5 1.3Z"
+              />
+            </svg>
           </p>
-          <div className="relative w-full rounded-full bg-[#020d54]/55 border border-white/[0.16] backdrop-blur-md py-3 px-5 shadow-[0_12px_32px_rgba(2,10,58,0.48)]">
-            <div
-              className="relative w-full overflow-hidden"
-              style={{
-                maskImage:
-                  'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
-                WebkitMaskImage:
-                  'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
-              }}
-            >
-              <div className="animate-marquee-left items-center gap-8 sm:gap-10">
-                {repeatedLogos.map((logo, idx) => (
-                  <div
-                    key={`${logo.id}-${idx}`}
-                    className="flex h-[26px] shrink-0 items-center justify-center sm:h-7"
-                  >
-                    <img
-                      src={logo.src}
-                      alt={logo.name}
-                      className={`max-h-full max-w-full object-contain opacity-95 transition-opacity hover:opacity-100 drop-shadow-[0_2px_10px_rgba(2,10,60,0.6)] ${
-                        logo.invert ? 'brightness-0 invert' : ''
-                      }`}
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
+          <div className="w-full rounded-full border border-white/[0.16] bg-[#020d54]/55 px-5 py-3 shadow-[0_12px_32px_rgba(2,10,58,0.48)] backdrop-blur-md">
+            <Marquee seconds={38} gap={40}>
+              {BRAND_LOGOS.map((l) => (
+                <img key={l.id} src={l.src} alt={l.name} width={l.width} height={l.height} decoding="async" className="h-[26px] w-auto shrink-0 sm:h-7" />
+              ))}
+            </Marquee>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
