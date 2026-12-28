@@ -136,7 +136,7 @@ export default function App({ ssrPath }: { ssrPath?: string }) {
   const quiet = path === '/contact' || isLegalPath(path);
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen overflow-x-clip">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-control focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-navy"

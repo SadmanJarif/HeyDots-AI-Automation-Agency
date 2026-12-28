@@ -19,7 +19,7 @@ const Card: React.FC<{
         className="home-card flex h-full flex-col overflow-hidden rounded-panel border border-white/[0.09]"
         style={background ? { background, borderColor: 'rgba(167,139,250,.5)' } : undefined}
       >
-        <div aria-hidden="true" className="relative h-[290px] overflow-hidden sm:h-[320px]">
+        <div aria-hidden="true" className="relative min-h-[280px] sm:min-h-[320px]">
           {children}
         </div>
         <div className="mt-auto px-6 pb-8 pt-5 sm:px-10 sm:pb-10">
@@ -33,8 +33,8 @@ const Card: React.FC<{
 
 /* ---------------------------------------------- 1. Magnifier over an answer */
 
-const LENS = 188;
-const ZOOM = 1.35;
+/** Smaller on phones, so the whole lens fits inside the card. */
+const lensFor = (width: number) => (width < 420 ? { size: 150, zoom: 1.2 } : { size: 188, zoom: 1.35 });
 
 const AnswerText: React.FC<{ wrongRef?: React.Ref<HTMLSpanElement>; lens?: boolean }> = ({ wrongRef, lens }) => (
   <p className={`text-[16.5px] leading-[2] sm:text-[18.5px] ${lens ? 'text-[#1a1d33]' : 'text-[#6d7690]'}`}>
@@ -55,8 +55,10 @@ const Magnifier: React.FC = () => {
 
   const place = useCallback((x: number, y: number) => {
     if (!lens.current || !inner.current) return;
-    lens.current.style.transform = `translate3d(${x - LENS / 2}px, ${y - LENS / 2}px, 0)`;
-    inner.current.style.transform = `translate3d(${LENS / 2 - x * ZOOM}px, ${LENS / 2 - y * ZOOM}px, 0) scale(${ZOOM})`;
+    const { size, zoom } = lensFor(box.current?.clientWidth ?? 0);
+    lens.current.style.width = lens.current.style.height = `${size}px`;
+    lens.current.style.transform = `translate3d(${x - size / 2}px, ${y - size / 2}px, 0)`;
+    inner.current.style.transform = `translate3d(${size / 2 - x * zoom}px, ${size / 2 - y * zoom}px, 0) scale(${zoom})`;
   }, []);
 
   const rest = useCallback(() => {
@@ -67,7 +69,9 @@ const Magnifier: React.FC = () => {
     if (!w) return;
     inner.current.style.width = `${b.width}px`;
     inner.current.style.height = `${b.height}px`;
-    place(w.left - b.left + w.width / 2, w.top - b.top + w.height / 2);
+    const edge = lensFor(b.width).size / 2 + 10;
+    const x = w.left - b.left + w.width / 2;
+    place(Math.min(b.width - edge, Math.max(edge, x)), w.top - b.top + w.height / 2);
   }, [place]);
 
   useEffect(() => {
@@ -81,7 +85,7 @@ const Magnifier: React.FC = () => {
   return (
     <div
       ref={box}
-      className="absolute inset-0"
+      className="absolute inset-0 overflow-hidden"
       onPointerMove={(e) => {
         const b = e.currentTarget.getBoundingClientRect();
         place(e.clientX - b.left, e.clientY - b.top);
@@ -91,7 +95,7 @@ const Magnifier: React.FC = () => {
       <div className="home-fade-y absolute inset-0 px-7 pt-9 sm:px-10">
         <AnswerText wrongRef={wrong} />
       </div>
-      <div ref={lens} className="home-lens absolute left-0 top-0" style={{ width: LENS, height: LENS }}>
+      <div ref={lens} className="home-lens absolute left-0 top-0" style={{ width: 188, height: 188 }}>
         <span className="home-lens-handle" />
         <div className="absolute inset-0 overflow-hidden rounded-full bg-[#f7f7fd]">
           <div ref={inner} className="absolute left-0 top-0 origin-top-left px-7 pt-9 sm:px-10">
@@ -119,7 +123,7 @@ const EngineCheck: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
   const [active] = useTicker(ref, ENGINES.length, 1600);
   return (
-    <div ref={ref} className="home-window absolute inset-x-5 bottom-0 top-7 rounded-b-none border-b-0 sm:inset-x-10 sm:top-9">
+    <div ref={ref} className="home-window mx-4 mt-4 overflow-hidden sm:mx-10 sm:mt-9">
       <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3.5 text-[14px] sm:px-5">
         <span className="font-medium text-white">Latest check</span>
         <span className="flex items-center gap-2 text-soft">
@@ -133,11 +137,11 @@ const EngineCheck: React.FC = () => {
         {ENGINES.map((e, i) => (
           <li
             key={e.id}
-            className="flex items-center gap-3 border-b border-white/[0.06] px-4 py-[9px] text-[14.5px] transition-colors duration-500 sm:px-5"
+            className="flex items-center min-h-[45px] gap-3 border-b border-white/[0.06] px-4 py-[7px] last:border-b-0 text-[14.5px] transition-colors duration-500 sm:px-5"
             style={{ background: active === i ? 'rgba(139,92,246,.17)' : undefined }}
           >
             <EngineIcon id={e.id} size={27} />
-            <span className="min-w-0 flex-1 truncate text-[#edf0f5]">{e.name}</span>
+            <span className="min-w-0 flex-1 leading-[1.2] text-[#edf0f5]">{e.name}</span>
             <span className="flex shrink-0 items-center gap-2" style={{ color: TONE[RESULTS[e.id].tone] }}>
               <span className="h-1.5 w-1.5 rounded-full bg-current" />
               {RESULTS[e.id].label}
@@ -158,8 +162,8 @@ const PageFix: React.FC = () => {
   const [step] = useTicker(ref, 2, 2600, false, 1);
   const live = step === 1;
   return (
-    <div ref={ref} className="home-window home-fade-b absolute inset-x-5 bottom-0 top-7 rounded-b-none border-b-0 sm:inset-x-10 sm:top-9">
-      <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3 text-[14px] text-soft sm:px-5">
+    <div ref={ref} className="home-window home-fade-b mx-4 mt-4 rounded-b-none border-b-0 pb-5 sm:mx-10 sm:mt-9">
+      <div className="flex items-center justify-between gap-x-3 gap-y-2 border-b border-white/[0.08] px-4 py-3 text-[14px] text-soft max-[430px]:flex-col max-[430px]:items-start sm:px-5 md:max-lg:flex-col md:max-lg:items-start">
         <span className="flex min-w-0 items-center gap-2">
           <FileText size={15} className="shrink-0 text-[#a9bdff]" />
           <span className="truncate">yourbrand.com/mobile-app</span>
@@ -208,7 +212,7 @@ const SHARE = [
 ];
 
 const Share: React.FC = () => (
-  <div className="absolute inset-x-6 top-9 sm:inset-x-10 sm:top-12">
+  <div className="px-6 pt-8 sm:px-10 sm:pt-12">
     <p className="text-[15px] text-[#c9c2f5]">How often each brand is named</p>
     <p className="mt-2 flex flex-wrap items-baseline gap-x-4">
       <span className="text-[70px] font-medium leading-none tracking-[-0.055em] text-white sm:text-[84px]">31%</span>
@@ -227,9 +231,9 @@ const Share: React.FC = () => (
         />
       ))}
     </div>
-    <ul className="mt-6 grid grid-cols-2 gap-x-8 gap-y-2.5 text-[14.5px] text-white">
+    <ul className="mt-6 grid gap-x-5 gap-y-2.5 text-[14.5px] text-white min-[350px]:grid-cols-2 sm:gap-x-8">
       {SHARE.map((s) => (
-        <li key={s.name} className="flex items-center gap-2.5">
+        <li key={s.name} className="flex items-center gap-2 whitespace-nowrap sm:gap-2.5">
           <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: s.color }} />
           <span className="flex-1">{s.name}</span>
           <span className="tabular-nums">{s.value}%</span>
@@ -240,13 +244,13 @@ const Share: React.FC = () => (
 );
 
 export const BuyerAnswersSection: React.FC = () => (
-  <section id="ai-visibility" className={`${CONTAINER} py-14 sm:py-20`}>
+  <section id="ai-visibility" className={`${CONTAINER} py-11 sm:py-20`}>
     <SectionHead
       title="See what AI tells your buyers"
       body="We ask the questions your customers ask, in every major engine. Then we fix what stops the answer from naming you."
       align="center"
     />
-    <div className="mt-12 grid gap-4 sm:gap-5 md:grid-cols-2">
+    <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-5 md:grid-cols-2">
       <Card title="Catch the wrong answers" body="We read every answer about you and flag what is false or out of date, along with the page that caused it.">
         <Magnifier />
       </Card>

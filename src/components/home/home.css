@@ -64,6 +64,13 @@
   transform-origin: 0 50%;
 }
 
+@media (max-width: 639px) {
+  .home-lens-handle {
+    width: 56px;
+    height: 14px;
+  }
+}
+
 /* ---- isometric stack ---- */
 .home-plate {
   transition:
@@ -94,6 +101,12 @@
 /* ---- engines circling the brand ---- */
 .home-orbit-art {
   --r: 122px;
+}
+
+@media (max-width: 639px) {
+  .home-orbit-art {
+    --r: 98px;
+  }
 }
 
 @media (min-width: 1024px) {

@@ -10,11 +10,11 @@ import { ENGINES, EngineIcon } from './engines';
 
 /** Engines circle the brand; the question above and the answer below frame it. */
 const OrbitArt: React.FC = () => (
-  <div className="home-orbit-art relative flex h-[500px] flex-col items-center justify-between lg:h-[560px]">
+  <div className="home-orbit-art relative flex h-[476px] flex-col sm:h-[500px] items-center justify-between lg:h-[560px]">
     <p className="relative z-10 rounded-card rounded-br-[6px] bg-[#c4b5fd] px-5 py-3.5 text-center text-[15px] font-medium leading-[1.4] text-[#1b1147] sm:text-[17px]">
       Which scheduling tool should a small clinic use?
     </p>
-    <div className="absolute left-1/2 top-1/2">
+    <div className="absolute left-1/2 top-[44%] sm:top-1/2">
       {[1, 1.55, 2.15].map((k, i) => (
         <span
           key={k}
@@ -32,12 +32,12 @@ const OrbitArt: React.FC = () => (
               className="absolute -translate-x-1/2 -translate-y-1/2"
               style={{ left: `calc(var(--r) * ${Math.cos(a).toFixed(4)})`, top: `calc(var(--r) * ${Math.sin(a).toFixed(4)})` }}
             >
-              <EngineIcon id={e.id} size={58} className="shadow-[0_18px_36px_-10px_rgba(0,0,0,0.75)]" />
+              <EngineIcon id={e.id} size={58} className="max-sm:scale-[0.8] shadow-[0_18px_36px_-10px_rgba(0,0,0,0.75)]" />
             </span>
           );
         })}
       </div>
-      <span className="absolute grid h-[116px] w-[116px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-panel bg-[#f7f7fd] text-center text-[17px] font-semibold leading-[1.2] text-[#1b1147] shadow-[0_28px_60px_-12px_rgba(12,8,50,0.95)] lg:h-[136px] lg:w-[136px] lg:text-[19px]">
+      <span className="absolute grid h-[92px] w-[92px] sm:h-[116px] sm:w-[116px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-panel bg-[#f7f7fd] text-center text-[15px] font-semibold leading-[1.2] text-[#1b1147] sm:text-[17px] shadow-[0_28px_60px_-12px_rgba(12,8,50,0.95)] lg:h-[136px] lg:w-[136px] lg:text-[19px]">
         Your brand
       </span>
     </div>
@@ -127,7 +127,7 @@ const AgentArt: React.FC = () => {
             initial={false}
             animate={{ opacity: step >= i ? 1 : 0.12, y: step >= i ? 0 : 8 }}
             transition={{ duration: 0.4 }}
-            className={`w-fit max-w-[88%] rounded-inner px-4 py-2.5 text-[14px] leading-[1.45] ${
+            className={`w-fit max-w-[92%] rounded-inner px-4 py-2.5 text-[14px] leading-[1.45] ${
               m.me ? 'ml-auto rounded-br-[5px] bg-[#f7f7fd] text-[#14172b]' : 'rounded-bl-[5px] bg-[#0b1233]/80 text-[#e6ebff]'
             }`}
           >
@@ -215,12 +215,12 @@ const LAYOUT: Record<string, { span: string; art: React.FC; background?: string 
 };
 
 export const ServicesShowcase: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => (
-  <section id="service" className={`${CONTAINER} py-14 sm:py-20`}>
+  <section id="service" className={`${CONTAINER} py-11 sm:py-20`}>
     <SplitHead
       title="Six services. One system that works together."
       body="Getting recommended by AI is where we start. The others make sure there is something worth recommending, and that no lead is lost afterwards."
     />
-    <div className="mt-12 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-6">
+    <div className="swipe mt-8 grid gap-4 sm:mt-12 sm:gap-5 md:grid-cols-2 lg:grid-cols-6">
       {SERVICE_INDEX.map((s, i) => {
         const { span, art: Art, background } = LAYOUT[s.slug];
         const lead = s.slug === 'aeo-geo';

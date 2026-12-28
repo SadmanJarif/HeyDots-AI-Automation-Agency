@@ -29,12 +29,12 @@ export const BuyerJourneySection: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
   const [active] = useTicker(ref, JOURNEY.length, 1700, false, 4);
   return (
-    <section className={`${CONTAINER} py-14 sm:py-20`}>
+    <section className={`${CONTAINER} py-11 sm:py-20`}>
       <SplitHead
         title="Most of the decision happens before your website"
         body="By the time someone visits, they have already asked, read and compared. Your analytics only sees the last step, so the work that won them gets no credit."
       />
-      <div className="mt-12 grid gap-4 sm:gap-5 lg:grid-cols-2">
+      <div className="mt-8 grid sm:mt-12 gap-4 sm:gap-5 lg:grid-cols-2">
         <Reveal className="h-full">
           <div ref={ref} className="h-full rounded-panel border border-white/[0.09] p-5 sm:p-8" style={{ background: TINT.slate }}>
             <h3 className="text-[21px] font-medium tracking-[-0.025em] text-white sm:text-[23px]">The steps you never see</h3>

@@ -11,7 +11,7 @@ import {
   TINT,
 } from './services/shared';
 
-const SECTION = `${CONTAINER} py-14 sm:py-20`;
+const SECTION = `${CONTAINER} py-11 sm:py-20`;
 
 /* --------------------------------------------------------------- The shift */
 
@@ -33,7 +33,7 @@ export const ShiftSection: React.FC = () => (
       title="Search changed. Your buyers already moved."
       body="People used to click through ten links. Now they ask ChatGPT, Gemini, Claude or Perplexity and get a short list of names. If you are not on it, you never hear about the deal."
     />
-    <div className="mt-11 grid gap-x-6 gap-y-10 md:grid-cols-3">
+    <div className="swipe mt-8 grid gap-x-6 gap-y-10 sm:mt-11 md:grid-cols-3">
       {[
         {
           title: 'You rank on Google, but not in AI answers',

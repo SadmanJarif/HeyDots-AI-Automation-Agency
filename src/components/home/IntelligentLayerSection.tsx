@@ -56,7 +56,7 @@ const outPath = (i: number) => `M380 130 C460 130 450 ${Y[i]} 530 ${Y[i]}`;
 
 const Node: React.FC<{ icon: React.ElementType; label: string; on: boolean }> = ({ icon: Icon, label, on }) => (
   <span
-    className="flex h-[48px] items-center gap-2.5 rounded-inner px-3 text-[13.5px] leading-[1.15] transition-colors duration-500 sm:gap-3 sm:px-3.5 sm:text-[14.5px]"
+    className="flex h-[48px] items-center gap-2 rounded-inner px-2.5 text-[13px] leading-[1.15] transition-colors duration-500 sm:gap-3 sm:px-3.5 sm:text-[14.5px]"
     style={on ? { background: '#f7f7fd', color: '#14172b' } : { background: 'rgba(8,12,34,.72)', color: '#c5cffa' }}
   >
     <Icon size={17} className="shrink-0" />
@@ -70,7 +70,7 @@ const LayerDiagram: React.FC = () => {
   const [from, to, text] = RUNS[run];
   return (
     <div ref={ref} aria-hidden="true">
-      <div className="relative grid h-[260px] grid-cols-[1fr_72px_1fr] items-center gap-3 sm:grid-cols-[150px_1fr_150px] sm:gap-0">
+      <div className="relative grid h-[260px] grid-cols-[minmax(0,1fr)_60px_minmax(0,1fr)] items-center gap-2 sm:grid-cols-[150px_1fr_150px] sm:gap-0">
         <svg viewBox="0 0 680 260" preserveAspectRatio="none" className="absolute inset-0 hidden h-full w-full sm:block" fill="none">
           {Y.map((_, i) => (
             <React.Fragment key={i}>
@@ -87,8 +87,8 @@ const LayerDiagram: React.FC = () => {
           ))}
         </div>
         <div className="relative grid place-items-center">
-          <span className="home-pulse absolute h-[72px] w-[72px] rounded-panel bg-[#a9bdff]/40" />
-          <span className="relative grid h-[72px] w-[72px] place-items-center rounded-card bg-[#f7f7fd] text-[#1b1147] shadow-[0_20px_50px_-10px_rgba(5,10,50,0.95)] sm:h-[88px] sm:w-[88px] ">
+          <span className="home-pulse absolute h-[60px] w-[60px] sm:h-[72px] sm:w-[72px] rounded-panel bg-[#a9bdff]/40" />
+          <span className="relative grid h-[60px] w-[60px] place-items-center rounded-inner bg-[#f7f7fd] text-[#1b1147] shadow-[0_20px_50px_-10px_rgba(5,10,50,0.95)] sm:h-[88px] sm:w-[88px] sm:rounded-card">
             <Wordmark className="h-auto w-[74%]" />
           </span>
         </div>
@@ -240,19 +240,20 @@ const AskCard: React.FC = () => {
 };
 
 export const IntelligentLayerSection: React.FC = () => (
-  <section id="automation-mosaic" className={`${CONTAINER} py-14 sm:py-20`}>
+  <section id="automation-mosaic" className={`${CONTAINER} py-11 sm:py-20`}>
     <SectionHead
       title="One intelligent layer for every workflow you run"
       body="Being recommended brings people in. AI agents make sure each one gets an answer, a follow-up and a place in your calendar."
       align="center"
     />
-    <div className="mt-12 grid gap-4 sm:gap-5 lg:grid-cols-12">
-      <Card className="lg:col-span-7" background={GLOW.cobalt}>
+    <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-5 md:grid-cols-2 lg:grid-cols-12">
+      <Card className="md:col-span-2 lg:col-span-7" background={GLOW.cobalt}>
         <Title title="It sits on top of the tools you already use" body="Work comes in from anywhere. The layer decides what to do, does it, and puts the result where your team expects it." light />
         <div className="mt-auto pt-9">
           <LayerDiagram />
         </div>
       </Card>
+      <div className="swipe md:contents">
       <Card className="lg:col-span-5" delay={0.06}>
         <Title title="Every step is written down" body="You can always see what an agent did, when, and why it asked for help." />
         <RunLog />
@@ -269,6 +270,7 @@ export const IntelligentLayerSection: React.FC = () => (
         <Title title="Ask your own documents" body="Get an answer from your files and CRM, with the source next to it." />
         <AskCard />
       </Card>
+      </div>
     </div>
   </section>
 );

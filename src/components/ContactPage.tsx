@@ -75,7 +75,7 @@ export const ContactPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
                 <legend className="display text-[34px] !text-navy sm:text-[42px]">What is it about?</legend>
                 <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {TOPICS.map((t, k) => (
-                    <label key={t.name} className="flex min-h-[66px] cursor-pointer items-center gap-3 rounded-inner border-2 border-transparent bg-[#e6e8f7] px-3 text-[15.5px] font-medium leading-[1.2] transition-colors hover:bg-[#dcdff5] has-[:checked]:border-[#6d4aff] has-[:checked]:bg-[#e4deff] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#6d4aff]">
+                    <label key={t.name} className="flex min-h-[66px] cursor-pointer items-center gap-2 rounded-inner border-2 border-transparent bg-[#e6e8f7] px-2 text-[14.5px] sm:gap-3 sm:px-3 sm:text-[15.5px] font-medium leading-[1.2] transition-colors hover:bg-[#dcdff5] has-[:checked]:border-[#6d4aff] has-[:checked]:bg-[#e4deff] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#6d4aff]">
                       <input type="radio" name="topic" checked={k === i} onChange={() => setI(k)} className="sr-only" />
                       <PixelTile name={t.icon} accent={t.accent} size={40} />
                       {t.name}

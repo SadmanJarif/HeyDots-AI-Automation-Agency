@@ -172,7 +172,7 @@ const JUMPS = [
 
 /** Small sticky index, because these pages are long. */
 const PageJump: React.FC = () => (
-  <nav aria-label="On this page" className="sticky top-3 z-30 mx-auto mt-10 w-fit max-w-[calc(100%-2rem)]">
+  <nav aria-label="On this page" className="sticky top-[76px] z-30 md:top-3 mx-auto mt-10 w-fit max-w-[calc(100%-2rem)]">
     <ul className="flex gap-1 overflow-x-auto rounded-full border border-white/15 bg-[#0c1020] p-1.5 [scrollbar-width:none]">
       {JUMPS.map(([id, label]) => (
         <li key={id} className="shrink-0">

@@ -15,9 +15,9 @@ const NEXT = [
 export const ClosingCta: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => {
   const ref = useRef<HTMLElement | null>(null);
   return (
-    <section ref={ref} id="contact" aria-labelledby="closing-heading" className="aph-hero closing-cta mt-16 sm:mt-24">
+    <section ref={ref} id="contact" aria-labelledby="closing-heading" className="aph-hero closing-cta mt-10 sm:mt-24">
       <PixelCityBackdrop containerRef={ref} seed={88213} />
-      <div className={`${CONTAINER} relative z-10 w-full pb-52 pt-20 text-center sm:pb-60 sm:pt-28`}>
+      <div className={`${CONTAINER} relative z-10 w-full pb-44 pt-14 text-center sm:pb-60 sm:pt-28`}>
         <Reveal>
           <h2 id="closing-heading" className="aph-serif-title page-hero-title mx-auto max-w-[900px]">
             Ready to be the name <span className="page-hero-mark">AI recommends?</span>
@@ -35,9 +35,9 @@ export const ClosingCta: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) =
           </div>
         </Reveal>
         <Reveal delay={0.08}>
-          <ol className="mx-auto mt-14 grid max-w-[1000px] overflow-hidden rounded-panel border border-white/25 bg-[#03104f]/80 text-left md:grid-cols-3">
+          <ol className="mx-auto mt-10 grid sm:mt-14 max-w-[1000px] overflow-hidden rounded-panel border border-white/25 bg-[#03104f]/80 text-left md:grid-cols-3">
             {NEXT.map((n, i) => (
-              <li key={n.title} className={`flex gap-4 p-6 sm:p-7 ${i ? 'border-t border-white/20 md:border-l md:border-t-0' : ''}`}>
+              <li key={n.title} className={`flex gap-4 p-5 sm:p-7 ${i ? 'border-t border-white/20 md:border-l md:border-t-0' : ''}`}>
                 <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-inner bg-white text-[#0620bd]">
                   <n.icon size={21} />
                 </span>

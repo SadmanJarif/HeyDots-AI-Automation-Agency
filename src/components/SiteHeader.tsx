@@ -19,7 +19,10 @@ const FOCUS = 'focus-visible:outline-2 focus-visible:outline-[#c4b5fd]';
 const LINK = `inline-flex h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[14px] transition-colors lg:px-3.5 ${FOCUS}`;
 const tone = (on: boolean) => (on ? 'bg-white/[0.08] text-white' : 'text-[#aeb6c4] hover:text-white');
 
-/** Floating pill at the bottom of every page. The services panel opens above it; phones get the menu sheet. */
+/**
+ * Floating pill. At the bottom on tablets and desktops, with the services panel opening above it.
+ * At the top on phones, because their browsers put their own toolbar over anything pinned to the bottom.
+ */
 export const SiteHeader: React.FC<{ currentPath: string; onNavigate: Navigate }> = ({ currentPath, onNavigate }) => {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -36,7 +39,7 @@ export const SiteHeader: React.FC<{ currentPath: string; onNavigate: Navigate }>
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 flex flex-col items-center px-4 sm:bottom-5">
+      <header className="pointer-events-none fixed inset-x-0 top-[max(10px,env(safe-area-inset-top))] z-40 flex flex-col items-center px-3 md:bottom-[max(20px,env(safe-area-inset-bottom))] md:top-auto md:px-4">
         {servicesOpen && (
           <Suspense fallback={null}>
             <ServicesPanel currentPath={currentPath} onNavigate={go} onClose={closeServices} triggerRef={trigger} />
@@ -44,7 +47,7 @@ export const SiteHeader: React.FC<{ currentPath: string; onNavigate: Navigate }>
         )}
         <nav
           aria-label="Main"
-          className="pointer-events-auto relative flex w-full max-w-[440px] items-center justify-between gap-2 rounded-full border border-white/10 bg-[#0c1018]/[0.96] py-1.5 pl-4 pr-1.5 shadow-[0_18px_50px_-22px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] md:w-auto md:max-w-none md:gap-1 md:pl-2"
+          className="pointer-events-auto relative flex w-full max-w-[520px] items-center justify-between gap-2 rounded-full border border-white/10 bg-[#0c1018] md:bg-[#0c1018]/[0.96] py-1.5 pl-4 pr-1.5 shadow-[0_18px_50px_-22px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] md:w-auto md:max-w-none md:gap-1 md:pl-2"
         >
           <span aria-hidden="true" className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#a78bfa]/80 to-transparent" />
           <RouteLink to="/" onNavigate={go} aria-label="HeyDots home" className={`inline-flex h-10 shrink-0 items-center rounded-full px-1.5 text-[#f4f6fb] transition-opacity hover:opacity-80 md:px-3 ${FOCUS}`}>

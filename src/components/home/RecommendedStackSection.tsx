@@ -176,7 +176,7 @@ export const RecommendedStackSection: React.FC = () => {
       }
       const el = mobileCardRefs.current[levelIdx];
       if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 170;
+        const y = el.getBoundingClientRect().top + window.scrollY - 250;
         scrollToTarget(Math.max(0, Math.round(y)));
       }
     },
@@ -193,7 +193,7 @@ export const RecommendedStackSection: React.FC = () => {
       className={`relative ${reduced ? '' : 'lg:h-[290vh]'}`}
     >
       {/* Desktop sticky scroll-driven stage */}
-      <div className={`${reduced ? 'py-16 sm:py-24' : 'py-16 sm:py-24 lg:sticky lg:top-0 lg:flex lg:min-h-[100svh] lg:items-center lg:py-12 lg:pb-24'}`}>
+      <div className={`${reduced ? 'py-11 sm:py-24' : 'py-11 sm:py-24 lg:sticky lg:top-0 lg:flex lg:min-h-[100svh] lg:items-center lg:py-12 lg:pb-24'}`}>
         <div className={`${CONTAINER} w-full`}>
           <div className="grid gap-x-14 gap-y-6 lg:grid-cols-[1fr_1.08fr]">
             <div className="lg:self-end">
@@ -298,14 +298,14 @@ export const RecommendedStackSection: React.FC = () => {
           {/* Mobile & tablet scroll-driven experience: compact sticky Tower + auto-activating cards */}
           <div className="mt-6 lg:hidden">
             <div
-              className="sticky top-3 z-20 mb-5 flex items-center gap-4 rounded-[22px] border bg-[#090d22]/92 px-4 py-3 shadow-[0_22px_50px_-14px_rgba(0,0,0,0.9)] backdrop-blur-xl transition-colors duration-300"
+              className="sticky top-[76px] z-20 mb-5 md:top-3 flex items-center gap-4 rounded-[22px] border bg-[#090d22]/92 px-4 py-3 shadow-[0_22px_50px_-14px_rgba(0,0,0,0.9)] backdrop-blur-xl transition-colors duration-300"
               style={{ borderColor: `${currentAccent}55` }}
             >
               <div className="w-[96px] shrink-0 sm:w-[114px]">
                 <Tower active={active} onPick={pick} idPrefix="tower-m" compact />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#a9b6dc]">
+                <p className="font-mono-tech text-[12px] uppercase tracking-[0.12em] text-[#a9b6dc]">
                   Layer {active + 1} of {LEVELS.length}
                 </p>
                 <p className="mt-0.5 text-[22px] font-semibold tracking-[-0.03em] text-white">{current.name}</p>
@@ -318,7 +318,7 @@ export const RecommendedStackSection: React.FC = () => {
                         onClick={() => pick(step)}
                         aria-label={`Layer ${step + 1}: ${l.name}`}
                         aria-pressed={step === active}
-                        className="h-2 flex-1 cursor-pointer rounded-full transition-all duration-300"
+                        className="relative h-2 flex-1 cursor-pointer rounded-full transition-all duration-300 after:absolute after:-inset-x-[3px] after:-inset-y-[18px]"
                         style={{
                           background: step <= active ? ACCENTS[l.accent] : 'rgba(255,255,255,0.16)',
                           opacity: step === active ? 1 : step < active ? 0.65 : 0.45,
@@ -336,7 +336,7 @@ export const RecommendedStackSection: React.FC = () => {
               </div>
             </div>
 
-            <ol className="space-y-3">
+            <ol className="grid gap-3">
               {LEVELS.map((l, step) => {
                 const on = step === active;
                 const visited = step < active;
@@ -359,7 +359,7 @@ export const RecommendedStackSection: React.FC = () => {
                     <div className="flex items-center gap-3.5">
                       <PixelTile name={l.icon} accent={l.accent} size={42} className={step > active ? 'opacity-65' : ''} />
                       <div className="min-w-0 flex-1">
-                        <span className="block font-mono-tech text-[11px] uppercase tracking-[0.11em] text-dim">
+                        <span className="block font-mono-tech text-[12px] uppercase tracking-[0.11em] text-dim">
                           0{step + 1}
                         </span>
                         <span className="block text-[20px] font-medium tracking-[-0.025em] text-white">{l.name}</span>

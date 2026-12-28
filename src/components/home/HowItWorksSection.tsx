@@ -39,21 +39,21 @@ const RUNS: { when: string; id: EngineId; result: string; good: boolean }[] = [
 const WindowSearch: React.FC<{ text: string }> = ({ text }) => (
   <div className="flex items-center gap-3 border-b border-white/[0.08] px-5 py-4 text-[14.5px] text-[#edf0f5]">
     <Search size={16} className="shrink-0 text-dim" />
-    <span className="truncate">{text}</span>
+    <span className="leading-[1.35]">{text}</span>
   </div>
 );
 
 const StandWindow: React.FC = () => (
   <>
-    <div className="home-window home-fade-b absolute bottom-0 left-5 right-5 top-6 overflow-hidden rounded-b-none sm:left-8 sm:right-[22%] sm:top-10">
+    <div className="home-window home-fade-b absolute bottom-0 left-4 right-4 top-5 overflow-hidden rounded-b-none sm:left-8 sm:right-[22%] sm:top-10">
       <WindowSearch text="best scheduling software for small clinics" />
       <p className="px-5 pb-1 pt-3.5 text-[13px] text-dim">Answers we collected</p>
       <ul>
         {RUNS.map((r, i) => (
-          <li key={i} className={`flex items-center gap-3 px-5 py-2.5 text-[14px] ${i === 0 ? 'bg-[#8b5cf6]/20' : ''}`}>
+          <li key={i} className={`flex items-center gap-3 px-5 py-2.5 text-[14px] ${i === 0 ? 'bg-[#8b5cf6]/20' : ''} ${i > 1 ? 'max-sm:hidden' : ''}`}>
             <span className="hidden w-[78px] text-dim sm:block">{r.when}</span>
             <EngineIcon id={r.id} size={24} />
-            <span className="min-w-0 flex-1 truncate text-[#edf0f5]">{ENGINES.find((e) => e.id === r.id)!.name}</span>
+            <span className="min-w-0 flex-1 leading-[1.2] text-[#edf0f5]">{ENGINES.find((e) => e.id === r.id)!.name}</span>
             <span className="sm:hidden" style={{ color: r.good ? '#6ee7b7' : '#fda4af' }}>
               {r.result}
             </span>
@@ -65,7 +65,7 @@ const StandWindow: React.FC = () => (
       initial={{ opacity: 0, y: 26 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-      className="absolute bottom-5 left-8 right-8 rounded-card bg-[#f7f7fd] p-4 text-[#14172b] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85)] sm:bottom-auto sm:left-auto sm:right-8 sm:top-[74px] sm:w-[318px] sm:p-5"
+      className="absolute bottom-5 left-7 right-7 rounded-card bg-[#f7f7fd] p-4 text-[#14172b] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85)] sm:bottom-auto sm:left-auto sm:right-8 sm:top-[74px] sm:w-[318px] sm:p-5"
     >
       <p className="flex items-center gap-2.5 text-[14px] font-medium">
         <span className="grid h-7 w-7 place-items-center rounded-chip bg-white shadow-[0_0_0_1px_#dfe1ee]">
@@ -102,15 +102,15 @@ const StandWindow: React.FC = () => (
 const NEEDS = ['Who it is for', 'Price, in plain numbers', 'How it compares', 'Is there a mobile app?'];
 
 const WriteWindow: React.FC = () => (
-  <div className="home-window home-fade-b absolute bottom-0 left-5 right-5 top-6 overflow-hidden rounded-b-none sm:left-8 sm:right-8 sm:top-10">
-    <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-4 text-[14.5px]">
-      <span className="truncate text-[#edf0f5]">yourbrand.com/scheduling-for-clinics</span>
+  <div className="home-window home-fade-b absolute bottom-0 left-4 right-4 top-5 overflow-hidden rounded-b-none sm:left-8 sm:right-8 sm:top-10">
+    <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-4 text-[14.5px] max-sm:flex-col max-sm:items-start max-sm:gap-2 max-sm:py-3">
+      <span className="max-w-full truncate text-[#edf0f5]">yourbrand.com/scheduling-for-clinics</span>
       <span className="shrink-0 rounded-full px-3 py-1 text-[13px] font-medium" style={FILL.cobalt}>
         Draft for your review
       </span>
     </div>
     <div className="grid h-full sm:grid-cols-[1fr_232px]">
-      <div className="space-y-4 p-5 sm:p-7">
+      <div className="space-y-4 p-4 sm:p-7">
         <p className="text-[21px] font-medium leading-[1.25] tracking-[-0.02em] text-white sm:text-[24px]">Scheduling software for clinics with 5 to 50 staff</p>
         <motion.p
           initial={{ opacity: 0, y: 10 }}
@@ -128,7 +128,7 @@ const WriteWindow: React.FC = () => (
             ['Setup', 'About a week', 'Two months'],
             ['Mobile app', 'Yes', 'Yes'],
           ].map((row, i) => (
-            <div key={i} className={`grid grid-cols-3 gap-2 px-4 py-2.5 ${i ? 'border-t border-white/[0.07] text-soft' : 'bg-white/[0.05] font-medium text-white'}`}>
+            <div key={i} className={`grid grid-cols-3 gap-2 px-3 py-2.5 sm:px-4 ${i ? 'border-t border-white/[0.07] text-soft' : 'bg-white/[0.05] font-medium text-white'}`}>
               {row.map((c, j) => (
                 <span key={j}>{c}</span>
               ))}
@@ -163,7 +163,7 @@ const CHANGES: { id: EngineId; before: string; after: string }[] = [
 ];
 
 const AgainWindow: React.FC = () => (
-  <div className="home-window absolute bottom-6 left-5 right-5 top-6 overflow-hidden sm:bottom-10 sm:left-8 sm:right-8 sm:top-10">
+  <div className="home-window absolute left-4 right-4 top-5 overflow-hidden sm:bottom-10 sm:left-8 sm:right-8 sm:top-10">
     <WindowSearch text="Same questions, before and after the new page" />
     <div className="px-5 pt-5 sm:px-7">
       <svg viewBox="0 0 600 130" className="h-[104px] w-full sm:h-[130px]" preserveAspectRatio="none">
@@ -187,9 +187,9 @@ const AgainWindow: React.FC = () => (
         <path d="M250 0V130" stroke="#a9bdff" strokeDasharray="4 6" vectorEffect="non-scaling-stroke" />
       </svg>
       <p className="relative mt-2 flex justify-between text-[13px] text-dim">
-        <span>First check</span>
+        <span className="max-sm:hidden">First check</span>
         <span className="absolute left-[41.7%] -translate-x-1/2 text-[#c9d5ff]">Page goes live</span>
-        <span>Latest check</span>
+        <span className="ml-auto">Latest check</span>
       </p>
     </div>
     <ul className="mt-3 sm:mt-5">
@@ -227,7 +227,7 @@ export const HowItWorksSection: React.FC = () => {
   const Window = WINDOWS[active];
 
   return (
-    <section id="how-it-works" className={`${CONTAINER} py-14 sm:py-20`}>
+    <section id="how-it-works" className={`${CONTAINER} py-11 sm:py-20`}>
       <SectionHead
         title="Find the gap. Fix the page. Get named."
         body="We find the questions where AI names someone else, write the page that changes the answer, and check again after it goes live."
@@ -236,7 +236,7 @@ export const HowItWorksSection: React.FC = () => {
       <Reveal className="mt-7 flex flex-wrap justify-center gap-3">
         <BookCallCta />
       </Reveal>
-      <Reveal className="mt-12">
+      <Reveal className="mt-8 sm:mt-12">
         <div
           ref={ref}
           onPointerEnter={() => setHover(true)}
@@ -270,7 +270,7 @@ export const HowItWorksSection: React.FC = () => {
                       initial={reduced ? false : { opacity: 0, y: -6 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.4 }}
-                      className="min-h-[164px] px-6 pb-7 text-[15.5px] sm:min-h-[104px] lg:min-h-0 leading-[1.65] text-soft sm:px-8 lg:pl-20"
+                      className="min-h-[156px] px-6 pb-7 text-[15.5px] sm:min-h-[104px] lg:min-h-0 leading-[1.65] text-soft sm:px-8 lg:pl-20"
                     >
                       {s.body}
                     </motion.p>
@@ -289,7 +289,7 @@ export const HowItWorksSection: React.FC = () => {
           </ol>
           <div
             aria-hidden="true"
-            className="relative h-[470px] overflow-hidden sm:h-[540px]"
+            className="relative h-[530px] overflow-hidden sm:h-[540px]"
             style={{ background: 'radial-gradient(90% 100% at 70% 110%, #0c38ff 0%, #1d1654 48%, #0b0e1b 86%)' }}
           >
             <AnimatePresence mode="wait" initial={false}>

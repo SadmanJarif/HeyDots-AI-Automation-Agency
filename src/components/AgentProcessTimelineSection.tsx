@@ -55,22 +55,22 @@ export const AgentProcessTimelineSection: React.FC = () => {
   const ref = useRef<HTMLOListElement>(null);
   const [tick] = useTicker(ref, 4, 1900);
   return (
-    <section className={`${CONTAINER} py-16 sm:py-24`}>
+    <section className={`${CONTAINER} py-11 sm:py-24`}>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHead title="From first call to a working agent" body="Most builds take two to four weeks, depending on scope." />
         <BookCallCta />
       </div>
-      <ol ref={ref} className="mt-12 grid gap-5 md:grid-cols-2">
+      <ol ref={ref} className="swipe mt-8 grid gap-5 sm:mt-12 md:grid-cols-2">
         {STEPS.map((s, i) => (
           <li key={s.title}>
             <Reveal delay={(i % 2) * 0.07} className="h-full">
               <div className="grid h-full overflow-hidden rounded-panel border border-white/15 bg-surface lg:grid-cols-2">
-                <div className="flex flex-col p-7 sm:p-8">
+                <div className="flex flex-col p-6 sm:p-8">
                   <span className="flex items-center gap-3 text-[15px] text-soft"><span className="display text-[46px]">{i + 1}</span>{s.when}</span>
                   <h3 className="mt-5 text-[23px] font-medium leading-[1.2] tracking-[-0.03em] text-white">{s.title}</h3>
                   <p className="mt-3 text-[16px] leading-[1.6] text-soft">{s.body}</p>
                 </div>
-                <div aria-hidden="true" className="grid min-h-[290px] place-items-center p-6" style={{ background: i % 3 ? GLOW.cobalt : GLOW.violet }}>
+                <div aria-hidden="true" className="grid min-h-[290px] place-items-center p-5 sm:p-6" style={{ background: i % 3 ? GLOW.cobalt : GLOW.violet }}>
                   <div className="w-full max-w-[290px] rounded-inner bg-[#f7f7fd] p-4"><s.art tick={tick} /></div>
                 </div>
               </div>

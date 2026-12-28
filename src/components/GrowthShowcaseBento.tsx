@@ -1577,15 +1577,15 @@ export const GrowthShowcaseBento: React.FC = () => {
   return (
     <section
       id="growth"
-      className="max-w-[1200px] mx-auto px-4 sm:px-5 py-14 sm:py-18 overflow-hidden"
+      className="max-w-[1200px] mx-auto px-4 sm:px-5 py-11 sm:py-18 overflow-hidden"
     >
-      <SectionHead className="mb-11" label="Visibility to revenue" title="See what being recommended is worth" body="We tie AI answers, search and links back to leads and sales, so you know which work to do more of." />
+      <SectionHead className="mb-8 sm:mb-11" label="Visibility to revenue" title="See what being recommended is worth" body="We tie AI answers, search and links back to leads and sales, so you know which work to do more of." />
 
       {/* Responsive Asymmetric Pinwheel Bento Grid:
           - Mobile (<768px): 1 column cleanly stacked
           - Tablet (768px..1023px): 2 balanced columns, zero orphan slots
           - Desktop (>=1024px): Exact 3x3 pinwheel layout matching reference video */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[285px_305px_285px] gap-4 sm:gap-5">
+      <div className="swipe grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[285px_305px_285px] gap-4 sm:gap-5">
         <PerformancesCard />
         <IntegrationsCard />
         <RegionalGrowthCard />

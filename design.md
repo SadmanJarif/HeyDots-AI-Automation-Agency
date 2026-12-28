@@ -172,9 +172,9 @@ All interactive buttons enforce a minimum `44px` touch target (`min-h-[44px]`).
 Centered monospace uppercase label flanked by two `32px–56px` horizontal `1px` lines fading outward to transparent (`rgba(133, 139, 148, 0.45)` → `rgba(10, 13, 20, 0)`).
 
 ### 6.3 Floating Bottom Navigation (`FooterAndNav.tsx`)
-- Fixed at `bottom-4 sm:bottom-5`, centered, `z-40`.
+- Centered, `z-40`. At the bottom from `md` up; at the **top** on phones, because phone browsers draw their own toolbar over anything pinned to the bottom.
 - **Desktop (`md+`):** Single pill dock containing the `HeyDots` script logo, 5 nav links (`Services`, `Process`, `Blog`, `About`, `Contact`) with pill active state (`bg-white/[0.08]`), and a `#8b5cf6` *Book a call* pill.
-- **Mobile (`< md`):** Compact pill bar with wordmark, *Book a call* pill, and hamburger/close toggle that opens a `24px`-radius glass drawer above the bar with numbered links (`01`–`05`) and a blurred full-screen backdrop.
+- **Mobile (`< md`):** Compact pill bar with wordmark, *Book a call* pill, and hamburger/close toggle that opens a sheet that drops from the top. Groups of similar cards use the `.swipe` class (`src/index.css`) to become a sideways swipe row.
 
 ### 6.4 Cards & Containers
 - **Standard Bento / Feature Card:** `rounded-[18px]`, `border border-[#858b94]/20`, `.bg-clavion-card` + `.premium-interactive-card`.

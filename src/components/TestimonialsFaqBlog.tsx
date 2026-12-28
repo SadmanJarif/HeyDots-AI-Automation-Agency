@@ -15,11 +15,11 @@ export const Testimonials: React.FC = () => {
     tabs.current[next]?.focus();
   };
   return (
-    <section className={`${CONTAINER} py-14 sm:py-20`}>
+    <section className={`${CONTAINER} py-11 sm:py-20`}>
       <SectionHead title="What our clients say" />
-      <div className="mt-11 grid gap-4 sm:gap-5 lg:grid-cols-[1fr_340px]">
+      <div className="mt-8 sm:mt-11 grid gap-4 sm:gap-5 lg:grid-cols-[1fr_340px]">
         <Reveal className="order-2 lg:order-1">
-          <div className={`${PANEL} grid h-full border border-[#8b7bff]/50 p-7 sm:p-14`} style={{ background: GLOW.violet }}>
+          <div className={`${PANEL} grid h-full border border-[#8b7bff]/50 p-6 sm:p-14`} style={{ background: GLOW.violet }}>
             {TESTIMONIALS.map((t, i) => (
               <figure
                 key={t.id}
@@ -31,7 +31,7 @@ export const Testimonials: React.FC = () => {
                 <span aria-hidden="true" className="aph-serif-title h-[52px] text-[110px]" style={{ lineHeight: 0.9 }}>
                   “
                 </span>
-                <blockquote className="mt-4 text-[25px] leading-[1.28] tracking-[-0.03em] text-white sm:text-[38px] sm:leading-[1.2]" style={{ textWrap: 'pretty' }}>
+                <blockquote className="mt-4 text-[23px] leading-[1.3] tracking-[-0.03em] text-white sm:text-[38px] sm:leading-[1.2]" style={{ textWrap: 'pretty' }}>
                   {t.quote}
                 </blockquote>
                 <figcaption className="mt-auto pt-10 text-[16px] leading-[1.6] text-white">
@@ -81,7 +81,7 @@ export const Testimonials: React.FC = () => {
 };
 
 export const Questions: React.FC<{ onOpenContact: (plan?: string) => void }> = ({ onOpenContact }) => (
-  <section id="faq" className={`${CONTAINER} py-14 sm:py-20`}>
+  <section id="faq" className={`${CONTAINER} py-11 sm:py-20`}>
     <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
       <div className="lg:sticky lg:top-10">
         <SectionHead title="Your questions, answered" body="What people ask us about AI answers, automation and working together." />

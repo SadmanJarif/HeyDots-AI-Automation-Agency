@@ -188,18 +188,24 @@
   }
 }
 
+/* Phones carry the wordmark in the bar at the top, so the hero only leaves room for it. */
+@media (max-width: 767px) {
+  .aph-hero-home .aph-topbar {
+    display: none;
+  }
+
+  .aph-hero-home-content {
+    padding-top: 100px;
+  }
+}
+
 /* ---- Landing hero on phones: compact and simple ---- */
 @media (max-width: 639px) {
   .aph-hero.aph-hero-home {
     min-height: 0;
   }
 
-  .aph-hero-home .aph-topbar {
-    padding-top: 1.25rem;
-  }
-
   .aph-hero-home-content {
-    padding-top: 1.25rem;
     padding-bottom: 2.75rem;
   }
 
@@ -217,8 +223,9 @@
   }
 
   .aph-hero-home-content > p:first-child {
-    font-size: 10.5px;
-    padding: 0.3rem 0.75rem;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    padding: 0.35rem 0.8rem;
   }
 
   .aph-home-title {
@@ -229,7 +236,7 @@
   /* The changing word gets its own fixed-height line, so nothing jumps. */
   .aph-home-title .aph-rotator {
     display: block;
-    height: 1.2em;
+    height: 1.3em;
     overflow: hidden;
     white-space: nowrap;
   }
@@ -241,8 +248,8 @@
   }
 
   .aph-home-lede {
-    max-width: 320px;
-    font-size: 0.92rem !important;
+    max-width: 340px;
+    font-size: 1rem !important;
     line-height: 1.5;
   }
 
@@ -251,9 +258,9 @@
   }
 
   .aph-home-ctas > * {
-    min-height: 42px !important;
+    min-height: 48px !important;
     padding-inline: 1.1rem !important;
-    font-size: 14.5px !important;
+    font-size: 15px !important;
   }
 
   .aph-home-ctas svg {

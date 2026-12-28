@@ -20,7 +20,7 @@ export const IndustriesSection: React.FC = () => {
   return (
     <section className={`${CONTAINER} py-8`}>
       <Reveal>
-        <div ref={ref} className={`${PANEL} grid gap-10 border border-[#7ea4ff]/60 p-6 sm:p-12 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16`} style={{ background: GLOW.cobalt }}>
+        <div ref={ref} className={`${PANEL} grid gap-8 border border-[#7ea4ff]/60 p-5 sm:p-12 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16`} style={{ background: GLOW.cobalt }}>
           <div>
             <h2 className="display text-[clamp(2.3rem,4.6vw,3.7rem)]">
               AI visibility and automation for <span key={f.name} className="enter block text-[#c9d5ff]">{f.name}</span>
@@ -40,7 +40,7 @@ export const IndustriesSection: React.FC = () => {
           <div>
             <div className="grid grid-cols-3 gap-2" role="group" aria-label="Field">
               {FIELDS.map((x, k) => (
-                <button key={x.name} type="button" aria-pressed={k === i} onClick={() => { setPicked(true); setI(k); }} className={`flex min-h-[104px] cursor-pointer flex-col items-center justify-center gap-2.5 rounded-card text-[15.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-white ${k === i ? 'bg-white text-navy' : 'bg-[#060b2e]/60 text-white hover:bg-[#060b2e]/90'}`}>
+                <button key={x.name} type="button" aria-pressed={k === i} onClick={() => { setPicked(true); setI(k); }} className={`flex min-h-[104px] cursor-pointer flex-col items-center justify-center gap-2.5 rounded-card text-[14px] sm:text-[15.5px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-white ${k === i ? 'bg-white text-navy' : 'bg-[#060b2e]/60 text-white hover:bg-[#060b2e]/90'}`}>
                   <PixelTile name={x.icon} accent={x.accent} size={42} />
                   {x.name}
                 </button>

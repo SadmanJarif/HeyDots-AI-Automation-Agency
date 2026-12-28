@@ -1,13 +1,13 @@
 .msheet {
   background:
-    radial-gradient(90% 55% at 50% 0%, rgba(76, 96, 255, 0.32) 0%, transparent 70%),
-    radial-gradient(70% 40% at 100% 100%, rgba(167, 139, 250, 0.22) 0%, transparent 70%),
+    radial-gradient(90% 55% at 50% 100%, rgba(76, 96, 255, 0.32) 0%, transparent 70%),
+    radial-gradient(70% 40% at 100% 0%, rgba(167, 139, 250, 0.22) 0%, transparent 70%),
     #070a1e;
-  box-shadow: 0 -30px 80px -20px rgba(40, 60, 255, 0.45);
+  box-shadow: 0 30px 80px -20px rgba(40, 60, 255, 0.45);
 }
 
 .msheet[open] {
-  animation: msheet-up 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  animation: msheet-down 0.42s cubic-bezier(0.2, 0.9, 0.25, 1) both;
 }
 
 .msheet::backdrop {
@@ -19,7 +19,7 @@
 .msheet-handle {
   width: 42px;
   height: 4px;
-  margin: 10px auto 0;
+  margin: 14px auto 0;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.28);
 }
@@ -52,8 +52,8 @@
   color: #8f9bd6;
 }
 
-@keyframes msheet-up {
-  from { transform: translateY(100%); }
+@keyframes msheet-down {
+  from { transform: translateY(-100%); }
   to { transform: none; }
 }
 

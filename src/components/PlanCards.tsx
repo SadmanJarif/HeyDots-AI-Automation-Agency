@@ -14,7 +14,7 @@ const LOOK = [
 /** The three monthly plans side by side, with the one-time build underneath. */
 export const PlanCards: React.FC<{ pick?: string | null }> = ({ pick }) => (
   <div>
-    <div className="grid gap-5 lg:grid-cols-3">
+    <div className="swipe swipe-tablet grid gap-5 lg:grid-cols-3">
       {MONTHLY_PLANS.map((p, i) => {
         const light = i === 2;
         const soft = light ? 'text-[#393f63]' : 'text-soft';
@@ -23,15 +23,15 @@ export const PlanCards: React.FC<{ pick?: string | null }> = ({ pick }) => (
         return (
           <Reveal key={p.name} delay={i * 0.06} className={`h-full ${on ? 'max-lg:order-first' : ''}`}>
             <article
-              className={`relative flex h-full flex-col rounded-panel border p-7 sm:p-9 ${light ? 'text-[#14172b]' : 'text-white'} ${on ? 'ring-4 ring-white ring-offset-4 ring-offset-[#0620bd]' : ''}`}
+              className={`relative flex h-full flex-col rounded-panel border p-6 sm:p-9 ${light ? 'text-[#14172b]' : 'text-white'} ${on ? 'ring-4 ring-white ring-offset-4 ring-offset-[#0620bd]' : ''}`}
               style={{ background: LOOK[i].background, borderColor: LOOK[i].border }}
             >
               <h3 className="flex min-h-[34px] items-center justify-between gap-3 text-[20px] font-medium tracking-[-0.025em]">
                 {p.name}
                 {on && <span className={`rounded-full px-3 py-1 text-[14.5px] ${light ? 'bg-[#1b1147] text-white' : 'bg-white text-[#0620bd]'}`}>Best match</span>}
               </h3>
-              <p className="mt-8 flex items-end gap-2.5">
-                <span className="aph-serif-title text-[74px] sm:text-[84px]" style={{ lineHeight: 0.86, color: 'inherit', textShadow: 'none' }}>
+              <p className="mt-6 flex items-end gap-2.5 sm:mt-8">
+                <span className="aph-serif-title text-[66px] sm:text-[84px]" style={{ lineHeight: 0.86, color: 'inherit', textShadow: 'none' }}>
                   {p.price}
                 </span>
                 <span className={`pb-1 text-[16px] ${soft}`}>{p.period}</span>
@@ -89,7 +89,7 @@ export const PlanCards: React.FC<{ pick?: string | null }> = ({ pick }) => (
 
     <Reveal className="mt-5">
       <article
-        className={`${PANEL} grid gap-9 border p-7 text-white sm:p-10 lg:grid-cols-[1fr_1.35fr_auto] lg:items-center lg:gap-12 ${pick === BUILD_PLAN.name ? 'ring-4 ring-white' : ''}`}
+        className={`${PANEL} grid gap-7 border p-6 text-white sm:p-10 lg:grid-cols-[1fr_1.35fr_auto] lg:items-center lg:gap-12 ${pick === BUILD_PLAN.name ? 'ring-4 ring-white' : ''}`}
         style={{ background: 'linear-gradient(100deg,#0b1a4d,#0d1129 70%)', borderColor: 'rgba(126,164,255,.45)' }}
       >
         <div>

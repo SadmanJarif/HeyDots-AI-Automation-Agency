@@ -5,9 +5,9 @@ import { PixelTile, type Accent, type PixelIconName } from './PixelIcon';
 import { CONTAINER, FILL, Initials, Reveal } from './services/shared';
 
 const Row: React.FC<{ children: React.ReactNode; tag: string; tone: 'ok' | 'wait' | 'late' }> = ({ children, tag, tone }) => (
-  <p className="flex items-center justify-between gap-3 rounded-control bg-white px-3.5 py-2.5 text-[14.5px] font-medium text-navy">
-    <span className="flex min-w-0 items-center gap-2.5">{children}</span>
-    <span className={`shrink-0 rounded-chip px-2.5 py-1 text-[13px] ${tone === 'ok' ? 'bg-[#c9f5e1] text-[#0b4a33]' : tone === 'wait' ? 'bg-[#e6e8f5] text-[#414a70]' : 'bg-[#ffd9e1] text-[#8f0f2f]'}`}>{tag}</span>
+  <p className="flex items-center justify-between gap-2 rounded-control bg-white px-3 py-2.5 text-[13.5px] sm:px-3.5 sm:text-[14.5px] font-medium text-navy">
+    <span className="flex min-w-0 items-center gap-2 sm:gap-2.5">{children}</span>
+    <span className={`shrink-0 rounded-chip px-2 py-1 text-[12px] sm:px-2.5 sm:text-[13px] ${tone === 'ok' ? 'bg-[#c9f5e1] text-[#0b4a33]' : tone === 'wait' ? 'bg-[#e6e8f5] text-[#414a70]' : 'bg-[#ffd9e1] text-[#8f0f2f]'}`}>{tag}</span>
   </p>
 );
 
@@ -55,8 +55,8 @@ export const ManualProcessesSection: React.FC<{ onOpenContact?: (plan?: string) 
   const ref = useRef<HTMLUListElement>(null);
   const [active] = useTicker(ref, PROBLEMS.length, 2600);
   return (
-    <section className={`${CONTAINER} py-16 sm:py-24`}>
-      <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
+    <section className={`${CONTAINER} py-11 sm:py-24`}>
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
         <Reveal className="lg:sticky lg:top-12">
           <h2 className="display h-section">
             Manual processes <span className="text-[#9fb0f0]">are slowing your growth.</span>
@@ -68,12 +68,12 @@ export const ManualProcessesSection: React.FC<{ onOpenContact?: (plan?: string) 
             See how we fix this <ArrowDown size={18} aria-hidden="true" />
           </a>
         </Reveal>
-        <ul ref={ref} className="grid gap-4">
+        <ul ref={ref} className="swipe grid gap-4">
           {PROBLEMS.map((p, i) => (
             <li key={p.title} className="lg:sticky" style={{ top: 48 + i * 18 }}>
-              <Reveal>
-                <div className={`grid items-center gap-6 rounded-panel border p-6 transition-colors duration-700 sm:grid-cols-2 sm:p-8 ${i === active ? 'border-[#8b7bff]' : 'border-white/15'}`} style={{ background: 'linear-gradient(120deg,#141a3c,#0b0f26 70%)' }}>
-                  <div>
+              <Reveal className="h-full">
+                <div className={`grid h-full items-center gap-6 max-sm:grid-rows-[1fr_auto] rounded-panel border p-5 transition-colors duration-700 sm:grid-cols-2 sm:p-8 ${i === active ? 'border-[#8b7bff]' : 'border-white/15'}`} style={{ background: 'linear-gradient(120deg,#141a3c,#0b0f26 70%)' }}>
+                  <div className="self-start sm:self-center">
                     <PixelTile name={p.icon} accent={p.accent} size={46} />
                     <h3 className="mt-5 text-[24px] font-medium tracking-[-0.03em] text-white">{p.title}</h3>
                     <p className="mt-2 text-[16px] leading-[1.55] text-soft">{p.body}</p>

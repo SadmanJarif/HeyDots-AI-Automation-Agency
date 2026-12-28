@@ -51,7 +51,7 @@ const BENEFITS: { title: string; body: string; icon: PixelIconName; accent: Acce
 ];
 
 export const AgentSystemAndFeaturesSection: React.FC<{ onOpenContact?: (plan?: string) => void }> = () => (
-  <section className={`${CONTAINER} space-y-20 py-16 sm:space-y-28 sm:py-24`}>
+  <section className={`${CONTAINER} space-y-14 py-11 sm:space-y-28 sm:py-24`}>
     <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
       <Reveal className="max-lg:order-2"><Compare /></Reveal>
       <div>
@@ -66,13 +66,13 @@ export const AgentSystemAndFeaturesSection: React.FC<{ onOpenContact?: (plan?: s
     </div>
     <div>
       <SectionHead label="Benefits" title="More output and fewer constraints" />
-      <ul className="mt-10 grid border-l border-t border-white/15 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-7 grid border-white/15 sm:mt-10 sm:grid-cols-2 sm:border-l sm:border-t lg:grid-cols-3">
         {BENEFITS.map((b, i) => (
-          <li key={b.title} className="group border-b border-r border-white/15 p-7 transition-colors duration-300 hover:bg-white/[0.06] sm:p-9">
-            <Reveal delay={(i % 3) * 0.06}>
-              <PixelTile name={b.icon} accent={b.accent} size={52} className="transition-transform duration-300 group-hover:-translate-y-1" />
-              <h3 className="mt-7 text-[21px] font-medium leading-[1.25] tracking-[-0.025em] text-white">{b.title}</h3>
-              <p className="mt-2.5 text-[16px] leading-[1.6] text-soft">{b.body}</p>
+          <li key={b.title} className="group border-white/15 py-5 transition max-sm:border-t sm:border-b sm:border-r sm:p-9 lg:p-9 transition-colors duration-300 sm:hover:bg-white/[0.06]">
+            <Reveal delay={(i % 3) * 0.06} className="max-sm:grid max-sm:grid-cols-[48px_1fr] max-sm:gap-x-4">
+              <PixelTile name={b.icon} accent={b.accent} size={48} className="transition-transform max-sm:row-span-2 duration-300 group-hover:-translate-y-1" />
+              <h3 className="text-[19px] font-medium leading-[1.25] tracking-[-0.025em] text-white sm:mt-7 sm:text-[21px]">{b.title}</h3>
+              <p className="mt-1.5 text-[15.5px] leading-[1.55] text-soft sm:mt-2.5 sm:text-[16px] sm:leading-[1.6]">{b.body}</p>
             </Reveal>
           </li>
         ))}
@@ -125,7 +125,7 @@ const FEATURES = [
 ];
 
 export const FeaturesWorkflowSection: React.FC<{ onOpenContact?: (plan?: string) => void }> = () => (
-  <section id="features" className={`${CONTAINER} py-16 sm:py-24`}>
+  <section id="features" className={`${CONTAINER} py-11 sm:py-24`}>
     <SectionHead title="Real workflows. Real automation." body="Three jobs teams hand over first: service providers, SaaS companies, agencies and online shops." />
     <div className="mt-11 grid gap-5 md:grid-cols-3">
       {FEATURES.map((f, i) => (

@@ -196,9 +196,8 @@ export const MobileSheet: React.FC<MenuProps> = ({ currentPath, onNavigate, onCl
       data-lenis-prevent
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="msheet !mb-0 max-h-[92dvh] w-full max-w-[560px] overflow-y-auto overscroll-contain rounded-t-[28px] border border-b-0 border-white/15 px-4 pb-[max(16px,env(safe-area-inset-bottom))] text-white"
+      className="msheet !mt-0 max-h-[calc(100svh-20px)] w-full max-w-[560px] overflow-y-auto overscroll-contain rounded-b-[28px] border border-t-0 border-white/15 px-4 pb-3 pt-[env(safe-area-inset-top)] text-white"
     >
-      <div aria-hidden="true" className="msheet-handle" />
       <div className="flex items-center justify-between py-3 pl-2">
         <Wordmark className="h-[26px] w-auto" />
         <button type="button" onClick={onClose} aria-label="Close menu" className={`grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/[0.08] transition-transform active:scale-90 ${FOCUS}`}>
@@ -259,6 +258,7 @@ export const MobileSheet: React.FC<MenuProps> = ({ currentPath, onNavigate, onCl
       <p className="msheet-item mt-3 text-center text-[12.5px] text-[#8f9bd6]" style={{ '--i': SERVICE_INDEX.length + PAGES.length + 1 } as React.CSSProperties}>
         30 minutes with a founder. No pitch deck.
       </p>
+      <div aria-hidden="true" className="msheet-handle" />
     </dialog>
   );
 };

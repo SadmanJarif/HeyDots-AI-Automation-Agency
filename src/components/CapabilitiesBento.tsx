@@ -44,7 +44,7 @@ const Sketcher: React.FC = () => {
       </form>
       <ul className="mt-3 flex flex-wrap gap-2">
         {IDEAS.map((x) => (
-          <li key={x}><button type="button" onClick={() => { setText(x); build(x); }} className="min-h-[44px] cursor-pointer rounded-control bg-white/10 px-3.5 text-[14.5px] text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-[#c4b5fd]">{x}</button></li>
+          <li key={x}><button type="button" onClick={() => { setText(x); build(x); }} className="min-h-[44px] cursor-pointer rounded-control bg-white/10 px-3 text-[13.5px] text-white sm:px-3.5 sm:text-[14.5px] transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-[#c4b5fd]">{x}</button></li>
         ))}
       </ul>
       <ol key={run} aria-live="polite" className="mt-5 grid gap-2 sm:grid-cols-2">
@@ -102,19 +102,20 @@ const PILLS = [
 ];
 
 export const CapabilitiesBento: React.FC<{ onOpenContact?: (plan?: string) => void }> = () => (
-  <section id="ai-automation" className={`${CONTAINER} py-16 sm:py-24`}>
+  <section id="ai-automation" className={`${CONTAINER} py-11 sm:py-24`}>
     <SectionHead label="AI automation" title="Solutions that drive intelligence" body="Once buyers find you, these are the systems that answer, qualify and follow up." />
-    <div className="mt-11 grid gap-5 lg:grid-cols-12">
-      <Card className="lg:col-span-7" icon="chat" accent="violet" title="Custom AI chatbots" body="Design intelligent assistants tailored to automate support and sales workflows. Describe one and see how it would work." background={GLOW.violet}>
+    <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-4 sm:mt-11 sm:gap-5 md:grid-cols-2 lg:grid-cols-12">
+      <Card className="md:col-span-2 lg:col-span-7" icon="chat" accent="violet" title="Custom AI chatbots" body="Design intelligent assistants tailored to automate support and sales workflows. Describe one and see how it would work." background={GLOW.violet}>
         <Sketcher />
       </Card>
+      <div className="swipe md:contents">
       <Card className="lg:col-span-5" icon="list" accent="mint" title="Agent planning" body="Pick the right process first, set the limits, and agree what a good result looks like.">
         <Planning />
       </Card>
       <Card className="lg:col-span-5" icon="chart" accent="sun" title="Intelligent process optimization" body="Analyze workflows and deploy AI to increase efficiency, performance and profit.">
         <Bars />
       </Card>
-      <Card className="lg:col-span-7" icon="plug" accent="sky" title="AI integration and automation" body="Connect AI tools to the platforms and systems you already run on.">
+      <Card className="md:col-span-2 lg:col-span-7" icon="plug" accent="sky" title="AI integration and automation" body="Connect AI tools to the platforms and systems you already run on.">
         <div className="-mx-6 space-y-3 sm:-mx-8">
           {PILLS.map((row, i) => (
             <Marquee key={i} seconds={34 + i * 7} gap={12} reverse={i === 1}>
@@ -124,6 +125,7 @@ export const CapabilitiesBento: React.FC<{ onOpenContact?: (plan?: string) => vo
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3"><BookCallCta /><span className="text-[15.5px] text-soft">Bring one process. We will map it with you.</span></div>
       </Card>
+      </div>
     </div>
   </section>
 );

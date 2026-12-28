@@ -37,8 +37,8 @@
 :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
 
 @layer base {
-  html { background-color: var(--color-ink); color: #f3f5fd; overflow-x: clip; scroll-padding-top: 20px; }
-  body { background-color: var(--color-ink); color: #f3f5fd; overflow-x: clip; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  html { background-color: var(--color-ink); color: #f3f5fd; scroll-padding-top: 20px; }
+  body { background-color: var(--color-ink); color: #f3f5fd; padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
   ::selection { background: rgba(124, 92, 255, 0.55); color: #fff; }
   html:has(dialog[open]) { overflow: hidden; }
 }
@@ -132,6 +132,33 @@
 .field::placeholder { color: #6b7285; }
 .field:focus { outline: 2px solid #6d4aff; outline-offset: 1px; border-color: #6d4aff; }
 textarea.field { min-height: 130px; line-height: 1.55; resize: vertical; }
+
+/* ---- phones ----
+   The page itself never clips (see App.tsx): a clipped root can stop phone browsers from
+   drawing the strip that appears when their toolbars slide away. */
+@media (max-width: 767px) {
+  html { scroll-padding-top: 84px; } /* the bar sits at the top on phones */
+  .jump-targets [id] { scroll-margin-top: 8px; }
+
+  /* A row of similar cards becomes a sideways swipe; the next card always peeks in. */
+  .swipe {
+    display: flex; gap: 12px; margin-inline: -1rem; padding-inline: 1rem;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; scrollbar-width: none;
+  }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe > * { flex: 0 0 min(86%, 340px); min-width: 0; height: auto; /* all as tall as the tallest */ scroll-snap-align: start; }
+}
+
+/* Three plan cards need a desktop to sit side by side, so tablets swipe them too. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .swipe-tablet { display: flex; gap: 16px; margin-inline: -1.25rem; padding-inline: 1.25rem; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
+  .swipe-tablet > * { flex: 0 0 340px; height: auto; scroll-snap-align: start; }
+}
+
+@media (max-width: 639px) {
+  .aph-btn-primary, .aph-btn-secondary { padding-inline: 1.15rem; }
+}
 
 /* ---- dialogs ---- */
 @layer base { dialog { margin: auto; padding: 0; border: 0 solid; background: none; color: inherit; max-width: none; max-height: none; } }
