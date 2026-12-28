@@ -256,65 +256,6 @@ const AgentDemo: React.FC<{ accent: string }> = ({ accent }) => {
   );
 };
 
-/* -------------------------------------------------------------- Paid ads */
-
-const AdsDemo: React.FC<{ accent: string }> = ({ accent }) => {
-  const [i, setI] = useState(0);
-  return (
-    <Frame
-      title="Your ad, in context"
-      accent={accent}
-      caption={
-        i === 0
-          ? 'Shown below the answer and marked as sponsored. Availability depends on your account, industry and region.'
-          : 'Written the way people in the community talk, with the limits stated up front.'
-      }
-    >
-      <Segmented label="Choose a channel" options={['ChatGPT Ads', 'Reddit Ads']} value={i} onChange={setI} />
-      <div className="min-h-[250px]" aria-live="polite">
-        {i === 0 ? (
-          <>
-            <p className="ml-auto w-fit max-w-[88%] rounded-inner rounded-br-[5px] bg-white/[0.1] px-4 py-2.5 text-[14px] text-white">
-              Alternatives to Vendor A for a small clinic?
-            </p>
-            <p className="mt-4 text-[14px] leading-[1.6] text-dim">
-              Vendor B and Vendor C are both common picks for smaller teams. Vendor B has stronger reporting.
-            </p>
-            <div className="mt-4 rounded-inner border p-4" style={{ borderColor: `${accent}80`, background: `${accent}1a` }}>
-              <p className="flex justify-between text-[13px] text-soft">
-                <span>Your brand</span>
-                <span>Sponsored</span>
-              </p>
-              <p className="mt-1.5 text-[15.5px] font-medium text-white">Clinic rotas, set up in a week</p>
-              <p className="mt-1 text-[13.5px] text-soft">See the plan for teams under 50.</p>
-            </div>
-          </>
-        ) : (
-          <div className="rounded-inner border border-white/10 bg-white/[0.03] p-4">
-            <p className="text-[13px] text-dim">
-              u/yourbrand <span style={{ color: accent }}>Promoted</span>
-            </p>
-            <p className="mt-2 text-[16px] font-medium leading-[1.4] text-white">
-              We build rota software for clinics. Here’s the price, and what it can’t do yet.
-            </p>
-            <p className="mt-2 text-[14px] leading-[1.6] text-dim">
-              No payroll, no mobile app for managers. It does fill open shifts by text, and you can cancel monthly.
-            </p>
-            <div className="mt-4 flex gap-5 text-[13px] text-dim" aria-hidden="true">
-              <span className="flex items-center gap-1.5">
-                <ArrowBigUp size={17} /> Vote
-              </span>
-              <span className="flex items-center gap-1.5">
-                <MessageSquare size={15} /> Comments
-              </span>
-            </div>
-          </div>
-        )}
-      </div>
-    </Frame>
-  );
-};
-
 /* ------------------------------------------------------ Product marketing */
 
 const MESSAGE_PLACES = [
@@ -386,57 +327,14 @@ const GtmDemo: React.FC<{ accent: string }> = ({ accent }) => {
   );
 };
 
-/* ------------------------------------------------ Google Business Profile */
-
-const PROFILE = [
-  [
-    ['Category', 'Doctor', false],
-    ['Hours', 'Saturday not listed', false],
-    ['Photos', 'One, from years ago', false],
-    ['Latest review', 'No reply', false],
-    ['Booking', 'No link', false],
-  ],
-  [
-    ['Category', 'Dental clinic', true],
-    ['Hours', 'Open Saturday, 09:00 to 14:00', true],
-    ['Photos', 'Entrance, rooms and people', true],
-    ['Latest review', 'Answered the same day', true],
-    ['Booking', 'Opens your calendar', true],
-  ],
-] as const;
-
-const ProfileDemo: React.FC<{ accent: string }> = ({ accent }) => {
-  const [i, setI] = useState(0);
-  return (
-    <Frame title="A clinic’s profile" accent={accent} caption="Same clinic, same address. The second profile gives people a reason to call.">
-      <Segmented label="Compare the profile" options={['Before', 'After']} value={i} onChange={setI} />
-      <dl aria-live="polite">
-        {PROFILE[i].map(([k, v, ok]) => (
-          <div key={k} className="flex min-h-[52px] items-center gap-3 border-b border-white/[0.07] py-2.5 last:border-0">
-            <dt className="w-[104px] shrink-0 text-[14px] text-dim">{k}</dt>
-            <dd className="flex flex-1 items-center justify-between gap-3 text-[15px] text-[#f3f5fa]">
-              {v}
-              {ok ? <Check size={17} aria-hidden="true" className="shrink-0 text-[#6ee7b7]" /> : <X size={17} aria-hidden="true" className="shrink-0 text-[#fda4af]" />}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </Frame>
-  );
-};
-
 export const PillarDemo: React.FC<{ slug: string; accent: string }> = ({ slug, accent }) => {
   switch (slug) {
     case 'seo':
       return <CrawlDemo accent={accent} />;
-    case 'google-business-profile':
-      return <ProfileDemo accent={accent} />;
     case 'content-authority':
       return <ContentDemo accent={accent} />;
     case 'ai-agents-automation':
       return <AgentDemo accent={accent} />;
-    case 'paid-ads':
-      return <AdsDemo accent={accent} />;
     case 'product-marketing':
       return <MessageDemo accent={accent} />;
     case 'gtm':

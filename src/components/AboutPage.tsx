@@ -84,7 +84,7 @@ const DETAILS: [string, string][] = [
   ['Company', 'HeyDots'],
   ['Founded', '2024'],
   ['Leadership', 'Sadman Jarif, Chief Executive Officer. Hasin Chowdhury, Chief Operating Officer.'],
-  ['Services', 'AEO/GEO, SEO, Google Business Profile, Content & Authority, AI Agents & Automation, Paid Ads, Product Marketing, GTM Strategy & Agents'],
+  ['Services', 'AEO/GEO, SEO (including Google Business Profile), Content & Authority, AI Agents & Automation, Product Marketing, GTM Strategy & Agents'],
   ['AI engines monitored', 'ChatGPT, Gemini, Claude, Perplexity, Google AI Overviews'],
   ['Working model', 'Remote, serving clients worldwide'],
   ['Engagements', 'Monthly plans from $5,000 with a 90-day first term. AI agent builds from $3,000, one time.'],
@@ -300,7 +300,7 @@ export const AboutPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) =>
       </section>
 
       <section className={SECTION}>
-        <SplitHead title="Our services" body="Eight services, planned as one system. Most clients begin with two and add others as their needs change." />
+        <SplitHead title="Our services" body="Six services, planned as one system. Most clients begin with two and add others as their needs change." />
         <ul className="mt-11 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES_DATA.map((s) => (
             <li key={s.slug}>

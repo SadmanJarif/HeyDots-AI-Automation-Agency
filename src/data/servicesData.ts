@@ -1,6 +1,5 @@
 import { SERVICE_PAGE_EXTENSIONS } from './servicePageDetails.ts';
 import { PRODUCT_GTM_EXTENSIONS } from './productGtmDetails.ts';
-import { LOCAL_PROFILE_EXTENSIONS } from './localProfileDetails.ts';
 import type {
   ServiceCardDetail,
   ServiceFaqEntry,
@@ -65,7 +64,7 @@ export interface ProcessPhaseStep {
 }
 
 export const SERVICES_DATA: ServiceItem[] = SERVICE_INDEX.map((service) => {
-  const ext = SERVICE_PAGE_EXTENSIONS[service.slug] ?? PRODUCT_GTM_EXTENSIONS[service.slug] ?? LOCAL_PROFILE_EXTENSIONS[service.slug];
+  const ext = SERVICE_PAGE_EXTENSIONS[service.slug] ?? PRODUCT_GTM_EXTENSIONS[service.slug];
   return {
     ...service,
     heroHeadline: ext.heroHeadline,
@@ -146,12 +145,11 @@ export const PROCESS_ROADMAP: ProcessPhaseStep[] = [
     window: 'Weeks 4–8',
     title: 'Launch & Automate',
     summary:
-      'Your chosen services go live together — publishing citation-ready content, deploying custom AI agents, and activating targeted paid acquisition.',
+      'Your chosen services go live together — publishing citation-ready content, deploying custom AI agents, and keeping your Google profile active.',
     deliverables: [
       'AEO/GEO and SEO content clusters published on weekly cadence',
       'Founder thought leadership and distribution loops activated',
       'Production AI chat, qualification & CRM follow-up workflows live',
-      'ChatGPT Ads & Reddit Ads campaigns launched',
     ],
   },
   {

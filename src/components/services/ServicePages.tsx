@@ -89,10 +89,6 @@ const PRICE_FOR: Record<string, { title: string; body: string }> = {
     title: 'From $3,000 one time, or included from $7,500 a month',
     body: 'Start with one AI Agent Build, scoped and priced before we begin. AEO/GEO Scale and Dominate include agent builds, with a 90-day first term.',
   },
-  'paid-ads': {
-    title: 'Part of AEO/GEO Dominate, $9,500 a month',
-    body: 'We manage ChatGPT Ads and Reddit Ads. Ad spend is separate, and you pay it straight to the platform. 90-day first term, then month to month.',
-  },
   'product-marketing': {
     title: 'Included in AEO/GEO Dominate, $9,500 a month',
     body: 'On Growth and Scale you can swap it in for some of your monthly pages. 90-day first term, then month to month.',
@@ -100,10 +96,6 @@ const PRICE_FOR: Record<string, { title: string; body: string }> = {
   gtm: {
     title: 'Included in AEO/GEO Dominate, $9,500 a month',
     body: 'On Growth and Scale you can swap it in for some of your monthly pages. 90-day first term, then month to month.',
-  },
-  'google-business-profile': {
-    title: 'Included in every monthly plan, from $5,000 a month',
-    body: 'Growth covers one location, Scale up to three and Dominate up to five, alongside your SEO and AEO/GEO work. 90-day first term, then month to month.',
   },
 };
 const PRICE_DEFAULT = {
@@ -195,11 +187,9 @@ const PageJump: React.FC = () => (
 
 const NEEDS = [
   { need: 'AI recommends my competitors', to: 'aeo-geo' },
-  { need: 'Google traffic does not turn into leads', to: 'seo' },
-  { need: 'Nearby customers do not find us on Maps', to: 'google-business-profile' },
+  { need: 'We do not show up on Google or Maps', to: 'seo' },
   { need: 'We never find time to publish', to: 'content-authority' },
   { need: 'New leads wait too long for a reply', to: 'ai-agents-automation' },
-  { need: 'We need leads this quarter', to: 'paid-ads' },
   { need: 'People do not get what we do', to: 'product-marketing' },
   { need: 'We need a plan for getting customers', to: 'gtm' },
 ];
@@ -208,7 +198,7 @@ const NEEDS = [
 const ServiceFinder: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => (
   <div className={`${PANEL} border border-white/15 bg-[#0c1020] p-5 sm:p-10`}>
     <h2 className="px-1 text-[23px] font-medium tracking-[-0.03em] text-white sm:text-[28px]">What sounds most like you?</h2>
-    <ul className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+    <ul className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
       {NEEDS.map((n) => {
         const s = getServiceBySlug(n.to)!;
         return (
@@ -256,7 +246,7 @@ export const ServicesHubPage: React.FC<PageProps> = ({ onNavigate }) => {
   usePageMeta({
     title: 'Services: AEO/GEO, SEO, Google Profile & AI Agents | HeyDots',
     description:
-      'Eight services in one system: AEO/GEO, SEO, Google Business Profile, content, AI agents, ads, product marketing and GTM. Plans from $5,000 a month.',
+      'Six services in one system: AEO/GEO, SEO with Google Business Profile, content, AI agents, product marketing and GTM. Plans from $5,000 a month.',
     canonicalPath: '/services',
     jsonLd,
   });
@@ -267,7 +257,7 @@ export const ServicesHubPage: React.FC<PageProps> = ({ onNavigate }) => {
         onNavigate={onNavigate}
         trail={[{ label: 'Home', to: '/' }, { label: 'Services' }]}
         lines={['Get found, get chosen,', 'and follow up fast.']}
-        body="Eight services, one system. Start with the one you need most and add others when they will help."
+        body="Six services, one system. Start with the one you need most and add others when they will help."
         seed={31007}
         visual={<ServiceFinder onNavigate={onNavigate} />}
       >
@@ -418,7 +408,7 @@ export const ServicePage: React.FC<PageProps & { slug: string }> = ({ slug, onNa
         <SectionHead label="What we do" title={`Everything inside ${service.name}`} align="center" />
         <div className="mt-11 grid gap-5 md:grid-cols-2">
           {service.subServices.map((sub, i) => (
-            <Reveal key={sub.slug} delay={(i % 2) * 0.06} className="h-full">
+            <Reveal key={sub.slug} delay={(i % 2) * 0.06} className="h-full md:last:odd:col-span-2">
               <RouteLink
                 to={`${path}/${sub.slug}`}
                 onNavigate={onNavigate}

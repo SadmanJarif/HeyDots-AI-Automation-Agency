@@ -7,10 +7,8 @@
 export const SERVICE_ACCENTS: Record<string, string> = {
   'aeo-geo': '#a78bfa',
   seo: '#34d399',
-  'google-business-profile': '#4ade80',
   'content-authority': '#fbbf24',
   'ai-agents-automation': '#38bdf8',
-  'paid-ads': '#fb7185',
   'product-marketing': '#e879f9',
   gtm: '#fb923c',
 };
@@ -21,10 +19,8 @@ export const getServiceAccent = (slug: string): string => SERVICE_ACCENTS[slug] 
 const SERVICE_TONES: Record<string, string> = {
   'aeo-geo': '#a78bfa',
   seo: '#7ea4ff',
-  'google-business-profile': '#6fb1ff',
   'content-authority': '#c08bfc',
   'ai-agents-automation': '#5cb8ff',
-  'paid-ads': '#8f94ff',
   'product-marketing': '#d08bf5',
   gtm: '#6f8cff',
 };
@@ -48,15 +44,9 @@ export const SERVICE_ENGINES: Record<string, ServiceEngine> = {
   },
   seo: {
     inputsLabel: 'What we look at',
-    inputs: ['Crawl data', 'Search Console', 'Page speed', 'Site structure', 'Backlinks'],
-    work: ['Technical fixes', 'Page architecture', 'Internal links', 'Digital PR'],
+    inputs: ['Crawl data', 'Search Console', 'Page speed', 'Google profile', 'Backlinks'],
+    work: ['Technical fixes', 'Page architecture', 'Google profile', 'Digital PR'],
     outcomes: ['Key pages indexed', 'Buyers land on the right page', 'A base AI can read'],
-  },
-  'google-business-profile': {
-    inputsLabel: 'What customers check',
-    inputs: ['Google Maps', 'Google Search', 'Reviews', 'Photos', 'Opening hours'],
-    work: ['Profile setup', 'Posts and photos', 'Review replies', 'Matching details'],
-    outcomes: ['Found nearby', 'Trusted at a glance', 'Calls and directions'],
   },
   'content-authority': {
     inputsLabel: 'What you already know',
@@ -69,12 +59,6 @@ export const SERVICE_ENGINES: Record<string, ServiceEngine> = {
     inputs: ['Website chat', 'Phone calls', 'Forms', 'Email', 'CRM updates'],
     work: ['Answer', 'Qualify', 'Update tools', 'Ask a person'],
     outcomes: ['Fast replies', 'Calls on the calendar', 'A clean CRM'],
-  },
-  'paid-ads': {
-    inputsLabel: 'Where buyers are',
-    inputs: ['ChatGPT Ads', 'Reddit Ads', 'Buyer questions', 'Communities'],
-    work: ['Angles', 'Landing pages', 'Tracking', 'Lead follow-up'],
-    outcomes: ['Qualified leads', 'Clear cost per lead', 'Angles to reuse'],
   },
   'product-marketing': {
     inputsLabel: 'What we learn from',
@@ -102,16 +86,6 @@ export interface ServiceSignals {
 
 /** What we report for each service: what moves first, and what it leads to. */
 export const SERVICE_SIGNALS: Record<string, ServiceSignals> = {
-  'google-business-profile': {
-    early: [
-      { name: 'Profile completeness', note: 'Every field that applies to you is filled in and correct.' },
-      { name: 'New reviews and replies', note: 'Genuine reviews received, and how many were answered.' },
-    ],
-    results: [
-      { name: 'Calls and direction requests', note: 'Actions people take straight from your profile.' },
-      { name: 'Visibility across your area', note: 'The same searches, checked from the same points each month.' },
-    ],
-  },
   'aeo-geo': {
     early: [
       { name: 'Times you are named', note: 'Across the buyer questions we agreed, in five engines.' },
@@ -152,16 +126,6 @@ export const SERVICE_SIGNALS: Record<string, ServiceSignals> = {
       { name: 'Calls booked', note: 'Meetings the agent put in your calendar.' },
     ],
   },
-  'paid-ads': {
-    early: [
-      { name: 'Cost per useful click', note: 'Clicks from people who fit, not everyone.' },
-      { name: 'Page conversion', note: 'Visitors who do the one thing the page asks.' },
-    ],
-    results: [
-      { name: 'Cost per qualified lead', note: 'After your team has checked the lead.' },
-      { name: 'Pipeline from ads', note: 'Open deals that started with a campaign.' },
-    ],
-  },
   'product-marketing': {
     early: [
       { name: 'Buyers who get it', note: 'People who can repeat what you do after one read.' },
@@ -194,24 +158,6 @@ export interface ServiceComparison {
 }
 
 export const SERVICE_COMPARISONS: Record<string, ServiceComparison> = {
-  'google-business-profile': {
-    heading: 'A listing is easy. A profile people choose takes care.',
-    oldTitle: 'Set up and forgotten',
-    oldGoal: 'Fills in the form once',
-    oldWay: [
-      'Keywords squeezed into the business name',
-      'Stock photos and old opening hours',
-      'Reviews bought, or left without a reply',
-      'Position checked once, from the office',
-    ],
-    newGoal: 'Keeps the profile accurate and active',
-    newWay: [
-      'Your real name, with the right categories and services',
-      'Your own photos and hours that are always correct',
-      'Every customer asked, every review answered',
-      'Visibility checked across the whole area you serve',
-    ],
-  },
   'aeo-geo': {
     heading: 'Ranking gets you listed. Answers get you chosen.',
     oldTitle: 'Traditional SEO agency',
@@ -284,24 +230,6 @@ export const SERVICE_COMPARISONS: Record<string, ServiceComparison> = {
       'Runs in your accounts, owned by you',
     ],
   },
-  'paid-ads': {
-    heading: 'A click is only worth what happens next.',
-    oldTitle: 'Standalone ad buyer',
-    oldGoal: 'Manages the bids',
-    oldWay: [
-      'Sends clicks to your homepage',
-      'Optimizes for cheap leads',
-      'Leads wait hours for a reply',
-      'Winning angles never leave the ad account',
-    ],
-    newGoal: 'Manages the whole path',
-    newWay: [
-      'A landing page matched to each ad',
-      'Optimizes toward qualified pipeline in your CRM',
-      'AI follow-up starts as soon as the lead arrives',
-      'Winning angles feed your SEO and AEO pages',
-    ],
-  },
   'product-marketing': {
     heading: 'If buyers have to work it out, they leave.',
     oldTitle: 'Strategy deck agency',
@@ -356,7 +284,7 @@ const bad = (text: string): Cell => ({ text, tone: 'bad' });
 const warn = (text: string): Cell => ({ text, tone: 'warn' });
 
 export const SERVICE_ARTIFACTS: Record<string, ServiceArtifact> = {
-  'profile-setup-optimization': {
+  'google-business-profile': {
     kind: 'table',
     title: 'Profile audit',
     caption: 'An example audit for a dental clinic. Each gap comes with a fix.',
@@ -367,43 +295,6 @@ export const SERVICE_ARTIFACTS: Record<string, ServiceArtifact> = {
       ['Saturday hours', bad('Shown as closed'), good('09:00 to 14:00')],
       ['Booking link', bad('Missing'), good('Added and tracked')],
       ['Second listing', warn('Old address'), good('Reported to Google')],
-    ],
-  },
-  'reviews-reputation': {
-    kind: 'chat',
-    title: 'Review and reply',
-    caption: 'The reply solves the problem, and future customers read it too.',
-    messages: [
-      { from: 'Customer, 3 stars', text: 'Great treatment, but I waited 25 minutes past my appointment.', side: 'left' },
-      {
-        from: 'Reply, approved by you',
-        text: 'Thank you, Maria, and sorry about the wait. An emergency ran over that morning. We now text patients when we are running late. Please call us if we can help with anything else.',
-        side: 'right',
-      },
-    ],
-  },
-  'posts-photos-updates': {
-    kind: 'table',
-    title: 'This month on your profile',
-    caption: 'Sent to you once a month, so approval takes a few minutes.',
-    columns: ['Update', 'Type', 'Status'],
-    rows: [
-      ['Now open on Saturdays', 'Post', good('Published')],
-      ['New treatment room', '4 photos', good('Published')],
-      ['Free check-up for new patients', 'Offer', warn('Your approval')],
-      ['Public holiday on Monday', 'Hours', good('Scheduled')],
-    ],
-  },
-  'maps-visibility-reporting': {
-    kind: 'table',
-    title: 'Map check: “dentist near me”',
-    caption: 'The same search from four places. Position depends on where the customer is standing.',
-    columns: ['Searched from', 'Month 1', 'Month 3'],
-    rows: [
-      ['Your street', good('2nd'), good('1st')],
-      ['City centre', warn('8th'), warn('5th')],
-      ['North side', bad('Not shown'), warn('9th')],
-      ['Across the river', bad('Not shown'), bad('Not shown')],
     ],
   },
   'ai-visibility-audit-tracking': {
@@ -542,14 +433,13 @@ export const SERVICE_ARTIFACTS: Record<string, ServiceArtifact> = {
   },
   'content-distribution': {
     kind: 'flow',
-    title: 'One guide, four more uses',
+    title: 'One guide, three more uses',
     caption: 'Publishing is the halfway point.',
     steps: [
       { label: 'Guide goes live', detail: 'Published on your site', tone: 'good' },
       { label: 'LinkedIn', detail: 'Three posts, each making one point' },
       { label: 'Newsletter', detail: 'A short brief with a link back' },
       { label: 'Sales library', detail: 'A link and summary reps can paste' },
-      { label: 'Paid', detail: 'The best angle tested as an ad' },
     ],
   },
   'ai-chat-voice-agents': {
@@ -597,27 +487,6 @@ export const SERVICE_ARTIFACTS: Record<string, ServiceArtifact> = {
       { from: 'Priya', side: 'right', text: 'Draft the kickoff email.' },
       { from: 'Copilot', side: 'left', text: 'Draft ready. It will not be sent until you approve it.' },
     ],
-  },
-  'chatgpt-ads': {
-    kind: 'table',
-    title: 'Where an ad earns its cost',
-    caption: 'The platform decides final placement. We choose where to compete.',
-    columns: ['Buyer question', 'Are you in the answer?', 'Call'],
-    rows: [
-      ['Alternatives to Vendor A', bad('No'), good('Buy')],
-      ['Is Your Brand any good?', warn('Partly'), warn('Test')],
-      ['Best tool for small clinics', good('Yes, first'), 'Hold'],
-      ['What is shift scheduling?', bad('No'), 'Skip'],
-    ],
-  },
-  'reddit-ads': {
-    kind: 'compare',
-    title: 'Promoted post',
-    caption: 'Reddit readers skip slogans. They stop for something specific.',
-    beforeLabel: 'Gets ignored',
-    before: 'Transform your clinic with the #1 AI-powered workforce solution. Book a demo today!',
-    afterLabel: 'Gets read',
-    after: 'We make rota software for clinics. Here is what it costs, what it can’t do yet, and how it compares to a spreadsheet.',
   },
   'positioning-messaging': {
     kind: 'compare',

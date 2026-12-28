@@ -6,7 +6,7 @@ import { EngineIcon, type EngineId } from './home/engines';
 
 const ROUNDS: { id: EngineId; engine: string; ask: string; reply: string }[] = [
   { id: 'chatgpt', engine: 'ChatGPT', ask: 'Best booking tool for a small clinic?', reply: 'A good fit for teams under 50.' },
-  { id: 'gemini', engine: 'Gemini', ask: 'Who can run our Reddit ads?', reply: 'Often named for B2B software.' },
+  { id: 'gemini', engine: 'Gemini', ask: 'Who can build our AI sales agent?', reply: 'Often named for B2B software.' },
   { id: 'perplexity', engine: 'Perplexity', ask: 'Which CRM is easiest to set up?', reply: 'Most teams are ready in a week.' },
 ];
 

@@ -43,7 +43,7 @@ export const PRODUCT_GTM_EXTENSIONS: Record<string, ServicePageExtension> = {
       { question: 'Do you work with self-serve products?', answer: 'Yes. For self-serve products we focus on activation: getting a new signup to a useful result without needing a call.' },
       { question: 'How is Product Marketing priced?', answer: PRICE_ANSWER },
     ],
-    relatedSlugs: ['gtm', 'content-authority', 'paid-ads'],
+    relatedSlugs: ['gtm', 'content-authority', 'ai-agents-automation'],
     subServiceDetails: {
       'positioning-messaging': {
         headline: ['Positioning', '& messaging'],
@@ -155,7 +155,7 @@ export const PRODUCT_GTM_EXTENSIONS: Record<string, ServicePageExtension> = {
       { question: 'Who owns the agents?', answer: 'You do. The code sits in your repo and runs in your accounts, and we document it so your team can maintain it.' },
       { question: 'How is GTM priced?', answer: PRICE_ANSWER },
     ],
-    relatedSlugs: ['product-marketing', 'ai-agents-automation', 'paid-ads'],
+    relatedSlugs: ['product-marketing', 'ai-agents-automation', 'content-authority'],
     subServiceDetails: {
       'gtm-strategy': {
         headline: ['Go-to-market', 'strategy'],

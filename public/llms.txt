@@ -10,7 +10,7 @@
 - LinkedIn: https://www.linkedin.com/company/heydots
 
 ## Main pages
-- [Services](https://www.heydots.com/services): all eight services
+- [Services](https://www.heydots.com/services): all six services
 - [Free tools](https://www.heydots.com/free-tools): nine tools, no sign-up
 - [Pricing](https://www.heydots.com/pricing): every plan with its price
 - [About](https://www.heydots.com/about): the founders and how a project runs
@@ -20,10 +20,9 @@
 ## Pricing
 - AEO/GEO Growth: $5,000 a month, 90-day first term, then month to month. Includes 6 finished pages a month, 25 buyer questions tracked, 1 Google Business Profile. AEO/GEO, SEO and content, shipped weekly. AI visibility tracking across AI engines. Monthly report with what changed and what is next. Best for: B2B and SaaS companies that need pipeline from AI search.
 - AEO/GEO Scale: $7,500 a month, 90-day first term, then month to month. Includes 9 finished pages a month, 45 buyer questions tracked, 3 Google Business Profiles. Everything in Growth. More pages, more markets or a second brand. Digital PR and authority content. AI agents and automation builds included. Best for: Companies competing in a crowded category.
-- AEO/GEO Dominate: $9,500 a month, 90-day first term, then month to month. Includes 12 finished pages a month, 75 buyer questions tracked, 5 Google Business Profiles. Everything in Scale. Full category coverage across AI engines. Paid ads management for ChatGPT Ads and Reddit Ads. Priority delivery and a weekly strategy call. Best for: Category leaders who want to own AI recommendations.
+- AEO/GEO Dominate: $9,500 a month, 90-day first term, then month to month. Includes 12 finished pages a month, 75 buyer questions tracked, 5 Google Business Profiles. Everything in Scale. Full category coverage across AI engines. Priority delivery and a weekly strategy call. Best for: Category leaders who want to own AI recommendations.
 - AI Agent Build: from $3,000 one time. Custom AI agent or automation, connected to your tools. Scoped and priced up front before we start. Testing and documentation. You own the code and workflows. Best for: One clear process you want automated.
 - Software, SaaS, CRM, website and bundle work: quoted on a call.
-- Ad spend is separate. You pay it straight to the platform.
 - HeyDots does not guarantee rankings, AI recommendations or return on investment. Clients own the code, content and accounts.
 
 ## Free tools
@@ -33,9 +32,9 @@
 - [Google profile scorecard](https://www.heydots.com/free-tools/google-profile-scorecard): Is your Google profile finished? Tick what you have done. Get a score, and the next three jobs in order of value.
 - [Quotable writing check](https://www.heydots.com/free-tools/quotable-writing-check): Would AI quote this page? Paste a paragraph. We flag long sentences, empty words and missing facts.
 - [Slow reply calculator](https://www.heydots.com/free-tools/slow-reply-calculator): What do late replies cost you? Use your own numbers to see how much revenue waits in an unanswered inbox.
-- [Ad budget calculator](https://www.heydots.com/free-tools/ad-budget-calculator): Will your ads pay for themselves? Work out leads, cost per customer and the most you can pay per click before you spend.
 - [Positioning builder](https://www.heydots.com/free-tools/positioning-builder): Can you say what you do in one line? Answer five questions and get a headline, a pitch and an opening line for sales calls.
 - [Pipeline planner](https://www.heydots.com/free-tools/pipeline-planner): How many conversations do you need? Start from a revenue goal and work back to deals, meetings and new conversations each week.
+- [Ad budget calculator](https://www.heydots.com/free-tools/ad-budget-calculator): Will your ads pay for themselves? Work out leads, cost per customer and the most you can pay per click before you spend.
 
 ## Services
 - [AEO/GEO](https://www.heydots.com/services/aeo-geo): Position your brand inside AI-generated answers.
@@ -43,16 +42,12 @@
   - [Generative Engine Optimization](https://www.heydots.com/services/aeo-geo/generative-engine-optimization)
   - [Answer Engine Optimization](https://www.heydots.com/services/aeo-geo/answer-engine-optimization)
   - [AI Citations & Entity Building](https://www.heydots.com/services/aeo-geo/ai-citations-entity-building)
-- [SEO](https://www.heydots.com/services/seo): Clean technical foundations that compound search demand.
+- [SEO](https://www.heydots.com/services/seo): Get found on Google Search and Maps.
   - [Technical SEO](https://www.heydots.com/services/seo/technical-seo)
   - [On-Page SEO & Site Architecture](https://www.heydots.com/services/seo/on-page-seo-architecture)
   - [Authority & Digital PR](https://www.heydots.com/services/seo/authority-digital-pr)
   - [Local & E-commerce SEO](https://www.heydots.com/services/seo/local-ecommerce-seo)
-- [Google Business Profile](https://www.heydots.com/services/google-business-profile): Optimization and management for Search and Maps.
-  - [Profile Setup & Optimization](https://www.heydots.com/services/google-business-profile/profile-setup-optimization)
-  - [Reviews & Reputation](https://www.heydots.com/services/google-business-profile/reviews-reputation)
-  - [Posts, Photos & Updates](https://www.heydots.com/services/google-business-profile/posts-photos-updates)
-  - [Maps Visibility & Reporting](https://www.heydots.com/services/google-business-profile/maps-visibility-reporting)
+  - [Google Business Profile](https://www.heydots.com/services/seo/google-business-profile)
 - [Content & Authority](https://www.heydots.com/services/content-authority): Original editorial assets that build trust with buyers and models.
   - [Content Strategy](https://www.heydots.com/services/content-authority/content-strategy)
   - [Thought Leadership & Founder Content](https://www.heydots.com/services/content-authority/thought-leadership-founder-content)
@@ -63,9 +58,6 @@
   - [Lead Qualification & Follow-Up Automation](https://www.heydots.com/services/ai-agents-automation/lead-qualification-follow-up)
   - [CRM & Workflow Automation](https://www.heydots.com/services/ai-agents-automation/crm-workflow-automation)
   - [Internal Ops Copilots](https://www.heydots.com/services/ai-agents-automation/internal-ops-copilots)
-- [Paid Ads](https://www.heydots.com/services/paid-ads): Targeted demand capture across emerging AI and high-intent B2B channels.
-  - [ChatGPT Ads](https://www.heydots.com/services/paid-ads/chatgpt-ads)
-  - [Reddit Ads](https://www.heydots.com/services/paid-ads/reddit-ads)
 - [Product Marketing](https://www.heydots.com/services/product-marketing): The right words, from website to sales call.
   - [Positioning & Messaging](https://www.heydots.com/services/product-marketing/positioning-messaging)
   - [Product & Feature Launches](https://www.heydots.com/services/product-marketing/product-launches)

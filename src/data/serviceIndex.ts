@@ -84,11 +84,11 @@ export const SERVICE_INDEX: BaseServiceItem[] = [
     number: '02',
     slug: 'seo',
     name: 'SEO',
-    tagline: 'Clean technical foundations that compound search demand',
+    tagline: 'Get found on Google Search and Maps',
     bestFor: 'Companies with stalled organic pipelines, messy site migrations, or unindexed commercial pages',
     outcome: 'Crawl-clean architecture and commercial search pages that feed both Google and AI retrieval',
     description:
-      'Search crawlers and AI grounding pipelines rely on the same technical clarity. We fix index bloat, rebuild commercial page hierarchies, and earn editorial authority so high-intent buyers find the right page first.',
+      'Search crawlers and AI grounding pipelines rely on the same technical clarity. We fix index bloat, rebuild commercial page hierarchies, and earn editorial authority and manage your Google Business Profile so high-intent buyers find the right page first.',
     icon: 'search',
     subServices: [
       {
@@ -115,46 +115,17 @@ export const SERVICE_INDEX: BaseServiceItem[] = [
         blurb:
           'Tightens collection taxonomies, product schema, faceted navigation, and regional landing pages for multi-location and catalog-driven stores.',
       },
-    ],
-  },
-  {
-    id: 'google-business-profile',
-    number: '03',
-    slug: 'google-business-profile',
-    name: 'Google Business Profile',
-    metaTitle: 'Google Business Profile (GMB) Management | HeyDots',
-    tagline: 'Optimization and management for Search and Maps',
-    bestFor: 'Local, multi-location and service-area businesses that meet customers in person',
-    outcome: 'A complete, active profile that brings more calls, direction requests and bookings',
-    description:
-      'We optimize and manage your Google Business Profile (formerly Google My Business, or GMB): setup, categories, posts, photos, reviews and monthly reporting, so nearby customers find you and choose you.',
-    icon: 'map-pin',
-    subServices: [
       {
-        slug: 'profile-setup-optimization',
-        name: 'Profile Setup & Optimization',
-        blurb: 'Verification, categories, services, hours and links, completed correctly so Google understands what you do and where.',
-      },
-      {
-        slug: 'reviews-reputation',
-        name: 'Reviews & Reputation',
-        blurb: 'An easy way to ask every customer for an honest Google review, and a considered reply to each one that arrives.',
-      },
-      {
-        slug: 'posts-photos-updates',
-        name: 'Posts, Photos & Updates',
-        blurb: 'Regular posts, real photos and correct hours, so your Google profile always looks open, current and cared for.',
-      },
-      {
-        slug: 'maps-visibility-reporting',
-        name: 'Maps Visibility & Reporting',
-        blurb: 'See where you appear on Google Maps across your area, and how many calls, directions and bookings it brings.',
+        slug: 'google-business-profile',
+        name: 'Google Business Profile',
+        blurb:
+          'Your Google Business Profile (formerly Google My Business, or GMB) set up properly and kept active: categories, posts, photos, review replies and Maps reporting.',
       },
     ],
   },
   {
     id: 'content-authority',
-    number: '04',
+    number: '03',
     slug: 'content-authority',
     name: 'Content & Authority',
     tagline: 'Original editorial assets that build trust with buyers and models',
@@ -192,7 +163,7 @@ export const SERVICE_INDEX: BaseServiceItem[] = [
   },
   {
     id: 'ai-agents-automation',
-    number: '05',
+    number: '04',
     slug: 'ai-agents-automation',
     name: 'AI Agents & Automation',
     tagline: 'Production AI systems engineered for speed and human oversight',
@@ -229,34 +200,8 @@ export const SERVICE_INDEX: BaseServiceItem[] = [
     ],
   },
   {
-    id: 'paid-ads',
-    number: '06',
-    slug: 'paid-ads',
-    name: 'Paid Ads',
-    tagline: 'Targeted demand capture across emerging AI and high-intent B2B channels',
-    bestFor: 'Teams needing qualified pipeline now while organic SEO and AEO/GEO compound over 90 days',
-    outcome: 'Message-matched paid campaigns tied directly to clean landing pages, attribution, and instant lead follow-up',
-    description:
-      'Paid media works when creative, landing pages, conversion tracking, and CRM follow-up are built together. We run high-intent campaigns across ChatGPT Ads and Reddit Ads without wasted spend.',
-    icon: 'megaphone',
-    subServices: [
-      {
-        slug: 'chatgpt-ads',
-        name: 'ChatGPT Ads',
-        blurb:
-          'Positions your offer for emerging conversational ad placements with intent-matched landing pages, crisp proof, and immediate follow-up capture.',
-      },
-      {
-        slug: 'reddit-ads',
-        name: 'Reddit Ads',
-        blurb:
-          'Reaches high-intent buyers researching tools and agencies inside niche subreddits with native, non-spammy creative and dedicated landing pages.',
-      },
-    ],
-  },
-  {
     id: 'product-marketing',
-    number: '07',
+    number: '05',
     slug: 'product-marketing',
     name: 'Product Marketing',
     tagline: 'The right words, from website to sales call',
@@ -289,7 +234,7 @@ export const SERVICE_INDEX: BaseServiceItem[] = [
   },
   {
     id: 'gtm',
-    number: '08',
+    number: '06',
     slug: 'gtm',
     name: 'GTM Strategy & Agents',
     tagline: 'A focused plan, and agents that help run it',

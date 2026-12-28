@@ -16,7 +16,6 @@ const TOPICS: { name: string; icon: PixelIconName; accent: Accent; hint: string;
   { name: 'SEO and content', icon: 'search', accent: 'cobalt', hint: 'Your website, and the searches you would like to win.', tool: 'search-snippet-preview' },
   { name: 'Google profile', icon: 'pin', accent: 'mint', hint: 'Your business name, your town and how many locations you have.', tool: 'google-profile-scorecard' },
   { name: 'AI agents', icon: 'bot', accent: 'sky', hint: 'The task you repeat most, and the tools it touches.', tool: 'slow-reply-calculator' },
-  { name: 'Paid ads', icon: 'horn', accent: 'sun', hint: 'What you sell, your monthly budget and what a customer is worth.', tool: 'ad-budget-calculator' },
   { name: 'Something else', icon: 'chat', accent: 'pink', hint: 'Tell us what is on your mind.', tool: 'positioning-builder' },
 ];
 
@@ -56,7 +55,7 @@ export const ContactPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
   );
   usePageMeta({
     title: 'Contact HeyDots: Talk to the Founders',
-    description: 'Ask about AI visibility, SEO, content, ads or AI agents. Write to HeyDots or book a 30-minute call. We reply within one business day.',
+    description: 'Ask about AI visibility, SEO, Google profiles, content or AI agents. Write to HeyDots or book a 30-minute call. We reply within one business day.',
     canonicalPath: '/contact',
     jsonLd,
   });

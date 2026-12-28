@@ -103,7 +103,7 @@ export const TOOL_PAGES: Record<string, ToolPageCopy> = {
       { question: 'How long until changes show?', answer: 'Most edits appear within a few days. Some go through a review by Google first.' },
       { question: 'Does the profile help with AI answers?', answer: 'It helps with local questions. Google uses profile data in its own answers, and matching facts across the web make you easier to trust.' },
     ],
-    guide: { label: 'See the Google Business Profile service', to: '/services/google-business-profile' },
+    guide: { label: 'See the Google Business Profile service', to: '/services/seo/google-business-profile' },
   },
   'quotable-writing-check': {
     title: 'Quotable Writing Check: Would AI Quote You? | HeyDots',
@@ -172,7 +172,7 @@ export const TOOL_PAGES: Record<string, ToolPageCopy> = {
       { question: 'Does this work for ChatGPT Ads and Reddit Ads?', answer: 'Yes. The arithmetic is the same on every channel that charges for clicks.' },
       { question: 'What about customers who buy again?', answer: 'Enter what a customer is worth over a year rather than their first order.' },
     ],
-    guide: { label: 'See the paid ads service', to: '/services/paid-ads' },
+    guide: { label: 'See the go-to-market service', to: '/services/gtm' },
   },
   'positioning-builder': {
     title: 'Positioning Builder: Headline and Pitch, Free | HeyDots',

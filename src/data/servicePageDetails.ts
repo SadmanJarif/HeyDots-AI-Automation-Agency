@@ -156,7 +156,7 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
       {
         question: 'Is AEO/GEO a new offer at HeyDots?',
         answer:
-          'Yes — HeyDots was founded in 2024 as an AI automation agency serving 30+ real AI automation clients, and we expanded into AEO/GEO alongside SEO, Content, and Paid Ads so clients get one complete growth system. We never fabricate AEO numbers.',
+          'Yes — HeyDots was founded in 2024 as an AI automation agency serving 30+ real AI automation clients, and we expanded into AEO/GEO alongside SEO and Content so clients get one complete growth system. We never fabricate AEO numbers.',
       },
       {
         question: 'How do you check what AI says about us?',
@@ -431,7 +431,28 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
         faqs: [
           { question: 'Do you handle both local service businesses and e-commerce catalogs?', answer: 'Yes — we tailor the architecture to your exact revenue model, whether regional service areas or multi-category product catalogs.' },
           { question: 'How do you stop Shopify or filter URLs from bloating the index?', answer: 'We configure strict canonical, parameter, and internal-linking governance so crawlers focus on revenue collections and products.' },
-          { question: 'Can this connect with our paid ads and conversion pages?', answer: 'Yes — cleaner category, product, and local pages immediately strengthen conversion rates for ChatGPT Ads and Reddit Ads too.' },
+          { question: 'Is Google Business Profile management included?', answer: 'Yes. It is part of our SEO service and has its own page, covering setup, posts, photos, reviews and Maps reporting.' },
+        ],
+      },
+      'google-business-profile': {
+        headline: ['Google Business Profile', 'optimization & management.'],
+        buyer: 'Local, multi-location and service-area businesses that meet customers in person.',
+        outcome: 'A complete, active profile that brings more calls, direction requests and bookings.',
+        problemSummary:
+          'Your profile (formerly Google My Business, or GMB) is often the first thing a nearby customer sees. Old hours, a vague category or reviews without replies send them to the next business on the map.',
+        deliverables: [
+          { title: 'Profile setup and cleanup', detail: 'Ownership, verification, the most accurate categories, services, hours and links. Duplicates are reported or merged.' },
+          { title: 'Reviews and replies', detail: 'A simple way to ask every customer for an honest review, and a considered reply to each one.' },
+          { title: 'Posts, photos and updates', detail: 'Regular posts, real photos and correct holiday hours, prepared for your approval.' },
+          { title: 'Maps visibility and reporting', detail: 'The same searches checked from several points across your area, with calls, directions and bookings each month.' },
+        ],
+        faqs: [
+          { question: 'Is this the same as Google My Business (GMB)?', answer: 'Yes. Google renamed Google My Business to Google Business Profile. It is the free listing that shows your business on Google Search and Google Maps.' },
+          { question: 'Can you guarantee a place in the top three on Maps?', answer: 'No, and nobody honestly can. Google says local results depend mainly on relevance, distance and prominence. We improve the parts you can influence and show you how your visibility changes.' },
+          { question: 'Do you need our Google password?', answer: 'No. You stay the owner and add us as a manager. You can remove our access at any time.' },
+          { question: 'Do you buy or write reviews?', answer: 'Never. Fake or rewarded reviews break Google’s rules and customer trust. We only ask real customers for an honest opinion.' },
+          { question: 'Our profile is suspended. Can you help?', answer: 'Yes. We look for the likely cause, correct it and prepare the appeal with your documents. Google makes the final decision.' },
+          { question: 'How is it priced?', answer: 'It is included in every monthly plan, from $5,000 a month with a 90-day first term. Growth covers one location, Scale up to three and Dominate up to five.' },
         ],
       },
     },
@@ -548,10 +569,10 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
       {
         question: 'How does Content & Authority connect to your other services?',
         answer:
-          'Every piece reinforces AEO/GEO and SEO pages, feeds high-trust Paid Ads creative, and equips your AI follow-up agents with accurate source material.',
+          'Every piece reinforces AEO/GEO and SEO pages, and equips your AI follow-up agents with accurate source material.',
       },
     ],
-    relatedSlugs: ['aeo-geo', 'seo', 'paid-ads'],
+    relatedSlugs: ['aeo-geo', 'seo', 'product-marketing'],
     subServiceDetails: {
       'content-strategy': {
         headline: ['Commercial Content', 'Strategy'],
@@ -563,7 +584,7 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
           { title: 'Sales-call & objection mining', detail: 'Capturing real buyer questions, pricing concerns, and comparison criteria straight from your team.' },
           { title: 'AEO/GEO + SEO topic matrix', detail: 'Mapping high-intent commercial guides, comparison pages, and entity-building briefs.' },
           { title: 'Existing content audit', detail: 'Deciding which legacy posts to upgrade, consolidate, or prune so weak content stops dragging down quality.' },
-          { title: '90-day production calendar', detail: 'Clear weekly publishing sequence synchronized with web, SEO, and paid ad launches.' },
+          { title: '90-day production calendar', detail: 'Clear weekly publishing sequence synchronized with web, SEO, and product launches.' },
         ],
         faqs: [
           { question: 'How do you pick topics without chasing vanity keywords?', answer: 'We prioritize buyer-intent comparison queries, AI visibility prompt gaps, and objections your sales team hears every week.' },
@@ -581,7 +602,7 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
           { title: 'Interview-led extraction', detail: 'Short recurring sessions turning founder conviction, lessons, and frameworks into structured raw material.' },
           { title: 'Weekly LinkedIn executive cadence', detail: 'Sharp, substance-first posts written in your genuine voice — zero cringe engagement bait.' },
           { title: 'Owned flagship perspective essays', detail: 'Deep category memos published on your site so both readers and AI crawlers can reference your POV.' },
-          { title: 'PR & ad amplification readiness', detail: 'Packaging strongest founder takes for digital PR pitches and paid campaigns.' },
+          { title: 'PR amplification readiness', detail: 'Packaging strongest founder takes for digital PR pitches.' },
         ],
         faqs: [
           { question: 'Will it sound generic or ghostwritten?', answer: 'No — every piece starts from your actual words and reasoning from live interviews, refined through your feedback.' },
@@ -598,7 +619,7 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
         deliverables: [
           { title: 'Positioning & friction audit', detail: 'Pinpointing abstract slogans, buried offers, and unanswered buyer doubts across core URLs.' },
           { title: 'Homepage & service-page rewrites', detail: 'Structuring headlines, buyer-fit blocks, deliverables, pricing clarity, and honest FAQs.' },
-          { title: 'Paid campaign landing copy', detail: 'Message-matched copy built specifically for ChatGPT Ads and Reddit Ads clicks.' },
+          { title: 'Campaign landing copy', detail: 'Copy that repeats the promise people clicked on, whichever channel sent them.' },
           { title: 'Form, CTA & microcopy polish', detail: 'Clear labels, honest trust lines, and friction-free next steps that increase qualified bookings.' },
         ],
         faqs: [
@@ -617,7 +638,7 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
           { title: 'Flagship asset atomization', detail: 'Transforming each core guide into LinkedIn posts, executive summaries, and visual breakdowns.' },
           { title: 'Newsletter & nurture packaging', detail: 'Delivering high-signal briefs to subscribers and prospects evaluating your category.' },
           { title: 'Sales enablement library', detail: 'Giving founders and reps exact links and summaries to send after discovery calls.' },
-          { title: 'Paid retargeting handoff', detail: 'Feeding proven authority assets directly into Reddit Ads and ChatGPT Ads campaigns.' },
+          { title: 'Sales and email handoff', detail: 'Feeding proven authority assets directly into email sequences and sales conversations.' },
         ],
         faqs: [
           { question: 'Which distribution channels do you focus on?', answer: 'The channels your buyers actually read — primarily LinkedIn, email newsletters, owned site hubs, and partner ecosystems.' },
@@ -742,7 +763,7 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
           'A custom AI agent build starts at $3,000 one time, scoped and priced before we begin. AEO/GEO Scale ($7,500 a month) and Dominate ($9,500 a month) include agent builds, with a 90-day first term.',
       },
     ],
-    relatedSlugs: ['paid-ads', 'aeo-geo', 'content-authority'],
+    relatedSlugs: ['gtm', 'aeo-geo', 'content-authority'],
     subServiceDetails: {
       'ai-chat-voice-agents': {
         headline: ['AI Chat &', 'Voice Agents'],
@@ -767,7 +788,7 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
         buyer: 'Revenue teams generating inbound leads from search, ads, and referrals who lose deals to slow manual research and inconsistent follow-up.',
         outcome: 'Immediate lead enrichment, transparent fit routing, and contextual follow-up that pauses the instant a human steps in.',
         problemSummary:
-          'Earning attention through AEO/GEO, SEO, and Paid Ads falls flat if inbound requests sit unworked for hours before anyone checks fit or sends a tailored reply.',
+          'Earning attention through AEO/GEO and SEO falls flat if inbound requests sit unworked for hours before anyone checks fit or sends a tailored reply.',
         deliverables: [
           { title: 'Automated lead enrichment', detail: 'Appending clean domain, company, and submission context into your CRM seconds after a form or ad lead arrives.' },
           { title: 'Deterministic fit routing', detail: 'Assigning prospects to the right owner, booking link, or nurture track using transparent rules you approve.' },
@@ -776,7 +797,7 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
         ],
         faqs: [
           { question: 'Will automated messages ever collide with our team’s manual replies?', answer: 'No — reply detection and CRM status triggers pause automation immediately so your team always controls active conversations.' },
-          { question: 'Does this cover leads from Paid Ads as well as website forms?', answer: 'Yes — leads from website forms, paid ad forms, and chat assistants all enter one unified qualification pipeline.' },
+          { question: 'Does this cover leads from ads as well as website forms?', answer: 'Yes — leads from website forms, paid ad forms, and chat assistants all enter one unified qualification pipeline.' },
           { question: 'Do we approve every message template and routing rule?', answer: 'Always. Nothing sends to prospects without founder approval and staging tests.' },
         ],
       },
@@ -819,156 +840,4 @@ export const SERVICE_PAGE_EXTENSIONS: Record<string, ServicePageExtension> = {
     },
   },
 
-  'paid-ads': {
-    heroHeadline: ['Targeted paid ads', 'wired to real pipeline.'],
-    heroSub:
-      'Capture active buyer demand now while AEO/GEO and SEO compound — pairing disciplined ChatGPT Ads readiness and management (where eligible) and Reddit Ads directly with custom landing pages and automated AI follow-up. Ad spend is billed separately by the platforms.',
-    widget: {
-      eyebrow: 'Channel & Funnel Architecture',
-      title: 'Paid demand capture connected to CRM & AI follow-up',
-      badge: 'Ad spend billed separately',
-      rows: [
-        { label: 'ChatGPT Ads', tag: 'Readiness & eligible campaigns' },
-        { label: 'Reddit Ads', tag: 'Subreddit & high-intent buyer reach' },
-        { label: 'Landing → AI Follow-Up → CRM', tag: 'Unified attribution loop' },
-      ],
-      footerNote: 'Channel funnel view — ad spend billed separately by platforms; zero fabricated ROAS or CPL numbers.',
-    },
-    painPoints: [
-      {
-        title: 'Standalone ad buyers sending clicks to leaky pages',
-        detail:
-          'Traditional media buyers tweak bids while ignoring slow templates, mismatched messaging, broken conversion tags, and unworked CRM leads.',
-      },
-      {
-        title: 'Media spend wasted on broad, low-intent clicks',
-        detail:
-          'Ungoverned match types, sloppy audience filters, and generic creative burn budget on clicks that never match your buyer profile.',
-      },
-      {
-        title: 'Paid channels disconnected from content, AEO & sales',
-        detail:
-          'Winning ad angles never feed back into SEO/AEO pages, founder essays sit unamplified, and warm leads wait hours for a manual reply.',
-      },
-    ],
-    deliverables: [
-      {
-        title: 'Multi-channel paid strategy & account setup',
-        detail:
-          'Structuring ChatGPT Ads readiness & eligible campaigns and Reddit Ads inside your own ad accounts based on deal size and buyer intent.',
-      },
-      {
-        title: 'AEO/SEO + Content amplification loop',
-        detail:
-          'Turning your sharpest founder essays and comparison assets into high-trust Reddit Ads campaigns while feeding winning hooks back into organic pages.',
-      },
-      {
-        title: 'Message-matched landing funnels',
-        detail:
-          'Dedicated campaign pages engineered by our web team so every paid click lands on a fast, focused offer with clear next steps.',
-      },
-      {
-        title: 'Disciplined creative & copy testing',
-        detail:
-          'Structured weekly testing of angles, hooks, and offer framing tied to buyer pain points rather than random ad tweaks.',
-      },
-      {
-        title: 'Server-side tracking & CRM attribution',
-        detail:
-          'Clean browser and server conversion events wired straight into CRM stages so optimization follows real qualified pipeline.',
-      },
-      {
-        title: 'Automated post-click AI lead follow-up',
-        detail:
-          'Instant enrichment, routing, and tailored follow-up via our AI Agents layer so paid prospects never go cold waiting in an inbox.',
-      },
-    ],
-    processSteps: [
-      {
-        number: '01',
-        window: 'Weeks 1–2',
-        title: 'Audit, Tracking & Channel Plan',
-        detail: 'Review historical accounts, repair conversion tracking, lock ICP filters, and confirm the right paid channel mix.',
-      },
-      {
-        number: '02',
-        window: 'Weeks 2–4',
-        title: 'Landing Funnels & Creative Build',
-        detail: 'Ship dedicated campaign landing pages, initial creative/copy test matrices, and CRM + AI follow-up routing.',
-      },
-      {
-        number: '03',
-        window: 'Weeks 4–8',
-        title: 'Controlled Launch & Testing',
-        detail: 'Launch campaigns with strict query hygiene, negative lists, audience exclusions, and weekly creative evaluation.',
-      },
-      {
-        number: '04',
-        window: 'Weeks 8–12',
-        title: 'Cut Waste & Reallocate Budget',
-        detail: 'Shift spend toward verified pipeline drivers, refresh fatigued ads, and feed winning messaging back into AEO/GEO and SEO.',
-      },
-    ],
-    faqs: [
-      {
-        question: 'Is ad spend included in the plan price?',
-        answer:
-          'No. Ad spend is billed separately and directly by the ad platforms on accounts you own. AEO/GEO Dominate ($9,500 a month) covers strategy, landing pages, creative, tracking, campaign management and lead follow-up.',
-      },
-      {
-        question: 'Do you promise a specific ROAS or cost-per-lead target?',
-        answer:
-          'No. Auction pricing, creative response, and close rates vary by market and offer — no honest agency promises fixed ROAS. We commit to tight targeting hygiene, clean landing pages, weekly creative testing, and transparent pipeline reporting.',
-      },
-      {
-        question: 'How does HeyDots handle ChatGPT Ads?',
-        answer:
-          'We handle ChatGPT Ads readiness, conversational offer positioning, dedicated landing pages, and active campaign management wherever your account and vertical are eligible — paired with active demand capture on Reddit.',
-      },
-      {
-        question: 'How do Paid Ads amplify AEO/GEO, SEO, and Content?',
-        answer:
-          'Paid ads generate immediate buyer feedback and pipeline in Weeks 4–12 while organic visibility compounds, amplify your founder content directly to named B2B buyers, and validate which positioning angles convert best.',
-      },
-    ],
-    relatedSlugs: ['content-authority', 'ai-agents-automation', 'aeo-geo'],
-    subServiceDetails: {
-      'chatgpt-ads': {
-        headline: ['ChatGPT Ads', 'Readiness & Management'],
-        buyer: 'Growth-minded brands preparing to capture high-intent conversational demand inside AI discovery — and manage campaigns cleanly wherever eligible.',
-        outcome: 'Conversational offer framing, fast AI-traffic landing funnels, and disciplined campaign management ready as ChatGPT Ads eligibility expands.',
-        problemSummary:
-          'Buyers researching options inside conversational AI behave differently from passive social scrollers. Standard banner copy falls flat unless the offer, landing page, and follow-up match direct conversational questions.',
-        deliverables: [
-          { title: 'Eligibility & readiness architecture', detail: 'Assessing vertical/account readiness, compliance requirements, and offer structure for emerging ChatGPT Ads placements.' },
-          { title: 'Conversational creative & offer framing', detail: 'Writing crisp, direct value propositions aligned to the buyer comparison questions happening inside ChatGPT.' },
-          { title: 'Dedicated conversion landing pages', detail: 'Fast, verifiable destination pages answering pricing, fit, and scope immediately with zero friction.' },
-          { title: 'Campaign management & CRM tracking', detail: 'Running active campaigns where eligible and tracking conversational referrals straight into CRM and AI follow-up.' },
-        ],
-        faqs: [
-          { question: 'Is ChatGPT Ads open to every advertiser right now?', answer: 'Rollout and eligibility vary by format, vertical, and region. We keep recommendations commercially accurate — building readiness now, launching wherever eligible, and pairing with active Reddit Ads capture.' },
-          { question: 'How does ChatGPT Ads pair with organic AEO/GEO?', answer: 'Organic AEO/GEO strengthens how models naturally understand and cite your brand, while paid placements capture active high-intent sessions directly.' },
-          { question: 'Who pays the media spend?', answer: 'Ad spend is billed separately and directly by the platform on your own account.' },
-        ],
-      },
-      'reddit-ads': {
-        headline: ['Reddit Ads', 'High-Intent Communities'],
-        buyer: 'B2B and SaaS brands whose buyers actively ask for recommendations and compare tools inside niche Reddit communities.',
-        outcome: 'Native, community-respected Reddit campaigns reaching active researchers and routing them to message-matched landing pages.',
-        problemSummary:
-          'Generic corporate ads get ignored or downvoted on Reddit unless targeting, tone, and landing pages respect how real buyers research.',
-        deliverables: [
-          { title: 'Subreddit & interest targeting matrix', detail: 'Mapping high-intent communities where your buyers ask for software, agency, or workflow recommendations.' },
-          { title: 'Native conversational ad creative', detail: 'Clear, zero-fluff messaging written for skeptical technical and B2B readers.' },
-          { title: 'Dedicated landing & audit flows', detail: 'Routing Reddit clicks directly to honest comparison pages or free AI visibility check requests.' },
-          { title: 'Conversion tracking & weekly pruning', detail: 'Measuring qualified conversations in your CRM and cutting low-intent placements quickly.' },
-        ],
-        faqs: [
-          { question: 'Does Reddit Ads work for B2B?', answer: 'Yes — Reddit is one of the highest-intent research channels on the web and is frequently cited by AI engines too.' },
-          { question: 'How do you avoid wasting spend on broad subreddits?', answer: 'We target tightly curated niche subreddits and keyword-intent placements with strict conversion tracking.' },
-          { question: 'Is ad spend billed separately?', answer: 'Yes — Reddit bills your own ad account directly.' },
-        ],
-      },
-    },
-  },
 };

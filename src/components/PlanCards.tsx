@@ -1,6 +1,6 @@
 import React from 'react';
 import { Check, Plus } from 'lucide-react';
-import { AD_SPEND_NOTE, BUILD_PLAN, MONTHLY_PLANS } from '../data/plans';
+import { BUILD_PLAN, MONTHLY_PLANS } from '../data/plans';
 import { INTRO_CALL_URL } from '../lib/introCall';
 import { ArrowTile, GLOW, PANEL, Reveal } from './services/shared';
 import './AboutPixelHero.css';
@@ -77,7 +77,6 @@ export const PlanCards: React.FC<{ pick?: string | null }> = ({ pick }) => (
                 ))}
               </ul>
               <div className={`mt-auto pt-9 text-[15.5px] leading-[1.5] ${light ? 'text-[#1b2044]' : 'text-white'}`}>
-                {i === 2 && <p className="mb-3">{AD_SPEND_NOTE}</p>}
                 <p>
                   <span className="font-medium">Best for:</span> {p.bestFor[0].toLowerCase() === 'b' ? p.bestFor : p.bestFor[0].toLowerCase() + p.bestFor.slice(1)}
                 </p>

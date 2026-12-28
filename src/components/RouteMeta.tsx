@@ -9,9 +9,9 @@ const HOME_SCHEMA = [
 
 export const HomeMeta: React.FC = () => {
   usePageMeta({
-    title: 'HeyDots | AEO/GEO, SEO, AI Agents & Paid Ads Agency',
+    title: 'HeyDots | AEO/GEO, SEO & AI Agents Agency',
     description:
-      'HeyDots gets your brand recommended by AI and turns that demand into pipeline: AEO/GEO, SEO, content, AI agents and paid ads, in one system.',
+      'HeyDots gets your brand recommended by AI and turns that demand into pipeline: AEO/GEO, SEO, content and AI agents, in one system.',
     canonicalPath: '/',
     jsonLd: HOME_SCHEMA,
   });

@@ -94,7 +94,6 @@ export const MONTHLY_PLANS: Plan[] = [
       { qty: '75', what: 'Buyer questions tracked', detail: 'Across five AI engines, by product, market and competitor.' },
       { qty: '40', what: 'Publications contacted', detail: 'Twice the digital PR outreach of Scale.' },
       { qty: '8', what: 'Community contributions', detail: 'Useful answers where buyers compare options, always open about who we work for.' },
-      { qty: '2', what: 'Ad channels managed', detail: 'ChatGPT Ads and Reddit Ads: creative, landing pages, tracking and weekly changes.' },
       { qty: '2', what: 'AI agents in build or improvement', detail: 'Two new builds every 90 days, connected to your CRM and calendar.' },
       { qty: '5', what: 'Google Business Profiles managed', detail: 'Up to five locations, each with its own posts, reviews and reporting.' },
       { qty: '4', what: 'Strategy calls with a founder', detail: 'Every week, with first place in the work queue.' },
@@ -102,7 +101,6 @@ export const MONTHLY_PLANS: Plan[] = [
     features: [
       'Everything in Scale',
       'Full category coverage across AI engines',
-      'Paid ads management for ChatGPT Ads and Reddit Ads',
       'Priority delivery and a weekly strategy call',
     ],
     extras: ['Landing pages for each campaign', 'Product marketing and GTM support', 'Quarterly planning session', 'First place in the work queue'],
@@ -135,13 +133,9 @@ export const PLANS: Plan[] = [...MONTHLY_PLANS, BUILD_PLAN];
 /** What each monthly plan (Growth, Scale, Dominate) includes for one service. */
 export const SERVICE_IN_PLANS: Record<string, [string, string, string]> = {
   'aeo-geo': ['25 buyer questions tracked in five AI engines', '45 questions, compared with your competitors', '75 questions, by product, market and competitor'],
-  seo: ['Technical updates every week', 'Weekly updates and digital PR to 20 publications a month', 'Weekly updates and digital PR to 40 publications a month'],
-  'google-business-profile': ['One location, fully managed', 'Up to three locations', 'Up to five locations'],
+  seo: ['Weekly technical updates and one Google Business Profile', 'Weekly updates, 20 publications contacted a month and up to three Google profiles', 'Weekly updates, 40 publications contacted a month and up to five Google profiles'],
   'content-authority': ['6 finished pages a month', '9 pages and 4 community contributions a month', '12 pages and 8 community contributions a month'],
   'ai-agents-automation': ['Add a separate build, from $3,000', 'One new build every 90 days', 'Two new builds every 90 days'],
-  'paid-ads': ['Not included', 'Not included', 'ChatGPT Ads and Reddit Ads, fully managed'],
   'product-marketing': ['Swap it in for some of your pages', 'Swap it in for some of your pages', 'Support included, with a planning session each quarter'],
   gtm: ['Swap it in for some of your pages', 'Swap it in for some of your pages', 'Support included, with a planning session each quarter'],
 };
-
-export const AD_SPEND_NOTE = 'Ad spend is separate. You pay it straight to the platform.';

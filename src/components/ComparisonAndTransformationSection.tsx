@@ -5,7 +5,7 @@ import { Wordmark } from './Wordmark';
 
 const ROWS = [
   ['What gets checked', 'What five AI engines say about you', 'Keyword positions and clicks'],
-  ['What is covered', 'Search, content, ads and AI agents in one system', 'One vendor for search, another for ads, another for AI'],
+  ['What is covered', 'Search, content and AI agents in one system', 'One vendor for search, another for content, another for AI'],
   ['Price', 'On the website, before the first call', 'After several sales calls'],
   ['Who does the work', 'We make the changes, you approve them', 'A list of tasks for you to do'],
   ['Reports', 'A person reviews every report and every page', 'Automatic exports nobody explains'],

@@ -1,8 +1,8 @@
 import React from 'react';
 import {
-  BadgeCheck, BookOpen, Bot, CalendarCheck, Clapperboard, Compass, FileSearch, Gauge, GraduationCap, Images, LayoutTemplate, Link2,
-  type LucideIcon, Map, MapPin, MessageCircle, MessagesSquare, Newspaper, PenLine, Quote, Radar, Radio, Rocket, Search, Send, Share2,
-  Sparkles, Star, Store, Target, Workflow, Wrench,
+  BadgeCheck, BookOpen, Bot, CalendarCheck, Clapperboard, Compass, FileSearch, Gauge, GraduationCap, LayoutTemplate, Link2,
+  type LucideIcon, MapPin, MessageCircle, MessagesSquare, Newspaper, PenLine, Quote, Radar, Rocket, Send, Share2,
+  Sparkles, Store, Target, Workflow, Wrench,
 } from 'lucide-react';
 import { SERVICE_INDEX } from '../../data/serviceIndex';
 import { ACCENTS } from '../PixelIcon';
@@ -18,10 +18,7 @@ const SUB: Record<string, [LucideIcon, string]> = {
   'on-page-seo-architecture': [LayoutTemplate, 'The right page for each search'],
   'authority-digital-pr': [Newspaper, 'Earn mentions that count'],
   'local-ecommerce-seo': [MapPin, 'Stores, locations and products'],
-  'profile-setup-optimization': [Store, 'Complete, correct and verified'],
-  'reviews-reputation': [Star, 'Ask everyone, answer everyone'],
-  'posts-photos-updates': [Images, 'Always looks open and current'],
-  'maps-visibility-reporting': [Map, 'See where you show up'],
+  'google-business-profile': [Store, 'Profile, reviews, posts and Maps'],
   'content-strategy': [Compass, 'Topics buyers care about'],
   'thought-leadership-founder-content': [PenLine, 'Your ideas, in your voice'],
   'conversion-copywriting': [Target, 'Pages that get the call'],
@@ -30,8 +27,6 @@ const SUB: Record<string, [LucideIcon, string]> = {
   'lead-qualification-follow-up': [CalendarCheck, 'Reply, qualify and book'],
   'crm-workflow-automation': [Workflow, 'No more copy and paste'],
   'internal-ops-copilots': [Bot, 'Answers from your own documents'],
-  'chatgpt-ads': [Search, 'Reach people as they ask'],
-  'reddit-ads': [Radio, 'Reach people as they compare'],
   'positioning-messaging': [BadgeCheck, 'Say it so buyers get it'],
   'product-launches': [Rocket, 'Launches people notice'],
   'activation-onboarding': [GraduationCap, 'Help new users succeed'],

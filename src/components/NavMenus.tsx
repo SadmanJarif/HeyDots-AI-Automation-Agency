@@ -122,7 +122,7 @@ const PAGES: { label: string; to: string; icon: PixelIconName; accent: Accent }[
   { label: 'About', to: '/about', icon: 'people', accent: 'cobalt' },
 ];
 
-const SHORT: Record<string, string> = { 'google-business-profile': 'Google Profile', 'content-authority': 'Content', 'ai-agents-automation': 'AI Agents', 'product-marketing': 'Product', gtm: 'GTM' };
+const SHORT: Record<string, string> = { 'content-authority': 'Content', 'ai-agents-automation': 'AI Agents', 'product-marketing': 'Product', gtm: 'GTM' };
 
 /** Phone menu. A native dialog, so focus, Escape and the page behind are handled by the browser. */
 export const MobileSheet: React.FC<MenuProps> = ({ currentPath, onNavigate, onClose }) => {

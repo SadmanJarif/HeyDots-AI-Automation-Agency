@@ -1,7 +1,7 @@
 // Writes public/sitemap.xml and public/llms.txt from the site's own data. Run: npm run seo
 import fs from 'node:fs';
 import { BLOG_POSTS } from '../src/data/blogPosts';
-import { AD_SPEND_NOTE, PLANS } from '../src/data/plans';
+import { PLANS } from '../src/data/plans';
 import { TOOLS, toolPath } from '../src/data/tools';
 import { SERVICES_DATA } from '../src/data/servicesData';
 
@@ -47,7 +47,7 @@ fs.writeFileSync(
 
 ## Main pages
 ${[
-  link('Services', '/services', 'all eight services'),
+  link('Services', '/services', 'all six services'),
   link('Free tools', '/free-tools', 'nine tools, no sign-up'),
   link('Pricing', '/pricing', 'every plan with its price'),
   link('About', '/about', 'the founders and how a project runs'),
@@ -58,7 +58,6 @@ ${[
 ## Pricing
 ${PLANS.map((p) => `- ${p.name}: ${p.prefix ? 'from ' : ''}${p.price} ${p.period}${p.prefix ? '' : `, ${p.term}`}. ${p.capacity.length ? `Includes ${p.capacity.map((c) => `${c.value} ${c.label}`).join(', ')}. ` : ''}${p.features.join('. ')}. Best for: ${p.bestFor}.`).join('\n')}
 - Software, SaaS, CRM, website and bundle work: quoted on a call.
-- ${AD_SPEND_NOTE}
 - HeyDots does not guarantee rankings, AI recommendations or return on investment. Clients own the code, content and accounts.
 
 ## Free tools

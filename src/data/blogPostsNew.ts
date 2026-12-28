@@ -31,7 +31,7 @@ const GUIDES: Guide[] = [
     sections: [
       { heading: 'The short answer', paragraphs: ['AEO is priced in three ways: a one-time audit, a monthly plan or a software subscription. They solve different problems, so comparing them by price alone does not help.', 'An audit tells you where you stand. Software keeps watching. A monthly plan does the work that changes the answer. Many companies buy the second and expect the third.'] },
       { heading: 'What moves the price', paragraphs: ['Five things make one project cost more than another.'], bullets: ['How many buyer questions you want to cover', 'How many pages need writing, and how expert the topic is', 'How crowded your category is', 'Whether anyone else already describes you well', 'How quickly your team can approve work'] },
-      { heading: 'What we charge, as a reference', paragraphs: ['We publish our prices, so here they are. AEO/GEO Growth is $5,000 a month for 6 finished pages and 25 tracked questions. Scale is $7,500 for 9 pages and 45 questions, with digital PR and AI agent builds. Dominate is $9,500 for 12 pages and 75 questions, with paid ads management.', 'Each has a 90-day first term, then runs month to month. That is not the cheapest way to start. If you have someone who writes well and can edit your website, begin with our free guides and tools instead.'], callout: { label: 'When not to pay anyone', text: 'If people do not buy yet when they do find you, fix the offer first. AI visibility sends you more of the same conversations.' } },
+      { heading: 'What we charge, as a reference', paragraphs: ['We publish our prices, so here they are. AEO/GEO Growth is $5,000 a month for 6 finished pages and 25 tracked questions. Scale is $7,500 for 9 pages and 45 questions, with digital PR and AI agent builds. Dominate is $9,500 for 12 pages and 75 questions, with weekly strategy calls.', 'Each has a 90-day first term, then runs month to month. That is not the cheapest way to start. If you have someone who writes well and can edit your website, begin with our free guides and tools instead.'], callout: { label: 'When not to pay anyone', text: 'If people do not buy yet when they do find you, fix the offer first. AI visibility sends you more of the same conversations.' } },
       { heading: 'Five questions that expose a weak offer', paragraphs: ['Ask these before you sign with anyone, including us.'], bullets: ['How many pages will be live after 90 days?', 'Who writes them, and who checks the facts?', 'Can I see the exact questions and answers you track?', 'What happens to the work if I leave?', 'Which results will you not promise?'] },
       { heading: 'Doing it on a small budget', paragraphs: ['Spend your time on three pages: your home page, your main service page and one honest comparison. Make sure AI crawlers can read them. Then correct your facts on every profile you control.', 'Check ten questions once a month. That routine costs a few hours and covers the part most companies skip.'] },
     ],
@@ -80,7 +80,7 @@ const GUIDES: Guide[] = [
     ],
     faqs: [{ question: 'Does ChatGPT use Google reviews?', answer: 'It does not say exactly which sources it uses for each answer. It can search the web, where reviews and profiles are visible. Being consistent everywhere is the safest approach.' }, { question: 'Do I need a blog?', answer: 'Not at first. Clear service pages, a finished profile and steady reviews matter more for a local business.' }, { question: 'I have no shop. Can I still have a profile?', answer: 'Yes, if you visit customers. List your service area and hide your address.' }],
     next: ['get-more-google-reviews', 'how-to-check-if-chatgpt-recommends-your-brand', 'how-fast-should-you-reply-to-leads'],
-    service: { label: 'See Google Business Profile management', to: '/services/google-business-profile' },
+    service: { label: 'See Google Business Profile management', to: '/services/seo/google-business-profile' },
   },
   {
     slug: 'get-more-google-reviews',
@@ -101,7 +101,7 @@ const GUIDES: Guide[] = [
     ],
     faqs: [{ question: 'How many reviews do I need?', answer: 'Look at the three businesses that show up above you, and aim to be in the same range. Recent reviews matter as much as the total.' }, { question: 'Can I share my review link as a QR code?', answer: 'Yes. Put it on receipts, invoices or a card at the counter.' }, { question: 'Should I reply to good reviews as well?', answer: 'Yes, briefly. Use the name and mention the job.' }],
     next: ['ai-search-for-local-businesses', 'how-fast-should-you-reply-to-leads', 'what-to-do-when-ai-sends-you-a-lead'],
-    service: { label: 'See reviews and reputation', to: '/services/google-business-profile/reviews-reputation' },
+    service: { label: 'See Google profile and review management', to: '/services/seo/google-business-profile' },
   },
   {
     slug: 'how-fast-should-you-reply-to-leads',

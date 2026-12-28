@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AD_SPEND_NOTE, MONTHLY_PLANS } from '../data/plans';
+import { MONTHLY_PLANS } from '../data/plans';
 import { BookCallCta, CONTAINER, SectionHead } from './services/shared';
 
 /** An itemised statement: exactly what one month of each plan pays for. */
@@ -57,7 +57,6 @@ export const MonthStatement: React.FC = () => {
             {plan.price}
           </p>
         </div>
-        {i === 2 && <p className="mt-5 text-[15.5px] text-[#41475f]">{AD_SPEND_NOTE}</p>}
       </div>
       <div className="lg:hidden">
         <BookCallCta />
