@@ -19,7 +19,7 @@ const Card: React.FC<{
         className="home-card flex h-full flex-col overflow-hidden rounded-panel border border-white/[0.09]"
         style={background ? { background, borderColor: 'rgba(167,139,250,.5)' } : undefined}
       >
-        <div aria-hidden="true" className="relative min-h-[280px] sm:min-h-[320px]">
+        <div aria-hidden="true" className="relative min-h-[320px]">
           {children}
         </div>
         <div className="mt-auto px-6 pb-8 pt-5 sm:px-10 sm:pb-10">
@@ -250,7 +250,7 @@ export const BuyerAnswersSection: React.FC = () => (
       body="We ask the questions your customers ask, in every major engine. Then we fix what stops the answer from naming you."
       align="center"
     />
-    <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-5 md:grid-cols-2">
+    <div className="swipe mt-8 grid gap-4 sm:mt-12 sm:gap-5 md:grid-cols-2">
       <Card title="Catch the wrong answers" body="We read every answer about you and flag what is false or out of date, along with the page that caused it.">
         <Magnifier />
       </Card>

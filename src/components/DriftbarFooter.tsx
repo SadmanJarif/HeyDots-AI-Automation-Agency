@@ -46,7 +46,7 @@ const COLUMNS: { title: string; links: { label: string; to: string }[] }[] = [
 ];
 
 const LINK =
-  'inline-flex min-h-[44px] items-center text-[16px] text-soft transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#c4b5fd] sm:min-h-[38px]';
+  'inline-flex min-h-[44px] items-center text-[15.5px] leading-[1.3] sm:text-[16px] text-soft transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#c4b5fd] sm:min-h-[38px]';
 
 /** The ground under the closing skyline: black where they meet, lit from the horizon below. */
 export default function DriftbarFooter({ onNavigate, joined = false }: { onNavigate?: Navigate; joined?: boolean }) {
@@ -56,7 +56,7 @@ export default function DriftbarFooter({ onNavigate, joined = false }: { onNavig
       <PixelRise />
       <div className={`${CONTAINER} relative z-10 pt-10 sm:pt-14`}>
         <div className="rounded-panel border border-white/20 bg-[#060b26]/80 backdrop-blur-xl ">
-          <div className="grid gap-9 p-6 sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16 lg:p-14">
+          <div className="grid grid-cols-1 gap-9 p-6 sm:p-10 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16 lg:p-14">
             <div>
               <p className="aph-serif-title max-w-[600px] text-[39px] sm:text-[58px]" style={{ lineHeight: 1.03, textWrap: 'balance' }}>
                 Get named by AI. Answer everyone who asks.
@@ -78,20 +78,20 @@ export default function DriftbarFooter({ onNavigate, joined = false }: { onNavig
                 href={INTRO_CALL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-h-[84px] items-center justify-between gap-4 rounded-card py-4 bg-white px-6 text-[#0a1a5c] transition-colors hover:bg-[#dfe6ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="group flex min-h-[84px] items-center justify-between gap-4 rounded-card py-4 bg-white px-6 max-[374px]:px-4 text-[#0a1a5c] transition-colors hover:bg-[#dfe6ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>
-                  <span className="block text-[20px] font-semibold tracking-[-0.025em]">Book a call</span>
+                  <span className="block text-[20px] max-[374px]:text-[18px] font-semibold tracking-[-0.025em]">Book a call</span>
                   <span className="block text-[15.5px]">30 minutes with a founder</span>
                 </span>
                 <ArrowUpRight size={24} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
               <a
                 href="mailto:info@heydots.com"
-                className="group flex min-h-[84px] items-center justify-between gap-4 rounded-card py-4 border border-white/25 px-6 text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="group flex min-h-[84px] items-center justify-between gap-4 rounded-card py-4 border border-white/25 px-6 max-[374px]:px-4 text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>
-                  <span className="block text-[20px] font-semibold tracking-[-0.025em]">info@heydots.com</span>
+                  <span className="block text-[20px] max-[374px]:text-[18px] font-semibold tracking-[-0.025em]">info@heydots.com</span>
                   <span className="block text-[15.5px] text-[#c9d5ff]">Reply within one business day</span>
                 </span>
                 <ArrowUpRight size={24} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -102,7 +102,7 @@ export default function DriftbarFooter({ onNavigate, joined = false }: { onNavig
             {COLUMNS.map((c, i) => (
               <nav key={c.title} aria-label={c.title} className={i === 0 || i === 2 ? `col-span-2 md:col-span-1 ${i === 2 ? 'max-md:order-last' : ''}` : ''}>
                 <h2 className="text-[17px] font-medium text-white">{c.title}</h2>
-                <ul className={`mt-3 ${i === 0 || i === 2 ? 'grid gap-x-6 min-[420px]:grid-cols-2 md:block' : ''}`}>
+                <ul className={`mt-3 ${i === 0 || i === 2 ? `grid gap-x-6 md:block ${i === 0 ? 'grid-cols-2' : 'min-[420px]:grid-cols-2'}` : ''}`}>
                   {c.links.map((l) => (
                     <li key={l.to}>
                       <RouteLink to={l.to} onNavigate={go} className={LINK}>

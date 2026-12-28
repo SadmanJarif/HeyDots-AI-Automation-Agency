@@ -13,7 +13,7 @@ const FreeToolsBand: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => (
       <SectionHead label="Free, no sign-up" title="Get something useful before you talk to us" body="We built these for our own work. Use them as often as you like, whether or not you ever hire us." />
       <RouteLink to="/free-tools" onNavigate={onNavigate} className="aph-btn-secondary">All {TOOLS.length} free tools</RouteLink>
     </div>
-    <ul className="mt-8 grid gap-3 sm:mt-11 sm:grid-cols-2 sm:gap-4">
+    <ul className="swipe mt-8 grid gap-3 sm:mt-11 sm:grid-cols-2 sm:gap-4">
       {PICKS.map((slug, i) => {
         const t = TOOLS.find((x) => x.slug === slug)!;
         return (

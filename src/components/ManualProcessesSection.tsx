@@ -5,7 +5,7 @@ import { PixelTile, type Accent, type PixelIconName } from './PixelIcon';
 import { CONTAINER, FILL, Initials, Reveal } from './services/shared';
 
 const Row: React.FC<{ children: React.ReactNode; tag: string; tone: 'ok' | 'wait' | 'late' }> = ({ children, tag, tone }) => (
-  <p className="flex items-center justify-between gap-2 rounded-control bg-white px-3 py-2.5 text-[13.5px] sm:px-3.5 sm:text-[14.5px] font-medium text-navy">
+  <p className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-control bg-white px-3 py-2.5 text-[13.5px] sm:px-3.5 sm:text-[14.5px] font-medium text-navy">
     <span className="flex min-w-0 items-center gap-2 sm:gap-2.5">{children}</span>
     <span className={`shrink-0 rounded-chip px-2 py-1 text-[12px] sm:px-2.5 sm:text-[13px] ${tone === 'ok' ? 'bg-[#c9f5e1] text-[#0b4a33]' : tone === 'wait' ? 'bg-[#e6e8f5] text-[#414a70]' : 'bg-[#ffd9e1] text-[#8f0f2f]'}`}>{tag}</span>
   </p>

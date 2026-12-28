@@ -49,9 +49,9 @@ const Sketcher: React.FC = () => {
       </ul>
       <ol key={run} aria-live="polite" className="mt-5 grid gap-2 sm:grid-cols-2">
         {plan.steps.map(([verb, rest], i) => (
-          <li key={verb} className="enter rounded-inner bg-[#f7f7fd] p-4 text-[15.5px] leading-[1.45] text-navy" style={{ '--d': `${i * 0.08}s` } as React.CSSProperties}>
-            <span className="mr-2 inline-grid h-7 w-7 place-items-center rounded-chip text-[14px] font-semibold" style={FILL.violet}>{i + 1}</span>
-            <span className="font-semibold">{verb}</span> {rest}
+          <li key={verb} className="enter flex items-start gap-3 rounded-inner bg-[#f7f7fd] p-4 text-[15.5px] leading-[1.45] text-navy" style={{ '--d': `${i * 0.08}s` } as React.CSSProperties}>
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-chip text-[14px] font-semibold" style={FILL.violet}>{i + 1}</span>
+            <span className="pt-[3px]"><span className="font-semibold">{verb}</span> {rest}</span>
           </li>
         ))}
       </ol>

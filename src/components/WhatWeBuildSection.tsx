@@ -71,7 +71,7 @@ export const WhatWeBuildSection: React.FC<{ onOpenContact?: (plan?: string) => v
           <ul>
             {PAIRS.map(([bad, good]) => (
               <li key={bad} className="grid border-t border-white/15 sm:grid-cols-2">
-                <p className="flex items-center gap-4 bg-surface px-5 py-4 text-[16px] sm:py-5 sm:text-[16.5px] leading-[1.45] text-soft sm:px-8"><span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-rose" />{bad}</p>
+                <p className="flex items-center gap-4 bg-surface px-5 py-4 text-[16px] sm:py-5 sm:text-[16.5px] leading-[1.45] text-soft sm:px-8"><span aria-hidden="true" className="mx-[5px] h-2.5 w-2.5 shrink-0 bg-rose" />{bad}</p>
                 <p className="flex items-center gap-4 bg-[#231a5e] px-5 py-4 text-[16px] sm:py-5 sm:text-[16.5px] font-medium leading-[1.45] text-white sm:px-8"><Check size={20} strokeWidth={2.8} aria-hidden="true" className="shrink-0 text-mint" />{good}</p>
               </li>
             ))}

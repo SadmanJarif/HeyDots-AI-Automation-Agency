@@ -14,7 +14,7 @@ export const WhyChooseUs: React.FC = () => (
   <>
     <section id="about" className={`${CONTAINER} py-11 sm:py-24`}>
       <SectionHead label="Why choose us" title="Built for AI search. Run by people." body="We get you recommended, then build the agents that handle the demand. A person checks everything before it goes out." />
-      <ul className="mt-8 grid gap-3 sm:mt-11 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+      <ul className="swipe mt-8 grid gap-3 sm:mt-11 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
         {WHY_CHOOSE_US_PILLARS.map((p, i) => (
           <li key={p.id}>
             <Reveal delay={i * 0.06} className="h-full">

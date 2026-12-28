@@ -59,7 +59,7 @@ const Node: React.FC<{ icon: React.ElementType; label: string; on: boolean }> = 
     className="flex h-[48px] items-center gap-2 rounded-inner px-2.5 text-[13px] leading-[1.15] transition-colors duration-500 sm:gap-3 sm:px-3.5 sm:text-[14.5px]"
     style={on ? { background: '#f7f7fd', color: '#14172b' } : { background: 'rgba(8,12,34,.72)', color: '#c5cffa' }}
   >
-    <Icon size={17} className="shrink-0" />
+    <Icon size={17} className="shrink-0 max-[374px]:hidden" />
     {label}
   </span>
 );
@@ -124,12 +124,12 @@ const RunLog: React.FC = () => {
       {LOG.map((l, i) => (
         <li
           key={i}
-          className="flex items-center gap-3 rounded-control px-3.5 py-3 text-[14px] transition-colors duration-500"
+          className="flex flex-wrap items-center gap-x-3 rounded-control px-3.5 py-3 sm:flex-nowrap text-[14px] transition-colors duration-500"
           style={{ background: i === active ? 'rgba(139,92,246,.24)' : 'rgba(255,255,255,.035)' }}
         >
           <span className="w-[58px] shrink-0 tabular-nums text-dim">{l.t}</span>
           <span className="min-w-0 flex-1 text-[#edf0f5]">{l.what}</span>
-          <span className={`shrink-0 text-[13px] ${l.by === 'Agent' ? 'text-dim' : 'text-[#c4b5fd]'}`}>{l.by}</span>
+          <span className={`shrink-0 text-[13px] max-sm:basis-full max-sm:pl-[70px] ${l.by === 'Agent' ? 'text-dim' : 'text-[#c4b5fd]'}`}>{l.by}</span>
         </li>
       ))}
     </ul>

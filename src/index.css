@@ -147,6 +147,7 @@ textarea.field { min-height: 130px; line-height: 1.55; resize: vertical; }
     scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; scrollbar-width: none;
   }
   .swipe::-webkit-scrollbar { display: none; }
+  .js .swipe .reveal { opacity: 1; transform: none; } /* a swiped-in card is never blank */
   .swipe > * { flex: 0 0 min(86%, 340px); min-width: 0; height: auto; /* all as tall as the tallest */ scroll-snap-align: start; }
 }
 
