@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from '../lib/motion';
-import { Marquee, SectionHead } from './services/shared';
+import { Marquee, SectionHead, SplitHead } from './services/shared';
 
 const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -324,10 +324,10 @@ const GROWTH_PILL_ROWS: { direction: 'left' | 'right'; items: PillToken[] }[] = 
   },
 ];
 
-const BusinessGrowthCard: React.FC = () => {
+const BusinessGrowthCard: React.FC<{ place?: string }> = ({ place = 'md:col-span-1 lg:col-start-2 lg:col-span-1 lg:row-start-2 lg:row-span-1' }) => {
   return (
     <BentoShell
-      className="md:col-span-1 lg:col-start-2 lg:col-span-1 lg:row-start-2 lg:row-span-1 min-h-[265px] sm:min-h-[285px] lg:h-full flex flex-col justify-between"
+      className={`${place} min-h-[265px] sm:min-h-[285px] lg:h-full flex flex-col justify-between`}
       delay={0.08}
       spotlightColor="rgba(56, 189, 248, 0.16)"
     >
@@ -1573,13 +1573,32 @@ const BacklinkGrowthCard: React.FC = () => {
    EXPORTED SECTION: ASYMMETRIC PINWHEEL 5-CARD GROWTH BENTO
    ============================================================================ */
 
-export const GrowthShowcaseBento: React.FC = () => {
+const GROWTH_COPY = {
+  title: 'See what being recommended is worth',
+  body: 'We tie AI answers, search and links back to leads and sales, so you know which work to do more of.',
+};
+
+/** `compact` is the landing page cut: the money and the report, in one row. */
+export const GrowthShowcaseBento: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
+  if (compact) {
+    return (
+      <section id="growth" className="max-w-[1200px] mx-auto px-4 sm:px-5 py-11 sm:py-20">
+        <SplitHead {...GROWTH_COPY} />
+        <div className="swipe mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-5 lg:grid-cols-3">
+          <PerformancesCard />
+          <BusinessGrowthCard place="lg:col-start-3 lg:row-start-1" />
+        </div>
+        <p className="mt-5 text-center text-[14px] text-dim">Charts show example data, not client results.</p>
+      </section>
+    );
+  }
+
   return (
     <section
       id="growth"
       className="max-w-[1200px] mx-auto px-4 sm:px-5 py-11 sm:py-18 overflow-hidden"
     >
-      <SectionHead className="mb-8 sm:mb-11" label="Visibility to revenue" title="See what being recommended is worth" body="We tie AI answers, search and links back to leads and sales, so you know which work to do more of." />
+      <SectionHead className="mb-8 sm:mb-11" label="Visibility to revenue" {...GROWTH_COPY} />
 
       {/* Responsive Asymmetric Pinwheel Bento Grid:
           - Mobile (<768px): 1 column cleanly stacked

@@ -17,7 +17,7 @@ const COLUMNS: { title: string; links: { label: string; to: string }[] }[] = [
     links: [
       { label: 'About', to: '/about' },
       { label: 'Pricing', to: '/pricing' },
-      { label: 'How we work', to: '/#process' },
+      { label: 'How we work', to: '/#how-it-works' },
       { label: 'Blog', to: '/blog' },
       { label: 'Contact', to: '/contact' },
       { label: 'Free tools', to: '/free-tools' },

@@ -12,7 +12,7 @@ const LOOK = [
 ];
 
 /** The three monthly plans side by side, with the one-time build underneath. */
-export const PlanCards: React.FC<{ pick?: string | null }> = ({ pick }) => (
+export const PlanCards: React.FC<{ pick?: string | null; compact?: boolean }> = ({ pick, compact = false }) => (
   <div>
     <div className="swipe swipe-tablet grid gap-5 lg:grid-cols-3">
       {MONTHLY_PLANS.map((p, i) => {
@@ -59,28 +59,32 @@ export const PlanCards: React.FC<{ pick?: string | null }> = ({ pick }) => (
                   </div>
                 ))}
               </dl>
-              <ul className={`space-y-3.5 border-t pt-8 ${line}`}>
-                {p.features.map((f) => (
-                  <li key={f} className="flex gap-3.5 text-[16.5px] font-medium leading-[1.45]">
-                    <Check size={20} strokeWidth={2.6} aria-hidden="true" className={`mt-0.5 shrink-0 ${light ? 'text-[#5b3df5]' : 'text-[#c4b5fd]'}`} />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-8 text-[16px] font-medium">Also included</p>
-              <ul className={`mt-3 space-y-2.5 text-[16px] ${light ? 'text-[#2c3153]' : 'text-[#e6e9f5]'}`}>
-                {p.extras.map((f) => (
-                  <li key={f} className="flex gap-3.5 leading-[1.45]">
-                    <Plus size={18} aria-hidden="true" className="mt-0.5 shrink-0 opacity-75" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <div className={`mt-auto pt-9 text-[15.5px] leading-[1.5] ${light ? 'text-[#1b2044]' : 'text-white'}`}>
-                <p>
-                  <span className="font-medium">Best for:</span> {p.bestFor[0].toLowerCase() === 'b' ? p.bestFor : p.bestFor[0].toLowerCase() + p.bestFor.slice(1)}
-                </p>
-              </div>
+              {!compact && (
+                <>
+                  <ul className={`space-y-3.5 border-t pt-8 ${line}`}>
+                    {p.features.map((f) => (
+                      <li key={f} className="flex gap-3.5 text-[16.5px] font-medium leading-[1.45]">
+                        <Check size={20} strokeWidth={2.6} aria-hidden="true" className={`mt-0.5 shrink-0 ${light ? 'text-[#5b3df5]' : 'text-[#c4b5fd]'}`} />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-8 text-[16px] font-medium">Also included</p>
+                  <ul className={`mt-3 space-y-2.5 text-[16px] ${light ? 'text-[#2c3153]' : 'text-[#e6e9f5]'}`}>
+                    {p.extras.map((f) => (
+                      <li key={f} className="flex gap-3.5 leading-[1.45]">
+                        <Plus size={18} aria-hidden="true" className="mt-0.5 shrink-0 opacity-75" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className={`mt-auto pt-9 text-[15.5px] leading-[1.5] ${light ? 'text-[#1b2044]' : 'text-white'}`}>
+                    <p>
+                      <span className="font-medium">Best for:</span> {p.bestFor[0].toLowerCase() === 'b' ? p.bestFor : p.bestFor[0].toLowerCase() + p.bestFor.slice(1)}
+                    </p>
+                  </div>
+                </>
+              )}
             </article>
           </Reveal>
         );
