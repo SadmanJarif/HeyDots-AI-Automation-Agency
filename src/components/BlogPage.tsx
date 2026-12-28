@@ -81,10 +81,10 @@ export const BlogPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => 
             <RouteLink
               to={`/blog/${lead.slug}`}
               onNavigate={onNavigate}
-              className={`${PANEL} group mx-auto grid max-w-[980px] overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:grid-cols-[1.1fr_1fr]`}
+              className={`${PANEL} group mx-auto grid max-w-[980px] overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:grid-cols-[1.15fr_1fr] lg:items-center`}
               style={{ background: '#f7f7fd', color: '#14172b' }}
             >
-              <BlogCover post={lead} className="max-h-[300px] lg:h-full lg:max-h-[360px]" />
+              <BlogCover post={lead} className="w-full lg:self-center lg:rounded-[22px] lg:m-4 lg:!w-[calc(100%-1rem)]" />
               <span className="flex flex-col p-6 sm:p-8">
                 <span className="w-fit rounded-full px-4 py-1.5 text-[15px] font-medium" style={FILL.violet}>
                   Start here

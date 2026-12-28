@@ -129,7 +129,7 @@ export const BlogCover: React.FC<{ post: BlogPost; className?: string }> = ({ po
     <div aria-hidden="true" className={`bc ${className}`} style={{ background: theme.bg, color: theme.ink }}>
       <div className="bc-copy">
         <Wordmark className="bc-brand" />
-        <span className="bc-title">{coverTitle(post)}</span>
+        <span className={`bc-title ${coverTitle(post).length > 40 ? 'bc-title--long' : ''}`}>{coverTitle(post)}</span>
       </div>
       <div className="bc-art">
         <Art v={h >>> 4} />

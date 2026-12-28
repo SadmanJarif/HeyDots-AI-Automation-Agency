@@ -148,26 +148,43 @@ export const Signals: React.FC<{ signals: ServiceSignals }> = ({ signals }) => {
         body="Some numbers move in the first weeks. The ones that pay the bills take longer. We report both, so you never wait in the dark."
         align="center"
       />
-      <div className="mt-12 grid gap-5 lg:grid-cols-2">
-        {[
-          { title: 'Early signs', items: signals.early, offset: 0 },
-          { title: 'Business results', items: signals.results, offset: 2 },
-        ].map((g) => (
-          <Reveal key={g.title} className="h-full">
-            <div className={`${PANEL} h-full p-5 sm:p-8`} style={{ background: g.offset ? TINT.cobalt : TINT.violet }}>
-              <h3 className="px-1 text-[23px] font-medium tracking-[-0.03em] text-white">{g.title}</h3>
-              <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-                {g.items.map((s, i) => (
-                  <li key={s.name} className="flex flex-col rounded-card bg-[#080b1a]/70 p-5">
-                    <SignalChart kind={g.offset + i} id={`${id}-${g.offset + i}`} />
-                    <p className="mt-5 text-[17px] font-medium leading-[1.3] text-white">{s.name}</p>
-                    <p className="mt-1.5 text-[15px] leading-[1.55] text-soft">{s.note}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        ))}
+      <div className="mt-12 grid gap-5 lg:grid-cols-[1fr_1.15fr]">
+        <Reveal className="h-full">
+          <div className="relative h-full overflow-hidden rounded-[28px] border border-[#a78bfa]/30 p-6 sm:p-8" style={{ background: 'radial-gradient(90% 60% at 0% 0%, rgba(167,139,250,0.32), transparent 65%), linear-gradient(180deg,#151033,#0b0a1f)' }}>
+            <p className="inline-flex items-center gap-2 rounded-full bg-[#a78bfa]/15 px-3 py-1 text-[12.5px] font-medium uppercase tracking-[0.12em] text-[#d8ccff]">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#c4b5fd]" /> Weeks 1 to 6
+            </p>
+            <h3 className="mt-4 text-[26px] font-medium tracking-[-0.03em] text-white">Early signs</h3>
+            <ol className="relative mt-7 space-y-5 before:absolute before:bottom-3 before:left-[17px] before:top-3 before:w-px before:bg-gradient-to-b before:from-[#c4b5fd] before:to-transparent">
+              {signals.early.map((x, i) => (
+                <li key={x.name} className="relative flex gap-4">
+                  <span className="relative z-[1] grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#c4b5fd]/60 bg-[#1d1650] text-[14px] font-semibold text-[#e4dcff] shadow-[0_0_20px_-4px_rgba(167,139,250,0.8)]">{i + 1}</span>
+                  <span className="rounded-[18px] border border-white/[0.07] bg-white/[0.04] p-4">
+                    <span className="block text-[17px] font-medium leading-[1.3] text-white">{x.name}</span>
+                    <span className="mt-1 block text-[15px] leading-[1.55] text-[#c9c3e6]">{x.note}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Reveal>
+        <Reveal className="h-full">
+          <div className="relative h-full overflow-hidden rounded-[28px] border border-[#5b7dff]/35 p-6 sm:p-8" style={{ background: 'radial-gradient(90% 60% at 100% 0%, rgba(56,189,248,0.25), transparent 65%), linear-gradient(180deg,#0a1b5e,#06103a)' }}>
+            <p className="inline-flex items-center gap-2 rounded-full bg-[#38bdf8]/15 px-3 py-1 text-[12.5px] font-medium uppercase tracking-[0.12em] text-[#bfe9ff]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#34d399]" /> Months 2 to 6
+            </p>
+            <h3 className="mt-4 text-[26px] font-medium tracking-[-0.03em] text-white">Business results</h3>
+            <ul className="mt-7 grid gap-4 sm:grid-cols-2">
+              {signals.results.map((x, i) => (
+                <li key={x.name} className="flex flex-col rounded-[20px] border border-white/10 bg-gradient-to-b from-white/[0.09] to-white/[0.02] p-5">
+                  <SignalChart kind={2 + i} id={`${id}-${2 + i}`} />
+                  <p className="mt-5 text-[17px] font-medium leading-[1.3] text-white">{x.name}</p>
+                  <p className="mt-1.5 text-[15px] leading-[1.55] text-[#c3d2f5]">{x.note}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
       </div>
       <p className="mt-6 text-center text-[14px] text-dim">Charts are drawings of the report, not client data.</p>
     </section>

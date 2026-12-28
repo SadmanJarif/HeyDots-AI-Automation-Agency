@@ -111,3 +111,24 @@
     transition: none;
   }
 }
+
+.bc-title--long {
+  font-size: 5.9cqw;
+}
+
+/* Soft light and a fine dot grid so every cover feels finished. */
+.bc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 85% 10%, rgba(255, 255, 255, 0.22), transparent 70%),
+    radial-gradient(currentColor 0.6px, transparent 0.7px) 0 0 / 4cqw 4cqw;
+  opacity: 0.18;
+}
+
+.bc-copy,
+.bc-art {
+  z-index: 1;
+}

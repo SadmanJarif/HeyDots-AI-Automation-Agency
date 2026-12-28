@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { useReducedMotion } from '../../lib/inView';
 import { ArrowBigUp, Check, MessageSquare, X } from 'lucide-react';
 import type { Cell, ServiceArtifact, Tone } from '../../data/serviceVisuals';
-import { CARD } from './shared';
 
 const TONES: Record<Tone, string> = {
   good: 'text-[#6ee7b7]',
@@ -17,18 +16,26 @@ const Frame: React.FC<{
   accent: string;
   children: React.ReactNode;
 }> = ({ title, caption, accent, children }) => (
-  <figure className={`${CARD} relative overflow-hidden text-left`}>
-    <div
-      aria-hidden="true"
-      className="absolute inset-x-0 top-0 h-px"
-      style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }}
-    />
-    <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-5 py-3.5">
-      <p className="text-[14px] font-medium text-[#edf0f5]">{title}</p>
-      <span className="rounded-full border border-white/12 px-2.5 py-0.5 text-[12px] text-dim">Example</span>
+  <figure
+    className="relative overflow-hidden rounded-[24px] border text-left shadow-[0_30px_80px_-30px_rgba(0,0,0,0.85)]"
+    style={{
+      borderColor: `${accent}55`,
+      background: `radial-gradient(120% 70% at 100% 0%, ${accent}38 0%, transparent 60%), radial-gradient(90% 60% at 0% 100%, ${accent}22 0%, transparent 65%), linear-gradient(180deg, #11163a 0%, #0a0d22 100%)`,
+    }}
+  >
+    <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px]" style={{ background: `linear-gradient(90deg, ${accent}, #7dd3fc, ${accent})` }} />
+    <div className="flex items-center gap-3 border-b border-white/[0.08] bg-white/[0.03] px-5 py-3.5">
+      <span aria-hidden="true" className="flex gap-1.5">
+        <i className="h-2.5 w-2.5 rounded-full bg-[#fb7185]" />
+        <i className="h-2.5 w-2.5 rounded-full bg-[#fcd34d]" />
+        <i className="h-2.5 w-2.5 rounded-full bg-[#34d399]" />
+      </span>
+      <p className="text-[14px] font-semibold tracking-[-0.01em] text-white">{title}</p>
+      <span aria-hidden="true" className="ml-auto h-2 w-2 animate-pulse rounded-full" style={{ background: accent, boxShadow: `0 0 12px ${accent}` }} />
     </div>
-    <div className="p-4 sm:p-5">{children}</div>
-    <figcaption className="border-t border-white/[0.07] px-5 py-3.5 text-[13.5px] leading-[1.55] text-dim">
+    <div className="relative p-4 sm:p-5">{children}</div>
+    <figcaption className="flex gap-2.5 border-t border-white/[0.08] bg-black/20 px-5 py-3.5 text-[13.5px] leading-[1.55] text-[#c9d0e6]">
+      <span aria-hidden="true" className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accent }} />
       {caption}
     </figcaption>
   </figure>
