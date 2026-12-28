@@ -120,11 +120,64 @@ const ART: Record<BlogCategory, React.FC<{ v: number }>> = {
   'US AI Agencies 2027': List,
 };
 
+
+/* Hand-made art for posts that deserve their own picture. */
+const Plan90 = () => (
+  <>
+    <p className="bc-row"><b>Your first 90 days</b></p>
+    {[['Week 1', 'Audit done'], ['Week 4', 'Pages live'], ['Week 12', 'Named by AI']].map(([w, t], i) => (
+      <p key={w} className={`bc-item ${i === 2 ? 'bc-on' : ''}`}>
+        <em className="bc-tag">{w}</em> <span>{t}</span> <Check size={13} strokeWidth={3} />
+      </p>
+    ))}
+  </>
+);
+
+const AiLead = () => (
+  <>
+    <p className="bc-row"><EngineIcon id="chatgpt" size={22} /> <b>New lead</b></p>
+    <p className="bc-bubble">I found you on ChatGPT. Free Thursday?</p>
+    <p className="bc-bubble bc-me">Yes, 10:00 works. Booked.</p>
+    <p className="bc-item bc-on"><span>Replied in 2 min</span> <Check size={13} strokeWidth={3} /></p>
+  </>
+);
+
+const Crawlers = () => (
+  <>
+    <p className="bc-row"><b>robots.txt</b></p>
+    {[['OAI-SearchBot', true], ['PerplexityBot', true], ['Google-Extended', true], ['CCBot', false]].map(([n, ok]) => (
+      <p key={n as string} className={`bc-item ${ok ? 'bc-on' : 'bc-off'}`}>
+        <span>{n as string}</span> {ok ? <Check size={13} strokeWidth={3} /> : <X size={13} strokeWidth={3} />}
+      </p>
+    ))}
+  </>
+);
+
+const LlmsTxt = () => (
+  <>
+    <p className="bc-row"><b>/llms.txt</b></p>
+    <span className="bc-code">
+      <i># Your brand</i>
+      <i>{'>'} What we do, in one line</i>
+      <i>- /pricing</i>
+      <i>- /services</i>
+    </span>
+  </>
+);
+
+const SPECIAL: Record<string, { art: React.FC; theme: { bg: string; ink: string } }> = {
+  'first-90-days-of-aeo': { art: Plan90, theme: { bg: 'linear-gradient(150deg,#ffd6a5,#ff9fb2)', ink: '#2a0f2e' } },
+  'what-to-do-when-ai-sends-you-a-lead': { art: AiLead, theme: { bg: 'linear-gradient(150deg,#a7f3d0,#5eead4)', ink: '#06302a' } },
+  'which-ai-crawlers-to-allow': { art: Crawlers, theme: { bg: 'linear-gradient(150deg,#1e1b4b,#7c3aed)', ink: '#ffffff' } },
+  'do-you-need-llms-txt': { art: LlmsTxt, theme: { bg: 'linear-gradient(150deg,#fde68a,#fbbf24)', ink: '#2b1a00' } },
+};
+
 /** Featured image drawn from the post itself, so each one is sharp, light and different. */
 export const BlogCover: React.FC<{ post: BlogPost; className?: string }> = ({ post, className = '' }) => {
   const h = hash(post.slug);
-  const theme = THEMES[h % THEMES.length];
-  const Art = ART[post.category];
+  const sp = SPECIAL[post.slug];
+  const theme = sp?.theme ?? THEMES[h % THEMES.length];
+  const Art: React.FC<{ v: number }> = sp ? sp.art : ART[post.category];
   return (
     <div aria-hidden="true" className={`bc ${className}`} style={{ background: theme.bg, color: theme.ink }}>
       <div className="bc-copy">

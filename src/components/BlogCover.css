@@ -132,3 +132,38 @@
 .bc-art {
   z-index: 1;
 }
+
+.bc-off {
+  background: #ffe1e6;
+  color: #8f0f2f;
+}
+
+.bc-tag {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.82em;
+  padding: 0.4cqw 1.4cqw;
+  border-radius: 99px;
+  background: #1b1147;
+  color: #fff;
+}
+
+.bc-code {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqw;
+  padding: 2.4cqw 3cqw;
+  border-radius: 2.4cqw;
+  background: #14172b;
+  color: #c4f1ff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
+
+.bc-code i {
+  font-style: normal;
+}
+
+.bc-code i:first-child {
+  color: #fcd34d;
+}
