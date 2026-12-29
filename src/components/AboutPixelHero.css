@@ -121,6 +121,13 @@
   animation-delay: var(--aph-delay, 0s);
 }
 
+/* On phones the icons drift over the text and keep the screen redrawing. */
+@media (max-width: 767px) {
+  .aph-float-layer {
+    display: none;
+  }
+}
+
 /* Centered top logo bar matching Home hero */
 .aph-topbar {
   position: relative;
