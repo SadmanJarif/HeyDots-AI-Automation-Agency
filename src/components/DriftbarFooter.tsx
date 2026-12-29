@@ -16,7 +16,6 @@ const COLUMNS: { title: string; links: { label: string; to: string }[] }[] = [
     title: 'Company',
     links: [
       { label: 'About', to: '/about' },
-      { label: 'Case studies', to: '/case-studies' },
       { label: 'Pricing', to: '/pricing' },
       { label: 'How we work', to: '/#process' },
       { label: 'Blog', to: '/blog' },

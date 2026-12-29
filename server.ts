@@ -7,7 +7,6 @@ import {
   validateContactForm,
 } from './src/utils/clavionLogic.ts';
 import { isValidServicePath } from './src/data/serviceIndex.ts';
-import { CASE_STUDY_PATHS } from './src/data/caseStudies.ts';
 import { TOOL_PATHS } from './src/data/tools.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -46,13 +45,13 @@ const isBlogPostPath = (path: string) => path.startsWith('/blog/');
 
 const isKnownPath = (path: string) =>
   KNOWN_PAGE_PATHS.has(path) ||
-  CASE_STUDY_PATHS.includes(path) ||
   TOOL_PATHS.includes(path) ||
   isBlogPostPath(path) ||
   isValidServicePath(path);
 
 const PERMANENT_REDIRECTS: [RegExp, string][] = [
   [/^\/products(\/.*)?$/, '/services'],
+  [/^\/case-studies(\/.*)?$/, '/about'],
   [/^\/free-tools\/ai-readiness-check\/?$/, '/free-tools'],
   [/^\/logistics\/?$/, '/services/ai-agents-automation'],
   [/^\/index\.html$/, '/'],

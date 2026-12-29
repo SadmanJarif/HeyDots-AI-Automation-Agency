@@ -100,7 +100,6 @@ for (const file of files) {
   if (route.startsWith('/services/') && route !== '/services') {
     if (hasServiceOffer) stats.servicesWithOffers++;
     else problems.push(`${route}: Service schema missing offers price`);
-    if (!rootHtml.includes('href="/case-studies"')) problems.push(`${route}: missing link to /case-studies`);
   }
   if (route.startsWith('/blog/') && route !== '/blog') {
     if (hasArticlePerson) stats.articlesWithPerson++;
@@ -122,12 +121,6 @@ for (const file of files) {
     const pythonMatches = rootHtml.match(/>Python</g) ?? [];
     // Marquee duplicates each row once (aria-hidden), so 1 Python tile = 2 occurrences in DOM (1 real + 1 aria-hidden marquee copy)
     if (pythonMatches.length !== 2) problems.push(`/: expected 1 Python tile (2 marquee copies), found ${pythonMatches.length}`);
-    if (!rootHtml.includes('href="/case-studies"')) problems.push('/: missing /case-studies strip/link');
-  }
-
-  // Task 9: case-studies noindex
-  if (route === '/case-studies' || route.startsWith('/case-studies/')) {
-    if (!noindex) problems.push(`${route}: case-studies page MUST be noindex`);
   }
 
   // Task 11: contact form fields

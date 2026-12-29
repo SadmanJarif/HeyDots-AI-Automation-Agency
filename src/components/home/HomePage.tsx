@@ -1,7 +1,6 @@
 import React, { memo } from 'react';
 import { lazySection } from '../../lib/lazySection';
 import { HeroSection } from '../HeroSection';
-import { CaseStudiesStrip } from '../CaseStudiesStrip';
 import { ShiftSection } from '../HomeGrowthSections';
 import { HomeMeta } from '../RouteMeta';
 import type { Navigate } from '../services/shared';
@@ -41,7 +40,6 @@ export const HomePage: React.FC<Props> = memo(({ onNavigate, onOpenContact }) =>
   <>
     <HomeMeta />
     <HeroSection onNavigate={onNavigate} />
-    <CaseStudiesStrip onNavigate={onNavigate} />
 
     {/* Being found by AI */}
     <ShiftSection />

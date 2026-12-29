@@ -376,15 +376,8 @@ export const PricingPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
               What you get from the first call
             </h2>
             <p className="mt-5 text-[17px] leading-[1.6] text-[#41475f]">30 minutes with a founder. You leave with something useful, even if we do not work together.</p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-7">
               <BookCallCta />
-              <RouteLink
-                to="/case-studies"
-                onNavigate={onNavigate}
-                className="inline-flex min-h-[50px] items-center rounded-[14px] border border-[#14172b]/25 px-5 text-[16px] font-semibold text-[#14172b] transition-colors hover:bg-[#14172b]/5"
-              >
-                See case studies
-              </RouteLink>
             </div>
           </div>
           <ul>

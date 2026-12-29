@@ -27,8 +27,6 @@ const ContactDialog = lazy(() => import('./components/ContactDialog'));
 const ServicesHubPage = lazy(() => PAGES.services().then((m) => ({ default: m.ServicesHubPage })));
 const ServicePage = lazy(() => PAGES.services().then((m) => ({ default: m.ServicePage })));
 const SubServicePage = lazy(() => PAGES.services().then((m) => ({ default: m.SubServicePage })));
-const CaseStudiesHubPage = lazy(() => PAGES.caseStudies().then((m) => ({ default: m.CaseStudiesHubPage })));
-const CaseStudyDetailPage = lazy(() => PAGES.caseStudies().then((m) => ({ default: m.CaseStudyDetailPage })));
 
 /** Sections below the fold load on demand, so wait for the target before scrolling to it. */
 function scrollToSection(id: string, instant = false) {
@@ -114,8 +112,6 @@ export default function App({ ssrPath }: { ssrPath?: string }) {
     if (path === '/contact') return <ContactPage onNavigate={navigate} />;
     if (path === '/blog') return <BlogPage onNavigate={navigate} />;
     if (first === 'blog' && serviceSlug && !subServiceSlug) return <BlogPostPage key={path} slug={serviceSlug} onNavigate={navigate} />;
-    if (path === '/case-studies') return <CaseStudiesHubPage onNavigate={navigate} />;
-    if (first === 'case-studies' && serviceSlug && !subServiceSlug) return <CaseStudyDetailPage key={path} slug={serviceSlug} onNavigate={navigate} />;
     if (isLegalPath(path)) return <LegalPage path={path} onNavigate={navigate} />;
     if (TOOL_PATHS.includes(path)) return <ToolsPage key={path} slug={serviceSlug} onNavigate={navigate} />;
     if (isValidServicePath(path)) {

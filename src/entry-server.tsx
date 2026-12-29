@@ -3,7 +3,6 @@ import { prerenderToNodeStream } from 'react-dom/static';
 import App from './App';
 import { BLOG_INDEX } from './data/blogIndex';
 import { ALL_SERVICE_PATHS } from './data/serviceIndex';
-import { CASE_STUDY_PATHS } from './data/caseStudies';
 import { TOOL_PATHS } from './data/tools';
 import type { PageMeta } from './lib/usePageMeta';
 
@@ -18,7 +17,6 @@ export const ROUTES: string[] = [
   '/cookie-policy',
   '/data-protection',
   '/disclaimer',
-  ...CASE_STUDY_PATHS,
   ...TOOL_PATHS,
   ...ALL_SERVICE_PATHS,
   ...BLOG_INDEX.map((p) => `/blog/${p.slug}`),

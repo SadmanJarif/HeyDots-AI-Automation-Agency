@@ -160,13 +160,6 @@ const PriceStrip: React.FC<{ slug: string; onNavigate: Navigate }> = ({ slug, on
             >
               See pricing
             </RouteLink>
-            <RouteLink
-              to="/case-studies"
-              onNavigate={onNavigate}
-              className="inline-flex min-h-[48px] items-center rounded-control border border-[#1b1147]/40 px-5 text-[16px] font-semibold transition-colors hover:bg-white/30"
-            >
-              Case studies
-            </RouteLink>
           </div>
           </div>
           <ul className="mt-9 grid gap-3 md:grid-cols-3">

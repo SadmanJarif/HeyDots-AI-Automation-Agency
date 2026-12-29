@@ -12,6 +12,8 @@
     },
     { "source": "/products", "destination": "/services", "statusCode": 301 },
     { "source": "/products/:path*", "destination": "/services", "statusCode": 301 },
+    { "source": "/case-studies", "destination": "/about", "statusCode": 301 },
+    { "source": "/case-studies/:path*", "destination": "/about", "statusCode": 301 },
     { "source": "/free-tools/ai-readiness-check", "destination": "/free-tools", "statusCode": 301 },
     { "source": "/logistics", "destination": "/services/ai-agents-automation", "statusCode": 301 },
     { "source": "/index.html", "destination": "/", "statusCode": 301 },
