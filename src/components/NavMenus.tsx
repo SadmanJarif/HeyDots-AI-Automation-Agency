@@ -14,7 +14,11 @@ const FOCUS = 'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-vis
 const PANEL_GLOW: Record<string, string> = Object.fromEntries(
   SERVICE_INDEX.map((s) => {
     const hex = ACCENTS[serviceAccent(s.icon)];
-    return [s.slug, `radial-gradient(100% 85% at 100% 0%, ${hex}36, transparent 64%), #0d1230`];
+    // Accent light from the top corner, cobalt from below, over a faint pixel grid like the hero sky.
+    return [
+      s.slug,
+      `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.09) 1px, transparent 1.6px) 0 0 / 18px 18px, radial-gradient(90% 75% at 100% 0%, ${hex}4d, transparent 68%), radial-gradient(80% 70% at 0% 100%, rgba(5,35,204,0.5), transparent 72%), #0b102e`,
+    ];
   })
 );
 
@@ -100,7 +104,7 @@ export const ServicesPanel: React.FC<MenuProps & { triggerRef: React.RefObject<H
       role="group"
       aria-label="Services"
       data-lenis-prevent
-      className="enter pointer-events-auto mb-3 hidden max-h-[calc(100dvh-104px)] w-full max-w-[1080px] overflow-hidden rounded-card border border-white/20 bg-[#070a1e] p-2.5 shadow-[0_36px_80px_-20px_rgba(0,0,0,0.92)] md:grid md:h-[524px] md:grid-cols-[252px_1fr] lg:h-[488px] lg:grid-cols-[308px_1fr]"
+      className="enter pointer-events-auto mb-3 hidden max-h-[calc(100dvh-104px)] w-full max-w-[1080px] overflow-hidden rounded-card border border-[#7ea4ff]/35 bg-[linear-gradient(160deg,#0e1a5e_0%,#0a0f34_45%,#070a1e_100%)] p-2.5 shadow-[0_36px_80px_-20px_rgba(0,0,0,0.92),0_0_60px_-24px_rgba(61,92,255,0.75),inset_0_1px_0_rgba(255,255,255,0.12)] md:grid md:h-[524px] md:grid-cols-[252px_1fr] lg:h-[488px] lg:grid-cols-[308px_1fr]"
     >
       <ul
         className="flex flex-col gap-1 self-start pr-2.5"
@@ -122,7 +126,7 @@ export const ServicesPanel: React.FC<MenuProps & { triggerRef: React.RefObject<H
                   setActive(s.slug);
                 }}
                 aria-current={currentPath === `/services/${s.slug}` ? 'page' : undefined}
-                className={`flex h-[60px] items-center gap-3.5 rounded-inner px-2.5 text-[16px] font-medium tracking-[-0.015em] transition-colors duration-150 ${FOCUS} ${on ? 'bg-white/[0.12] text-white' : 'text-soft hover:text-white'}`}
+                className={`flex h-[60px] items-center gap-3.5 rounded-inner px-2.5 text-[16px] font-medium tracking-[-0.015em] transition-colors duration-150 ${FOCUS} ${on ? 'bg-white/[0.11] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]' : 'text-soft hover:bg-white/[0.05] hover:text-white'}`}
               >
                 <ServiceIcon name={s.icon} size={42} />
                 <span className="flex-1">{s.name}</span>
@@ -134,8 +138,8 @@ export const ServicesPanel: React.FC<MenuProps & { triggerRef: React.RefObject<H
       </ul>
       <div
         onPointerEnter={clearIntent}
-        className="flex min-h-0 flex-col overflow-y-auto overscroll-contain rounded-inner p-6 lg:p-7"
-        style={{ background: PANEL_GLOW[service.slug], contain: 'layout style' }}
+        className="flex min-h-0 flex-col overflow-y-auto overscroll-contain rounded-inner border border-white/10 p-6 lg:p-7"
+        style={{ background: PANEL_GLOW[service.slug], contain: 'layout style', '--accent': ACCENTS[serviceAccent(service.icon)] } as React.CSSProperties}
       >
         <p className="display text-[38px] lg:text-[40px]">{service.name}</p>
         <p className="mt-1.5 text-[15.5px] leading-[1.45] text-soft">{service.tagline}.</p>
@@ -144,12 +148,13 @@ export const ServicesPanel: React.FC<MenuProps & { triggerRef: React.RefObject<H
             const to = `/services/${service.slug}/${x.slug}`;
             return (
               <li key={x.slug}>
-                <RouteLink to={to} onNavigate={onNavigate} className={`flex h-full min-h-[72px] items-center gap-3.5 rounded-inner bg-[#060919]/75 p-3 transition-colors duration-150 hover:bg-white/[0.12] ${FOCUS}`}>
+                <RouteLink to={to} onNavigate={onNavigate} className={`group/sub flex h-full min-h-[84px] items-center gap-3.5 rounded-inner border border-white/10 bg-[#070b22]/80 p-3.5 transition duration-150 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[#141a45] motion-reduce:hover:translate-y-0 ${FOCUS}`}>
                   <SubServiceIcon slug={x.slug} size={20} />
-                  <span>
+                  <span className="flex-1">
                     <span className="block text-[15px] font-medium leading-[1.25] text-white">{x.name}</span>
                     <span className="mt-0.5 block text-[13.5px] leading-[1.35] text-dim">{subNote(x.slug)}</span>
                   </span>
+                  <ArrowRight size={15} aria-hidden="true" className="hidden shrink-0 -translate-x-1 text-white opacity-0 xl:block transition group-hover/sub:translate-x-0 group-hover/sub:opacity-100" />
                 </RouteLink>
               </li>
             );
