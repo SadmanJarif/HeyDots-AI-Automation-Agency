@@ -106,6 +106,8 @@ for (const file of files) {
     else problems.push(`${route}: missing Article schema with Person author`);
     if (rootHtml.includes('id="author-bio"')) stats.authorBioPages++;
     else problems.push(`${route}: missing #author-bio box`);
+    const slug = route.slice('/blog/'.length);
+    if (!rootHtml.includes(`src="/assets/blog-covers/${slug}.png"`)) problems.push(`${route}: missing PNG <img> cover`);
     for (const leak of ['Can you help tonight?', 'Yes. What do you need?', 'Logged in your CRM', 'Where is my order?', 'Sources used']) {
       if (body.includes(leak)) problems.push(`${route}: decorative cover text leaked into HTML text: "${leak}"`);
     }

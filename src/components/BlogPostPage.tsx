@@ -4,7 +4,7 @@ import { resolveAuthor } from '../data/authors';
 import { getRelatedBlogPosts, loadBlogPost } from '../data/blogIndex';
 import type { BlogPost, BlogSection } from '../data/blogTypes';
 import { SITE_URL, usePageMeta } from '../lib/usePageMeta';
-import { BlogCover } from './BlogCover';
+import { BLOG_COVER_HEIGHT, BLOG_COVER_WIDTH, BlogCover, blogCoverSrc } from './BlogCover';
 import { PostCard } from './BlogPage';
 import { ArrowTile, CONTAINER, FILL, FaqList, GLOW, RouteLink, TINT, breadcrumbSchema, faqSchema, type Navigate } from './services/shared';
 import { toolForService, toolPath } from '../data/tools';
@@ -107,6 +107,7 @@ const ToolCard: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, on
 
 const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onNavigate }) => {
   const author = useMemo(() => resolveAuthor(post.author.name, post.category), [post]);
+  const coverImage = blogCoverSrc(post.slug);
   const jsonLd = useMemo(
     () => [
       breadcrumbSchema([
@@ -119,7 +120,12 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
         '@type': 'Article',
         headline: post.title,
         description: post.metaDescription,
-        image: `${SITE_URL}${post.image}`,
+        image: {
+          '@type': 'ImageObject',
+          url: `${SITE_URL}${coverImage}`,
+          width: BLOG_COVER_WIDTH,
+          height: BLOG_COVER_HEIGHT,
+        },
         datePublished: post.isoDate,
         dateModified: post.isoDate,
         // TODO: real data - personal LinkedIn URLs populate author.sameAs once added in src/data/authors.ts
@@ -139,13 +145,13 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
       },
       faqSchema(post.faqs),
     ],
-    [post, author]
+    [post, author, coverImage]
   );
   usePageMeta({
     title: post.metaTitle,
     description: post.metaDescription,
     canonicalPath: `/blog/${post.slug}`,
-    image: post.image,
+    image: coverImage,
     type: 'article',
     jsonLd,
   });
@@ -204,7 +210,7 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
                 <span>{post.readTime}</span>
               </p>
             </div>
-            <BlogCover post={post} className="rounded-panel shadow-[0_40px_80px_-30px_rgba(1,6,50,0.9)]" />
+            <BlogCover post={post} priority className="rounded-panel shadow-[0_40px_80px_-30px_rgba(1,6,50,0.9)]" />
           </div>
         </div>
       </header>

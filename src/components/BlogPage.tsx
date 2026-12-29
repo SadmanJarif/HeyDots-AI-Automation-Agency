@@ -16,7 +16,9 @@ export const PostCard: React.FC<{ post: BlogSummary; onNavigate: Navigate; level
       onNavigate={onNavigate}
       className="group flex h-full flex-col overflow-hidden rounded-panel border border-white/10 bg-[#0d1129] transition-colors hover:border-[#a78bfa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c4b5fd]"
     >
-      <BlogCover post={post} />
+      <span className="block overflow-hidden">
+        <BlogCover post={post} />
+      </span>
       <span className="flex flex-1 flex-col p-6">
         <H className="text-[20px] font-medium leading-[1.25] tracking-[-0.025em] text-white">{post.title}</H>
         <span className="mt-2.5 line-clamp-3 text-[15.5px] leading-[1.55] text-soft">{post.excerpt}</span>
@@ -85,7 +87,7 @@ export const BlogPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => 
               className={`${PANEL} group mx-auto grid max-w-[980px] overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:grid-cols-[1.15fr_1fr] lg:items-center`}
               style={{ background: '#f7f7fd', color: '#14172b' }}
             >
-              <BlogCover post={lead} className="w-full lg:self-center lg:rounded-[22px] lg:m-4 lg:!w-[calc(100%-1rem)]" />
+              <BlogCover post={lead} priority className="w-full lg:self-center lg:rounded-[22px] lg:m-4 lg:!w-[calc(100%-1rem)]" />
               <span className="flex flex-col p-6 sm:p-8">
                 <span className="w-fit rounded-full px-4 py-1.5 text-[15px] font-medium" style={FILL.violet}>
                   Start here
