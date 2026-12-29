@@ -506,22 +506,33 @@ export const PixelCityBackdrop: React.FC<PixelCityBackdropProps> = ({
 
     // Windows twinkle a few times a second. Full speed only while the view follows the mouse,
     // and nothing at all during a scroll, which gets the whole frame to itself.
+    const idleInterval = window.innerWidth < 768 ? 240 : 110;
     function tick(now: number) {
       rafId = 0;
       if (!isVisible) return;
       const moving = Math.abs(targetPx - currentPx) > 0.004 || Math.abs(targetPy - currentPy) > 0.004;
-      if (now - lastScroll > 140 && (moving || now - lastDraw > 85)) {
+      if (now - lastScroll > 140 && (moving || now - lastDraw > idleInterval)) {
         lastDraw = now;
         drawFrame(now);
       }
       rafId = window.requestAnimationFrame(tick);
     }
 
+    let startTimer = 0;
     const observer = new IntersectionObserver(
       (entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
-        if (isVisible) start();
-        if (isVisible && !prefersReduced && !rafId) rafId = window.requestAnimationFrame(tick);
+        if (isVisible && !built && !startTimer) {
+          // Yield initial canvas scene generation off the hydration frame so TBT stays low.
+          startTimer = window.setTimeout(() => {
+            startTimer = 0;
+            if (!isVisible) return;
+            start();
+            if (!prefersReduced && !rafId) rafId = window.requestAnimationFrame(tick);
+          }, 80);
+        } else if (isVisible && built && !prefersReduced && !rafId) {
+          rafId = window.requestAnimationFrame(tick);
+        }
       },
       { rootMargin: '200px 0px' }
     );
@@ -539,6 +550,7 @@ export const PixelCityBackdrop: React.FC<PixelCityBackdropProps> = ({
       window.removeEventListener('scroll', handleScroll);
       hero.removeEventListener('pointermove', handlePointerMove);
       hero.removeEventListener('pointerleave', handlePointerLeave);
+      if (startTimer) window.clearTimeout(startTimer);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [containerRef, seed]);

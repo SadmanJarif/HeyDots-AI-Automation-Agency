@@ -22,7 +22,7 @@ const whenNear = (id: string) =>
         io.disconnect();
         resolve();
       },
-      { rootMargin: '800px 0px' }
+      { rootMargin: '250px 0px' }
     );
     io.observe(el);
   });

@@ -32,22 +32,33 @@ export function startPageEffects() {
     { rootMargin: '0px 0px -7% 0px' }
   );
   const idle = new IntersectionObserver(
-    (entries) => entries.forEach((e) => e.target.toggleAttribute('data-idle', !e.isIntersecting)),
+    (entries) => {
+      for (const e of entries) {
+        const shouldIdle = !e.isIntersecting;
+        if (e.target.hasAttribute('data-idle') !== shouldIdle) {
+          e.target.toggleAttribute('data-idle', shouldIdle);
+        }
+      }
+    },
     { rootMargin: '80px 0px' }
   );
 
   // Fast scroll jumps can skip IntersectionObserver callbacks for elements that move from below
-  // the viewport straight to above it. Reveal anything at or above the viewport on scroll.
+  // the viewport straight to above it. Batch all geometry reads before DOM writes to prevent forced reflows.
   const sweepPassed = () => {
     const cutoff = window.innerHeight * 0.96;
-    document.querySelectorAll('.reveal:not([data-in])').forEach((el) => {
+    const pending = Array.from(document.querySelectorAll('.reveal:not([data-in])'));
+    if (!pending.length) return;
+    const toReveal: Array<[Element, boolean]> = [];
+    for (const el of pending) {
       const rect = el.getBoundingClientRect();
       if (reduced || rect.top <= 0) {
-        show(el, true);
+        toReveal.push([el, true]);
       } else if (rect.top < cutoff && rect.bottom > 0) {
-        show(el, false);
+        toReveal.push([el, false]);
       }
-    });
+    }
+    for (const [el, instant] of toReveal) show(el, instant);
   };
 
   let scrollRaf = 0;
@@ -63,22 +74,21 @@ export function startPageEffects() {
     { passive: true }
   );
 
+  // Never query getBoundingClientRect synchronously on load: let IntersectionObserver observe asynchronously
+  // so off-screen content-visibility: auto sections are never forced to lay out before TTI.
   const watch = (selector: string, io: IntersectionObserver) =>
     document.querySelectorAll(selector).forEach((el) => {
       if (known.has(el)) return;
       known.add(el);
-      if (io === reveals) {
-        const rect = el.getBoundingClientRect();
-        if (reduced || rect.top < window.innerHeight * 0.96) {
-          show(el, true);
-          return;
-        }
+      if (io === reveals && reduced) {
+        show(el, true);
+        return;
       }
       io.observe(el);
     });
   const scan = () => {
     watch('.reveal:not([data-in])', reveals);
-    watch('section, header.aph-hero, footer', idle);
+    watch('header.aph-hero, footer, .marquee', idle);
   };
 
   scan();

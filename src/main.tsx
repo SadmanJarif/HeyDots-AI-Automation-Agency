@@ -1,3 +1,4 @@
+import { startTransition } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
@@ -6,10 +7,21 @@ import { preloadOnIntent } from './lib/routes';
 import { startSmoothScroll } from './lib/smoothScroll';
 
 const root = document.getElementById('root')!;
+const idle = (fn: () => void) =>
+  typeof requestIdleCallback === 'function' ? requestIdleCallback(fn, { timeout: 600 }) : setTimeout(fn, 1);
 
-startPageEffects();
-// The server sends a finished page. Keep it on screen and attach to it; draw from scratch only when the root is empty.
-if (root.firstElementChild) hydrateRoot(root, <App />);
-else createRoot(root).render(<App />);
-startSmoothScroll();
-preloadOnIntent();
+// Hydrate concurrently in small non-blocking slices so TBT stays near 0ms on slower phones.
+if (root.firstElementChild) {
+  startTransition(() => {
+    hydrateRoot(root, <App />);
+  });
+} else {
+  createRoot(root).render(<App />);
+}
+
+// Defer non-critical scroll/reveal/preload observers off the initial hydration task.
+idle(() => {
+  startPageEffects();
+  startSmoothScroll();
+  preloadOnIntent();
+});

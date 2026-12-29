@@ -81,8 +81,18 @@
 .page-in { animation: page-in 0.4s var(--ease); }
 @keyframes page-in { from { opacity: 0; } }
 
-/* Anything off screen stops moving. */
-[data-idle], [data-idle] *, [data-idle] *::before, [data-idle] *::after { animation-play-state: paused !important; }
+/* Pause continuous decorative animations when off screen, without universal `*` style invalidation across 3,400 nodes. */
+[data-idle] .marquee-set,
+[data-idle] .home-orbit,
+[data-idle] .home-orbit > *,
+[data-idle] .home-flow,
+[data-idle] .home-pulse,
+[data-idle] .aph-floater,
+[data-idle] .pixel-blink { animation-play-state: paused !important; }
+
+/* Skip style, layout and paint for off-screen lazy sections and footer until near viewport (keeps HTML intact for SEO, cuts TBT). */
+[data-lazy]:not([data-lazy='stack']) { content-visibility: auto; contain-intrinsic-size: auto 720px; }
+footer#footer { content-visibility: auto; contain-intrinsic-size: auto 640px; }
 
 /* ---- pixel icon tile ---- */
 .pixel-tile { display: grid; flex-shrink: 0; place-items: center; color: var(--tile); background: linear-gradient(160deg, color-mix(in srgb, var(--tile) 26%, #0b0f24), #0b0f24 85%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 38%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.14); }

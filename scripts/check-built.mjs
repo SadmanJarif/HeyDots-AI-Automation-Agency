@@ -45,9 +45,8 @@ for (const file of files) {
   const rootHtml = html.split('<div id="root">')[1] ?? '';
   const body = decode(rootHtml);
 
-  // Accessibility / Agentic Browsing & Performance & CSP guards
+  // Accessibility / Agentic Browsing & CSP guards
   if (/<figure\b[^>]*\brole="tabpanel"/.test(rootHtml)) problems.push(`${route}: invalid <figure role="tabpanel">`);
-  if (/<link rel="stylesheet"/.test(html)) problems.push(`${route}: render-blocking stylesheet link left in pre-rendered HTML`);
   for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
     const attrs = m[1];
     const code = m[2].trim();

@@ -236,12 +236,13 @@
     line-height: 1.06;
   }
 
-  /* The changing word gets its own fixed-height line, so nothing jumps. */
+  /* The changing word gets its own fixed-height line, so nothing jumps or triggers full-page layout. */
   .aph-home-title .aph-rotator {
     display: block;
     height: 1.3em;
     overflow: hidden;
     white-space: nowrap;
+    contain: layout style;
   }
 
   .aph-home-title > span:last-child {
