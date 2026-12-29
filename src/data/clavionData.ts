@@ -72,13 +72,13 @@ export interface FaqItem {
 
 /** Client logos, drawn in white so they sit well together. */
 export const BRAND_LOGOS: BrandLogo[] = [
-  { id: 'aeodot', name: 'AEODOT', src: '/assets/partners/aeodot-white.webp', width: 525, height: 96 },
-  { id: 'asha-shilajit', name: 'Asha Shilajit', src: '/assets/partners/asha-shilajit-white.webp', width: 274, height: 96 },
-  { id: 'air', name: 'Air', src: '/assets/partners/air-white.webp', width: 117, height: 96 },
-  { id: 'outshine-media', name: 'Outshine Media', src: '/assets/partners/outshine-media-white.webp', width: 115, height: 96 },
-  { id: 'media-growth-strategy', name: 'Media Growth Strategy', src: '/assets/partners/media-growth-strategy-white.webp', width: 273, height: 96 },
-  { id: 'catcoz', name: 'Catcoz', src: '/assets/partners/catcoz-white.webp', width: 441, height: 96 },
-  { id: 'frambit', name: 'Frambit', src: '/assets/partners/frambit-white.webp', width: 403, height: 96 },
+  { id: 'aeodot', name: 'AEODOT', src: '/assets/partners/aeodot-white.webp', width: 306, height: 56 },
+  { id: 'asha-shilajit', name: 'Asha Shilajit', src: '/assets/partners/asha-shilajit-white.webp', width: 160, height: 56 },
+  { id: 'air', name: 'Air', src: '/assets/partners/air-white.webp', width: 68, height: 56 },
+  { id: 'outshine-media', name: 'Outshine Media', src: '/assets/partners/outshine-media-white.webp', width: 67, height: 56 },
+  { id: 'media-growth-strategy', name: 'Media Growth Strategy', src: '/assets/partners/media-growth-strategy-white.webp', width: 159, height: 56 },
+  { id: 'catcoz', name: 'Catcoz', src: '/assets/partners/catcoz-white.webp', width: 257, height: 56 },
+  { id: 'frambit', name: 'Frambit', src: '/assets/partners/frambit-white.webp', width: 235, height: 56 },
 ];
 
 export const DIY_CHAOS_ICONS: ChaosIcon[] = [

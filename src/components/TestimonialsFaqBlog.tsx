@@ -21,23 +21,25 @@ export const Testimonials: React.FC = () => {
         <Reveal className="order-2 lg:order-1">
           <div className={`${PANEL} grid h-full border border-[#8b7bff]/50 p-6 sm:p-14`} style={{ background: GLOW.violet }}>
             {TESTIMONIALS.map((t, i) => (
-              <figure
+              <div
                 key={t.id}
                 role="tabpanel"
                 id={`${id}-p${i}`}
                 aria-labelledby={`${id}-t${i}`}
                 className={`col-start-1 row-start-1 flex flex-col transition-opacity duration-500 ${i === active ? 'opacity-100' : 'invisible opacity-0'}`}
               >
-                <span aria-hidden="true" className="aph-serif-title h-[52px] text-[110px]" style={{ lineHeight: 0.9 }}>
-                  “
-                </span>
-                <blockquote className="mt-4 text-[23px] leading-[1.3] tracking-[-0.03em] text-white sm:text-[38px] sm:leading-[1.2]" style={{ textWrap: 'pretty' }}>
-                  {t.quote}
-                </blockquote>
-                <figcaption className="mt-auto pt-10 text-[16px] leading-[1.6] text-white">
-                  <span className="font-medium">What we did:</span> {t.summaryText}
-                </figcaption>
-              </figure>
+                <figure className="flex h-full flex-col">
+                  <span aria-hidden="true" className="aph-serif-title h-[52px] text-[110px]" style={{ lineHeight: 0.9 }}>
+                    “
+                  </span>
+                  <blockquote className="mt-4 text-[23px] leading-[1.3] tracking-[-0.03em] text-white sm:text-[38px] sm:leading-[1.2]" style={{ textWrap: 'pretty' }}>
+                    {t.quote}
+                  </blockquote>
+                  <figcaption className="mt-auto pt-10 text-[16px] leading-[1.6] text-white">
+                    <span className="font-medium">What we did:</span> {t.summaryText}
+                  </figcaption>
+                </figure>
+              </div>
             ))}
           </div>
         </Reveal>

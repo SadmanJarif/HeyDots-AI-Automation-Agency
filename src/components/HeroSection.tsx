@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import sadman from '../assets/sadman-small.jpg';
-import hasin from '../assets/hasin-small.jpg';
+import sadman from '../assets/sadman-avatar.webp';
+import hasin from '../assets/hasin-avatar.webp';
 import { BRAND_LOGOS } from '../data/clavionData';
 import { HeroAnswers } from './HeroAnswers';
 import { PixelCityBackdrop } from './PixelCityBackdrop';

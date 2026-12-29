@@ -45,6 +45,10 @@ for (const file of files) {
   const rootHtml = html.split('<div id="root">')[1] ?? '';
   const body = decode(rootHtml);
 
+  // Accessibility / Agentic Browsing & Performance guards
+  if (/<figure\b[^>]*\brole="tabpanel"/.test(rootHtml)) problems.push(`${route}: invalid <figure role="tabpanel">`);
+  if (/<link rel="stylesheet"/.test(html)) problems.push(`${route}: render-blocking stylesheet link left in pre-rendered HTML`);
+
   // Task 4: canonical
   const canon = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((m) => m[1]);
   const noindex = /<meta\s+name="robots"\s+content="noindex/.test(html);

@@ -15,7 +15,24 @@ await build({
 const { ROUTES, render } = await import(pathToFileURL(path.join(out, 'entry.mjs')).href);
 
 const SITE = 'https://www.heydots.com';
-const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+// Inline stylesheets into pre-rendered HTML so there are zero render-blocking CSS requests on first paint.
+const rawTemplate = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+const inlinedInTemplate = new Set();
+const cssCache = new Map();
+const inlineCssFile = (relPath, isTemplate = false) => {
+  const clean = relPath.replace(/^\//, '');
+  if (!cssCache.has(clean)) {
+    const cssPath = path.join(dist, clean);
+    cssCache.set(clean, fs.existsSync(cssPath) ? `<style>${fs.readFileSync(cssPath, 'utf8').replace(/<\/style/gi, '<\\/style')}</style>` : null);
+  }
+  const tag = cssCache.get(clean);
+  if (tag && isTemplate) inlinedInTemplate.add(clean);
+  return tag;
+};
+const template = rawTemplate.replace(
+  /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g,
+  (tag, href) => inlineCssFile(href, true) ?? tag
+);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 // Each page links its own styles and code, so it is fully styled before any script runs.
@@ -46,9 +63,13 @@ function headLinks(route) {
     chunk.imports?.forEach(visit);
   };
   sourcesFor(route).forEach(visit);
-  return [...[...css].map((f) => `<link rel="stylesheet" crossorigin href="/${f}">`), ...[...js].map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`)]
-    .filter((tag) => !template.includes(tag.match(/href="([^"]+)"/)[1]))
-    .join('\n    ');
+  const cssTags = [...css]
+    .filter((f) => !inlinedInTemplate.has(f))
+    .map((f) => inlineCssFile(f) ?? `<link rel="stylesheet" crossorigin href="/${f}">`);
+  const jsTags = [...js]
+    .map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`)
+    .filter((tag) => !rawTemplate.includes(tag.match(/href="([^"]+)"/)[1]));
+  return [...cssTags, ...jsTags].join('\n    ');
 }
 
 function page({ html, meta }, route) {
