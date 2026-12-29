@@ -39,6 +39,9 @@ function toStyle(v: Values): React.CSSProperties {
   };
 }
 
+/** Same phones and touch screens as the .reveal rule in index.css. */
+const TOUCH = '(max-width: 767px), (hover: none) and (pointer: coarse)';
+
 function make<T extends 'span' | 'div' | 'p' | 'li' | 'path'>(tag: T) {
   const Tag = tag as React.ElementType;
   return function Motion({ initial, animate, whileInView, viewport, transition = {}, exit: _exit, style, ...rest }: MotionProps & Omit<React.ComponentProps<T>, keyof MotionProps>) {
@@ -50,7 +53,7 @@ function make<T extends 'span' | 'div' | 'p' | 'li' | 'path'>(tag: T) {
     const [instant, setInstant] = useState(false);
     useEffect(() => {
       const el = ref.current;
-      if (whileInView && el && el.getBoundingClientRect().top < window.innerHeight + 120) setInstant(true);
+      if (whileInView && el && (window.matchMedia(TOUCH).matches || el.getBoundingClientRect().top < window.innerHeight + 120)) setInstant(true);
       const id = requestAnimationFrame(() => setMounted(true));
       return () => cancelAnimationFrame(id);
     }, []);
@@ -63,6 +66,7 @@ function make<T extends 'span' | 'div' | 'p' | 'li' | 'path'>(tag: T) {
     return (
       <Tag
         ref={ref}
+        {...(whileInView?.opacity === 1 ? { 'data-in-view': '' } : {})}
         {...(target.pathLength !== undefined ? { pathLength: 1 } : {})}
         style={{
           ...style,

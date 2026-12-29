@@ -338,12 +338,10 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
                 <RouteLink to={author.aboutPath} onNavigate={onNavigate} className="font-medium text-white underline underline-offset-4 hover:text-lilac">
                   Full founder bio
                 </RouteLink>
-                {author.linkedin ? (
+                {author.linkedin && (
                   <a href={author.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-[#a9bdff] hover:underline">
                     LinkedIn <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
-                ) : (
-                  <span className="text-dim">LinkedIn: TODO: real data</span>
                 )}
               </div>
             </div>

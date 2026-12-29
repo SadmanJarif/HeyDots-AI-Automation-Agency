@@ -322,6 +322,8 @@ export const MobileSheet: React.FC<MenuProps> = ({ currentPath, onNavigate, onCl
     if (!drag.moved && dy >= 4) {
       drag.moved = true;
       ref.current?.setAttribute('data-dragging', 'true');
+      // The opening slide must not play again once a short pull springs back.
+      ref.current?.setAttribute('data-opened', 'true');
     }
     if (drag.moved) applyOffset(dy);
   };

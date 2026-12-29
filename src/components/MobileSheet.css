@@ -17,6 +17,11 @@
   animation: msheet-up 0.34s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
 }
 
+.msheet[data-opened='true'],
+.msheet[data-opened='true']::backdrop {
+  animation: none;
+}
+
 .msheet[data-dragging='true'] {
   animation: none;
   transition: none;

@@ -291,8 +291,8 @@ export const TOOL_VIEWS: Record<string, React.FC> = {
   'pipeline-planner': Pipeline,
 };
 
-/** Optional inline lead-capture bar below each free tool result. Never blocks or gates the tool. */
-const EmailResultsBar: React.FC<{ toolName: string; panelRef: React.RefObject<HTMLDivElement | null> }> = ({ toolName, panelRef }) => {
+/** Optional: send the result to a founder, who replies in person. Never blocks or gates the tool. */
+const FounderReviewBar: React.FC<{ toolName: string; panelRef: React.RefObject<HTMLDivElement | null> }> = ({ toolName, panelRef }) => {
   const id = useId();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
@@ -313,10 +313,10 @@ const EmailResultsBar: React.FC<{ toolName: string; panelRef: React.RefObject<HT
       const res = await submitToFormBold({
         name: 'Free tool visitor',
         email: email.trim(),
-        plan: `Free tool: ${toolName}`,
+        plan: `Tool result review: ${toolName}`,
         toolName,
         source: `Free tool: ${toolName}`,
-        message: `Tool: ${toolName}\n\nResult snapshot:\n${resultText}`,
+        message: `Please review this result and reply by email.\n\nTool: ${toolName}\n\nResult snapshot:\n${resultText}`,
       });
       if (res.ok) {
         setStatus('sent');
@@ -336,14 +336,14 @@ const EmailResultsBar: React.FC<{ toolName: string; panelRef: React.RefObject<HT
           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#1b1147] text-white">
             <Check size={15} aria-hidden="true" />
           </span>
-          Sent. We recorded {email.trim()} for {toolName}.
+          Sent. A founder will read your result and write to {email.trim()} within one business day.
         </p>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="min-w-0 flex-1">
             <label htmlFor={id} className="mb-1 flex items-center gap-2 text-[15px] font-medium text-navy">
               <Mail size={15} aria-hidden="true" className="text-[#4a31d6]" />
-              Email me my results <span className="font-normal text-[#525b80]">(optional)</span>
+              Want a founder to look at this result? <span className="font-normal text-[#525b80]">(optional)</span>
             </label>
             <input
               id={id}
@@ -361,7 +361,7 @@ const EmailResultsBar: React.FC<{ toolName: string; panelRef: React.RefObject<HT
             disabled={status === 'sending'}
             className="min-h-[46px] shrink-0 cursor-pointer rounded-control bg-[#1b1147] px-5 text-[15px] font-semibold text-white transition-colors hover:bg-[#2a14b8] disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d4aff]"
           >
-            {status === 'sending' ? 'Sending…' : 'Email my results'}
+            {status === 'sending' ? 'Sending…' : 'Ask for a review'}
           </button>
         </form>
       )}
@@ -378,7 +378,7 @@ export const ToolPanel: React.FC<{ slug: string }> = ({ slug }) => {
   return (
     <div ref={panelRef} className="rounded-panel bg-ice p-4 text-left text-navy shadow-[0_50px_110px_-40px_rgba(0,2,40,0.95)] sm:p-10">
       <View />
-      <EmailResultsBar toolName={toolName} panelRef={panelRef} />
+      <FounderReviewBar toolName={toolName} panelRef={panelRef} />
     </div>
   );
 };

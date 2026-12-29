@@ -71,6 +71,12 @@
 .grow-x, .grow-y { transition: transform 0.8s var(--ease) min(var(--d, 0s), 0.15s); }
 .js .reveal:not([data-in]) .grow-x { transform: scaleX(0); }
 .js .reveal:not([data-in]) .grow-y { transform: scaleY(0); }
+/* Phones and touch screens: a flick outruns any fade, so content is simply there from the start. */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal:not([data-in]) .grow-x, .js .reveal:not([data-in]) .grow-y { transform: none; }
+  [data-in-view] { opacity: 1 !important; }
+}
 .enter { animation: enter 0.45s var(--ease) both; animation-delay: min(var(--d, 0s), 0.15s); }
 @keyframes enter { from { opacity: 0; transform: translateY(14px); } }
 

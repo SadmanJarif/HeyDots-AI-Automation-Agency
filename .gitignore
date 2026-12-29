@@ -8,3 +8,6 @@ coverage/
 !.env.example
 .antigravity/
 .aistudio/
+
+# Outreach list and pitches: the repo is public, so these stay on this computer
+docs/growth/
