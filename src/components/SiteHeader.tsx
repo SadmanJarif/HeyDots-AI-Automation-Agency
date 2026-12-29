@@ -20,8 +20,8 @@ const LINK = `inline-flex h-10 cursor-pointer items-center gap-1.5 whitespace-no
 const tone = (on: boolean) => (on ? 'bg-white/[0.08] text-white' : 'text-[#aeb6c4] hover:text-white');
 
 /**
- * Floating pill. At the bottom on tablets and desktops, with the services panel opening above it.
- * At the top on phones, because their browsers put their own toolbar over anything pinned to the bottom.
+ * Floating pill pinned to the bottom on all devices (mobile, tablet, and desktop),
+ * with the services panel (desktop) or submenu sheet (mobile) opening smoothly above it.
  */
 export const SiteHeader: React.FC<{ currentPath: string; onNavigate: Navigate }> = ({ currentPath, onNavigate }) => {
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -39,7 +39,7 @@ export const SiteHeader: React.FC<{ currentPath: string; onNavigate: Navigate }>
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-[max(10px,env(safe-area-inset-top))] z-40 flex flex-col items-center px-3 md:bottom-[max(20px,env(safe-area-inset-bottom))] md:top-auto md:px-4">
+      <header className="pointer-events-none fixed inset-x-0 bottom-[max(12px,env(safe-area-inset-bottom))] z-40 flex flex-col items-center px-3 md:bottom-[max(20px,env(safe-area-inset-bottom))] md:px-4">
         {servicesOpen && (
           <Suspense fallback={null}>
             <ServicesPanel currentPath={currentPath} onNavigate={go} onClose={closeServices} triggerRef={trigger} />
@@ -47,7 +47,7 @@ export const SiteHeader: React.FC<{ currentPath: string; onNavigate: Navigate }>
         )}
         <nav
           aria-label="Main"
-          className="pointer-events-auto relative flex w-full max-w-[520px] items-center justify-between gap-2 rounded-full border border-white/10 bg-[#0c1018] md:bg-[#0c1018]/[0.96] py-1.5 pl-4 pr-1.5 shadow-[0_18px_50px_-22px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] md:w-auto md:max-w-none md:gap-1 md:pl-2"
+          className="pointer-events-auto relative flex w-full max-w-[440px] items-center justify-between gap-2 rounded-full border border-white/15 bg-[#0c1018]/[0.94] py-1.5 pl-4 pr-1.5 shadow-[0_18px_50px_-14px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl md:w-auto md:max-w-none md:gap-1 md:pl-2"
         >
           <span aria-hidden="true" className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#a78bfa]/80 to-transparent" />
           <RouteLink to="/" onNavigate={go} aria-label="HeyDots home" className={`inline-flex h-10 shrink-0 items-center rounded-full px-1.5 text-[#f4f6fb] transition-opacity hover:opacity-80 md:px-3 ${FOCUS}`}>
@@ -87,13 +87,18 @@ export const SiteHeader: React.FC<{ currentPath: string; onNavigate: Navigate }>
             <button
               type="button"
               aria-haspopup="dialog"
-              aria-label="Open menu"
+              aria-expanded={sheetOpen}
+              aria-label={sheetOpen ? 'Close menu' : 'Open menu'}
               onPointerDown={() => void loadMenus()}
-              onClick={() => setSheetOpen(true)}
-              className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-[#edf0f5] transition-colors hover:bg-white/[0.06] md:hidden ${FOCUS}`}
+              onClick={() => setSheetOpen((v) => !v)}
+              className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors md:hidden ${
+                sheetOpen
+                  ? 'border-[#c4b5fd]/60 bg-white/[0.14] text-white'
+                  : 'border-white/10 bg-white/[0.06] text-[#edf0f5] hover:bg-white/[0.12]'
+              } ${FOCUS}`}
             >
-              <svg width="20" height="20" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                <path d="M3.5 5.75H14.5M3.5 12.25H14.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M3.5 5.75H14.5M3.5 12.25H14.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
               </svg>
             </button>
           </div>

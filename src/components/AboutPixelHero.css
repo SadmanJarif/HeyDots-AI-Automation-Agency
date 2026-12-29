@@ -191,14 +191,14 @@
   }
 }
 
-/* Phones carry the wordmark in the bar at the top, so the hero only leaves room for it. */
+/* The floating navbar now sits at the bottom on all devices, so mobile heroes keep the top wordmark cleanly. */
 @media (max-width: 767px) {
   .aph-hero-home .aph-topbar {
-    display: none;
+    padding-top: 22px;
   }
 
   .aph-hero-home-content {
-    padding-top: 100px;
+    padding-top: 28px;
   }
 }
 

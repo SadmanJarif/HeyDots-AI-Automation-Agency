@@ -164,13 +164,13 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
   return (
     <>
       <header
-        className="overflow-hidden rounded-b-[36px] pb-12 pt-7 max-md:pt-20 sm:rounded-b-[56px] sm:pb-20"
+        className="overflow-hidden rounded-b-[36px] pb-12 pt-7 sm:rounded-b-[56px] sm:pb-20"
         style={{ background: 'radial-gradient(90% 120% at 75% 0%, #143ef5, #0523cc 55%, #03158a)' }}
       >
         <div className={CONTAINER}>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <RouteLink to="/" onNavigate={onNavigate} aria-label="HeyDots home" className="text-white max-md:hidden">
-              <Wordmark className="h-[38px] w-auto" />
+            <RouteLink to="/" onNavigate={onNavigate} aria-label="HeyDots home" className="text-white">
+              <Wordmark className="h-[34px] w-auto sm:h-[38px]" />
             </RouteLink>
             <nav aria-label="Breadcrumb">
               <ol className="flex items-center gap-2 text-[15px] text-[#d6e3ff]">

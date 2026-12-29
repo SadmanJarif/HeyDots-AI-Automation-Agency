@@ -20,14 +20,14 @@ export const PageHero: React.FC<{
     <>
       <header ref={ref} className={`aph-hero page-hero ${visual ? 'page-hero--visual' : ''} ${compact ? 'page-hero--compact' : ''}`}>
         <PixelCityBackdrop containerRef={ref} seed={seed} />
-        <div className="relative z-10 flex flex-col items-center gap-2 pt-7 max-md:pt-[92px] sm:pt-8">
+        <div className="relative z-10 flex flex-col items-center gap-2 pt-7 sm:pt-8">
           <RouteLink
             to="/"
             onNavigate={onNavigate}
             aria-label="HeyDots home"
-            className="mb-2 text-white max-md:hidden"
+            className="mb-2 text-white"
           >
-            <Wordmark className="h-[40px] w-auto" />
+            <Wordmark className="h-[34px] w-auto sm:h-[40px]" />
           </RouteLink>
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center justify-center gap-x-2 px-4 text-[15px] text-[#cfdcff]">

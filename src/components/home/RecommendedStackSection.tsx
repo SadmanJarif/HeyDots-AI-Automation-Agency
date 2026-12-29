@@ -298,7 +298,7 @@ export const RecommendedStackSection: React.FC = () => {
           {/* Mobile & tablet scroll-driven experience: compact sticky Tower + auto-activating cards */}
           <div className="mt-6 lg:hidden">
             <div
-              className="sticky top-[76px] z-20 mb-5 md:top-3 flex items-center gap-4 rounded-[22px] border bg-[#090d22]/92 px-4 py-3 shadow-[0_22px_50px_-14px_rgba(0,0,0,0.9)] backdrop-blur-xl transition-colors duration-300"
+              className="sticky top-3 z-20 mb-5 flex items-center gap-4 rounded-[22px] border bg-[#090d22]/92 px-4 py-3 shadow-[0_22px_50px_-14px_rgba(0,0,0,0.9)] backdrop-blur-xl transition-colors duration-300"
               style={{ borderColor: `${currentAccent}55` }}
             >
               <div className="w-[96px] shrink-0 sm:w-[114px]">

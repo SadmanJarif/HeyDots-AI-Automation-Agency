@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, X } from 'lucide-react';
 import { SERVICE_INDEX } from '../data/serviceIndex';
 import { toolForService, toolPath } from '../data/tools';
 import { INTRO_CALL_URL } from '../lib/introCall';
@@ -174,15 +174,21 @@ export const ServicesPanel: React.FC<MenuProps & { triggerRef: React.RefObject<H
 
 const PAGES: { label: string; to: string; icon: PixelIconName; accent: Accent }[] = [
   { label: 'Pricing', to: '/pricing', icon: 'tag', accent: 'mint' },
+  { label: 'Tools', to: '/free-tools', icon: 'spark', accent: 'violet' },
   { label: 'Blog', to: '/blog', icon: 'book', accent: 'pink' },
   { label: 'About', to: '/about', icon: 'people', accent: 'cobalt' },
 ];
 
-const SHORT: Record<string, string> = { 'content-authority': 'Content', 'ai-agents-automation': 'AI Agents', 'product-marketing': 'Product', gtm: 'GTM' };
-
-/** Phone menu. A native dialog, so focus, Escape and the page behind are handled by the browser. */
+/**
+ * Bottom-up mobile menu sheet matching the bottom floating navbar.
+ * Features expandable service submenus with sub-services and matching free tool shortcuts.
+ */
 export const MobileSheet: React.FC<MenuProps> = ({ currentPath, onNavigate, onClose }) => {
   const ref = useRef<HTMLDialogElement>(null);
+  const [expanded, setExpanded] = useState<string | null>(
+    () => SERVICE_INDEX.find((s) => currentPath.startsWith(`/services/${s.slug}`))?.slug ?? null
+  );
+
   useEffect(() => {
     const d = ref.current;
     d?.showModal();
@@ -196,69 +202,145 @@ export const MobileSheet: React.FC<MenuProps> = ({ currentPath, onNavigate, onCl
       data-lenis-prevent
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="msheet !mt-0 max-h-[calc(100svh-20px)] w-full max-w-[560px] overflow-y-auto overscroll-contain rounded-b-[28px] border border-t-0 border-white/15 px-4 pb-3 pt-[env(safe-area-inset-top)] text-white"
+      className="msheet max-h-[86dvh] w-full max-w-[560px] overflow-hidden rounded-t-[28px] border border-b-0 border-white/15 text-white"
     >
-      <div className="flex items-center justify-between py-3 pl-2">
-        <Wordmark className="h-[26px] w-auto" />
-        <button type="button" onClick={onClose} aria-label="Close menu" className={`grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/[0.08] transition-transform active:scale-90 ${FOCUS}`}>
-          <X size={19} aria-hidden="true" />
+      <div aria-hidden="true" className="msheet-handle shrink-0" />
+
+      <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 pb-3 pt-2">
+        <RouteLink to="/" onNavigate={onNavigate} aria-label="HeyDots home" className={`inline-flex items-center text-white ${FOCUS}`}>
+          <Wordmark className="h-[26px] w-auto" />
+        </RouteLink>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close menu"
+          className={`grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-white/15 bg-white/[0.08] transition-transform active:scale-90 ${FOCUS}`}
+        >
+          <X size={18} aria-hidden="true" />
         </button>
       </div>
 
-      <div className="mt-2 flex items-center justify-between px-1">
-        <h2 className="msheet-label">Services</h2>
-        <RouteLink to="/services" onNavigate={onNavigate} className="flex min-h-[40px] items-center gap-1 text-[14px] font-medium text-lilac">
-          See all <ArrowRight size={15} aria-hidden="true" />
-        </RouteLink>
-      </div>
-      <ul className="mt-1 grid grid-cols-2 gap-2">
-        {SERVICE_INDEX.map((s, i) => {
-          const to = `/services/${s.slug}`;
-          return (
-            <li key={s.slug} className="msheet-item" style={{ '--i': i } as React.CSSProperties}>
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4 pt-4">
+        <div className="flex items-center justify-between px-1">
+          <h2 className="msheet-label">Services</h2>
+          <RouteLink to="/services" onNavigate={onNavigate} className="inline-flex min-h-[36px] items-center gap-1 text-[13.5px] font-medium text-lilac">
+            See all <ArrowRight size={14} aria-hidden="true" />
+          </RouteLink>
+        </div>
+
+        <ul className="mt-2 space-y-2">
+          {SERVICE_INDEX.map((s, i) => {
+            const to = `/services/${s.slug}`;
+            const isOpen = expanded === s.slug;
+            const isActive = currentPath.startsWith(to);
+            const tool = toolForService(s.slug);
+            return (
+              <li key={s.slug} className="msheet-item" style={{ '--i': i } as React.CSSProperties}>
+                <div
+                  data-open={isOpen || undefined}
+                  className={`msheet-row overflow-hidden rounded-[18px] ${isActive && !isOpen ? 'border-[#c4b5fd]/55' : ''}`}
+                >
+                  <div className="flex items-center gap-1 pr-1.5">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`msheet-sub-${s.slug}`}
+                      onClick={() => setExpanded(isOpen ? null : s.slug)}
+                      className={`flex min-h-[58px] min-w-0 flex-1 cursor-pointer items-center gap-3 px-3 py-2 text-left ${FOCUS}`}
+                    >
+                      <ServiceIcon name={s.icon} size={36} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[15.5px] font-medium leading-[1.2] text-white">{s.name}</span>
+                        <span className="mt-0.5 block truncate text-[12.5px] text-[#9aa6d1]">{s.subServices.length} capabilities</span>
+                      </span>
+                      <ChevronDown
+                        size={17}
+                        aria-hidden="true"
+                        className={`shrink-0 text-[#aeb8df] transition-transform duration-200 ${isOpen ? 'rotate-180 text-white' : ''}`}
+                      />
+                    </button>
+                  </div>
+
+                  {isOpen && (
+                    <div id={`msheet-sub-${s.slug}`} className="border-t border-white/10 px-2.5 pb-2.5 pt-2">
+                      <ul className="space-y-1.5">
+                        {s.subServices.map((x) => {
+                          const subTo = `/services/${s.slug}/${x.slug}`;
+                          return (
+                            <li key={x.slug}>
+                              <RouteLink
+                                to={subTo}
+                                onNavigate={onNavigate}
+                                aria-current={currentPath === subTo ? 'page' : undefined}
+                                className={`msheet-sub flex items-center gap-3 rounded-[13px] px-3 py-2.5 ${FOCUS}`}
+                              >
+                                <SubServiceIcon slug={x.slug} size={18} />
+                                <span className="min-w-0 flex-1">
+                                  <span className="block text-[14px] font-medium leading-[1.25] text-white">{x.name}</span>
+                                  <span className="mt-0.5 block text-[12.5px] leading-[1.35] text-dim">{subNote(x.slug)}</span>
+                                </span>
+                                <ArrowRight size={14} aria-hidden="true" className="shrink-0 text-dim" />
+                              </RouteLink>
+                            </li>
+                          );
+                        })}
+                      </ul>
+
+                      <div className="mt-2 grid grid-cols-2 gap-1.5">
+                        <RouteLink
+                          to={to}
+                          onNavigate={onNavigate}
+                          className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-[12px] bg-white/[0.1] px-3 text-[13.5px] font-medium text-white transition-colors hover:bg-white/[0.16] ${FOCUS}`}
+                        >
+                          Overview <ArrowRight size={14} aria-hidden="true" />
+                        </RouteLink>
+                        <RouteLink
+                          to={toolPath(tool.slug)}
+                          onNavigate={onNavigate}
+                          className={`inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-[12px] bg-ice px-3 text-[13.5px] font-semibold text-navy transition-colors hover:bg-white ${FOCUS}`}
+                        >
+                          Free tool <ArrowRight size={14} aria-hidden="true" />
+                        </RouteLink>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
+        <h2 className="msheet-label mt-5 px-1">Company</h2>
+        <ul className="mt-2 grid grid-cols-4 gap-2">
+          {PAGES.map((p, i) => (
+            <li key={p.to} className="msheet-item" style={{ '--i': i + 4 } as React.CSSProperties}>
               <RouteLink
-                to={to}
+                to={p.to}
                 onNavigate={onNavigate}
-                aria-current={currentPath.startsWith(to) ? 'page' : undefined}
-                className={`msheet-row flex h-[56px] items-center gap-2.5 rounded-[16px] px-2.5 text-[14.5px] font-medium leading-[1.2] ${FOCUS}`}
+                aria-current={currentPath === p.to ? 'page' : undefined}
+                className={`msheet-row flex h-[74px] flex-col items-center justify-center gap-1.5 rounded-[16px] text-[13px] font-medium ${FOCUS}`}
               >
-                <ServiceIcon name={s.icon} size={34} />
-                {SHORT[s.slug] ?? s.name}
+                <PixelTile name={p.icon} accent={p.accent} size={32} />
+                {p.label}
               </RouteLink>
             </li>
-          );
-        })}
-      </ul>
-
-      <h2 className="msheet-label mt-5 px-1">Company</h2>
-      <ul className="mt-2 grid grid-cols-3 gap-2">
-        {PAGES.map((p, i) => (
-          <li key={p.to} className="msheet-item" style={{ '--i': i + SERVICE_INDEX.length } as React.CSSProperties}>
-            <RouteLink
-              to={p.to}
-              onNavigate={onNavigate}
-              aria-current={currentPath === p.to ? 'page' : undefined}
-              className={`msheet-row flex h-[78px] flex-col items-center justify-center gap-1.5 rounded-[16px] text-[13.5px] font-medium ${FOCUS}`}
-            >
-              <PixelTile name={p.icon} accent={p.accent} size={34} />
-              {p.label}
-            </RouteLink>
-          </li>
-        ))}
-      </ul>
-
-      <div className="msheet-item mt-4 grid grid-cols-[1fr_1.5fr] gap-2" style={{ '--i': SERVICE_INDEX.length + PAGES.length } as React.CSSProperties}>
-        <RouteLink to="/contact" onNavigate={onNavigate} className="aph-btn-secondary !min-h-[50px]">
-          Contact
-        </RouteLink>
-        <a href={INTRO_CALL_URL} target="_blank" rel="noopener noreferrer" className="aph-btn-primary !min-h-[50px]">
-          Book a call <ArrowTile />
-        </a>
+          ))}
+        </ul>
       </div>
-      <p className="msheet-item mt-3 text-center text-[12.5px] text-[#8f9bd6]" style={{ '--i': SERVICE_INDEX.length + PAGES.length + 1 } as React.CSSProperties}>
-        30 minutes with a founder. No pitch deck.
-      </p>
-      <div aria-hidden="true" className="msheet-handle" />
+
+      <div className="shrink-0 border-t border-white/10 bg-[#070a1e]/95 px-4 pb-[max(14px,env(safe-area-inset-bottom))] pt-3">
+        <div className="grid grid-cols-[1fr_1.5fr] gap-2">
+          <RouteLink to="/contact" onNavigate={onNavigate} className="aph-btn-secondary !min-h-[48px] !text-[15px]">
+            Contact
+          </RouteLink>
+          <a href={INTRO_CALL_URL} target="_blank" rel="noopener noreferrer" className="aph-btn-primary !min-h-[48px] !text-[15px]">
+            Book a call <ArrowTile />
+          </a>
+        </div>
+        <p className="mt-2 text-center text-[12px] text-[#8f9bd6]">
+          30 minutes with a founder. No pitch deck.
+        </p>
+      </div>
     </dialog>
   );
 };
