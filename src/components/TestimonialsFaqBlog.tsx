@@ -57,7 +57,6 @@ export const Testimonials: React.FC = () => {
                 id={`${id}-t${i}`}
                 aria-selected={on}
                 aria-controls={`${id}-p${i}`}
-                aria-label={`${t.name}, ${t.role}`}
                 tabIndex={on ? 0 : -1}
                 onClick={() => setActive(i)}
                 onKeyDown={(e) => {
@@ -71,7 +70,7 @@ export const Testimonials: React.FC = () => {
                 <Initials name={t.name} size={56} />
                 <span>
                   <span className="block text-[15px] font-medium leading-[1.25] text-white sm:text-[17px]">{t.name}</span>
-                  <span className="mt-1 hidden text-[14.5px] leading-[1.4] text-soft sm:block">{t.role}</span>
+                  <span className="sr-only text-[14.5px] leading-[1.4] text-soft sm:not-sr-only sm:mt-1 sm:block">{t.role}</span>
                 </span>
               </button>
             );

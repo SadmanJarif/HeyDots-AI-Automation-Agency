@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import sadman from '../assets/sadman-avatar.webp';
 import hasin from '../assets/hasin-avatar.webp';
 import { BRAND_LOGOS } from '../data/clavionData';
+import { PLANS } from '../data/plans';
 import { HeroAnswers } from './HeroAnswers';
 import { PixelCityBackdrop } from './PixelCityBackdrop';
 import { BookCallCta, Marquee, RouteLink, type Navigate } from './services/shared';
@@ -82,7 +83,7 @@ export const HeroSection: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
             </span>
             <p className="text-[14.5px] font-medium text-white">Founder-led by Sadman and Hasin</p>
           </div>
-          <p className="text-[14.5px] text-[#d6e3ff]">From first audit to live campaigns.</p>
+          <p className="text-[14.5px] text-[#d6e3ff]">Plans from {PLANS[0].price} a month. Month to month after the first 90 days.</p>
         </div>
 
         <div className="flex w-full max-w-[820px] flex-col items-center" >

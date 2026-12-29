@@ -506,7 +506,9 @@ export const PixelCityBackdrop: React.FC<PixelCityBackdropProps> = ({
 
     // Windows twinkle a few times a second. Full speed only while the view follows the mouse,
     // and nothing at all during a scroll, which gets the whole frame to itself.
-    const idleInterval = window.innerWidth < 768 ? 240 : 110;
+    const idleInterval = 110;
+    // Phones get one still frame: redrawing the city there costs taps and scrolling their smoothness.
+    const still = prefersReduced || window.innerWidth < 768;
     function tick(now: number) {
       rafId = 0;
       if (!isVisible) return;
@@ -528,9 +530,9 @@ export const PixelCityBackdrop: React.FC<PixelCityBackdropProps> = ({
             startTimer = 0;
             if (!isVisible) return;
             start();
-            if (!prefersReduced && !rafId) rafId = window.requestAnimationFrame(tick);
+            if (!still && !rafId) rafId = window.requestAnimationFrame(tick);
           }, 80);
-        } else if (isVisible && built && !prefersReduced && !rafId) {
+        } else if (isVisible && built && !still && !rafId) {
           rafId = window.requestAnimationFrame(tick);
         }
       },

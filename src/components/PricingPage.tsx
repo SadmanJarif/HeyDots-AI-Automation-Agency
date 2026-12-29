@@ -187,6 +187,7 @@ export const PricingPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
             <p role="status" className="sr-only">
               {pick ? `Best match: ${pick}` : ''}
             </p>
+            <h2 className="sr-only">Plans and prices</h2>
             <PlanCards pick={pick} />
           </>
         }
