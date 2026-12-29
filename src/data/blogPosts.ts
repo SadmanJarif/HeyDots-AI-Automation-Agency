@@ -1,19 +1,19 @@
 import type { BlogGroup, BlogPost, BlogSummary } from './blogTypes';
 import { NEW_BLOG_POSTS } from './blogPostsNew';
 import { VISIBILITY_BLOG_POSTS } from './blogPostsVisibility';
-import { US_AGENCY_BLOG_POSTS } from './blogPostsUS';
+import { GUIDE_BLOG_POSTS } from './blogPostsGuides';
 import { AGENTS_AND_WORKFLOW_BLOG_POSTS } from './blogPostsAgents';
 import { SAAS_DEV_BLOG_POSTS } from './blogPostsSaas';
 import { GROWTH_PLAYBOOK_BLOG_POSTS } from './blogPostsGrowth';
 
 /** Every full article. Build scripts only: pages use blogIndex.ts, which loads articles on demand. */
 const GROUPS: [BlogGroup, BlogPost[]][] = [
+  ['guides', GUIDE_BLOG_POSTS],
   ['visibility', VISIBILITY_BLOG_POSTS],
   ['new', NEW_BLOG_POSTS],
   ['agents', AGENTS_AND_WORKFLOW_BLOG_POSTS],
   ['growth', GROWTH_PLAYBOOK_BLOG_POSTS],
   ['saas', SAAS_DEV_BLOG_POSTS],
-  ['us', US_AGENCY_BLOG_POSTS],
 ];
 
 /** Shorter search titles for guides whose full title would be cut off. */
@@ -24,8 +24,6 @@ const SHORT_TITLES: Record<string, string> = {
   'build-production-ai-agents-2027-without-hallucinations': 'How to build AI agents that hold up in production',
   'building-ai-native-saas-react-nextjs-python-llm-workflows': 'Building AI-native SaaS products',
   'ship-high-converting-saas-mvp-4-to-6-weeks': 'How to ship a SaaS MVP in 4 to 6 weeks',
-  'structuring-b2b-content-google-and-ai-assistants-cite': 'How to structure B2B content AI will cite',
-  'technical-seo-geo-checklist-saas-agency-websites-2027': 'Technical SEO and GEO checklist',
 };
 
 /** Search results cut titles at about 60 characters, so long ones lose their subtitle. */

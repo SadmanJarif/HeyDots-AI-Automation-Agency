@@ -33,6 +33,10 @@ export const ClosingCta: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) =
               See pricing
             </RouteLink>
           </div>
+          <p className="mt-5 text-[16px] text-[#e3ebff]">
+            Not ready to talk?{' '}
+            <RouteLink to="/contact" onNavigate={onNavigate} className="font-medium text-white underline underline-offset-4">Send us a question</RouteLink>
+          </p>
         </Reveal>
         <Reveal delay={0.08}>
           <ol className="mx-auto mt-10 grid sm:mt-14 max-w-[1000px] overflow-hidden rounded-panel border border-white/25 bg-[#03104f]/80 text-left md:grid-cols-3">

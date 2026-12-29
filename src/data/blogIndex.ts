@@ -10,7 +10,7 @@ const LOAD: Record<BlogGroup, () => Promise<BlogPost[]>> = {
   agents: () => import('./blogPostsAgents').then((m) => m.AGENTS_AND_WORKFLOW_BLOG_POSTS),
   growth: () => import('./blogPostsGrowth').then((m) => m.GROWTH_PLAYBOOK_BLOG_POSTS),
   saas: () => import('./blogPostsSaas').then((m) => m.SAAS_DEV_BLOG_POSTS),
-  us: () => import('./blogPostsUS').then((m) => m.US_AGENCY_BLOG_POSTS),
+  guides: () => import('./blogPostsGuides').then((m) => m.GUIDE_BLOG_POSTS),
 };
 
 const cache = new Map<string, Promise<BlogPost>>();

@@ -23,7 +23,7 @@ export const PostCard: React.FC<{ post: BlogSummary; onNavigate: Navigate; level
         <H className="text-[20px] font-medium leading-[1.25] tracking-[-0.025em] text-white">{post.title}</H>
         <span className="mt-2.5 line-clamp-3 text-[15.5px] leading-[1.55] text-soft">{post.excerpt}</span>
         <span className="mt-auto flex flex-wrap justify-between gap-2 pt-6 text-[14.5px] text-dim">
-          <span>{post.category === 'US AI Agencies 2027' ? 'Choosing an agency' : post.category}</span>
+          <span>{post.category}</span>
           <span>{post.readTime}</span>
         </span>
       </span>
@@ -142,7 +142,7 @@ export const BlogPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => 
                 category === c ? 'border-white bg-white font-medium text-[#14172b]' : 'border-white/20 text-soft hover:border-white/50 hover:text-white'
               }`}
             >
-              {c === 'US AI Agencies 2027' ? 'Choosing an agency' : c}
+              {c}
             </button>
           ))}
         </div>

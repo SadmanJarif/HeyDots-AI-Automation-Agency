@@ -417,28 +417,6 @@ function postSpecificVisual(post: BlogPost, index: number, theme: Theme): string
   const takeaways = post.keyTakeaways.map((t) => clip(t, 44)).filter(Boolean);
   const h = (i: number, fallback: string) => esc(headings[i] ?? fallback);
 
-  // City agency guides get a crisp region-specific evaluation card.
-  if (post.category === 'US AI Agencies 2027') {
-    const city = post.location ?? clip(post.title.replace(/^How to choose an AI agency (in|for) /i, ''), 26);
-    const checks = [
-      'Fixed scope & timeline',
-      'Client owns code & data',
-      'Weekly live demos',
-      'Named senior engineers',
-    ];
-    return `
-      <div class="ui-head"><span class="ui-title">${esc(clip(city, 24))}</span><span class="pill pill-accent">Vetting guide</span></div>
-      <div class="rows">
-        ${checks
-          .map(
-            (c, i) =>
-              `<div class="row ${i === 0 ? 'row-hi' : ''}"><span class="chk chk-ok">${CHECK_SVG}</span><span class="row-main">${c}</span></div>`
-          )
-          .join('')}
-      </div>
-      <div class="ui-foot"><span>${esc(post.readTime)}</span><b>Buyer scorecard</b></div>`;
-  }
-
   // Rotate across 6 distinct structural archetypes based on index so neighboring cards look genuinely different.
   const variant = index % 6;
 
@@ -544,7 +522,7 @@ function renderCardHtml(post: BlogPost, index: number): string {
   const theme = THEMES[index % THEMES.length];
   const title = shortCoverTitle(post);
   const longTitle = title.length > 36;
-  const catLabel = post.category === 'US AI Agencies 2027' ? 'Choosing an agency' : post.category;
+  const catLabel = post.category;
   const visual = flagshipVisual(post, theme) ?? postSpecificVisual(post, index, theme);
 
   return `
@@ -897,6 +875,8 @@ async function main() {
     let totalBytes = 0;
     for (let i = 0; i < BLOG_POSTS.length; i++) {
       const slug = BLOG_POSTS[i].slug;
+      // Pass slugs to redraw only those covers.
+      if (process.argv.length > 2 && !process.argv.includes(slug)) continue;
       const shot = await cdp.send('Page.captureScreenshot', {
         format: 'png',
         captureBeyondViewport: true,

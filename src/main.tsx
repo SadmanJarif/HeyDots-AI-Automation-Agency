@@ -5,6 +5,7 @@ import './index.css';
 import { startPageEffects } from './lib/pageEffects';
 import { preloadOnIntent } from './lib/routes';
 import { startSmoothScroll } from './lib/smoothScroll';
+import { trackCallClicks } from './lib/track';
 
 const root = document.getElementById('root')!;
 const idle = (fn: () => void) =>
@@ -26,4 +27,5 @@ if (root.firstElementChild) {
 idle(() => {
   startSmoothScroll();
   preloadOnIntent();
+  trackCallClicks();
 });

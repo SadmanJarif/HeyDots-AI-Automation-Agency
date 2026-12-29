@@ -1,5 +1,203 @@
 [
  {
+  "id": "guide-ai-agencies-compared",
+  "slug": "ai-agencies-compared",
+  "category": "Choosing an agency",
+  "isoDate": "2026-12-29",
+  "title": "AI search agencies compared: prices, terms and who each one fits",
+  "metaTitle": "AI search agencies compared | HeyDots",
+  "coverTitle": "AI search agencies compared",
+  "targetKeyword": "AI search agencies compared",
+  "secondaryKeywords": [
+   "AEO agency pricing",
+   "GEO agency comparison",
+   "how to choose an AI agency"
+  ],
+  "excerpt": "Five AI search agencies that publish their prices, side by side: entry price, contract, what a month includes and who each one suits.",
+  "readTime": "5 min read",
+  "group": "guides"
+ },
+ {
+  "id": "guide-heydots-vs-breaking-b2b",
+  "slug": "heydots-vs-breaking-b2b",
+  "category": "Choosing an agency",
+  "isoDate": "2026-12-29",
+  "title": "HeyDots vs Breaking B2B: which one fits your company?",
+  "metaTitle": "HeyDots vs Breaking B2B | HeyDots",
+  "coverTitle": "HeyDots vs Breaking B2B",
+  "targetKeyword": "HeyDots vs Breaking B2B",
+  "secondaryKeywords": [
+   "Breaking B2B alternative",
+   "Breaking B2B pricing",
+   "B2B AEO agency"
+  ],
+  "excerpt": "HeyDots and Breaking B2B compared on price, contract, monthly work and proof, including when Breaking B2B is the better choice.",
+  "readTime": "3 min read",
+  "group": "guides"
+ },
+ {
+  "id": "guide-heydots-vs-startupcookie",
+  "slug": "heydots-vs-startupcookie",
+  "category": "Choosing an agency",
+  "isoDate": "2026-12-29",
+  "title": "HeyDots vs StartupCookie: which one fits your startup?",
+  "metaTitle": "HeyDots vs StartupCookie | HeyDots",
+  "coverTitle": "HeyDots vs StartupCookie",
+  "targetKeyword": "HeyDots vs StartupCookie",
+  "secondaryKeywords": [
+   "StartupCookie alternative",
+   "StartupCookie pricing",
+   "AEO agency for startups"
+  ],
+  "excerpt": "Both start at $5,000 a month. See how HeyDots and StartupCookie differ in team, contract and focus, and when to choose StartupCookie.",
+  "readTime": "2 min read",
+  "group": "guides"
+ },
+ {
+  "id": "guide-heydots-vs-arobis-ai",
+  "slug": "heydots-vs-arobis-ai",
+  "category": "Choosing an agency",
+  "isoDate": "2026-12-29",
+  "title": "HeyDots vs Arobis AI: which one fits your company?",
+  "metaTitle": "HeyDots vs Arobis AI: which one fits your company? | HeyDots",
+  "coverTitle": "HeyDots vs Arobis AI",
+  "targetKeyword": "HeyDots vs Arobis AI",
+  "secondaryKeywords": [
+   "Arobis AI alternative",
+   "Arobis AI pricing",
+   "GEO agency for SaaS"
+  ],
+  "excerpt": "HeyDots and Arobis AI compared on price, term, prompts tracked and services, including when Arobis AI is the better choice.",
+  "readTime": "2 min read",
+  "group": "guides"
+ },
+ {
+  "id": "guide-b2b-saas-ai-readability-study",
+  "slug": "b2b-saas-ai-readability-study",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-12-29",
+  "title": "We checked 100 B2B SaaS websites for AI readability. Here is what we found",
+  "metaTitle": "100 SaaS sites, checked for AI | HeyDots",
+  "coverTitle": "100 SaaS sites, checked for AI",
+  "targetKeyword": "AI readability study B2B SaaS",
+  "secondaryKeywords": [
+   "llms.txt adoption",
+   "AI crawler blocking statistics",
+   "GPTBot robots.txt study"
+  ],
+  "excerpt": "Can AI crawlers read the best-known B2B SaaS sites? We checked robots.txt, plain HTML, prices, structured data and llms.txt on 100 of them.",
+  "readTime": "4 min read",
+  "group": "guides"
+ },
+ {
+  "id": "guide-measuring-ai-search-visibility-gpt-claude-gemini-perplexity",
+  "slug": "measuring-ai-search-visibility-gpt-claude-gemini-perplexity",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-10-17",
+  "title": "How we measure AI search visibility: our method and its limits",
+  "metaTitle": "How we measure AI visibility | HeyDots",
+  "coverTitle": "How we measure AI visibility",
+  "targetKeyword": "how to measure AI search visibility",
+  "secondaryKeywords": [
+   "AI visibility methodology",
+   "AI share of voice",
+   "track brand mentions in ChatGPT"
+  ],
+  "excerpt": "The method HeyDots uses to check whether AI names a brand: how we pick questions, how often we ask, what we count and what we cannot know.",
+  "readTime": "3 min read",
+  "group": "guides"
+ },
+ {
+  "id": "guide-generative-engine-optimization-geo-2027-rank-chatgpt-perplexity",
+  "slug": "generative-engine-optimization-geo-2027-rank-chatgpt-perplexity",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-10-22",
+  "title": "Generative engine optimization in 2027: where to put your first 20 hours",
+  "metaTitle": "GEO: your first 20 hours | HeyDots",
+  "coverTitle": "GEO: your first 20 hours",
+  "targetKeyword": "generative engine optimization 2027",
+  "secondaryKeywords": [
+   "GEO strategy",
+   "GEO plan for B2B",
+   "get mentioned by ChatGPT"
+  ],
+  "excerpt": "A practical GEO plan for a small B2B team: which jobs to do first, how long each takes and which popular tactics can wait.",
+  "readTime": "3 min read",
+  "group": "guides"
+ },
+ {
+  "id": "guide-answer-engine-optimization-aeo-blueprint-google-ai-overviews",
+  "slug": "answer-engine-optimization-aeo-blueprint-google-ai-overviews",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-10-21",
+  "title": "Google AI Overviews: how to earn a link, and when not to try",
+  "metaTitle": "Earn a link in AI Overviews | HeyDots",
+  "coverTitle": "Earn a link in AI Overviews",
+  "targetKeyword": "how to appear in Google AI Overviews",
+  "secondaryKeywords": [
+   "AI Overviews SEO",
+   "answer engine optimization",
+   "zero-click search"
+  ],
+  "excerpt": "How Google AI Overviews pick their links, which searches are worth your time and how to edit a page that ranks but is never linked.",
+  "readTime": "3 min read",
+  "group": "guides"
+ },
+ {
+  "id": "guide-how-llms-recommend-agencies-entity-authority-llms-txt",
+  "slug": "how-llms-recommend-agencies-entity-authority-llms-txt",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-10-20",
+  "title": "How AI decides which agency or vendor to recommend",
+  "metaTitle": "How AI decides which agency or vendor to recommend | HeyDots",
+  "coverTitle": "How AI picks a vendor",
+  "targetKeyword": "how AI recommends companies",
+  "secondaryKeywords": [
+   "how ChatGPT recommends vendors",
+   "entity SEO",
+   "AI brand recommendations"
+  ],
+  "excerpt": "What happens between “which agency should I hire?” and the answer: which sources AI reads, why engines disagree and what you can influence.",
+  "readTime": "3 min read",
+  "group": "guides"
+ },
+ {
+  "id": "guide-technical-seo-geo-checklist-saas-agency-websites-2027",
+  "slug": "technical-seo-geo-checklist-saas-agency-websites-2027",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-10-19",
+  "title": "Technical SEO checklist for AI search: 9 checks you can do in an hour",
+  "metaTitle": "Technical checks for AI search | HeyDots",
+  "coverTitle": "Technical checks for AI search",
+  "targetKeyword": "technical SEO checklist for AI search",
+  "secondaryKeywords": [
+   "technical SEO for SaaS",
+   "AI crawler checklist",
+   "JavaScript SEO"
+  ],
+  "excerpt": "Nine technical checks for Google and AI crawlers, with the exact way to test each one and the result you want to see. No paid tools.",
+  "readTime": "3 min read",
+  "group": "guides"
+ },
+ {
+  "id": "guide-structuring-b2b-content-google-and-ai-assistants-cite",
+  "slug": "structuring-b2b-content-google-and-ai-assistants-cite",
+  "category": "AI Search & GEO",
+  "isoDate": "2026-10-18",
+  "title": "Five B2B pages worth writing before another blog post",
+  "metaTitle": "Five pages before a blog post | HeyDots",
+  "coverTitle": "Five pages before a blog post",
+  "targetKeyword": "B2B content for AI search",
+  "secondaryKeywords": [
+   "comparison pages",
+   "B2B pricing page content",
+   "content AI assistants cite"
+  ],
+  "excerpt": "The five page types buyers and AI assistants look for when they compare vendors, what to put on each one and how to know it is finished.",
+  "readTime": "3 min read",
+  "group": "guides"
+ },
+ {
   "id": "visibility-how-to-check-if-chatgpt-recommends-your-brand",
   "slug": "how-to-check-if-chatgpt-recommends-your-brand",
   "category": "AI Search & GEO",
@@ -611,112 +809,6 @@
   "group": "agents"
  },
  {
-  "id": "blog-33",
-  "slug": "generative-engine-optimization-geo-2027-rank-chatgpt-perplexity",
-  "category": "AI Search & GEO",
-  "isoDate": "2026-10-22",
-  "title": "Generative Engine Optimization (GEO) in 2027: How to Rank Inside ChatGPT & Perplexity",
-  "metaTitle": "Generative Engine Optimization (GEO) in 2027 | HeyDots",
-  "targetKeyword": "Generative Engine Optimization 2027",
-  "secondaryKeywords": [
-   "GEO SEO strategy",
-   "rank on ChatGPT",
-   "rank on Perplexity"
-  ],
-  "excerpt": "How B2B brands and agencies earn top citations inside ChatGPT, Perplexity, Claude, and Google AI Overviews using entity authority and structured content.",
-  "readTime": "3 min read",
-  "group": "growth"
- },
- {
-  "id": "blog-34",
-  "slug": "answer-engine-optimization-aeo-blueprint-google-ai-overviews",
-  "category": "AI Search & GEO",
-  "isoDate": "2026-10-21",
-  "title": "Answer Engine Optimization (AEO) Blueprint: Winning Google AI Overviews & Zero-Click Citations",
-  "metaTitle": "Answer Engine Optimization (AEO) Blueprint | HeyDots",
-  "targetKeyword": "Answer Engine Optimization AEO",
-  "secondaryKeywords": [
-   "Google AI Overviews SEO",
-   "FAQPage schema",
-   "zero click search strategy",
-   "AEO agency"
-  ],
-  "excerpt": "Structure your service and blog pages with direct-answer summaries, FAQPage JSON-LD, and comparison matrices to capture Google AI Overviews.",
-  "readTime": "3 min read",
-  "group": "growth"
- },
- {
-  "id": "blog-35",
-  "slug": "how-llms-recommend-agencies-entity-authority-llms-txt",
-  "category": "AI Search & GEO",
-  "isoDate": "2026-10-20",
-  "title": "How LLMs Recommend Agencies & B2B Vendors: Entity Authority, Schema & llms.txt Explained",
-  "metaTitle": "How LLMs Recommend Agencies & B2B Vendors | HeyDots",
-  "targetKeyword": "how LLMs recommend B2B vendors",
-  "secondaryKeywords": [
-   "llms.txt guide",
-   "entity SEO 2027",
-   "AI brand visibility"
-  ],
-  "excerpt": "Inside the exact signals ChatGPT, Claude, and Gemini use to decide which companies to recommend when a buyer asks for the best agency.",
-  "readTime": "3 min read",
-  "group": "growth"
- },
- {
-  "id": "blog-36",
-  "slug": "technical-seo-geo-checklist-saas-agency-websites-2027",
-  "category": "AI Search & GEO",
-  "isoDate": "2026-10-19",
-  "title": "Technical SEO + GEO Checklist for Modern SaaS & Agency Websites in 2027",
-  "metaTitle": "Technical SEO and GEO checklist | HeyDots",
-  "targetKeyword": "technical SEO GEO checklist 2027",
-  "secondaryKeywords": [
-   "SaaS technical SEO",
-   "SPA SEO Vercel",
-   "canonical URLs",
-   "Core Web Vitals 2027"
-  ],
-  "excerpt": "Fix SPA routing, canonical tags, dynamic meta headers, sitemaps, and Core Web Vitals so Google and AI crawlers index every single page cleanly.",
-  "readTime": "3 min read",
-  "group": "growth"
- },
- {
-  "id": "blog-37",
-  "slug": "structuring-b2b-content-google-and-ai-assistants-cite",
-  "category": "AI Search & GEO",
-  "isoDate": "2026-10-18",
-  "title": "Structuring High-Converting B2B Content So Both Google and AI Assistants Cite You",
-  "metaTitle": "How to structure B2B content AI will cite | HeyDots",
-  "targetKeyword": "B2B AI content structure",
-  "secondaryKeywords": [
-   "high converting B2B blog",
-   "AI citation content",
-   "client acquisition blog strategy",
-   "GEO copywriting"
-  ],
-  "excerpt": "The exact 6-block editorial template that turns B2B blog posts into both LLM citation magnets and inbound consultation generators.",
-  "readTime": "3 min read",
-  "group": "growth"
- },
- {
-  "id": "blog-38",
-  "slug": "measuring-ai-search-visibility-gpt-claude-gemini-perplexity",
-  "category": "AI Search & GEO",
-  "isoDate": "2026-10-17",
-  "title": "Measuring AI Search Visibility: Tracking Brand Mentions Across GPT, Claude, Gemini & Perplexity",
-  "metaTitle": "Measuring AI Search Visibility | HeyDots",
-  "targetKeyword": "measuring AI search visibility",
-  "secondaryKeywords": [
-   "track ChatGPT brand mentions",
-   "AI search analytics",
-   "Perplexity citation tracking",
-   "GEO KPIs"
-  ],
-  "excerpt": "How marketing and growth teams monitor share-of-voice across AI answer engines and tie LLM referrals directly to booked revenue.",
-  "readTime": "3 min read",
-  "group": "growth"
- },
- {
   "id": "blog-39",
   "slug": "ai-automation-b2b-saas-support-churn-revops",
   "category": "Industry Playbooks",
@@ -1035,229 +1127,5 @@
   "excerpt": "Combine clean technical architecture, structured comparison pages, dynamic JSON-LD, and llms.txt to turn organic + AI search into your #1 SaaS acquisition channel.",
   "readTime": "3 min read",
   "group": "saas"
- },
- {
-  "id": "blog-us-1",
-  "slug": "best-ai-agency-in-2027-us-guide",
-  "category": "US AI Agencies 2027",
-  "isoDate": "2026-11-24",
-  "title": "How to choose an AI agency in the United States",
-  "metaTitle": "How to choose an AI agency in the United States | HeyDots",
-  "targetKeyword": "AI agency United States",
-  "secondaryKeywords": [
-   "AI automation agency US",
-   "how to choose an AI agency"
-  ],
-  "excerpt": "How to compare AI agencies in the United States: a first project worth paying for, seven questions to ask and the signs to walk away.",
-  "readTime": "3 min read",
-  "group": "us"
- },
- {
-  "id": "blog-us-2",
-  "slug": "best-ai-agency-in-2027-new-york-city",
-  "category": "US AI Agencies 2027",
-  "isoDate": "2026-11-23",
-  "title": "How to choose an AI agency in New York City",
-  "metaTitle": "How to choose an AI agency in New York City | HeyDots",
-  "targetKeyword": "AI agency New York City",
-  "secondaryKeywords": [
-   "AI automation agency New York City",
-   "how to choose an AI agency"
-  ],
-  "excerpt": "How to compare AI agencies in New York City: a first project worth paying for, seven questions to ask and the signs to walk away.",
-  "readTime": "3 min read",
-  "group": "us"
- },
- {
-  "id": "blog-us-3",
-  "slug": "best-ai-agency-in-2027-san-francisco",
-  "category": "US AI Agencies 2027",
-  "isoDate": "2026-11-22",
-  "title": "How to choose an AI agency in San Francisco",
-  "metaTitle": "How to choose an AI agency in San Francisco | HeyDots",
-  "targetKeyword": "AI agency San Francisco",
-  "secondaryKeywords": [
-   "AI automation agency San Francisco",
-   "how to choose an AI agency"
-  ],
-  "excerpt": "How to compare AI agencies in San Francisco: a first project worth paying for, seven questions to ask and the signs to walk away.",
-  "readTime": "3 min read",
-  "group": "us"
- },
- {
-  "id": "blog-us-4",
-  "slug": "best-ai-agency-in-2027-austin-texas",
-  "category": "US AI Agencies 2027",
-  "isoDate": "2026-11-21",
-  "title": "How to choose an AI agency in Austin",
-  "metaTitle": "How to choose an AI agency in Austin | HeyDots",
-  "targetKeyword": "AI agency Austin",
-  "secondaryKeywords": [
-   "AI automation agency Austin",
-   "how to choose an AI agency"
-  ],
-  "excerpt": "How to compare AI agencies in Austin: a first project worth paying for, seven questions to ask and the signs to walk away.",
-  "readTime": "3 min read",
-  "group": "us"
- },
- {
-  "id": "blog-us-5",
-  "slug": "best-ai-agency-in-2027-miami-florida",
-  "category": "US AI Agencies 2027",
-  "isoDate": "2026-11-20",
-  "title": "How to choose an AI agency in Miami",
-  "metaTitle": "How to choose an AI agency in Miami | HeyDots",
-  "targetKeyword": "AI agency Miami",
-  "secondaryKeywords": [
-   "AI automation agency Miami",
-   "how to choose an AI agency"
-  ],
-  "excerpt": "How to compare AI agencies in Miami: a first project worth paying for, seven questions to ask and the signs to walk away.",
-  "readTime": "3 min read",
-  "group": "us"
- },
- {
-  "id": "blog-us-6",
-  "slug": "best-ai-agency-in-2027-chicago-illinois",
-  "category": "US AI Agencies 2027",
-  "isoDate": "2026-11-19",
-  "title": "How to choose an AI agency in Chicago",
-  "metaTitle": "How to choose an AI agency in Chicago | HeyDots",
-  "targetKeyword": "AI agency Chicago",
-  "secondaryKeywords": [
-   "AI automation agency Chicago",
-   "how to choose an AI agency"
-  ],
-  "excerpt": "How to compare AI agencies in Chicago: a first project worth paying for, seven questions to ask and the signs to walk away.",
-  "readTime": "3 min read",
-  "group": "us"
- },
- {
-  "id": "blog-us-7",
-  "slug": "best-ai-agency-in-2027-seattle-washington",
-  "category": "US AI Agencies 2027",
-  "isoDate": "2026-11-18",
-  "title": "How to choose an AI agency in Seattle",
-  "metaTitle": "How to choose an AI agency in Seattle | HeyDots",
-  "targetKeyword": "AI agency Seattle",
-  "secondaryKeywords": [
-   "AI automation agency Seattle",
-   "how to choose an AI agency"
-  ],
-  "excerpt": "How to compare AI agencies in Seattle: a first project worth paying for, seven questions to ask and the signs to walk away.",
-  "readTime": "3 min read",
-  "group": "us"
- },
- {
-  "id": "blog-us-8",
-  "slug": "best-ai-agency-in-2027-los-angeles",
-  "category": "US AI Agencies 2027",
-  "isoDate": "2026-11-17",
-  "title": "How to choose an AI agency in Los Angeles",
-  "metaTitle": "How to choose an AI agency in Los Angeles | HeyDots",
-  "targetKeyword": "AI agency Los Angeles",
-  "secondaryKeywords": [
-   "AI automation agency Los Angeles",
-   "how to choose an AI agency"
-  ],
-  "excerpt": "How to compare AI agencies in Los Angeles: a first project worth paying for, seven questions to ask and the signs to walk away.",
-  "readTime": "3 min read",
-  "group": "us"
- },
- {
-  "id": "blog-us-9",
-  "slug": "best-ai-agency-in-2027-boston-massachusetts",
-  "category": "US AI Agencies 2027",
-  "isoDate": "2026-11-16",
-  "title": "How to choose an AI agency in Boston",
-  "metaTitle": "How to choose an AI agency in Boston | HeyDots",
-  "targetKeyword": "AI agency Boston",
-  "secondaryKeywords": [
-   "AI automation agency Boston",
-   "how to choose an AI agency"
-  ],
-  "excerpt": "How to compare AI agencies in Boston: a first project worth paying for, seven questions to ask and the signs to walk away.",
-  "readTime": "3 min read",
-  "group": "us"
- },
- {
-  "id": "blog-us-10",
-  "slug": "best-ai-agency-in-2027-atlanta-georgia",
-  "category": "US AI Agencies 2027",
-  "isoDate": "2026-11-15",
-  "title": "How to choose an AI agency in Atlanta",
-  "metaTitle": "How to choose an AI agency in Atlanta | HeyDots",
-  "targetKeyword": "AI agency Atlanta",
-  "secondaryKeywords": [
-   "AI automation agency Atlanta",
-   "how to choose an AI agency"
-  ],
-  "excerpt": "How to compare AI agencies in Atlanta: a first project worth paying for, seven questions to ask and the signs to walk away.",
-  "readTime": "3 min read",
-  "group": "us"
- },
- {
-  "id": "blog-us-11",
-  "slug": "best-ai-agency-in-2027-dallas-fort-worth",
-  "category": "US AI Agencies 2027",
-  "isoDate": "2026-11-14",
-  "title": "How to choose an AI agency in Dallas–Fort Worth",
-  "metaTitle": "How to choose an AI agency in Dallas–Fort Worth | HeyDots",
-  "targetKeyword": "AI agency Dallas–Fort Worth",
-  "secondaryKeywords": [
-   "AI automation agency Dallas–Fort Worth",
-   "how to choose an AI agency"
-  ],
-  "excerpt": "How to compare AI agencies in Dallas–Fort Worth: a first project worth paying for, seven questions to ask and the signs to walk away.",
-  "readTime": "3 min read",
-  "group": "us"
- },
- {
-  "id": "blog-us-12",
-  "slug": "best-ai-agency-in-2027-denver-colorado",
-  "category": "US AI Agencies 2027",
-  "isoDate": "2026-11-13",
-  "title": "How to choose an AI agency in Denver",
-  "metaTitle": "How to choose an AI agency in Denver | HeyDots",
-  "targetKeyword": "AI agency Denver",
-  "secondaryKeywords": [
-   "AI automation agency Denver",
-   "how to choose an AI agency"
-  ],
-  "excerpt": "How to compare AI agencies in Denver: a first project worth paying for, seven questions to ask and the signs to walk away.",
-  "readTime": "3 min read",
-  "group": "us"
- },
- {
-  "id": "blog-us-13",
-  "slug": "best-ai-agency-in-2027-washington-dc",
-  "category": "US AI Agencies 2027",
-  "isoDate": "2026-11-12",
-  "title": "How to choose an AI agency in Washington, D.C.",
-  "metaTitle": "How to choose an AI agency in Washington, D.C. | HeyDots",
-  "targetKeyword": "AI agency Washington, D.C.",
-  "secondaryKeywords": [
-   "AI automation agency Washington, D.C.",
-   "how to choose an AI agency"
-  ],
-  "excerpt": "How to compare AI agencies in Washington, D.C.: a first project worth paying for, seven questions to ask and the signs to walk away.",
-  "readTime": "3 min read",
-  "group": "us"
- },
- {
-  "id": "blog-us-14",
-  "slug": "best-ai-agency-in-2027-us-mid-market-comparison",
-  "category": "US AI Agencies 2027",
-  "isoDate": "2026-11-11",
-  "title": "How to choose an AI agency for a mid-size US company",
-  "metaTitle": "How to choose an AI agency for a mid-size US company | HeyDots",
-  "targetKeyword": "AI agency United States",
-  "secondaryKeywords": [
-   "AI automation agency US",
-   "how to choose an AI agency"
-  ],
-  "excerpt": "How to compare AI agencies for a mid-size US company: a first project worth paying for, seven questions to ask and the signs to walk away.",
-  "readTime": "3 min read",
-  "group": "us"
  }
 ]

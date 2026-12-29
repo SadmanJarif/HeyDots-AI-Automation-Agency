@@ -51,8 +51,8 @@ export const HomePage: React.FC<Props> = memo(({ onNavigate, onOpenContact }) =>
 
     {/* What we offer, and what it costs */}
     <Services onNavigate={onNavigate} />
-    <Pricing onNavigate={onNavigate} />
     <Clients />
+    <Pricing onNavigate={onNavigate} />
     <FreeTools onNavigate={onNavigate} />
 
     {/* AI agents */}

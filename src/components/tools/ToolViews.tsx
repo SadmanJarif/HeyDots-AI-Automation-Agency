@@ -2,6 +2,7 @@ import React, { useId, useRef, useState } from 'react';
 import { AlertTriangle, Check, Copy, ExternalLink, Mail } from 'lucide-react';
 import { getTool } from '../../data/tools';
 import { submitToFormBold } from '../../lib/formbold';
+import { track } from '../../lib/track';
 import { validateEmail } from '../../utils/clavionLogic';
 
 /* -------------------------------------------------------- Shared pieces */
@@ -320,6 +321,7 @@ const FounderReviewBar: React.FC<{ toolName: string; panelRef: React.RefObject<H
       });
       if (res.ok) {
         setStatus('sent');
+        track('tool-review-sent', { tool: toolName });
         return;
       }
       setError(res.error ?? 'Could not send right now. Please try again.');

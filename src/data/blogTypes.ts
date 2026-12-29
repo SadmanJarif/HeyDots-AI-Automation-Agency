@@ -31,7 +31,7 @@ export interface BlogFaq {
 }
 
 export type BlogCategory =
-  | 'US AI Agencies 2027'
+  | 'Choosing an agency'
   | 'AI Agents'
   | 'Workflow Automation'
   | 'SaaS Development'
@@ -47,7 +47,7 @@ export const BLOG_CATEGORIES: ('All' | BlogCategory)[] = [
   'Industry Playbooks',
   'ROI & Strategy',
   'SaaS Development',
-  'US AI Agencies 2027',
+  'Choosing an agency',
 ];
 
 export interface BlogPost {
@@ -56,6 +56,8 @@ export interface BlogPost {
   category: BlogCategory;
   date: string;
   isoDate: string;
+  /** Set when an older guide was substantially rewritten. */
+  updatedIso?: string;
   title: string;
   metaTitle: string;
   metaDescription: string;
@@ -87,7 +89,7 @@ export interface BlogPost {
   body: string[];
 }
 
-export type BlogGroup = 'visibility' | 'new' | 'agents' | 'growth' | 'saas' | 'us';
+export type BlogGroup = 'visibility' | 'new' | 'agents' | 'growth' | 'saas' | 'guides';
 
 /** The part of a post that cards, search and links need. */
 export type BlogSummary = Pick<

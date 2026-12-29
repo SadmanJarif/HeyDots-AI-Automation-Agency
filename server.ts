@@ -53,6 +53,7 @@ const PERMANENT_REDIRECTS: [RegExp, string][] = [
   [/^\/products(\/.*)?$/, '/services'],
   [/^\/case-studies(\/.*)?$/, '/about'],
   [/^\/free-tools\/ai-readiness-check\/?$/, '/free-tools'],
+  [/^\/blog\/best-ai-agency-in-2027-[^/]+\/?$/, '/blog/ai-agencies-compared'],
   [/^\/logistics\/?$/, '/services/ai-agents-automation'],
   [/^\/index\.html$/, '/'],
   [/^\/services\/google-business-profile(\/.*)?$/, '/services/seo/google-business-profile'],

@@ -1,6 +1,7 @@
 import React, { useId, useState } from 'react';
 import { Check } from 'lucide-react';
 import { FORMBOLD_ENDPOINT, submitToFormBold } from '../lib/formbold';
+import { track } from '../lib/track';
 import { validateContactForm } from '../utils/clavionLogic';
 
 const EMPTY = { name: '', email: '', company: '', howFound: '', monthlyBudget: '', message: '' };
@@ -69,6 +70,7 @@ export const ContactForm: React.FC<{
       });
       if (r.ok) {
         setState('sent');
+        track('contact-sent', { source });
         return;
       }
       setError(r.error ?? 'That did not send. Please try again.');

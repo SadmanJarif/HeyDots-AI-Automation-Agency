@@ -30,7 +30,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 const manifestFile = path.join(dist, '.vite/manifest.json');
 const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
 const groupOf = Object.fromEntries(JSON.parse(fs.readFileSync('src/data/blogIndex.json', 'utf8')).map((p) => ['/blog/' + p.slug, p.group]));
-const BLOG_FILES = { visibility: 'Visibility', new: 'New', agents: 'Agents', growth: 'Growth', saas: 'Saas', us: 'US' };
+const BLOG_FILES = { visibility: 'Visibility', new: 'New', agents: 'Agents', growth: 'Growth', saas: 'Saas', guides: 'Guides' };
 const LEGAL = ['/privacy', '/terms', '/cookie-policy', '/data-protection', '/disclaimer'];
 const sourcesFor = (route) => {
   if (route === '/' || route === '/404') return [];

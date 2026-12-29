@@ -127,8 +127,7 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
           height: BLOG_COVER_HEIGHT,
         },
         datePublished: post.isoDate,
-        dateModified: post.isoDate,
-        // TODO: real data - personal LinkedIn URLs populate author.sameAs once added in src/data/authors.ts
+        dateModified: post.updatedIso ?? post.isoDate,
         author: {
           '@type': 'Person',
           name: author.name,
@@ -207,6 +206,11 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
                 </a>
                 <span className="text-[#b8cbff]">{author.role}</span>
                 <time dateTime={post.isoDate}>{post.date}</time>
+                {post.updatedIso && (
+                  <span>
+                    Updated <time dateTime={post.updatedIso}>{new Date(`${post.updatedIso}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>
+                  </span>
+                )}
                 <span>{post.readTime}</span>
               </p>
             </div>

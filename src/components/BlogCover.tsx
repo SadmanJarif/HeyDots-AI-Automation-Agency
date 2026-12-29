@@ -21,7 +21,7 @@ export const BlogCover: React.FC<{
   className?: string;
   priority?: boolean;
 }> = ({ post, className = '', priority = false }) => {
-  const topic = post.category === 'US AI Agencies 2027' ? 'AI agency' : post.category;
+  const topic = post.category;
   return (
     <img
       src={blogCoverSrc(post.slug)}

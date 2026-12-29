@@ -32,8 +32,7 @@ const HOME_FILES = ['src/components/home', 'src/components/HeroSection.tsx', 'sr
 const SERVICE_FILES = ['src/components/services', 'src/data/servicesData.ts', 'src/data/servicePageDetails.ts', 'src/data/serviceDepth.ts', 'src/data/serviceVisuals.ts'];
 const TOOL_FILES = ['src/components/tools', 'src/data/toolPages.ts', 'src/data/tools.ts'];
 const LEGAL_FILES = ['src/components/LegalPage.tsx', 'src/data/legal.ts'];
-// City pages for "US AI agencies" stay on the site but are left out of the sitemap, as before.
-const posts = BLOG_POSTS.filter((p) => p.category !== 'US AI Agencies 2027');
+const posts = BLOG_POSTS;
 
 if (new Set(BLOG_POSTS.map((p) => p.slug)).size !== BLOG_POSTS.length) throw new Error('Duplicate blog slug');
 
@@ -47,7 +46,7 @@ interface SitemapEntry {
 }
 
 // Blog posts use their real content publish/modified date so bulk code refactors do not stamp every post with one date.
-const postDates = Object.fromEntries(posts.map((p) => [p.slug, p.isoDate]));
+const postDates = Object.fromEntries(posts.map((p) => [p.slug, p.updatedIso ?? p.isoDate]));
 const newestPost = latest(...Object.values(postDates));
 
 const urls: SitemapEntry[] = [
