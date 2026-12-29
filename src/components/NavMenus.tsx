@@ -138,17 +138,17 @@ export const ServicesPanel: React.FC<MenuProps & { triggerRef: React.RefObject<H
       </ul>
       <div
         onPointerEnter={clearIntent}
-        className="flex min-h-0 flex-col overflow-y-auto overscroll-contain rounded-inner border border-white/10 p-6 lg:p-7"
+        className="flex min-h-0 flex-col overflow-y-auto overscroll-contain rounded-inner border border-white/10 p-5"
         style={{ background: PANEL_GLOW[service.slug], contain: 'layout style', '--accent': ACCENTS[serviceAccent(service.icon)] } as React.CSSProperties}
       >
-        <p className="display text-[38px] lg:text-[40px]">{service.name}</p>
+        <p className="display text-[34px]">{service.name}</p>
         <p className="mt-1.5 text-[15.5px] leading-[1.45] text-soft">{service.tagline}.</p>
-        <ul className="mb-3 mt-5 grid content-start gap-2.5 lg:grid-cols-2">
+        <ul className="mb-2.5 mt-3.5 grid content-start gap-2 lg:grid-cols-2">
           {service.subServices.map((x) => {
             const to = `/services/${service.slug}/${x.slug}`;
             return (
               <li key={x.slug}>
-                <RouteLink to={to} onNavigate={onNavigate} className={`group/sub flex h-full min-h-[84px] items-center gap-3.5 rounded-inner border border-white/10 bg-[#070b22]/80 p-3.5 transition duration-150 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[#141a45] motion-reduce:hover:translate-y-0 ${FOCUS}`}>
+                <RouteLink to={to} onNavigate={onNavigate} className={`group/sub flex h-full min-h-[68px] items-center gap-3 rounded-inner border border-white/10 bg-[#070b22]/80 px-3 py-2 transition duration-150 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[#141a45] motion-reduce:hover:translate-y-0 ${FOCUS}`}>
                   <SubServiceIcon slug={x.slug} size={20} />
                   <span className="flex-1">
                     <span className="block text-[15px] font-medium leading-[1.25] text-white">{x.name}</span>
@@ -163,9 +163,9 @@ export const ServicesPanel: React.FC<MenuProps & { triggerRef: React.RefObject<H
         <RouteLink
           to={toolPath(tool.slug)}
           onNavigate={onNavigate}
-          className={`group mt-auto flex items-center gap-4 rounded-inner bg-ice p-3 pr-5 text-navy transition-colors duration-150 hover:bg-white ${FOCUS}`}
+          className={`group mt-auto flex items-center gap-4 rounded-inner bg-ice p-2 pr-5 text-navy transition-colors duration-150 hover:bg-white ${FOCUS}`}
         >
-          <PixelTile name={tool.icon} accent={tool.accent} size={46} />
+          <PixelTile name={tool.icon} accent={tool.accent} size={42} />
           <span className="flex-1">
             <span className="block text-[16px] font-semibold tracking-[-0.02em]">{tool.hook}</span>
             <span className="block text-[14px] text-[#414a70]">Free {tool.name[0].toLowerCase() === 'a' ? tool.name : tool.name.toLowerCase()}, {tool.time}</span>
