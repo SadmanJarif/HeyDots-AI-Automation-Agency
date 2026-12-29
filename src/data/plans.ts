@@ -128,6 +128,19 @@ export const BUILD_PLAN: Plan = {
   bestFor: 'One clear process you want automated',
 };
 
+/** The one-off entry offer. Kept out of PLANS so the plan comparison table stays as it is. */
+export const AUDIT = {
+  name: 'AI Visibility Audit',
+  price: '$997',
+  period: 'one time',
+  features: [
+    'What AI engines answer to your key buyer questions, and who they name',
+    'Technical and fact checks: crawlability, schema, llms.txt and brand mentions',
+    'A prioritised list of fixes',
+    'A short call to walk through it',
+  ],
+};
+
 export const PLANS: Plan[] = [...MONTHLY_PLANS, BUILD_PLAN];
 
 /** What each monthly plan (Growth, Scale, Dominate) includes for one service. */

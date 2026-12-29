@@ -103,7 +103,7 @@ const FAQS = [
   { question: 'Why does it cost more than a tool or a freelancer?', answer: 'A tool tells you what is wrong, and a freelancer usually covers one skill. Here one price covers research, writing, design, technical work, tracking and reporting, all finished for you and led by the founders.' },
   { question: 'What counts as a finished page?', answer: 'A page that is researched, written, designed, checked and live on your site, with one round of changes included. It can be a new page or a full rewrite of an old one. An outline or a draft does not count.' },
   { question: 'Can we swap one kind of work for another?', answer: 'Yes. If you do not need a Google Business Profile, for example, we agree on other work of similar size at the start of the month.' },
-  { question: 'Can I start small and move up?', answer: 'Yes. You can start with one AI Agent Build, from $3,000 one time, or with AEO/GEO Growth at $5,000 a month. You can move to a larger plan when you need more.' },
+  { question: 'Can I start small and move up?', answer: 'Yes. You can start with an AI Visibility Audit at $997 one time, one AI Agent Build, from $3,000 one time, or with AEO/GEO Growth at $5,000 a month. You can move to a larger plan when you need more.' },
   { question: 'What happens after the first 90 days?', answer: 'We compare the results with your starting point and agree what to do next. From then on the plan runs month to month.' },
   { question: 'Can you guarantee results?', answer: 'No. AI engines and Google make their own decisions. We commit to the work, the schedule and honest reporting.' },
   { question: 'Who owns what you build?', answer: 'You own the code, content and accounts, along with every workflow we build.' },

@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { BLOG_POSTS, BLOG_SUMMARIES } from '../src/data/blogPosts';
-import { PLANS } from '../src/data/plans';
+import { AUDIT, PLANS } from '../src/data/plans';
 import { TOOLS, toolPath } from '../src/data/tools';
 import { SERVICES_DATA } from '../src/data/servicesData';
 import { LEGAL_UPDATED } from '../src/data/legal';
@@ -122,6 +122,7 @@ ${[
 ].join('\n')}
 
 ## Pricing
+- ${AUDIT.name}: ${AUDIT.price} ${AUDIT.period}. ${AUDIT.features.join('; ')}.
 ${PLANS.map((p) => `- ${p.name}: ${p.prefix ? 'from ' : ''}${p.price} ${p.period}${p.prefix ? '' : `, ${p.term}`}. ${p.capacity.length ? `Includes ${p.capacity.map((c) => `${c.value} ${c.label}`).join(', ')}. ` : ''}${p.features.join('. ')}. Best for: ${p.bestFor}.`).join('\n')}
 - Software, SaaS, CRM, website and bundle work: quoted on a call.
 - HeyDots does not guarantee rankings, AI recommendations or return on investment. Clients own the code, content and accounts.

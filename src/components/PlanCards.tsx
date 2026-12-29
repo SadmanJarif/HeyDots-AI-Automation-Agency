@@ -1,6 +1,6 @@
 import React from 'react';
 import { Check, Plus } from 'lucide-react';
-import { BUILD_PLAN, MONTHLY_PLANS } from '../data/plans';
+import { AUDIT, BUILD_PLAN, MONTHLY_PLANS } from '../data/plans';
 import { INTRO_CALL_URL } from '../lib/introCall';
 import { ArrowTile, GLOW, PANEL, Reveal } from './services/shared';
 import './AboutPixelHero.css';
@@ -114,6 +114,34 @@ export const PlanCards: React.FC<{ pick?: string | null }> = ({ pick }) => (
           ))}
         </ul>
         <a href={INTRO_CALL_URL} target="_blank" rel="noopener noreferrer" aria-label={`Book a call about ${BUILD_PLAN.name}`} className="aph-btn-primary gap-2">
+          Book a call <ArrowTile />
+        </a>
+      </article>
+    </Reveal>
+
+    <Reveal className="mt-4">
+      <article className={`${PANEL} grid gap-7 border border-white/15 p-6 text-white sm:p-10 lg:grid-cols-[1fr_1.35fr_auto] lg:items-center lg:gap-12`}>
+        <div>
+          <h3 className="text-[20px] font-medium tracking-[-0.025em]">{AUDIT.name}</h3>
+          <p className="mt-4 flex flex-wrap items-end gap-x-2.5">
+            <span className="aph-serif-title text-[62px]" style={{ lineHeight: 0.9, textShadow: 'none' }}>
+              {AUDIT.price}
+            </span>
+            <span className="pb-1 text-[16px] text-soft">{AUDIT.period}</span>
+          </p>
+          <p className="mt-4 text-[15.5px] leading-[1.5] text-soft">
+            <span className="font-medium text-white">Best for:</span> seeing where you stand before a monthly plan
+          </p>
+        </div>
+        <ul className="space-y-3">
+          {AUDIT.features.map((f) => (
+            <li key={f} className="flex gap-3.5 text-[16.5px] leading-[1.45]">
+              <Check size={20} strokeWidth={2.6} aria-hidden="true" className="mt-0.5 shrink-0 text-[#a9bdff]" />
+              {f}
+            </li>
+          ))}
+        </ul>
+        <a href={INTRO_CALL_URL} target="_blank" rel="noopener noreferrer" aria-label={`Book a call about the ${AUDIT.name}`} className="aph-btn-primary gap-2">
           Book a call <ArrowTile />
         </a>
       </article>

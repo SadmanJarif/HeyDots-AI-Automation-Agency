@@ -18,6 +18,7 @@
 - [Contact](https://www.heydots.com/contact): send a message or book a 30-minute call
 
 ## Pricing
+- AI Visibility Audit: $997 one time. What AI engines answer to your key buyer questions, and who they name; Technical and fact checks: crawlability, schema, llms.txt and brand mentions; A prioritised list of fixes; A short call to walk through it.
 - AEO/GEO Growth: $5,000 a month, 90-day first term, then month to month. Includes 6 finished pages a month, 25 buyer questions tracked, 1 Google Business Profile. AEO/GEO, SEO and content, shipped weekly. AI visibility tracking across AI engines. Monthly report with what changed and what is next. Best for: B2B and SaaS companies that need pipeline from AI search.
 - AEO/GEO Scale: $7,500 a month, 90-day first term, then month to month. Includes 9 finished pages a month, 45 buyer questions tracked, 3 Google Business Profiles. Everything in Growth. More pages, more markets or a second brand. Digital PR and authority content. AI agents and automation builds included. Best for: Companies competing in a crowded category.
 - AEO/GEO Dominate: $9,500 a month, 90-day first term, then month to month. Includes 12 finished pages a month, 75 buyer questions tracked, 5 Google Business Profiles. Everything in Scale. Full category coverage across AI engines. Priority delivery and a weekly strategy call. Best for: Category leaders who want to own AI recommendations.
