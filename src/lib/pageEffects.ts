@@ -29,7 +29,8 @@ export function startPageEffects() {
         show(e.target, reduced || first || passed);
       }
     },
-    { rootMargin: '0px 0px -7% 0px' }
+    // Trigger well ahead of the bottom edge so scrolling down never exposes blank opacity:0 gaps.
+    { rootMargin: '300px 0px 260px 0px' }
   );
   const idle = new IntersectionObserver(
     (entries) => {
@@ -43,61 +44,69 @@ export function startPageEffects() {
     { rootMargin: '80px 0px' }
   );
 
-  // Fast scroll jumps can skip IntersectionObserver callbacks for elements that move from below
-  // the viewport straight to above it. Batch all geometry reads before DOM writes to prevent forced reflows.
-  const sweepPassed = () => {
-    const cutoff = window.innerHeight * 0.96;
+  // Fast scroll jumps can outpace IntersectionObserver callbacks. Batch geometry reads before DOM writes
+  // to avoid forced reflows, and reveal instantly during fast scrolls or once well into the viewport.
+  const sweepPassed = (fastScroll = false) => {
+    const vh = window.innerHeight;
+    const cutoff = vh + 260;
+    const instantCutoff = vh * 0.65;
     const pending = Array.from(document.querySelectorAll('.reveal:not([data-in])'));
     if (!pending.length) return;
     const toReveal: Array<[Element, boolean]> = [];
     for (const el of pending) {
       const rect = el.getBoundingClientRect();
-      if (reduced || rect.top <= 0) {
-        toReveal.push([el, true]);
-      } else if (rect.top < cutoff && rect.bottom > 0) {
-        toReveal.push([el, false]);
-      }
+      if (rect.top >= cutoff) continue;
+      const instant = reduced || fastScroll || rect.top <= instantCutoff;
+      toReveal.push([el, instant]);
     }
     for (const [el, instant] of toReveal) show(el, instant);
   };
 
+  let lastScrollY = window.scrollY;
   let scrollRaf = 0;
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (scrollRaf) return;
-      scrollRaf = window.requestAnimationFrame(() => {
-        scrollRaf = 0;
-        sweepPassed();
-      });
-    },
-    { passive: true }
-  );
+  const scheduleSweep = () => {
+    if (scrollRaf) return;
+    scrollRaf = window.requestAnimationFrame(() => {
+      scrollRaf = 0;
+      const y = window.scrollY;
+      const fast = Math.abs(y - lastScrollY) > 120;
+      lastScrollY = y;
+      sweepPassed(fast);
+    });
+  };
 
-  // Never query getBoundingClientRect synchronously on load: let IntersectionObserver observe asynchronously
-  // so off-screen content-visibility: auto sections are never forced to lay out before TTI.
-  const watch = (selector: string, io: IntersectionObserver) =>
+  window.addEventListener('scroll', scheduleSweep, { passive: true });
+  window.addEventListener('resize', scheduleSweep, { passive: true });
+  window.visualViewport?.addEventListener('resize', scheduleSweep, { passive: true });
+
+  // Never query getBoundingClientRect synchronously on load: let IntersectionObserver observe asynchronously.
+  const watch = (selector: string, io: IntersectionObserver) => {
+    let added = 0;
     document.querySelectorAll(selector).forEach((el) => {
       if (known.has(el)) return;
       known.add(el);
+      added += 1;
       if (io === reveals && reduced) {
         show(el, true);
         return;
       }
       io.observe(el);
     });
-  const scan = () => {
-    watch('.reveal:not([data-in])', reveals);
+    return added;
+  };
+  const scan = (sweepNew = false) => {
+    const addedReveals = watch('.reveal:not([data-in])', reveals);
     watch('header.aph-hero, footer, .marquee', idle);
+    if (sweepNew && addedReveals > 0) sweepPassed(false);
   };
 
-  scan();
+  scan(false);
   let queued = 0;
   new MutationObserver(() => {
     if (queued) return;
     queued = window.requestAnimationFrame(() => {
       queued = 0;
-      scan();
+      scan(true);
     });
   }).observe(document.body, { childList: true, subtree: true });
 }

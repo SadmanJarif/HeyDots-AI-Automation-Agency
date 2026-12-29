@@ -8,26 +8,83 @@
   box-shadow:
     0 -24px 70px -18px rgba(4, 12, 60, 0.92),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  will-change: transform;
 }
 
 .msheet[open] {
   display: flex;
   flex-direction: column;
-  animation: msheet-up 0.36s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  animation: msheet-up 0.34s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+}
+
+.msheet[data-dragging='true'] {
+  animation: none;
+  transition: none;
+}
+
+.msheet[data-settling='true'] {
+  animation: none;
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.msheet[data-closing='true'] {
+  animation: none;
+  transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+  pointer-events: none;
 }
 
 .msheet::backdrop {
-  background: rgba(2, 4, 20, 0.68);
-  backdrop-filter: blur(8px);
-  animation: msheet-fade 0.24s ease both;
+  background: rgba(2, 4, 20, calc(0.68 * var(--msheet-backdrop, 1)));
+  backdrop-filter: blur(calc(8px * var(--msheet-backdrop, 1)));
+  transition: background-color 0.22s ease, backdrop-filter 0.22s ease;
+  animation: msheet-fade 0.24s ease backwards;
+}
+
+.msheet[data-dragging='true']::backdrop {
+  animation: none;
+  transition: none;
+}
+
+.msheet[data-closing='true']::backdrop {
+  background: rgba(2, 4, 20, 0);
+  backdrop-filter: blur(0px);
+}
+
+.msheet-grip {
+  display: flex;
+  width: 100%;
+  min-height: 36px;
+  padding: 14px 0 10px;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.msheet-grip:active,
+.msheet[data-dragging='true'] .msheet-grip {
+  cursor: grabbing;
 }
 
 .msheet-handle {
-  width: 44px;
-  height: 4px;
-  margin: 10px auto 2px;
+  display: block;
+  width: 48px;
+  height: 5px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.34);
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.msheet-grip:hover .msheet-handle,
+.msheet-grip:active .msheet-handle,
+.msheet[data-dragging='true'] .msheet-handle {
+  background: rgba(255, 255, 255, 0.68);
+  transform: scaleX(1.14);
 }
 
 .msheet-item {
@@ -103,5 +160,10 @@
   .msheet::backdrop,
   .msheet-item {
     animation: none;
+  }
+  .msheet[data-settling='true'],
+  .msheet[data-closing='true'],
+  .msheet::backdrop {
+    transition: none;
   }
 }

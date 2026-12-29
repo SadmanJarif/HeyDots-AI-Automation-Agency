@@ -22,7 +22,7 @@ const whenNear = (id: string) =>
         io.disconnect();
         resolve();
       },
-      { rootMargin: '250px 0px' }
+      { rootMargin: '600px 0px' }
     );
     io.observe(el);
   });
@@ -45,7 +45,7 @@ export function lazySection<P extends object>(id: string, load: () => Promise<{ 
     const Sync = typeof window === 'undefined' ? (serverResolved.get(id) as React.ComponentType<P> | undefined) : undefined;
     return (
       <div data-lazy={id}>
-        <Suspense fallback={<div data-fallback="" className="min-h-[70vh]" />}>
+        <Suspense fallback={<div data-fallback="" className="min-h-[280px]" />}>
           {Sync ? <Sync {...props} /> : <Section {...props} />}
         </Suspense>
       </div>

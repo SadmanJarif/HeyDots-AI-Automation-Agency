@@ -46,8 +46,8 @@
 .jump-targets [id] { scroll-margin-top: 64px; }
 
 .site-bg {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  will-change: transform; /* its own layer, so scrolling never repaints the gradients */
+  position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; min-height: 100%; z-index: 0; pointer-events: none;
+  transform: translateZ(0); /* own compositor layer sized to large viewport so scrolling and mobile toolbar collapse never leave a bottom gap */
   background:
     radial-gradient(58% 52% at 4% 100%, rgba(12, 56, 255, 0.5), transparent 70%),
     radial-gradient(52% 48% at 98% 98%, rgba(124, 92, 255, 0.38), transparent 72%),
@@ -62,8 +62,8 @@
 .eyebrow::before { content: ''; width: 8px; height: 8px; background: currentColor; box-shadow: 8px -8px 0 -2px color-mix(in srgb, currentColor 45%, transparent); }
 
 /* ---- scroll reveals: only hidden once JavaScript is known to run ---- */
-/* Each item waits at most 0.15s, and a revealed element stays revealed. */
-.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s var(--ease) min(var(--d, 0s), 0.15s), transform 0.6s var(--ease) min(var(--d, 0s), 0.15s); }
+/* Each item waits at most 0.1s, starts revealing before crossing the bottom edge, and stays revealed. */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.42s var(--ease) min(var(--d, 0s), 0.1s), transform 0.42s var(--ease) min(var(--d, 0s), 0.1s); }
 .js .reveal[data-in] { opacity: 1; transform: none; }
 .js .reveal[data-instant], .js .reveal[data-instant] .grow-x, .js .reveal[data-instant] .grow-y { transition: none; }
 .grow-x { transform-origin: 0 50%; }
@@ -89,10 +89,6 @@
 [data-idle] .home-pulse,
 [data-idle] .aph-floater,
 [data-idle] .pixel-blink { animation-play-state: paused !important; }
-
-/* Skip style, layout and paint for off-screen lazy sections and footer until near viewport (keeps HTML intact for SEO, cuts TBT). */
-[data-lazy]:not([data-lazy='stack']) { content-visibility: auto; contain-intrinsic-size: auto 720px; }
-footer#footer { content-visibility: auto; contain-intrinsic-size: auto 640px; }
 
 /* ---- pixel icon tile ---- */
 .pixel-tile { display: grid; flex-shrink: 0; place-items: center; color: var(--tile); background: linear-gradient(160deg, color-mix(in srgb, var(--tile) 26%, #0b0f24), #0b0f24 85%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 38%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
@@ -149,7 +145,7 @@ textarea.field { min-height: 130px; line-height: 1.55; resize: vertical; }
    The page itself never clips (see App.tsx): a clipped root can stop phone browsers from
    drawing the strip that appears when their toolbars slide away. */
 @media (max-width: 767px) {
-  html { scroll-padding-top: 84px; } /* the bar sits at the top on phones */
+  html { scroll-padding-top: 20px; scroll-padding-bottom: 88px; } /* the floating bar sits at the bottom on phones */
   .jump-targets [id] { scroll-margin-top: 8px; }
 
   /* A row of similar cards becomes a sideways swipe; the next card always peeks in. */

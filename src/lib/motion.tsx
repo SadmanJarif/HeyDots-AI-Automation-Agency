@@ -43,14 +43,14 @@ function make<T extends 'span' | 'div' | 'p' | 'li' | 'path'>(tag: T) {
   const Tag = tag as React.ElementType;
   return function Motion({ initial, animate, whileInView, viewport, transition = {}, exit: _exit, style, ...rest }: MotionProps & Omit<React.ComponentProps<T>, keyof MotionProps>) {
     const ref = useRef<Element | null>(null);
-    const seen = useInView(ref, { once: true, amount: viewport?.amount ?? 0.1 });
+    const seen = useInView(ref, { once: true, amount: viewport?.amount ?? 0.05, margin: '250px 0px 220px 0px' });
     const reduced = useReducedMotion();
     const [mounted, setMounted] = useState(false);
     // Already on screen or above it when it first draws (a redraw, or a fast scroll back up): show it at once.
     const [instant, setInstant] = useState(false);
     useEffect(() => {
       const el = ref.current;
-      if (whileInView && el && el.getBoundingClientRect().top < window.innerHeight * 0.93) setInstant(true);
+      if (whileInView && el && el.getBoundingClientRect().top < window.innerHeight + 120) setInstant(true);
       const id = requestAnimationFrame(() => setMounted(true));
       return () => cancelAnimationFrame(id);
     }, []);

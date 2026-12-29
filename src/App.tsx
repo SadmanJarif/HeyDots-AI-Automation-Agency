@@ -159,7 +159,7 @@ export default function App({ ssrPath }: { ssrPath?: string }) {
   const quiet = path === '/contact' || isLegalPath(path);
 
   return (
-    <div className="relative min-h-screen overflow-x-clip">
+    <div className="relative min-h-screen">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-control focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-navy"
@@ -169,8 +169,8 @@ export default function App({ ssrPath }: { ssrPath?: string }) {
       <div className="scroll-progress" aria-hidden="true" />
       <div className="route-bar" data-on={loading || undefined} aria-hidden="true" />
       <div className="site-bg" aria-hidden="true" />
-      <div className="relative z-10">
-        <SiteHeader currentPath={path} onNavigate={navigate} />
+      <SiteHeader currentPath={path} onNavigate={navigate} />
+      <div className="relative z-10 overflow-x-clip">
         <main id="main-content" aria-busy={loading || undefined}>
           <Suspense fallback={<div className="min-h-screen" />}>
             <div key={path} className={moved ? 'page-in' : undefined}>

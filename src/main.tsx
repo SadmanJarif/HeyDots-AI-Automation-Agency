@@ -10,6 +10,9 @@ const root = document.getElementById('root')!;
 const idle = (fn: () => void) =>
   typeof requestIdleCallback === 'function' ? requestIdleCallback(fn, { timeout: 600 }) : setTimeout(fn, 1);
 
+// Start lightweight IntersectionObserver scroll reveals immediately so scrolling never hits hidden sections.
+startPageEffects();
+
 // Hydrate concurrently in small non-blocking slices so TBT stays near 0ms on slower phones.
 if (root.firstElementChild) {
   startTransition(() => {
@@ -19,9 +22,8 @@ if (root.firstElementChild) {
   createRoot(root).render(<App />);
 }
 
-// Defer non-critical scroll/reveal/preload observers off the initial hydration task.
+// Defer non-critical smooth scroll and hover-preload listeners off the initial hydration task.
 idle(() => {
-  startPageEffects();
   startSmoothScroll();
   preloadOnIntent();
 });
