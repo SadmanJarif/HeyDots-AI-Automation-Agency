@@ -62,14 +62,16 @@
 .eyebrow::before { content: ''; width: 8px; height: 8px; background: currentColor; box-shadow: 8px -8px 0 -2px color-mix(in srgb, currentColor 45%, transparent); }
 
 /* ---- scroll reveals: only hidden once JavaScript is known to run ---- */
-.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.75s var(--ease) var(--d, 0s), transform 0.75s var(--ease) var(--d, 0s); }
+/* Each item waits at most 0.15s, and a revealed element stays revealed. */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s var(--ease) min(var(--d, 0s), 0.15s), transform 0.6s var(--ease) min(var(--d, 0s), 0.15s); }
 .js .reveal[data-in] { opacity: 1; transform: none; }
+.js .reveal[data-instant], .js .reveal[data-instant] .grow-x, .js .reveal[data-instant] .grow-y { transition: none; }
 .grow-x { transform-origin: 0 50%; }
 .grow-y { transform-origin: 50% 100%; }
-.grow-x, .grow-y { transition: transform 0.8s var(--ease) var(--d, 0s); }
+.grow-x, .grow-y { transition: transform 0.8s var(--ease) min(var(--d, 0s), 0.15s); }
 .js .reveal:not([data-in]) .grow-x { transform: scaleX(0); }
 .js .reveal:not([data-in]) .grow-y { transform: scaleY(0); }
-.enter { animation: enter 0.45s var(--ease) both; animation-delay: var(--d, 0s); }
+.enter { animation: enter 0.45s var(--ease) both; animation-delay: min(var(--d, 0s), 0.15s); }
 @keyframes enter { from { opacity: 0; transform: translateY(14px); } }
 
 /* ---- moving between pages: a bar when the next page takes a moment, then a soft fade in ---- */

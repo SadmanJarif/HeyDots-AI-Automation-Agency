@@ -3,7 +3,22 @@ import { Check } from 'lucide-react';
 import { FORMBOLD_ENDPOINT, submitToFormBold } from '../lib/formbold';
 import { validateContactForm } from '../utils/clavionLogic';
 
-const EMPTY = { name: '', email: '', company: '', message: '' };
+const EMPTY = { name: '', email: '', company: '', howFound: '', monthlyBudget: '', message: '' };
+
+const HOW_FOUND_OPTIONS = [
+  'Google',
+  'ChatGPT or another AI tool',
+  'LinkedIn',
+  'Referral',
+  'Other',
+];
+
+const BUDGET_OPTIONS = [
+  'Under $3k',
+  '$3k to $5k',
+  '$5k to $10k',
+  '$10k+',
+];
 
 /** One form for the contact page, the dialog and tool results. Nothing is stored in the browser. */
 export const ContactForm: React.FC<{
@@ -18,7 +33,10 @@ export const ContactForm: React.FC<{
   const [v, setV] = useState(EMPTY);
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
   const [error, setError] = useState('');
-  const set = (k: keyof typeof EMPTY) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setV((o) => ({ ...o, [k]: e.target.value }));
+  const set =
+    (k: keyof typeof EMPTY) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+      setV((o) => ({ ...o, [k]: e.target.value }));
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,8 +47,26 @@ export const ContactForm: React.FC<{
     }
     setError('');
     setState('sending');
+    const metaLines = [
+      v.howFound ? `How did you find us: ${v.howFound}` : '',
+      v.monthlyBudget ? `Monthly budget: ${v.monthlyBudget}` : '',
+    ].filter(Boolean);
+    const fullMessage = [
+      v.message,
+      metaLines.length ? metaLines.join('\n') : '',
+      details ? `---\n${details}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n\n');
     try {
-      const r = await submitToFormBold({ ...v, plan: topic, message: details ? `${v.message}\n\n---\n${details}` : v.message, source });
+      const r = await submitToFormBold({
+        ...v,
+        plan: topic,
+        howFound: v.howFound,
+        monthlyBudget: v.monthlyBudget,
+        message: fullMessage,
+        source,
+      });
       if (r.ok) {
         setState('sent');
         return;
@@ -74,6 +110,26 @@ export const ContactForm: React.FC<{
       <div>
         <label htmlFor={`${id}-c`} className={label}>Website <span className="font-normal text-[#525b80]">(optional)</span></label>
         <input id={`${id}-c`} name="company" autoComplete="url" value={v.company} onChange={set('company')} placeholder="yourcompany.com" className="field" />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor={`${id}-f`} className={label}>How did you find us?</label>
+          <select id={`${id}-f`} name="howFound" value={v.howFound} onChange={set('howFound')} className="field">
+            <option value="">Select an option</option>
+            {HOW_FOUND_OPTIONS.map((opt) => (
+              <option key={opt} value={opt}>{opt}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor={`${id}-b`} className={label}>Monthly budget</label>
+          <select id={`${id}-b`} name="monthlyBudget" value={v.monthlyBudget} onChange={set('monthlyBudget')} className="field">
+            <option value="">Select a range</option>
+            {BUDGET_OPTIONS.map((opt) => (
+              <option key={opt} value={opt}>{opt}</option>
+            ))}
+          </select>
+        </div>
       </div>
       <div>
         <label htmlFor={`${id}-m`} className={label}>Your message</label>

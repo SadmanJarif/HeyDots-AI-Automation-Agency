@@ -3,6 +3,8 @@ export interface ContactFormInput {
   email: string;
   company?: string;
   plan?: string;
+  howFound?: string;
+  monthlyBudget?: string;
   message: string;
 }
 

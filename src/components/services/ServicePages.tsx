@@ -103,6 +103,41 @@ const PRICE_DEFAULT = {
   body: '90-day first term, then month to month. This is what each plan includes for this service.',
 };
 
+/** Schema.org offers matching the prices shown in PriceStrip on every service and sub-service page. */
+function serviceOffers(slug: string) {
+  if (slug === 'ai-agents-automation') {
+    return {
+      '@type': 'AggregateOffer',
+      lowPrice: '3000',
+      highPrice: '9500',
+      priceCurrency: 'USD',
+      url: 'https://www.heydots.com/pricing',
+    };
+  }
+  if (slug === 'product-marketing' || slug === 'gtm') {
+    return {
+      '@type': 'Offer',
+      price: '9500',
+      priceCurrency: 'USD',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: '9500',
+        priceCurrency: 'USD',
+        unitText: 'MONTH',
+      },
+      url: 'https://www.heydots.com/pricing',
+    };
+  }
+  return {
+    '@type': 'AggregateOffer',
+    lowPrice: '5000',
+    highPrice: '9500',
+    priceCurrency: 'USD',
+    offerCount: 3,
+    url: 'https://www.heydots.com/pricing',
+  };
+}
+
 const PriceStrip: React.FC<{ slug: string; onNavigate: Navigate }> = ({ slug, onNavigate }) => {
   const p = PRICE_FOR[slug] ?? PRICE_DEFAULT;
   return (
@@ -124,6 +159,13 @@ const PriceStrip: React.FC<{ slug: string; onNavigate: Navigate }> = ({ slug, on
               className="inline-flex min-h-[48px] items-center rounded-control border border-[#1b1147] px-6 text-[16px] font-semibold transition-colors hover:bg-white/30"
             >
               See pricing
+            </RouteLink>
+            <RouteLink
+              to="/case-studies"
+              onNavigate={onNavigate}
+              className="inline-flex min-h-[48px] items-center rounded-control border border-[#1b1147]/40 px-5 text-[16px] font-semibold transition-colors hover:bg-white/30"
+            >
+              Case studies
             </RouteLink>
           </div>
           </div>
@@ -329,6 +371,7 @@ export const ServicePage: React.FC<PageProps & { slug: string }> = ({ slug, onNa
         description: service.description,
         url: `https://www.heydots.com${path}`,
         provider: { '@id': 'https://www.heydots.com/#organization' },
+        offers: serviceOffers(slug),
         areaServed: 'Worldwide',
       },
       faqSchema(service.faqs),
@@ -505,6 +548,7 @@ export const SubServicePage: React.FC<PageProps & { slug: string; subSlug: strin
         description: sub.blurb,
         url: `https://www.heydots.com${path}`,
         provider: { '@id': 'https://www.heydots.com/#organization' },
+        offers: serviceOffers(slug),
         areaServed: 'Worldwide',
       },
       faqSchema(sub.faqs),

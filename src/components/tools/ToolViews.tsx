@@ -1,6 +1,8 @@
-import React, { useId, useState } from 'react';
-import { AlertTriangle, Check, Copy, ExternalLink, X } from 'lucide-react';
-import { BookCallCta } from '../services/shared';
+import React, { useId, useRef, useState } from 'react';
+import { AlertTriangle, Check, Copy, ExternalLink, Mail } from 'lucide-react';
+import { getTool } from '../../data/tools';
+import { submitToFormBold } from '../../lib/formbold';
+import { validateEmail } from '../../utils/clavionLogic';
 
 /* -------------------------------------------------------- Shared pieces */
 
@@ -289,8 +291,94 @@ export const TOOL_VIEWS: Record<string, React.FC> = {
   'pipeline-planner': Pipeline,
 };
 
+/** Optional inline lead-capture bar below each free tool result. Never blocks or gates the tool. */
+const EmailResultsBar: React.FC<{ toolName: string; panelRef: React.RefObject<HTMLDivElement | null> }> = ({ toolName, panelRef }) => {
+  const id = useId();
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const check = validateEmail(email);
+    if (!check.valid) {
+      setError(check.error ?? 'Please enter a valid email address.');
+      return;
+    }
+    setError('');
+    setStatus('sending');
+    const resultNode = panelRef.current?.querySelector('[aria-live="polite"]');
+    const resultText = (resultNode?.textContent ?? panelRef.current?.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 1200);
+    try {
+      const res = await submitToFormBold({
+        name: 'Free tool visitor',
+        email: email.trim(),
+        plan: `Free tool: ${toolName}`,
+        toolName,
+        source: `Free tool: ${toolName}`,
+        message: `Tool: ${toolName}\n\nResult snapshot:\n${resultText}`,
+      });
+      if (res.ok) {
+        setStatus('sent');
+        return;
+      }
+      setError(res.error ?? 'Could not send right now. Please try again.');
+    } catch {
+      setError('No connection. Please try again.');
+    }
+    setStatus('idle');
+  };
+
+  return (
+    <div className="mt-6 border-t border-[#1b1147]/15 pt-5">
+      {status === 'sent' ? (
+        <p role="status" className="flex items-center gap-2.5 text-[15.5px] font-medium text-[#1b1147]">
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#1b1147] text-white">
+            <Check size={15} aria-hidden="true" />
+          </span>
+          Sent. We recorded {email.trim()} for {toolName}.
+        </p>
+      ) : (
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <div className="min-w-0 flex-1">
+            <label htmlFor={id} className="mb-1 flex items-center gap-2 text-[15px] font-medium text-navy">
+              <Mail size={15} aria-hidden="true" className="text-[#4a31d6]" />
+              Email me my results <span className="font-normal text-[#525b80]">(optional)</span>
+            </label>
+            <input
+              id={id}
+              type="email"
+              name="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@company.com"
+              className="field !min-h-[46px]"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={status === 'sending'}
+            className="min-h-[46px] shrink-0 cursor-pointer rounded-control bg-[#1b1147] px-5 text-[15px] font-semibold text-white transition-colors hover:bg-[#2a14b8] disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6d4aff]"
+          >
+            {status === 'sending' ? 'Sending…' : 'Email my results'}
+          </button>
+        </form>
+      )}
+      {error && <p role="alert" className="mt-2 text-[14.5px] font-medium text-[#b3123a]">{error}</p>}
+    </div>
+  );
+};
+
 /** A tool on its light panel, for tool pages and service pages. */
 export const ToolPanel: React.FC<{ slug: string }> = ({ slug }) => {
   const View = TOOL_VIEWS[slug];
-  return <div className="rounded-panel bg-ice p-4 text-left text-navy shadow-[0_50px_110px_-40px_rgba(0,2,40,0.95)] sm:p-10"><View /></div>;
+  const panelRef = useRef<HTMLDivElement>(null);
+  const toolName = getTool(slug)?.name ?? slug;
+  return (
+    <div ref={panelRef} className="rounded-panel bg-ice p-4 text-left text-navy shadow-[0_50px_110px_-40px_rgba(0,2,40,0.95)] sm:p-10">
+      <View />
+      <EmailResultsBar toolName={toolName} panelRef={panelRef} />
+    </div>
+  );
 };

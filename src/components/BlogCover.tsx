@@ -22,29 +22,18 @@ export const coverTitle = (p: Pick<BlogPost, 'title' | 'coverTitle'>) => {
   return short.length > 58 ? `${short.slice(0, 55).replace(/\s+\S*$/, '')}…` : short;
 };
 
+/** Cover text drawn with CSS only. */
+const T: React.FC<{ t: string }> = ({ t }) => <span className="bc-t" data-t={t} />;
+
 const Answer = ({ v }: { v: number }) => (
   <>
     <p className="bc-row">
-      <EngineIcon id={(['chatgpt', 'gemini', 'claude', 'perplexity'] as const)[v % 4]} size={22} /> <b>Who should I use?</b>
+      <EngineIcon id={(['chatgpt', 'gemini', 'claude', 'perplexity'] as const)[v % 4]} size={22} /> <b><T t="Who should I use?" /></b>
     </p>
     {['Your brand', 'Vendor A', 'Vendor B'].map((n, i) => (
       <p key={n} className={`bc-item ${i === v % 2 ? 'bc-on' : ''}`}>
-        {i + 1} <span>{i === v % 2 ? 'Your brand' : i === 0 ? 'Vendor A' : n === 'Your brand' ? 'Vendor A' : n}</span>
+        <T t={String(i + 1)} /> <T t={i === v % 2 ? 'Your brand' : i === 0 ? 'Vendor A' : n === 'Your brand' ? 'Vendor A' : n} />
         {i === v % 2 && <Check size={13} strokeWidth={3} />}
-      </p>
-    ))}
-  </>
-);
-
-const Cited = ({ v }: { v: number }) => (
-  <>
-    <p className="bc-row">
-      <EngineIcon id={(['perplexity', 'google', 'claude'] as const)[v % 3]} size={22} /> <b>Sources used</b>
-    </p>
-    {['yourbrand.com', 'review site', 'trade press'].map((n, i) => (
-      <p key={n} className={`bc-item ${i ? '' : 'bc-on'}`}>
-        <span>{n}</span>
-        {!i && <Check size={13} strokeWidth={3} />}
       </p>
     ))}
   </>
@@ -53,7 +42,7 @@ const Cited = ({ v }: { v: number }) => (
 const Named = () => (
   <>
     <p className="bc-row">
-      <b>Times named</b>
+      <b><T t="Times named" /></b>
     </p>
     <span className="bc-bars">
       {[18, 26, 24, 45, 66, 100].map((h, i) => (
@@ -63,14 +52,15 @@ const Named = () => (
   </>
 );
 
-const AiSearch = ({ v }: { v: number }) => (v % 3 === 0 ? <Answer v={v} /> : v % 3 === 1 ? <Cited v={v >>> 2} /> : <Named />);
+// Decorative only: the text is drawn by CSS (see .bc-t), so it never reaches article text, reader view or crawlers.
+const AiSearch = ({ v }: { v: number }) => (v % 2 === 0 ? <Answer v={v} /> : <Named />);
 
 const Chat = ({ v }: { v: number }) => (
   <>
-    <p className="bc-bubble">{['Can you help tonight?', 'Is Thursday free?', 'Where is my order?'][v % 3]}</p>
-    <p className="bc-bubble bc-me">{['Yes. What do you need?', 'Yes, at 10:00. Booked.', 'It arrives tomorrow.'][v % 3]}</p>
+    <p className="bc-bubble"><T t={['Can you help tonight?', 'Is Thursday free?', 'Where is my order?'][v % 3]} /></p>
+    <p className="bc-bubble bc-me"><T t={['Yes. What do you need?', 'Yes, at 10:00. Booked.', 'It arrives tomorrow.'][v % 3]} /></p>
     <p className="bc-item bc-on">
-      <span>Logged in your CRM</span>
+      <T t="Logged in your CRM" />
       <Check size={13} strokeWidth={3} />
     </p>
   </>
@@ -80,7 +70,7 @@ const Flow = ({ v }: { v: number }) => (
   <>
     {[['New form', 'Invoice in', 'Email in'][v % 3], 'AI reads it', ['CRM updated', 'Payment matched', 'Reply drafted'][v % 3]].map((n, i) => (
       <p key={n} className={`bc-item ${i === 1 ? 'bc-on' : ''}`}>
-        <span>{n}</span>
+        <T t={n} />
         <ArrowRight size={13} />
       </p>
     ))}
@@ -90,7 +80,7 @@ const Flow = ({ v }: { v: number }) => (
 const Bars = ({ v }: { v: number }) => (
   <>
     <p className="bc-row">
-      <b>{['Hours saved', 'Cost per task', 'Time to reply'][v % 3]}</b>
+      <b><T t={['Hours saved', 'Cost per task', 'Time to reply'][v % 3]} /></b>
     </p>
     <span className="bc-bars">
       {[28, 40, 36, 58, 74, 100].map((h, i) => (
@@ -104,7 +94,7 @@ const List = ({ v }: { v: number }) => (
   <>
     {[['Scope agreed', 'Data checked', 'Team trained'], ['Fixed price', 'You own the code', 'Weekly demo'], ['Clear owner', 'Real test data', 'No lock-in']][v % 3].map((n, i) => (
       <p key={n} className="bc-item">
-        {i === 2 && v % 2 ? <X size={13} strokeWidth={3} /> : <Check size={13} strokeWidth={3} />} <span>{n}</span>
+        {i === 2 && v % 2 ? <X size={13} strokeWidth={3} /> : <Check size={13} strokeWidth={3} />} <T t={n} />
       </p>
     ))}
   </>
@@ -121,12 +111,12 @@ const ART: Record<BlogCategory, React.FC<{ v: number }>> = {
 };
 
 
-/* Hand-made product UI art for featured AEO guides. */
+/* Hand-made product UI art for featured AEO guides. All text rendered via CSS ::before so none enters reader view or article text. */
 const Plan90 = () => (
   <>
     <div className="bc-s-head">
-      <b className="bc-s-title">90-day AEO plan</b>
-      <span className="bc-s-pill bc-s-pill--ok">Day 90</span>
+      <b className="bc-s-title"><T t="90-day AEO plan" /></b>
+      <span className="bc-s-pill bc-s-pill--ok"><T t="Day 90" /></span>
     </div>
     <div className="bc-s-track" aria-hidden="true">
       <i style={{ width: '100%' }} />
@@ -138,8 +128,8 @@ const Plan90 = () => (
         ['D90', 'Named by AI', true],
       ].map(([day, label, hi]) => (
         <p key={day as string} className={`bc-s-step ${hi ? 'bc-s-step--hi' : ''}`}>
-          <em className="bc-s-day">{day as string}</em>
-          <span className="bc-s-label">{label as string}</span>
+          <em className="bc-s-day"><T t={day as string} /></em>
+          <span className="bc-s-label"><T t={label as string} /></span>
           <span className={`bc-s-check ${hi ? 'bc-s-check--hi' : ''}`}>
             <Check size={10} strokeWidth={3.2} />
           </span>
@@ -154,21 +144,21 @@ const AiLead = () => (
     <div className="bc-s-head">
       <span className="bc-s-engine">
         <EngineIcon id="chatgpt" size={18} />
-        <b className="bc-s-title">ChatGPT lead</b>
+        <b className="bc-s-title"><T t="ChatGPT lead" /></b>
       </span>
       <span className="bc-s-pill bc-s-pill--ok">
-        <i className="bc-s-dot" /> 2m
+        <i className="bc-s-dot" /> <T t="2m" />
       </span>
     </div>
     <div className="bc-s-chat">
-      <p className="bc-s-msg">Found you on ChatGPT. Free Thu?</p>
-      <p className="bc-s-msg bc-s-msg--me">Yes — Thu 10:00 works.</p>
+      <p className="bc-s-msg"><T t="Found you on ChatGPT. Free Thu?" /></p>
+      <p className="bc-s-msg bc-s-msg--me"><T t="Yes — Thu 10:00 works." /></p>
     </div>
     <p className="bc-s-booked">
       <span className="bc-s-check bc-s-check--mint">
         <Check size={10} strokeWidth={3.2} />
       </span>
-      <span>Booked · Synced in CRM</span>
+      <T t="Booked · Synced in CRM" />
     </p>
   </>
 );
@@ -176,8 +166,8 @@ const AiLead = () => (
 const Crawlers = () => (
   <>
     <div className="bc-s-head">
-      <b className="bc-s-title bc-s-mono">robots.txt</b>
-      <span className="bc-s-pill bc-s-pill--muted">3 allow · 1 block</span>
+      <b className="bc-s-title bc-s-mono"><T t="robots.txt" /></b>
+      <span className="bc-s-pill bc-s-pill--muted"><T t="3 allow · 1 block" /></span>
     </div>
     <div className="bc-s-bots">
       {[
@@ -187,10 +177,10 @@ const Crawlers = () => (
         ['GPTBot', false],
       ].map(([bot, allow]) => (
         <p key={bot as string} className={`bc-s-bot ${allow ? '' : 'bc-s-bot--block'}`}>
-          <span className="bc-s-bot-name">{bot as string}</span>
+          <span className="bc-s-bot-name"><T t={bot as string} /></span>
           <span className={`bc-s-badge ${allow ? 'bc-s-badge--allow' : 'bc-s-badge--block'}`}>
             {allow ? <Check size={9} strokeWidth={3.2} /> : <X size={9} strokeWidth={3.2} />}
-            {allow ? 'Allow' : 'Block'}
+            <T t={allow ? 'Allow' : 'Block'} />
           </span>
         </p>
       ))}
@@ -206,19 +196,19 @@ const LlmsTxt = () => (
         <i style={{ background: '#fcd34d' }} />
         <i style={{ background: '#34d399' }} />
       </span>
-      <span className="bc-s-tab">/llms.txt</span>
+      <span className="bc-s-tab"><T t="/llms.txt" /></span>
     </div>
     <div className="bc-s-editor">
-      <p><i>1</i><span className="bc-c-h1"># Your Brand</span></p>
-      <p><i>2</i><span className="bc-c-q">&gt; One-line summary</span></p>
-      <p><i>3</i><span className="bc-c-h2">## Key pages</span></p>
-      <p><i>4</i><span className="bc-c-li">- /services</span></p>
-      <p><i>5</i><span className="bc-c-li">- /pricing</span></p>
+      <p><i><T t="1" /></i><span className="bc-c-h1"><T t="# Your Brand" /></span></p>
+      <p><i><T t="2" /></i><span className="bc-c-q"><T t="> One-line summary" /></span></p>
+      <p><i><T t="3" /></i><span className="bc-c-h2"><T t="## Key pages" /></span></p>
+      <p><i><T t="4" /></i><span className="bc-c-li"><T t="- /services" /></span></p>
+      <p><i><T t="5" /></i><span className="bc-c-li"><T t="- /pricing" /></span></p>
     </div>
     <div className="bc-s-foot">
       <i className="bc-s-dot" />
-      <span>Markdown</span>
-      <em>200 OK</em>
+      <T t="Markdown" />
+      <em><T t="200 OK" /></em>
     </div>
   </>
 );
@@ -256,7 +246,7 @@ export const BlogCover: React.FC<{ post: Pick<BlogPost, 'slug' | 'category' | 't
     <div aria-hidden="true" className={`bc ${sp?.mod ?? ''} ${className}`} style={{ background: theme.bg, color: theme.ink }}>
       <div className="bc-copy">
         <Wordmark className="bc-brand" />
-        <span className={`bc-title ${coverTitle(post).length > 40 ? 'bc-title--long' : ''}`}>{coverTitle(post)}</span>
+        <span className={`bc-title ${coverTitle(post).length > 40 ? 'bc-title--long' : ''}`}><T t={coverTitle(post)} /></span>
       </div>
       <div className="bc-art">
         <Art v={h >>> 4} />

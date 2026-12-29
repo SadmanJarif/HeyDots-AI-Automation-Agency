@@ -5,6 +5,9 @@ export interface FormBoldSubmissionPayload {
   email: string;
   company?: string;
   plan?: string;
+  howFound?: string;
+  monthlyBudget?: string;
+  toolName?: string;
   message: string;
   source?: string;
 }
@@ -23,6 +26,9 @@ export async function submitToFormBold(
       email: payload.email,
       company: payload.company || '',
       plan: payload.plan || 'General Inquiry',
+      howFound: payload.howFound || '',
+      monthlyBudget: payload.monthlyBudget || '',
+      ...(payload.toolName ? { toolName: payload.toolName } : {}),
       message: payload.message,
       source: payload.source || 'HeyDots Website',
       pageUrl: typeof window !== 'undefined' ? window.location.href : 'https://www.heydots.com',

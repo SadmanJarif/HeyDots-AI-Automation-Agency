@@ -4,13 +4,13 @@ import React, { lazy, Suspense } from 'react';
 const whenNear = (id: string) =>
   new Promise<void>((resolve) => {
     const el = document.querySelector(`[data-lazy="${id}"]`);
-    if (!el?.firstElementChild) {
+    if (!el?.firstElementChild || el.firstElementChild.hasAttribute('data-fallback')) {
       resolve();
       return;
     }
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
+        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
         io.disconnect();
         resolve();
       },
@@ -28,7 +28,7 @@ export function lazySection<P extends object>(id: string, load: () => Promise<{ 
   const Section = lazy(() => (typeof window === 'undefined' ? load() : whenNear(id).then(load)));
   const LazySection: React.FC<P> = (props) => (
     <div data-lazy={id}>
-      <Suspense fallback={<div className="min-h-[70vh]" />}>
+      <Suspense fallback={<div data-fallback="" className="min-h-[70vh]" />}>
         <Section {...props} />
       </Suspense>
     </div>

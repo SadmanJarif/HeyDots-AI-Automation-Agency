@@ -212,8 +212,6 @@ export const PROCESS_STEPS: ProcessStep[] = [
 export const PLATFORM_ROWS: PlatformItem[][] = [
   [
     { name: 'LangChain', icon: '/assets/clavion/drphAbVLwgSGwC0DA3Pfnqjk8Kk.svg' },
-    { name: 'TensorFlow', icon: '/assets/clavion/ZeApwbs8dFcI5fjQGORBGvg66I.svg' },
-    { name: 'PyTorch', icon: '/assets/clavion/YMBf4M9KlHEeohtl6XSFOLKsAn4.svg' },
     { name: 'Zapier', icon: '/assets/clavion/vsiEPfF7hsoZe5KV0C82GSIg8.svg' },
     { name: 'Make (Integromat)', icon: '/assets/clavion/rRmYxyLE9J0p8hiCOAU0IGOUc8.svg' },
     { name: 'n8n', icon: '/assets/clavion/XDVW4spgnkBO9uYwx0RDw2fcQ1I.svg' },
@@ -226,7 +224,6 @@ export const PLATFORM_ROWS: PlatformItem[][] = [
     { name: 'PostgreSQL', icon: '/assets/clavion/oQRPvGX0OU77rUuNeokV7kJpg.svg' },
     { name: 'ChatGPT', icon: '/assets/clavion/LqSxI8mua7Ev5SPphsBhYNitxC0.svg' },
     { name: 'HubSpot', icon: '/assets/clavion/M9wz87Zx1nb3lHsBLXryBWusxPE.svg' },
-    { name: 'Python', icon: '/assets/clavion/8mj3L0z2CKQHQSV5rXAHTIHaqA.svg' },
   ],
   [
     { name: 'Cloudflare', icon: '/assets/clavion/0tyOs18m7q4FaLOo4aZnxl2o.svg' },

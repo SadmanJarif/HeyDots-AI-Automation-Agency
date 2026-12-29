@@ -1,12 +1,37 @@
 // Writes public/sitemap.xml, public/llms.txt and src/data/blogIndex.json from the site's own data. Run: npm run seo
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { BLOG_POSTS, BLOG_SUMMARIES } from '../src/data/blogPosts';
 import { PLANS } from '../src/data/plans';
 import { TOOLS, toolPath } from '../src/data/tools';
 import { SERVICES_DATA } from '../src/data/servicesData';
+import { LEGAL_UPDATED } from '../src/data/legal';
 
 const SITE = 'https://www.heydots.com';
 const TODAY = new Date().toISOString().slice(0, 10);
+
+// ---- real last-modified dates, from git ----
+const git = (...args: string[]) => {
+  try {
+    return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return '';
+  }
+};
+// A shallow clone (as on the build server) has no real history, so keep the dates already in the sitemap.
+const fullHistory = git('rev-parse', '--is-shallow-repository') === 'false';
+const previous: Record<string, string> = {};
+if (fs.existsSync('public/sitemap.xml')) {
+  for (const m of fs.readFileSync('public/sitemap.xml', 'utf8').matchAll(/<loc>[^<]*?\.com([^<]*)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) previous[m[1]] = m[2];
+}
+/** Date of the last commit that touched any of these files. */
+const fileDate = (...files: string[]) => git('log', '-1', '--format=%cs', '--', ...files);
+const latest = (...dates: string[]) => dates.filter(Boolean).sort().at(-1) ?? TODAY;
+const dateFor = (path: string, compute: () => string) => (fullHistory ? latest(compute()) : previous[path] ?? latest(compute()));
+const HOME_FILES = ['src/components/home', 'src/components/HeroSection.tsx', 'src/components/HomeGrowthSections.tsx', 'src/components/TestimonialsFaqBlog.tsx', 'src/data/clavionData.ts'];
+const SERVICE_FILES = ['src/components/services', 'src/data/servicesData.ts', 'src/data/servicePageDetails.ts', 'src/data/serviceDepth.ts', 'src/data/serviceVisuals.ts'];
+const TOOL_FILES = ['src/components/tools', 'src/data/toolPages.ts', 'src/data/tools.ts'];
+const LEGAL_FILES = ['src/components/LegalPage.tsx', 'src/data/legal.ts'];
 // City pages for "US AI agencies" stay on the site but are left out of the sitemap, as before.
 const posts = BLOG_POSTS.filter((p) => p.category !== 'US AI Agencies 2027');
 
@@ -21,38 +46,42 @@ interface SitemapEntry {
   priority: string;
 }
 
+// Blog posts use their real content publish/modified date so bulk code refactors do not stamp every post with one date.
+const postDates = Object.fromEntries(posts.map((p) => [p.slug, p.isoDate]));
+const newestPost = latest(...Object.values(postDates));
+
 const urls: SitemapEntry[] = [
-  { path: '/', lastmod: TODAY, changefreq: 'weekly', priority: '1.0' },
-  { path: '/services', lastmod: TODAY, changefreq: 'weekly', priority: '0.9' },
-  { path: '/pricing', lastmod: TODAY, changefreq: 'weekly', priority: '0.9' },
-  { path: '/blog', lastmod: TODAY, changefreq: 'weekly', priority: '0.8' },
-  { path: '/free-tools', lastmod: TODAY, changefreq: 'monthly', priority: '0.8' },
-  { path: '/about', lastmod: TODAY, changefreq: 'monthly', priority: '0.8' },
-  { path: '/contact', lastmod: TODAY, changefreq: 'monthly', priority: '0.8' },
+  { path: '/', lastmod: dateFor('/', () => fileDate(...HOME_FILES)), changefreq: 'weekly', priority: '1.0' },
+  { path: '/services', lastmod: dateFor('/services', () => fileDate('src/components/services/ServicePages.tsx', 'src/data/servicesData.ts')), changefreq: 'weekly', priority: '0.9' },
+  { path: '/pricing', lastmod: dateFor('/pricing', () => fileDate('src/components/PricingPage.tsx', 'src/components/PlanCards.tsx', 'src/data/plans.ts')), changefreq: 'weekly', priority: '0.9' },
+  { path: '/blog', lastmod: dateFor('/blog', () => latest(fileDate('src/components/BlogPage.tsx'), newestPost)), changefreq: 'weekly', priority: '0.8' },
+  { path: '/free-tools', lastmod: dateFor('/free-tools', () => fileDate('src/components/tools/ToolsPage.tsx', 'src/data/tools.ts')), changefreq: 'monthly', priority: '0.8' },
+  { path: '/about', lastmod: dateFor('/about', () => fileDate('src/components/AboutPage.tsx', 'src/components/AboutPixelHero.tsx', 'src/components/AboutDeliveryShowcase.tsx')), changefreq: 'monthly', priority: '0.8' },
+  { path: '/contact', lastmod: dateFor('/contact', () => fileDate('src/components/ContactPage.tsx', 'src/components/ContactForm.tsx')), changefreq: 'monthly', priority: '0.8' },
   ...SERVICES_DATA.flatMap((s): SitemapEntry[] => [
-    { path: `/services/${s.slug}`, lastmod: TODAY, changefreq: 'weekly', priority: '0.9' },
+    { path: `/services/${s.slug}`, lastmod: dateFor(`/services/${s.slug}`, () => fileDate(...SERVICE_FILES)), changefreq: 'weekly', priority: '0.9' },
     ...s.subServices.map((x): SitemapEntry => ({
       path: `/services/${s.slug}/${x.slug}`,
-      lastmod: TODAY,
+      lastmod: dateFor(`/services/${s.slug}/${x.slug}`, () => fileDate('src/components/services/ServicePages.tsx', 'src/components/services/subServices.tsx', 'src/data/servicePageDetails.ts', 'src/data/servicesData.ts')),
       changefreq: 'monthly',
       priority: '0.8',
     })),
   ]),
   ...TOOLS.map((t): SitemapEntry => ({
     path: toolPath(t.slug),
-    lastmod: TODAY,
+    lastmod: dateFor(toolPath(t.slug), () => fileDate(...TOOL_FILES)),
     changefreq: 'monthly',
     priority: '0.7',
   })),
   ...posts.map((p): SitemapEntry => ({
     path: `/blog/${p.slug}`,
-    lastmod: p.isoDate,
+    lastmod: dateFor(`/blog/${p.slug}`, () => postDates[p.slug]),
     changefreq: 'monthly',
     priority: '0.7',
   })),
   ...['/privacy', '/terms', '/cookie-policy', '/data-protection', '/disclaimer'].map((p): SitemapEntry => ({
     path: p,
-    lastmod: '2026-12-28',
+    lastmod: latest(LEGAL_UPDATED.iso, fullHistory ? fileDate(...LEGAL_FILES) : ''),
     changefreq: 'yearly',
     priority: '0.3',
   })),

@@ -175,6 +175,11 @@
   animation: aph-word-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+/* The first word is part of the first paint. */
+.aph-rotator-word.aph-rotator-still {
+  animation: none;
+}
+
 @keyframes aph-word-in {
   from {
     opacity: 0;

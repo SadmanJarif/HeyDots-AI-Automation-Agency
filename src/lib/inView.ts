@@ -29,13 +29,19 @@ export function useInView(ref: RefObject<Element | null>, { amount = 0, margin =
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (once && el.getBoundingClientRect().top < window.innerHeight) {
+      setInView(true);
+      return;
+    }
     const io = new IntersectionObserver(
       ([entry]) => {
         // A block taller than the screen counts as visible once it fills half of it.
+        const passed = once && entry.boundingClientRect.top < 0;
         const seen =
-          entry.isIntersecting &&
-          (entry.intersectionRatio >= amount || entry.intersectionRect.height >= window.innerHeight * 0.5);
-        setInView(seen);
+          passed ||
+          (entry.isIntersecting &&
+            (entry.intersectionRatio >= amount || entry.intersectionRect.height >= window.innerHeight * 0.5));
+        setInView((prev) => (once && prev ? true : seen));
         if (seen && once) io.disconnect();
       },
       { threshold: [0, amount, 0.5, 1], rootMargin: margin }

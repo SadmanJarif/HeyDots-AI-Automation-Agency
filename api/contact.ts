@@ -18,10 +18,12 @@ export default function handler(req: any, res: any) {
     email = '',
     company = '',
     plan = 'General Inquiry',
+    howFound = '',
+    monthlyBudget = '',
     message = '',
   } = req.body || {};
 
-  const validation = validateContactForm({ name, email, company, plan, message });
+  const validation = validateContactForm({ name, email, company, plan, howFound, monthlyBudget, message });
 
   if (!validation.valid) {
     return res.status(400).json({
@@ -36,6 +38,8 @@ export default function handler(req: any, res: any) {
     email: String(email).trim(),
     company: String(company || '').trim(),
     plan: String(plan || 'General Inquiry').trim(),
+    howFound: String(howFound || '').trim(),
+    monthlyBudget: String(monthlyBudget || '').trim(),
     message: String(message).trim(),
     receivedAt: new Date().toISOString(),
   };

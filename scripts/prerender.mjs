@@ -27,6 +27,7 @@ const LEGAL = ['/privacy', '/terms', '/cookie-policy', '/data-protection', '/dis
 const sourcesFor = (route) => {
   if (route === '/' || route === '/404') return [];
   if (route.startsWith('/services')) return ['src/components/services/ServicePages.tsx'];
+  if (route.startsWith('/case-studies')) return ['src/components/CaseStudiesPage.tsx'];
   if (route.startsWith('/free-tools')) return ['src/components/tools/ToolsPage.tsx'];
   if (groupOf[route]) return ['src/components/BlogPostPage.tsx', `src/data/blogPosts${BLOG_FILES[groupOf[route]]}.ts`];
   if (LEGAL.includes(route)) return ['src/components/LegalPage.tsx'];

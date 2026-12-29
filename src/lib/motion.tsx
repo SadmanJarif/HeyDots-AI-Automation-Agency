@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useInView } from './inView';
+import { useInView, useReducedMotion } from './inView';
 
 /**
  * The few animation features this site needs, on top of CSS transitions:
@@ -44,15 +44,22 @@ function make<T extends 'span' | 'div' | 'p' | 'li' | 'path'>(tag: T) {
   return function Motion({ initial, animate, whileInView, viewport, transition = {}, exit: _exit, style, ...rest }: MotionProps & Omit<React.ComponentProps<T>, keyof MotionProps>) {
     const ref = useRef<Element | null>(null);
     const seen = useInView(ref, { once: true, amount: viewport?.amount ?? 0.1 });
+    const reduced = useReducedMotion();
     const [mounted, setMounted] = useState(false);
+    // Already on screen or above it when it first draws (a redraw, or a fast scroll back up): show it at once.
+    const [instant, setInstant] = useState(false);
     useEffect(() => {
+      const el = ref.current;
+      if (whileInView && el && el.getBoundingClientRect().top < window.innerHeight * 0.93) setInstant(true);
       const id = requestAnimationFrame(() => setMounted(true));
       return () => cancelAnimationFrame(id);
     }, []);
 
     const target = whileInView ?? animate ?? {};
-    const go = initial === false || initial === undefined || (whileInView ? seen : mounted);
-    const { duration = 0.6, delay = 0, type } = transition;
+    const go = reduced || instant || initial === false || initial === undefined || (whileInView ? seen : mounted);
+    const { duration = 0.6, type } = transition;
+    const delay = Math.min(transition.delay ?? 0, 0.15);
+    const still = reduced || (instant && whileInView);
     return (
       <Tag
         ref={ref}
@@ -60,7 +67,7 @@ function make<T extends 'span' | 'div' | 'p' | 'li' | 'path'>(tag: T) {
         style={{
           ...style,
           ...toStyle(go ? target : (initial as Values)),
-          transition: `all ${type === 'spring' ? Math.max(duration, 0.5) : duration}s ${type === 'spring' ? 'cubic-bezier(.3,1.25,.5,1)' : 'cubic-bezier(.22,1,.36,1)'} ${delay}s`,
+          transition: still ? 'none' : `all ${type === 'spring' ? Math.max(duration, 0.5) : duration}s ${type === 'spring' ? 'cubic-bezier(.3,1.25,.5,1)' : 'cubic-bezier(.22,1,.36,1)'} ${delay}s`,
         }}
         {...rest}
       />

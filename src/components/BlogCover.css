@@ -506,3 +506,7 @@
   color: #34d399;
   font-weight: 600;
 }
+
+/* Decorative cover text: drawn by CSS so it is not part of the page text. */
+.bc-t::before { content: attr(data-t); }
+

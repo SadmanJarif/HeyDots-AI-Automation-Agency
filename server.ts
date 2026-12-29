@@ -7,6 +7,7 @@ import {
   validateContactForm,
 } from './src/utils/clavionLogic.ts';
 import { isValidServicePath } from './src/data/serviceIndex.ts';
+import { CASE_STUDY_PATHS } from './src/data/caseStudies.ts';
 import { TOOL_PATHS } from './src/data/tools.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -18,6 +19,8 @@ export interface StoredLead {
   email: string;
   company: string;
   plan: string;
+  howFound: string;
+  monthlyBudget: string;
   message: string;
   receivedAt: string;
 }
@@ -42,7 +45,20 @@ const KNOWN_PAGE_PATHS = new Set([
 const isBlogPostPath = (path: string) => path.startsWith('/blog/');
 
 const isKnownPath = (path: string) =>
-  KNOWN_PAGE_PATHS.has(path) || TOOL_PATHS.includes(path) || isBlogPostPath(path) || isValidServicePath(path);
+  KNOWN_PAGE_PATHS.has(path) ||
+  CASE_STUDY_PATHS.includes(path) ||
+  TOOL_PATHS.includes(path) ||
+  isBlogPostPath(path) ||
+  isValidServicePath(path);
+
+const PERMANENT_REDIRECTS: [RegExp, string][] = [
+  [/^\/products(\/.*)?$/, '/services'],
+  [/^\/free-tools\/ai-readiness-check\/?$/, '/free-tools'],
+  [/^\/logistics\/?$/, '/services/ai-agents-automation'],
+  [/^\/index\.html$/, '/'],
+  [/^\/services\/google-business-profile(\/.*)?$/, '/services/seo/google-business-profile'],
+  [/^\/services\/paid-ads(\/.*)?$/, '/services'],
+];
 
 async function startServer() {
   const app = express();
@@ -51,10 +67,35 @@ async function startServer() {
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
 
+  // Apex -> www canonical redirect (301) and legacy URL redirects (301)
+  app.use((req, res, next) => {
+    const host = (req.headers.host || '').split(':')[0].toLowerCase();
+    if (host === 'heydots.com') {
+      res.redirect(301, `https://www.heydots.com${req.originalUrl}`);
+      return;
+    }
+    const cleanPath = req.path.replace(/\/+$/, '') || '/';
+    for (const [pattern, target] of PERMANENT_REDIRECTS) {
+      if (pattern.test(req.path) || pattern.test(cleanPath)) {
+        res.redirect(301, target);
+        return;
+      }
+    }
+    next();
+  });
+
   // Lead capture API endpoint (DEF-1)
   app.post('/api/contact', (req, res) => {
-    const { name = '', email = '', company = '', plan = 'General Inquiry', message = '' } = req.body || {};
-    const validation = validateContactForm({ name, email, company, plan, message });
+    const {
+      name = '',
+      email = '',
+      company = '',
+      plan = 'General Inquiry',
+      howFound = '',
+      monthlyBudget = '',
+      message = '',
+    } = req.body || {};
+    const validation = validateContactForm({ name, email, company, plan, howFound, monthlyBudget, message });
 
     if (!validation.valid) {
       res.status(400).json({
@@ -70,6 +111,8 @@ async function startServer() {
       email: String(email).trim(),
       company: String(company || '').trim(),
       plan: String(plan || 'General Inquiry').trim(),
+      howFound: String(howFound || '').trim(),
+      monthlyBudget: String(monthlyBudget || '').trim(),
       message: String(message).trim(),
       receivedAt: new Date().toISOString(),
     };

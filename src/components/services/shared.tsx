@@ -54,11 +54,14 @@ export const Reveal: React.FC<{ children: React.ReactNode; className?: string; d
   children,
   className = '',
   delay = 0,
-}) => (
-  <div className={`reveal ${className}`} style={delay ? ({ '--d': `${delay}s` } as React.CSSProperties) : undefined}>
-    {children}
-  </div>
-);
+}) => {
+  const capped = Math.min(Math.max(delay, 0), 0.15);
+  return (
+    <div className={`reveal ${className}`} style={capped ? ({ '--d': `${capped}s` } as React.CSSProperties) : undefined}>
+      {children}
+    </div>
+  );
+};
 
 /** Endless strip. Two equal sets, so the loop has no visible jump. */
 export const Marquee: React.FC<{ children: React.ReactNode; seconds?: number; gap?: number; reverse?: boolean; className?: string }> = ({
@@ -175,11 +178,10 @@ export const FaqList: React.FC<{ items: { question: string; answer: string }[] }
                 </span>
               </button>
             </h3>
-            {/* Kept in the DOM while closed so crawlers can read every answer. */}
+            {/* Rendered in server HTML and toggled with CSS so search and AI crawlers read every answer. */}
             <div
               id={`${baseId}-${i}`}
-              hidden={!isOpen}
-              className="max-w-[680px] pb-7 text-[15.5px] leading-[1.7] text-soft"
+              className={`${isOpen ? 'block' : 'hidden'} max-w-[680px] pb-7 text-[15.5px] leading-[1.7] text-soft`}
             >
               {faq.answer}
             </div>

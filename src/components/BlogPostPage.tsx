@@ -1,7 +1,6 @@
 import React, { use, useEffect, useMemo, useState } from 'react';
-import sadman from '../assets/sadman-small.jpg';
-import hasin from '../assets/hasin-small.jpg';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { resolveAuthor } from '../data/authors';
 import { getRelatedBlogPosts, loadBlogPost } from '../data/blogIndex';
 import type { BlogPost, BlogSection } from '../data/blogTypes';
 import { SITE_URL, usePageMeta } from '../lib/usePageMeta';
@@ -107,6 +106,7 @@ const ToolCard: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, on
 };
 
 const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onNavigate }) => {
+  const author = useMemo(() => resolveAuthor(post.author.name, post.category), [post]);
   const jsonLd = useMemo(
     () => [
       breadcrumbSchema([
@@ -116,16 +116,20 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
       ]),
       {
         '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
+        '@type': 'Article',
         headline: post.title,
         description: post.metaDescription,
         image: `${SITE_URL}${post.image}`,
         datePublished: post.isoDate,
         dateModified: post.isoDate,
-        author:
-          post.author.name === 'HeyDots'
-            ? { '@id': `${SITE_URL}/#organization` }
-            : { '@type': 'Person', name: post.author.name, jobTitle: post.author.role },
+        // TODO: real data - personal LinkedIn URLs populate author.sameAs once added in src/data/authors.ts
+        author: {
+          '@type': 'Person',
+          name: author.name,
+          jobTitle: author.role,
+          url: `${SITE_URL}${author.aboutPath}`,
+          ...(author.linkedin ? { sameAs: [author.linkedin] } : {}),
+        },
         publisher: { '@id': `${SITE_URL}/#organization` },
         wordCount: [post.excerpt, ...post.sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])])].join(' ').split(/\s+/).length,
         articleSection: post.category,
@@ -135,7 +139,7 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
       },
       faqSchema(post.faqs),
     ],
-    [post]
+    [post, author]
   );
   usePageMeta({
     title: post.metaTitle,
@@ -184,8 +188,18 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
                 {post.title}
               </h1>
               <p className="mt-6 max-w-[560px] text-[18px] leading-[1.6] text-[#e6eeff] sm:text-[19.5px]">{post.excerpt}</p>
-              <p className="mt-7 flex flex-wrap gap-x-5 gap-y-1 text-[16px] text-[#d6e3ff]">
-                <span className="font-medium text-white">{post.author.name}</span>
+              <p className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-[16px] text-[#d6e3ff]">
+                <a href="#author-bio" className="inline-flex items-center gap-2.5 font-medium text-white hover:underline">
+                  <img
+                    src={author.photo}
+                    alt={author.name}
+                    width={32}
+                    height={32}
+                    className={`h-8 w-8 rounded-full border border-white/40 object-cover ${author.photoPosition}`}
+                  />
+                  <span>{author.name}</span>
+                </a>
+                <span className="text-[#b8cbff]">{author.role}</span>
                 <time dateTime={post.isoDate}>{post.date}</time>
                 <span>{post.readTime}</span>
               </p>
@@ -300,18 +314,34 @@ const Article: React.FC<{ post: BlogPost; onNavigate: Navigate }> = ({ post, onN
             </section>
           )}
 
-          <div className="flex flex-col gap-5 border-y border-white/15 py-8 sm:flex-row sm:items-center">
-            <span className="flex shrink-0">
-              <img src={sadman} alt="Sadman Jarif" className="h-16 w-16 rounded-full object-cover object-top" loading="lazy" />
-              <img src={hasin} alt="Hasin Chowdhury" className="-ml-4 h-16 w-16 rounded-full border-[3px] border-black object-cover" loading="lazy" />
-            </span>
-            <p className="text-[16.5px] leading-[1.6] text-soft">
-              <span className="font-medium text-white">Published by HeyDots.</span> We help companies get recommended by AI and build the agents that answer the demand.{' '}
-              <RouteLink to="/about" onNavigate={onNavigate} className="text-white underline underline-offset-4">
-                About the company
-              </RouteLink>
-            </p>
-          </div>
+          <aside id="author-bio" aria-label="About the author" className="flex flex-col gap-5 rounded-panel border border-white/15 bg-[#0d1129] p-6 sm:flex-row sm:items-start sm:p-8">
+            <img
+              src={author.photo}
+              alt={`${author.name}, ${author.role}`}
+              width={72}
+              height={72}
+              className={`h-[72px] w-[72px] shrink-0 rounded-full border-2 border-white/25 object-cover ${author.photoPosition}`}
+              loading="lazy"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="text-[13px] font-medium uppercase tracking-[0.1em] text-lilac">Written by</p>
+              <p className="mt-1 text-[21px] font-medium tracking-[-0.02em] text-white">{author.name}</p>
+              <p className="text-[15px] text-dim">{author.role}</p>
+              <p className="mt-2.5 text-[16px] leading-[1.6] text-soft">{author.bio}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px]">
+                <RouteLink to={author.aboutPath} onNavigate={onNavigate} className="font-medium text-white underline underline-offset-4 hover:text-lilac">
+                  Full founder bio
+                </RouteLink>
+                {author.linkedin ? (
+                  <a href={author.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-[#a9bdff] hover:underline">
+                    LinkedIn <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span className="text-dim">LinkedIn: TODO: real data</span>
+                )}
+              </div>
+            </div>
+          </aside>
 
           <div className="rounded-panel border border-[#8b7bff]/50 p-7 sm:p-10" style={{ background: GLOW.violet }}>
             <p className="display text-[38px] sm:text-[48px]">Want us to do this for you?</p>

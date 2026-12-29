@@ -14,7 +14,10 @@ const FACES = [
 ];
 const WORDS = ['AI.', 'ChatGPT.', 'Google.', 'Gemini.', 'Perplexity.'];
 
-/** Cycles the engine name in the headline. Screen readers hear the full line once. */
+/**
+ * Cycles the engine name in the headline. The page source and screen readers get "AI." once:
+ * the first word is plain text, and the rotating copies are aria-hidden behind one sr-only "AI.".
+ */
 const RotatingWord: React.FC = () => {
   const [i, setI] = useState(0);
   useEffect(() => {
@@ -22,15 +25,16 @@ const RotatingWord: React.FC = () => {
     const t = window.setInterval(() => setI((n) => (n + 1) % WORDS.length), 2400);
     return () => window.clearInterval(t);
   }, []);
+  if (i === 0) return <span className="aph-rotator"><span className="aph-rotator-word aph-rotator-still">{WORDS[0]}</span></span>;
   return (
-    <span className="aph-rotator">
-      <span className="sr-only">AI.</span>
-      <span key={i} aria-hidden="true" className="aph-rotator-word">{WORDS[i]}</span>
-    </span>
+    <>
+      <span className="sr-only">{WORDS[0]}</span>
+      <span aria-hidden="true" className="aph-rotator">
+        <span key={i} className="aph-rotator-word">{WORDS[i]}</span>
+      </span>
+    </>
   );
 };
-
-const late = (d: number, marginBottom?: string) => ({ '--d': `${d}s`, marginBottom }) as React.CSSProperties;
 
 /** The headline and intro are never hidden, so they show up with the first paint. */
 export const HeroSection: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) => {
@@ -47,8 +51,8 @@ export const HeroSection: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
 
       <div className="aph-hero-home-content relative z-10 flex flex-1 flex-col items-center justify-center px-4 text-center sm:px-6">
         <p
-          className="enter inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[12px] uppercase tracking-[0.13em] text-[#e6f0ff]"
-          style={late(0.04, 'clamp(0.75rem, 1.9vh, 1.25rem)')}
+          className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[12px] uppercase tracking-[0.13em] text-[#e6f0ff]"
+          style={{ marginBottom: 'clamp(0.75rem, 1.9vh, 1.25rem)' }}
         >
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#7dd3fc] shadow-[0_0_10px_#7dd3fc]" />
           AI search, SEO, agents &amp; GTM
@@ -62,14 +66,14 @@ export const HeroSection: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
           We get your brand into AI answers and search results. Then our AI agents turn that attention into booked calls.
         </p>
 
-        <div className="enter aph-home-ctas flex flex-wrap items-center justify-center gap-3" style={late(0.12, 'clamp(1.05rem, 2.6vh, 1.7rem)')}>
+        <div className="aph-home-ctas flex flex-wrap items-center justify-center gap-3" style={{ marginBottom: 'clamp(1.05rem, 2.6vh, 1.7rem)' }}>
           <BookCallCta />
           <RouteLink to="/pricing" onNavigate={onNavigate} className="aph-btn-secondary">
             See pricing
           </RouteLink>
         </div>
 
-        <div className="enter flex flex-col items-center gap-1.5" style={late(0.2, 'clamp(1.1rem, 2.9vh, 2rem)')}>
+        <div className="flex flex-col items-center gap-1.5" style={{ marginBottom: 'clamp(1.1rem, 2.9vh, 2rem)' }}>
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             <span className="flex">
               {FACES.map((f, i) => (
@@ -81,7 +85,7 @@ export const HeroSection: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) 
           <p className="text-[14.5px] text-[#d6e3ff]">From first audit to live campaigns.</p>
         </div>
 
-        <div className="enter flex w-full max-w-[820px] flex-col items-center" style={late(0.28)}>
+        <div className="flex w-full max-w-[820px] flex-col items-center" >
           <p className="mb-2.5 inline-flex items-center gap-1.5 text-[14px] text-[#d6e3ff]">
             Trusted by 30+ clients
             <svg className="h-4 w-4 text-[#7dd3fc]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

@@ -11,6 +11,7 @@ export const PAGES = {
   legal: () => import('../components/LegalPage'),
   tools: () => import('../components/tools/ToolsPage'),
   services: () => import('../components/services/ServicePages'),
+  caseStudies: () => import('../components/CaseStudiesPage'),
 };
 
 async function preload(path: string) {
@@ -18,6 +19,7 @@ async function preload(path: string) {
     const { loadBlogPost } = await PAGES.post();
     await loadBlogPost(path.slice(6));
   } else if (path.startsWith('/services')) await PAGES.services();
+  else if (path.startsWith('/case-studies')) await PAGES.caseStudies();
   else if (isLegalPath(path)) await PAGES.legal();
   else if (TOOL_PATHS.includes(path)) await PAGES.tools();
   else if (path === '/about' || path === '/pricing' || path === '/contact' || path === '/blog') await PAGES[path.slice(1) as 'about']();

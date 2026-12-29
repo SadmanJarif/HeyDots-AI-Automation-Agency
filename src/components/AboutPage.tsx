@@ -224,7 +224,7 @@ export const AboutPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) =>
         </div>
         <div className="mt-16 space-y-20 sm:mt-24 sm:space-y-32">
           {FOUNDERS.map((f, i) => (
-            <article key={f.name} className="grid items-end gap-8 lg:grid-cols-12 lg:gap-0">
+            <article key={f.name} id={`founder-${f.name.toLowerCase().replace(/\s+/g, '-')}`} className="grid items-end gap-8 scroll-mt-24 lg:grid-cols-12 lg:gap-0">
               <Reveal className={`lg:row-start-1 ${i ? 'lg:col-start-6 lg:col-end-13' : 'lg:col-start-1 lg:col-end-8'}`}>
                 <img src={f.photo} alt={`${f.name}, ${f.role} of HeyDots`} className="aspect-[1/1.08] w-full rounded-panel object-cover object-top " loading="lazy" />
               </Reveal>
