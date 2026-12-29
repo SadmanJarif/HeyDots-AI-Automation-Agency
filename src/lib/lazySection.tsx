@@ -1,5 +1,13 @@
 import React, { lazy, Suspense } from 'react';
 
+const serverResolved = new Map<string, React.ComponentType<any>>();
+const serverLoaders: Array<() => Promise<void>> = [];
+
+/** Resolves every registered lazy section ahead of SSR so prerendered HTML contains zero inline $RC streaming scripts. */
+export async function preloadLazySections() {
+  await Promise.all(serverLoaders.map((fn) => fn()));
+}
+
 /** Resolves when the pre-rendered section comes near the screen, or at once when it is not on the page yet. */
 const whenNear = (id: string) =>
   new Promise<void>((resolve) => {
@@ -25,13 +33,23 @@ const whenNear = (id: string) =>
  * Parents should pass stable props: a change before the code arrives would redraw the section.
  */
 export function lazySection<P extends object>(id: string, load: () => Promise<{ default: React.ComponentType<P> }>) {
+  if (typeof window === 'undefined') {
+    serverLoaders.push(() =>
+      load().then((m) => {
+        serverResolved.set(id, m.default);
+      })
+    );
+  }
   const Section = lazy(() => (typeof window === 'undefined' ? load() : whenNear(id).then(load)));
-  const LazySection: React.FC<P> = (props) => (
-    <div data-lazy={id}>
-      <Suspense fallback={<div data-fallback="" className="min-h-[70vh]" />}>
-        <Section {...props} />
-      </Suspense>
-    </div>
-  );
+  const LazySection: React.FC<P> = (props) => {
+    const Sync = typeof window === 'undefined' ? (serverResolved.get(id) as React.ComponentType<P> | undefined) : undefined;
+    return (
+      <div data-lazy={id}>
+        <Suspense fallback={<div data-fallback="" className="min-h-[70vh]" />}>
+          {Sync ? <Sync {...props} /> : <Section {...props} />}
+        </Suspense>
+      </div>
+    );
+  };
   return LazySection;
 }

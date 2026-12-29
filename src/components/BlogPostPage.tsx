@@ -1,7 +1,7 @@
 import React, { use, useEffect, useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { resolveAuthor } from '../data/authors';
-import { getRelatedBlogPosts, loadBlogPost } from '../data/blogIndex';
+import { getLoadedBlogPost, getRelatedBlogPosts, loadBlogPost } from '../data/blogIndex';
 import type { BlogPost, BlogSection } from '../data/blogTypes';
 import { SITE_URL, usePageMeta } from '../lib/usePageMeta';
 import { BLOG_COVER_HEIGHT, BLOG_COVER_WIDTH, BlogCover, blogCoverSrc } from './BlogCover';
@@ -397,6 +397,8 @@ const Loaded: React.FC<{ load: Promise<BlogPost>; onNavigate: Navigate }> = ({ l
 );
 
 export const BlogPostPage: React.FC<{ slug: string; onNavigate: Navigate }> = ({ slug, onNavigate }) => {
+  const syncPost = typeof window === 'undefined' ? getLoadedBlogPost(slug) : undefined;
+  if (syncPost) return <Article post={syncPost} onNavigate={onNavigate} />;
   const load = loadBlogPost(slug);
   return load ? <Loaded load={load} onNavigate={onNavigate} /> : <Missing onNavigate={onNavigate} />;
 };

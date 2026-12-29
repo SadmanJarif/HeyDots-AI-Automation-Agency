@@ -16,17 +16,40 @@ import { SiteHeader } from './components/SiteHeader';
 import { HomePage } from './components/home/HomePage';
 import { RouteLink } from './components/services/shared';
 
-const BlogPage = lazy(() => PAGES.blog().then((m) => ({ default: m.BlogPage })));
-const BlogPostPage = lazy(() => PAGES.post().then((m) => ({ default: m.BlogPostPage })));
-const AboutPage = lazy(() => PAGES.about().then((m) => ({ default: m.AboutPage })));
-const ContactPage = lazy(() => PAGES.contact().then((m) => ({ default: m.ContactPage })));
-const PricingPage = lazy(() => PAGES.pricing().then((m) => ({ default: m.PricingPage })));
-const LegalPage = lazy(() => PAGES.legal().then((m) => ({ default: m.LegalPage })));
-const ToolsPage = lazy(PAGES.tools);
+const ssrPages = new Map<string, React.ComponentType<any>>();
+const ssrRouteLoaders: Array<() => Promise<void>> = [];
+
+function lazyRoute<P extends object>(key: string, load: () => Promise<{ default: React.ComponentType<P> }>) {
+  if (typeof window === 'undefined') {
+    ssrRouteLoaders.push(() =>
+      load().then((m) => {
+        ssrPages.set(key, m.default);
+      })
+    );
+  }
+  const LazyComp = lazy(load);
+  const RouteComp: React.FC<P> = (props) => {
+    const Sync = typeof window === 'undefined' ? (ssrPages.get(key) as React.ComponentType<P> | undefined) : undefined;
+    return Sync ? <Sync {...props} /> : <LazyComp {...props} />;
+  };
+  return RouteComp;
+}
+
+export async function preloadAllRoutes() {
+  await Promise.all(ssrRouteLoaders.map((fn) => fn()));
+}
+
+const BlogPage = lazyRoute('blog', () => PAGES.blog().then((m) => ({ default: m.BlogPage })));
+const BlogPostPage = lazyRoute('post', () => PAGES.post().then((m) => ({ default: m.BlogPostPage })));
+const AboutPage = lazyRoute('about', () => PAGES.about().then((m) => ({ default: m.AboutPage })));
+const ContactPage = lazyRoute('contact', () => PAGES.contact().then((m) => ({ default: m.ContactPage })));
+const PricingPage = lazyRoute('pricing', () => PAGES.pricing().then((m) => ({ default: m.PricingPage })));
+const LegalPage = lazyRoute('legal', () => PAGES.legal().then((m) => ({ default: m.LegalPage })));
+const ToolsPage = lazyRoute('tools', PAGES.tools);
 const ContactDialog = lazy(() => import('./components/ContactDialog'));
-const ServicesHubPage = lazy(() => PAGES.services().then((m) => ({ default: m.ServicesHubPage })));
-const ServicePage = lazy(() => PAGES.services().then((m) => ({ default: m.ServicePage })));
-const SubServicePage = lazy(() => PAGES.services().then((m) => ({ default: m.SubServicePage })));
+const ServicesHubPage = lazyRoute('services-hub', () => PAGES.services().then((m) => ({ default: m.ServicesHubPage })));
+const ServicePage = lazyRoute('service', () => PAGES.services().then((m) => ({ default: m.ServicePage })));
+const SubServicePage = lazyRoute('sub-service', () => PAGES.services().then((m) => ({ default: m.SubServicePage })));
 
 /** Sections below the fold load on demand, so wait for the target before scrolling to it. */
 function scrollToSection(id: string, instant = false) {

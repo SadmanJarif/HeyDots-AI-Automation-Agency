@@ -45,9 +45,17 @@ for (const file of files) {
   const rootHtml = html.split('<div id="root">')[1] ?? '';
   const body = decode(rootHtml);
 
-  // Accessibility / Agentic Browsing & Performance guards
+  // Accessibility / Agentic Browsing & Performance & CSP guards
   if (/<figure\b[^>]*\brole="tabpanel"/.test(rootHtml)) problems.push(`${route}: invalid <figure role="tabpanel">`);
   if (/<link rel="stylesheet"/.test(html)) problems.push(`${route}: render-blocking stylesheet link left in pre-rendered HTML`);
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    const attrs = m[1];
+    const code = m[2].trim();
+    if (!code || /type="application\/ld\+json"/.test(attrs) || /\bsrc=/.test(attrs)) continue;
+    if (code !== "document.documentElement.classList.add('js')") {
+      problems.push(`${route}: unexpected inline script blocked by CSP: ${code.slice(0, 60)}`);
+    }
+  }
 
   // Task 4: canonical
   const canon = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((m) => m[1]);

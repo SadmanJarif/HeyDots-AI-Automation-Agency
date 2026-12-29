@@ -14,6 +14,24 @@ const LOAD: Record<BlogGroup, () => Promise<BlogPost[]>> = {
 };
 
 const cache = new Map<string, Promise<BlogPost>>();
+const resolvedPosts = new Map<string, BlogPost>();
+
+export function getLoadedBlogPost(slug: string): BlogPost | undefined {
+  return resolvedPosts.get(slug);
+}
+
+/** Preloads every blog post on the server before prerendering so SSR emits zero inline $RC streaming scripts. */
+export async function preloadAllBlogPosts() {
+  await Promise.all(
+    (Object.keys(LOAD) as BlogGroup[]).map(async (group) => {
+      const posts = await LOAD[group]();
+      for (const post of posts) {
+        const entry = BLOG_INDEX.find((p) => p.slug === post.slug);
+        resolvedPosts.set(post.slug, entry ? { ...post, metaTitle: entry.metaTitle } : post);
+      }
+    })
+  );
+}
 
 /** The full article, or undefined for an unknown slug. The same promise is returned every time, as React's `use` needs. */
 export function loadBlogPost(slug: string): Promise<BlogPost> | undefined {
@@ -21,7 +39,11 @@ export function loadBlogPost(slug: string): Promise<BlogPost> | undefined {
   if (!entry) return undefined;
   let post = cache.get(slug);
   if (!post) {
-    post = LOAD[entry.group]().then((posts) => ({ ...posts.find((p) => p.slug === slug)!, metaTitle: entry.metaTitle }));
+    post = LOAD[entry.group]().then((posts) => {
+      const full = { ...posts.find((p) => p.slug === slug)!, metaTitle: entry.metaTitle };
+      resolvedPosts.set(slug, full);
+      return full;
+    });
     post.catch(() => cache.delete(slug));
     cache.set(slug, post);
   }
