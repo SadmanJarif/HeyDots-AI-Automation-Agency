@@ -63,14 +63,15 @@
 
 /* ---- scroll reveals: only hidden once JavaScript is known to run ---- */
 /* Each item waits at most 0.1s, starts revealing before crossing the bottom edge, and stays revealed. */
-.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.42s var(--ease) min(var(--d, 0s), 0.1s), transform 0.42s var(--ease) min(var(--d, 0s), 0.1s); }
+.js .reveal[data-wait]:not([data-in]) { opacity: 0; transform: translateY(14px); }
+.js .reveal { transition: opacity 0.42s var(--ease) min(var(--d, 0s), 0.1s), transform 0.42s var(--ease) min(var(--d, 0s), 0.1s); }
 .js .reveal[data-in] { opacity: 1; transform: none; }
 .js .reveal[data-instant], .js .reveal[data-instant] .grow-x, .js .reveal[data-instant] .grow-y { transition: none; }
 .grow-x { transform-origin: 0 50%; }
 .grow-y { transform-origin: 50% 100%; }
 .grow-x, .grow-y { transition: transform 0.8s var(--ease) min(var(--d, 0s), 0.15s); }
-.js .reveal:not([data-in]) .grow-x { transform: scaleX(0); }
-.js .reveal:not([data-in]) .grow-y { transform: scaleY(0); }
+.js .reveal[data-wait]:not([data-in]) .grow-x { transform: scaleX(0); }
+.js .reveal[data-wait]:not([data-in]) .grow-y { transform: scaleY(0); }
 /* Phones and touch screens: a flick outruns any fade, so content is simply there from the start. */
 @media (max-width: 767px), (hover: none) and (pointer: coarse) {
   .js .reveal { opacity: 1; transform: none; transition: none; }
@@ -98,10 +99,6 @@
 
 /* ---- pixel icon tile ---- */
 .pixel-tile { display: grid; flex-shrink: 0; place-items: center; color: var(--tile); background: linear-gradient(160deg, color-mix(in srgb, var(--tile) 26%, #0b0f24), #0b0f24 85%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 38%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
-
-/* ---- first paint skips off-screen sections; layOutInSteps() in pageEffects.ts then adds data-ready ---- */
-.js [data-lazy]:not([data-ready]),
-.js footer#footer:not([data-ready]) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
 /* ---- marquee: two equal sets, each moves by exactly its own width, so the loop never jumps ---- */
 .marquee { display: flex; overflow: hidden; gap: var(--gap, 16px); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }

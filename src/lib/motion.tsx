@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useInView, useReducedMotion } from './inView';
 
 /**
@@ -19,6 +19,10 @@ interface MotionProps {
   transition?: { duration?: number; delay?: number; ease?: unknown; type?: string; bounce?: number; stiffness?: number; damping?: number };
   exit?: Values;
 }
+
+/** True while React is taking over pre-rendered HTML, false for anything drawn later in the browser. */
+const never = () => () => {};
+const useFromServer = () => useState(useSyncExternalStore(never, () => false, () => true))[0];
 
 const px = (v: number | string | undefined) => (typeof v === 'number' ? `${v}px` : v);
 
@@ -48,18 +52,23 @@ function make<T extends 'span' | 'div' | 'p' | 'li' | 'path'>(tag: T) {
     const ref = useRef<Element | null>(null);
     const seen = useInView(ref, { once: true, amount: viewport?.amount ?? 0.05, margin: '250px 0px 220px 0px' });
     const reduced = useReducedMotion();
+    // Pre-rendered content stays visible. It is only hidden again if it is still well below the screen.
+    const fromServer = useFromServer();
+    const [armed, setArmed] = useState(false);
     const [mounted, setMounted] = useState(false);
     // Already on screen or above it when it first draws (a redraw, or a fast scroll back up): show it at once.
     const [instant, setInstant] = useState(false);
     useEffect(() => {
       const el = ref.current;
       if (whileInView && el && (window.matchMedia(TOUCH).matches || el.getBoundingClientRect().top < window.innerHeight + 120)) setInstant(true);
+      else if (fromServer && whileInView && el && el.getBoundingClientRect().top > window.innerHeight + 260) setArmed(true);
       const id = requestAnimationFrame(() => setMounted(true));
       return () => cancelAnimationFrame(id);
     }, []);
 
     const target = whileInView ?? animate ?? {};
-    const go = reduced || instant || initial === false || initial === undefined || (whileInView ? seen : mounted);
+    const go =
+      reduced || instant || initial === false || initial === undefined || (fromServer && !armed) || (whileInView ? seen : mounted);
     const { duration = 0.6, type } = transition;
     const delay = Math.min(transition.delay ?? 0, 0.15);
     const still = reduced || (instant && whileInView);

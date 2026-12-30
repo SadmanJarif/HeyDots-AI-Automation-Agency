@@ -4,54 +4,10 @@
  *  - `.reveal` elements get `data-in` the first time they scroll into view (or are scrolled past),
  *    and keep it permanently. Any element already in or above the viewport on load or after a
  *    fast scroll is shown immediately with no delay, so scrolling back up never shows a blank screen.
+ *    Nothing is hidden until this script marks it `data-wait`, so a slow download never leaves a gap.
  *  - sections that are off screen get `data-idle`, which pauses their CSS animations.
  */
 const known = new WeakSet<Element>();
-const WAITING = '[data-lazy]:not([data-ready]), footer#footer:not([data-ready])';
-
-/**
- * The page is about 20 screens long, and laying it all out at once freezes slower phones.
- * CSS skips the off-screen sections for the first paint; this lays them out one per idle moment
- * after loading. The first touch, wheel or key does the rest at once, so scrolling always meets
- * real sections with real heights, never a blank or a jump.
- */
-function layOutInSteps() {
-  let done = false;
-  const all = () => {
-    done = true;
-    document.querySelectorAll(WAITING).forEach((el) => el.setAttribute('data-ready', ''));
-  };
-  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
-  // Shared #links and restored scroll positions need the real heights straight away.
-  if (window.location.hash || (nav && nav.type !== 'navigate')) {
-    all();
-    return () => all();
-  }
-  const events = ['touchstart', 'pointerdown', 'wheel', 'keydown', 'scroll'] as const;
-  const now = () => {
-    events.forEach((e) => window.removeEventListener(e, now));
-    all();
-  };
-  events.forEach((e) => window.addEventListener(e, now, { passive: true }));
-
-  const idle = (fn: () => void) =>
-    typeof requestIdleCallback === 'function' ? requestIdleCallback(fn, { timeout: 500 }) : window.setTimeout(fn, 60);
-  const step = () => {
-    if (done) return;
-    const next = document.querySelector(WAITING);
-    if (!next) return now();
-    next.setAttribute('data-ready', '');
-    requestAnimationFrame(() => idle(step));
-  };
-  if (document.readyState === 'complete') idle(step);
-  else window.addEventListener('load', () => idle(step), { once: true });
-
-  // Sections drawn later, on a page change, are never skipped.
-  return () => {
-    if (done) all();
-  };
-}
-
 export function startPageEffects() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const firstLook = new WeakSet<Element>();
@@ -68,7 +24,11 @@ export function startPageEffects() {
         const first = !firstLook.has(e.target);
         firstLook.add(e.target);
         const passed = e.boundingClientRect.top <= 0;
-        if (!e.isIntersecting && !passed) continue;
+        if (!e.isIntersecting && !passed) {
+          // Only now is it safe to hide: the element is off screen and this script can bring it back.
+          e.target.setAttribute('data-wait', '');
+          continue;
+        }
         // Show instantly if already on screen/above on first check, scrolled past, or reduced motion.
         show(e.target, reduced || first || passed);
       }
@@ -138,9 +98,7 @@ export function startPageEffects() {
     });
     return added;
   };
-  const readyNew = layOutInSteps();
   const scan = (sweepNew = false) => {
-    readyNew();
     const addedReveals = watch('.reveal:not([data-in])', reveals);
     watch('header.aph-hero, footer, .marquee', idle);
     if (sweepNew && addedReveals > 0) sweepPassed(false);
