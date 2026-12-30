@@ -189,7 +189,7 @@ export const AboutPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) =>
 
       <section className={SECTION}>
         <SectionHead title="Company overview" />
-        <div className="mt-11 grid gap-4 sm:gap-5 lg:grid-cols-6">
+        <div className="mt-11 grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-6">
           {OVERVIEW.map((o, i) => (
             <Reveal key={o.title} delay={(i % 2) * 0.06} className={`h-full ${i === 0 || i === 3 ? 'lg:col-span-4' : 'lg:col-span-2'}`}>
               <article className={`${PANEL} flex h-full min-h-[330px] flex-col justify-between gap-12 border p-7 sm:p-10`} style={OVERVIEW_LOOK[i]}>
@@ -198,7 +198,7 @@ export const AboutPage: React.FC<{ onNavigate: Navigate }> = ({ onNavigate }) =>
                 </h3>
                 <div>
                   {i === 0 && (
-                    <ul className="mb-6 flex gap-2.5">
+                    <ul className="mb-6 flex flex-wrap gap-2.5">
                       {ENGINES.map((e) => (
                         <li key={e.id}>
                           <EngineIcon id={e.id} size={52} />

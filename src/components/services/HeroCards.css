@@ -8,13 +8,7 @@
   text-align: left;
 }
 
-/* ---- service page: a stage, a result card and a strip of steps ---- */
-.hc-board {
-  display: grid;
-  gap: 14px;
-}
-
-.hc-stage,
+/* ---- sub-service page ---- */
 .hc-sheet {
   position: relative;
   isolation: isolate;
@@ -27,14 +21,6 @@
   box-shadow: 0 40px 90px -36px rgba(1, 5, 40, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.16);
 }
 
-.hc-stage {
-  display: flex;
-  flex-direction: column;
-  padding: 24px 18px 22px;
-}
-
-/* Pixel dots that thin out towards the top left: the HeyDots signature. */
-.hc-stage::before,
 .hc-sheet::before {
   content: '';
   position: absolute;
@@ -42,40 +28,7 @@
   z-index: -1;
   background-image: radial-gradient(rgba(255, 255, 255, 0.42) 1.6px, transparent 1.8px);
   background-size: 16px 16px;
-  background-repeat: repeat;
   mask-image: linear-gradient(320deg, #000, transparent 58%);
-}
-
-.hc-inputs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.hc-inputs li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  padding: 5px 13px 5px 6px;
-  border-radius: 99px;
-  background: rgba(4, 6, 28, 0.42);
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.hc-inputs li > i {
-  width: 8px;
-  height: 8px;
-  margin: 0 2px 0 7px;
-  background: var(--soft);
-}
-
-.hc-scene {
-  display: grid;
-  flex: 1;
-  align-items: center;
-  padding-top: 26px;
 }
 
 .hc-paper {
@@ -90,120 +43,6 @@
   background: var(--soft);
   color: var(--ink);
   box-shadow: var(--lift);
-}
-
-.hc-result {
-  display: flex;
-  flex-direction: column;
-  border-radius: 32px;
-  padding: 26px 24px 14px;
-  background: var(--soft);
-  color: var(--ink);
-}
-
-.hc-result li {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 17px 0;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-}
-
-.hc-tick {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: var(--ink);
-  color: var(--soft);
-}
-
-/* Above the stage, so its shadow never dirties the strip. */
-.hc-result,
-.hc-steps {
-  position: relative;
-  z-index: 1;
-}
-
-.hc-steps {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px;
-  overflow: hidden;
-  border-radius: 28px;
-  background: #d5d9ee;
-  color: var(--navy);
-}
-
-.hc-steps li {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 18px 20px 20px;
-  background: #f7f7fd;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-/* Progress in pixels: step 1 fills one square, step 4 fills four. */
-.hc-pixels {
-  display: flex;
-  gap: 4px;
-}
-
-.hc-pixels i {
-  width: 11px;
-  height: 11px;
-  background: #d5d9ee;
-}
-
-.hc-pixels i[data-on] {
-  background: var(--vivid);
-}
-
-@media (min-width: 640px) {
-  .hc-stage {
-    padding: 28px 32px 32px;
-  }
-
-  .hc-steps {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .hc-steps li {
-    padding: 22px 24px 24px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .hc-board {
-    grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
-  }
-
-  .hc-stage {
-    min-height: 440px;
-  }
-
-  .hc-steps {
-    grid-column: 1 / -1;
-  }
-
-  .hc-result {
-    padding: 30px 30px 16px;
-  }
-
-  .hc-result li {
-    padding: 21px 0;
-    font-size: 22px;
-  }
 }
 
 /* ---- sub-service page: one sheet per kind of example ---- */

@@ -19,7 +19,8 @@ import { GrowthShowcaseBento } from '../GrowthShowcaseBento';
 import { WhatWeBuildSection } from '../WhatWeBuildSection';
 import { SystemSection, TeamSection } from '../HomeGrowthSections';
 import { PageHero } from '../PageHero';
-import { ServiceFinder, ServiceHeroBoard, SubServiceHeroCard } from './HeroCards';
+import { ServiceFinder, SubServiceHeroCard } from './HeroCards';
+import { CapabilityCards, ServiceHero } from './ServiceHeroes';
 import { SERVICE_DEPTH, SUB_DEPTH } from '../../data/serviceDepth';
 import { AloneOrHelp, AvoidAndAsk, Checklist, DoItYourself, FreeTool, Guides, Hook, Mistakes, Steps } from './DepthSections';
 import { IncludedTabs, Signals, WithWithout } from './ServiceSections';
@@ -380,19 +381,7 @@ export const ServicePage: React.FC<PageProps & { slug: string }> = ({ slug, onNa
 
   return (
     <>
-      <PageHero
-        onNavigate={onNavigate}
-        trail={[{ label: 'Home', to: '/' }, { label: 'Services', to: '/services' }, { label: service.name }]}
-        lines={service.heroHeadline}
-        body={service.heroSub}
-        seed={7000 + SERVICES_DATA.indexOf(service) * 911}
-        visual={<ServiceHeroBoard slug={slug} engine={SERVICE_ENGINES[slug]} />}
-      >
-        <BookCallCta />
-        <a href="#capabilities" className="aph-btn-secondary">
-          See what we do
-        </a>
-      </PageHero>
+      <ServiceHero service={service} engine={SERVICE_ENGINES[slug]} onNavigate={onNavigate} />
 
       <PageJump />
 
@@ -416,28 +405,8 @@ export const ServicePage: React.FC<PageProps & { slug: string }> = ({ slug, onNa
 
       <section id="capabilities" className={`${SECTION} `}>
         <SectionHead label="What we do" title={`Everything inside ${service.name}`} align="center" />
-        <div className="mt-11 grid gap-5 md:grid-cols-2">
-          {service.subServices.map((sub, i) => (
-            <Reveal key={sub.slug} delay={(i % 2) * 0.06} className="h-full md:last:odd:col-span-2">
-              <RouteLink
-                to={`${path}/${sub.slug}`}
-                onNavigate={onNavigate}
-                className={`${PANEL} group flex h-full min-h-[290px] flex-col p-7 transition-[filter] hover:brightness-125 focus-visible:outline-2 focus-visible:outline-[#c4b5fd] sm:p-10`}
-                style={{ background: TINTS[(i + 1) % 4] }}
-              >
-                <SubServiceIcon slug={sub.slug} size={27} className="mb-8" />
-                <span className="flex items-start justify-between gap-4">
-                  <span className="text-[25px] font-medium leading-[1.15] tracking-[-0.03em] text-white sm:text-[29px]" style={{ textWrap: 'balance' }}>
-                    {sub.name}
-                  </span>
-                  <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-inner transition-transform group-hover:translate-x-1" style={FILLS[(i + 1) % 4]}>
-                    <ArrowRight size={20} />
-                  </span>
-                </span>
-                <span className="mt-auto pt-10 text-[16px] leading-[1.65] text-soft">{sub.blurb}</span>
-              </RouteLink>
-            </Reveal>
-          ))}
+        <div className="mt-11">
+          <CapabilityCards service={service} onNavigate={onNavigate} />
         </div>
       </section>
 
